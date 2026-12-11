@@ -1,0 +1,501 @@
+import time
+import statistics
+# SPDX-License-Identifier: Apache-2.0
+"""SGLang 0.5.17 request hooks for privately owned KV relocation."""
+import functools
+import json
+import os
+import torch
+from .config import Config
+from .planner import decode_metadata, plan_edit
+from .rope import rerotate_keys
+from .store import Session, SessionStore, allocate_kv
+from .state_transport import install as install_states, transport
+
+
+
+def _build_model_inv_freq(model, dim, theta, device):
+    """Exact RoPE inv_freq supporting standard RoPE, Partial-RoPE, and Llama-3 piecewise scaling."""
+    rscale = getattr(model, 'rope_scaling', None) or getattr(model, 'rope_parameters', None) or {}
+    rtype = rscale.get('rope_type') or rscale.get('type')
+    inv_freq = 1.0 / (float(theta) ** (torch.arange(0, dim, 2, device=device, dtype=torch.float32) / float(dim)))
+    if rtype == 'llama3':
+        import math as _math
+        factor = float(rscale.get('factor', 8.0))
+        low_f = float(rscale.get('low_freq_factor', 1.0))
+        high_f = float(rscale.get('high_freq_factor', 4.0))
+        old_ctx = float(rscale.get('original_max_position_embeddings', 8192))
+        low_wlen = old_ctx / low_f
+        high_wlen = old_ctx / high_f
+        wlen = 2.0 * _math.pi / inv_freq
+        inv_scaled = torch.where(wlen > low_wlen, inv_freq / factor, inv_freq)
+        smooth = (old_ctx / wlen - low_f) / max(1e-6, (high_f - low_f))
+        mid_inv = (1.0 - smooth) * (inv_freq / factor) + smooth * inv_freq
+        is_med = (~(wlen < high_wlen)) & (~(wlen > low_wlen))
+        inv_freq = torch.where(is_med, mid_inv, inv_scaled)
+    return inv_freq
+
+
+def emit(runtime, event, **values):
+    # Installation runs during import, before the worker's TP rank is known.
+    if runtime.get('tp_rank') != 0:
+        return
+    path = os.getenv('AGENTKV_METRICS_PATH')
+    if path:
+        with open(path, 'a') as output:
+            output.write(json.dumps(dict(event=event, tp_rank=0, **values)) + '\n')
+
+
+def install():
+    from sglang.version import __version__
+    assert __version__ == '0.5.17', __version__
+    from sglang.srt.managers.scheduler import Scheduler
+    from sglang.srt.managers.schedule_batch import Req, ScheduleBatch
+    from sglang.srt.managers.schedule_policy import PrefillAdder
+    from sglang.srt.managers.scheduler_components.batch_result_processor import SchedulerBatchResultProcessor
+    from sglang.srt.mem_cache.allocation import alloc_token_slots
+    config = Config.from_env()
+    if not config.enabled:
+        return
+    store = SessionStore(config)
+    runtime = {}
+
+    emit = functools.partial(globals()['emit'], runtime)
+
+    def bind_scheduler(scheduler):
+        runtime['scheduler'] = scheduler
+        runtime['tp_rank'] = getattr(scheduler, 'tp_rank', 0)
+        if hasattr(scheduler, 'ps'):
+            runtime['tp_rank'] = scheduler.ps.tp_rank
+
+    def initialize(native, scheduler, *args, **kwargs):
+        result = native(scheduler, *args, **kwargs)
+        bind_scheduler(scheduler)
+        emit('installed', version=__version__)
+        return result
+
+    def wrap(cls, name, hook):
+        native = getattr(cls, name)
+        @functools.wraps(native)
+        def method(self, *args, **kwargs):
+            return hook(native, self, *args, **kwargs)
+        setattr(cls, name, method)
+
+    def enqueue(native, scheduler, req, *args, **kwargs):
+        bind_scheduler(scheduler)
+        model = scheduler.model_config.hf_config
+        model = getattr(model, 'text_config', model)
+        runtime['hybrid'] = hasattr(model, 'linear_num_value_heads')
+        runtime['layers'] = [i for i in range(model.num_hidden_layers)
+                             if not runtime['hybrid'] or (i+1) % model.full_attention_interval == 0]
+        params = getattr(model, 'rope_parameters', None) or getattr(model, 'rope_scaling', None) or {}
+        hdim = getattr(model, 'head_dim', None) or (model.hidden_size // model.num_attention_heads)
+        prf = params.get('partial_rotary_factor', getattr(model, 'partial_rotary_factor', 1))
+        runtime['dim'] = int(hdim * prf)
+        runtime['theta'] = params.get('rope_theta', getattr(model, 'rope_theta', 10000))
+        runtime['hf_model'] = model
+        metadata = decode_metadata(req.rid)
+        req._agentkv_meta = metadata
+        req._agentkv_capture = None
+        req._agentkv_source = None
+        req._agentkv_pending = None
+        req._agentkv_done = set()
+        req._agentkv_wiener = {}
+        if req.extra_key is not None:
+            if metadata:
+                source = store.get(req.extra_key)
+                assert source is not None and source.complete, req.rid
+                req._agentkv_source = source
+                avail_ckpts = (set.intersection(*(set(h.checkpoints) for h in source.scalar.values()))
+                               if source.scalar else None)
+                req._agentkv_avail_ckpts = avail_ckpts
+                req._agentkv_plan = plan_edit(source.tokens, list(req.origin_input_ids), metadata, runtime['hybrid'], config, source.message_boundaries, avail_ckpts)
+                if config.router_ckpt and not metadata.get('repair_token_spans') and metadata.get('suffix_length', 0) > 0:
+                    req._agentkv_need_route = True
+                    req._agentkv_s_new_start = int(metadata['suffix_start'])
+                else:
+                    req._agentkv_need_route = False
+                if metadata.get('save_as'):
+                    save_len = int(metadata.get('save_len', len(req.origin_input_ids)))
+                    cap_sess = Session(list(req.origin_input_ids[:save_len]))
+                    if config.message_token_id >= 0:
+                        cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
+                    req._agentkv_capture = cap_sess
+                    req._agentkv_save_as = str(metadata['save_as'])
+            else:
+                session = Session(list(req.origin_input_ids))
+                if config.message_token_id >= 0:
+                    session.message_boundaries = [i for i,t in enumerate(session.tokens) if t == config.message_token_id]
+                store.put(req.extra_key, session)
+                req._agentkv_capture = session
+        return native(scheduler, req, *args, **kwargs)
+
+    def next_round(native, req, *args, **kwargs):
+        result = native(req, *args, **kwargs)
+        source = getattr(req, '_agentkv_source', None)
+        if source is None or getattr(req, '_agentkv_need_route', False):
+            return result
+        for span in req._agentkv_plan.relocations:
+            if span.new_start in req._agentkv_done or len(req.prefix_indices) != span.new_start:
+                continue
+            scheduler = runtime['scheduler']
+            pool = scheduler.token_to_kv_pool_allocator.get_kvcache()
+            assert scheduler.token_to_kv_pool_allocator.page_size == 1
+            loc = alloc_token_slots(scheduler.tree_cache, span.new_end-span.new_start)
+            dim = runtime['dim']
+            freq = runtime.get('freq')
+            wmap = req._agentkv_wiener.get(span.new_start)
+            for layer_id in runtime['layers']:
+                key, value = pool.get_kv_buffer(layer_id)
+                if freq is None:
+                    freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key.device)
+                    runtime['freq'] = freq
+                old_key, old_value = source.kv[layer_id]
+                saved = old_key[span.old_start:span.old_end]
+                if saved.device != key.device:
+                    saved = saved.to(key.device)
+                rot_k = rerotate_keys(saved, span.shift, freq, dim) if span.shift != 0 else saved
+                val_v = old_value[span.old_start:span.old_end]
+                if val_v.device != value.device:
+                    val_v = val_v.to(value.device)
+                if wmap is not None:
+                    wshift = wmap.get(layer_id)
+                    if wshift is not None:
+                        wk, wv = wshift
+                        rot_k = (rot_k.float() + wk).to(rot_k.dtype)
+                        val_v = (val_v.float() + wv).to(val_v.dtype)
+                key[loc] = rot_k
+                value[loc] = val_v
+            req.prefix_indices = torch.cat((req.prefix_indices, loc))
+            req._agentkv_pending = span
+            req._agentkv_done.add(span.new_start)
+            emit('splice', rid=req.rid, tokens=len(loc), shift=span.shift, new_start=span.new_start)
+            break
+        return result
+
+    def add(native, adder, req, *args, **kwargs):
+        start = len(req.prefix_indices)
+        boundary = len(req.full_untruncated_fill_ids)
+        if getattr(req, '_agentkv_capture', None) is not None:
+            cap_end = len(req._agentkv_capture.tokens)
+            if cap_end > start:
+                boundary = min(boundary, cap_end)
+            if runtime['hybrid']:
+                if config.stride % 64:
+                    boundary = min(boundary, (start//config.stride+1)*config.stride)
+                for point in req._agentkv_capture.message_boundaries:
+                    if point > start: boundary = min(boundary, point)
+        if getattr(req, '_agentkv_source', None) is not None:
+            if getattr(req, '_agentkv_need_route', False):
+                if req._agentkv_s_new_start > start:
+                    boundary = min(boundary, req._agentkv_s_new_start)
+            else:
+                for span in req._agentkv_plan.relocations:
+                    if span.new_start > start:
+                        boundary = min(boundary, span.new_start)
+        original = adder.rem_chunk_tokens
+        limit = min(original, boundary-start)
+        if limit <= 0:
+            return native(adder, req, *args, **kwargs)
+        adder.rem_chunk_tokens = limit
+        try:
+            return native(adder, req, *args, **kwargs)
+        finally:
+            if req in adder.can_run_list and req.extend_range.end < len(req.full_untruncated_fill_ids):
+                adder.rem_chunk_tokens = 0
+            else:
+                adder.rem_chunk_tokens += original-limit
+
+    def prepare(native, batch):
+        result = native(batch)
+        store.bind(batch.reqs)
+        for req in batch.reqs:
+            span = getattr(req, '_agentkv_pending', None)
+            if span is not None:
+                if runtime['hybrid']:
+                    cap_s = getattr(req, '_agentkv_capture', None)
+                    for layer_id, history in req._agentkv_source.scalar.items():
+                        cache = batch.req_to_token_pool.mamba2_layer_cache(layer_id)
+                        slot = int(req.mamba_pool_idx)
+                        transport(cache.temporal[slot], cache.conv[0][slot], history,
+                                  span.old_start, span.old_end, bool(config.scalar_verify), mode=config.transport_mode)
+                        if cap_s is not None:
+                            from .state_transport import LayerHistory
+                            dhist = cap_s.scalar.setdefault(
+                                layer_id, LayerHistory.create(len(cap_s.tokens), history.total.shape[-1], cache.temporal.device)
+                            )
+                            dhist.copier = store.copier
+                            for opos, ck_pair in history.checkpoints.items():
+                                if span.old_start <= opos <= span.old_end:
+                                    npos = opos + span.shift
+                                    if 0 <= npos <= len(cap_s.tokens):
+                                        dhist.checkpoints[npos] = ck_pair
+                            dhist.end = max(dhist.end, min(span.new_end, len(cap_s.tokens)))
+                    emit('transport', rid=req.rid, new_start=span.new_start, verified=bool(config.scalar_verify), layers=len(req._agentkv_source.scalar))
+                req._agentkv_pending = None
+            emit('prefill', rid=req.rid, tokens=req.extend_range.length)
+        return result
+
+    def completed(native, processor, batch, result):
+        if result.copy_done is not None:
+            result.copy_done.synchronize()
+        pool = runtime['scheduler'].token_to_kv_pool_allocator.get_kvcache()
+        for req in batch.reqs:
+            source = getattr(req, '_agentkv_source', None)
+            if source is not None and getattr(req, '_agentkv_need_route', False):
+                end_pos = req.extend_range.end
+                s_new_start = req._agentkv_s_new_start
+                if end_pos >= s_new_start:
+                    req._agentkv_need_route = False
+                    if 'router' not in runtime:
+                        import sys as _sys
+                        if '/data/caotianci/agentkv/pdrc_plus' not in _sys.path:
+                            _sys.path.insert(0, '/data/caotianci/agentkv/pdrc_plus')
+                        from router_model import ZeroProbeDriftRouter, compute_zero_probe_features, select_layer_indices
+                        from router_v2 import ScaleFreeDriftRouterV2, zpa_zero_shot_scores
+                        if config.router_ckpt == 'ZPA':
+                            runtime['router'] = lambda nf, gb: zpa_zero_shot_scores(nf, gb, hop_beta=0.35)
+                            runtime['router_meta'] = dict(block_size=256, sel_idx=select_layer_indices(len(runtime['layers']), 8))
+                            runtime['router_feat_fn'] = compute_zero_probe_features
+                        elif config.router_ckpt.startswith('ZPA:'):
+                            from zpa_ablation import compute_zero_probe_features_ab, zpa_ablation_scores, compute_zpa_k_fast
+                            _ab_mode = config.router_ckpt.split(':', 1)[1]
+                            _sel_idx = select_layer_indices(len(runtime['layers']), 8)
+                            runtime['router_meta'] = dict(block_size=256, sel_idx=_sel_idx)
+                            if _ab_mode == 'k_fast':
+                                runtime['router_feat_fn'] = lambda *a: (compute_zpa_k_fast(*a), None)
+                                runtime['router'] = lambda nf, gb, _rid='': nf
+                                runtime['router_is_ab'] = True
+                            elif _ab_mode == 'k_batch':
+                                from zpa_ablation import compute_zpa_k_batched
+                                runtime['router'] = compute_zpa_k_batched
+                                runtime['router_k_batch'] = compute_zpa_k_batched
+                                runtime['router_is_ab'] = True
+                            else:
+                                _use_unrope = (_ab_mode != 'no_unrope')
+                                runtime['router'] = lambda nf, gb, _m=_ab_mode, _nl=len(_sel_idx), _rid='': zpa_ablation_scores(nf, gb, _m, n_layers=_nl, rid=_rid)
+                                runtime['router_feat_fn'] = lambda *a, _u=_use_unrope: compute_zero_probe_features_ab(*a, unrope=_u)
+                                runtime['router_is_ab'] = True
+                        else:
+                            _ck = torch.load(config.router_ckpt, map_location='cuda', weights_only=False)
+                            cls = ScaleFreeDriftRouterV2 if _ck.get('version') == 'v2' else ZeroProbeDriftRouter
+                            _r = cls(**_ck['arch']).to('cuda').eval()
+                            _r.load_state_dict(_ck['state_dict'])
+                            runtime['router'] = _r
+                            runtime['router_meta'] = _ck['meta']
+                            runtime['router_feat_fn'] = compute_zero_probe_features
+                    old_toks = source.tokens
+                    new_toks = list(req.origin_input_ids)
+                    p_len = 0
+                    m_lim = min(len(old_toks), s_new_start)
+                    while p_len < m_lim and old_toks[p_len] == new_toks[p_len]:
+                        p_len += 1
+                    s_len = int(req._agentkv_meta.get('suffix_length', 0))
+                    s_old_start = len(old_toks) - s_len
+                    e_old_len = max(1, s_old_start - p_len)
+                    e_new_len = max(1, s_new_start - p_len)
+                    rmeta = runtime['router_meta']
+                    bsize = int(rmeta['block_size'])
+                    layers = runtime['layers']
+                    sel_layers = [layers[i] for i in rmeta['sel_idx']]
+                    dim = runtime['dim']
+                    freq = runtime.get('freq')
+                    loc_enew = batch.req_to_token_pool.req_to_token[req.req_pool_idx, p_len:s_new_start].long()
+                    tfrac = float(req._agentkv_meta.get('top_frac', config.router_top_frac))
+                    tr0 = time.perf_counter()
+                    msim, mdiff = -1.0, -1.0
+                    if tfrac <= 0.0:
+                        scores = [0.0] * (s_len // bsize) if (s_len // bsize) > 0 else None
+                    elif 'router_k_batch' in runtime:
+                        k_old_list, k_enew_list = [], []
+                        for lid in sel_layers:
+                            key_buf, _ = pool.get_kv_buffer(lid)
+                            if freq is None:
+                                freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
+                                runtime['freq'] = freq
+                            k_old_list.append(source.kv[lid][0])
+                            k_enew_list.append(key_buf[loc_enew])
+                        with torch.no_grad():
+                            res_b = runtime['router_k_batch'](k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim, return_stats=True)
+                        if res_b is not None:
+                            sc_t, msim, mdiff = res_b
+                            scores = sc_t.tolist()
+                        else:
+                            scores = None
+                    else:
+                        kv_old_sub, kv_enew_sub = [], []
+                        for lid in sel_layers:
+                            key_buf, val_buf = pool.get_kv_buffer(lid)
+                            if freq is None:
+                                freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
+                                runtime['freq'] = freq
+                            ok, ov = source.kv[lid]
+                            if ok.device != key_buf.device:
+                                ok, ov = ok.to(key_buf.device), ov.to(val_buf.device)
+                            kv_old_sub.append((ok, ov))
+                            kv_enew_sub.append((key_buf[loc_enew], val_buf[loc_enew]))
+                        nf, gb = runtime['router_feat_fn'](kv_old_sub, kv_enew_sub, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim)
+                        if nf is not None:
+                            with torch.no_grad():
+                                if runtime.get('router_is_ab'):
+                                    scores = runtime['router'](nf, gb, _rid=req.rid).tolist()
+                                else:
+                                    scores = runtime['router'](nf, gb).tolist()
+                        else:
+                            scores = None
+                    if scores is not None:
+                        n_blk = len(scores)
+                        min_sim = float(req._agentkv_meta.get('min_sim', 0.0))
+                        min_diff = float(req._agentkv_meta.get('min_diff', 0.0))
+                        gated_zero = (min_sim > 0.0 and 0.0 <= msim < min_sim) or (min_diff > 0.0 and 0.0 <= mdiff < min_diff)
+                        k = 0 if (tfrac <= 0.0 or gated_zero) else max(1, int(round(n_blk * tfrac)))
+                        top_idx = sorted(range(n_blk), key=lambda i: scores[i], reverse=True)[:k] if k > 0 else []
+                        rep_spans = [[bi * bsize, min(s_len, (bi + 1) * bsize)] for bi in sorted(top_idx)]
+                        new_meta = dict(req._agentkv_meta)
+                        new_meta['repair_token_spans'] = rep_spans
+                        req._agentkv_plan = plan_edit(source.tokens, new_toks, new_meta, runtime['hybrid'], config, source.message_boundaries, req._agentkv_avail_ckpts)
+                        r_ms = 0.0 if tfrac <= 0.0 else (time.perf_counter() - tr0) * 1000.0
+                        emit('router_plan', rid=req.rid, router_ms=round(r_ms, 2), n_blocks=n_blk, n_hot=k, hot_blocks=sorted(top_idx), max_sim=round(msim, 4), max_diff=round(mdiff, 4))
+            if source is not None and config.pdrc_stride > 0:
+                end_pos = req.extend_range.end
+                cand = None
+                for sp in req._agentkv_plan.relocations:
+                    if sp.new_start == end_pos and sp.new_start not in req._agentkv_done:
+                        cand = sp
+                        break
+                if cand is not None:
+                    p_len = min(config.pdrc_probe, end_pos - len(req.prefix_indices), cand.old_start)
+                    if p_len >= 4:
+                        loc_p = batch.req_to_token_pool.req_to_token[req.req_pool_idx, end_pos - p_len : end_pos].long()
+                        dim = runtime['dim']
+                        layers = runtime['layers']
+                        mid_idx = len(layers) // 3
+                        n_mid = max(1, len(layers) - mid_idx)
+                        drift_acc = None
+                        w_dict = {}
+                        freq = runtime.get('freq')
+                        for li_i, layer_id in enumerate(layers):
+                            key_buf, val_buf = pool.get_kv_buffer(layer_id)
+                            if freq is None:
+                                freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
+                                runtime['freq'] = freq
+                            if drift_acc is None:
+                                drift_acc = torch.zeros((), device=key_buf.device, dtype=torch.float32)
+                            kn = key_buf[loc_p]
+                            vn = val_buf[loc_p]
+                            old_k, old_v = source.kv[layer_id]
+                            ok_s = old_k[cand.old_start - p_len : cand.old_start]
+                            if ok_s.device != key_buf.device:
+                                ok_s = ok_s.to(key_buf.device)
+                            ko = rerotate_keys(ok_s, cand.shift, freq, dim) if cand.shift != 0 else ok_s
+                            vo = old_v[cand.old_start - p_len : cand.old_start]
+                            if vo.device != val_buf.device:
+                                vo = vo.to(val_buf.device)
+                            dk = kn.float() - ko.float()
+                            dv = vn.float() - vo.float()
+                            if li_i >= mid_idx:
+                                drift_acc = drift_acc + dv.norm() / (vn.float().norm() + 1e-6)
+                            if config.pdrc_wiener in (1, 2):
+                                mu_k = dk.mean(dim=0, keepdim=True)
+                                mu_v = dv.mean(dim=0, keepdim=True)
+                                if config.pdrc_wiener == 2:
+                                    gk, gv = 1.0, 1.0
+                                else:
+                                    var_k = (dk - mu_k).pow(2).sum(dim=(0, 2), keepdim=True) / max(1, p_len - 1)
+                                    var_v = (dv - mu_v).pow(2).sum(dim=(0, 2), keepdim=True) / max(1, p_len - 1)
+                                    sig_k = mu_k.pow(2).sum(dim=2, keepdim=True) + 1e-8
+                                    sig_v = mu_v.pow(2).sum(dim=2, keepdim=True) + 1e-8
+                                    gk = torch.clamp(1.0 - (var_k / p_len) / sig_k, min=0.0, max=1.0)
+                                    gv = torch.clamp(1.0 - (var_v / p_len) / sig_v, min=0.0, max=1.0)
+                                w_dict[layer_id] = (gk * mu_k, gv * mu_v)
+                        drift = (drift_acc / n_mid).item()
+                        drifts_hist = getattr(req, '_agentkv_drifts', None)
+                        if drifts_hist is None:
+                            drifts_hist = []
+                            req._agentkv_drifts = drifts_hist
+                            req._agentkv_recomp_toks = 0
+                        drifts_hist.append(drift)
+                        cand_len = cand.new_end - cand.new_start
+                        tot_suf = max(1, sum(s.new_end - s.new_start for s in req._agentkv_plan.relocations))
+                        if config.pdrc_selfnorm > 0.0:
+                            bg = statistics.median(drifts_hist)
+                            if len(drifts_hist) < 3:
+                                trig = drift > max(config.pdrc_thresh * 2.2, 0.085)
+                            else:
+                                trig = drift > max(config.pdrc_thresh, config.pdrc_selfnorm * bg)
+                            do_recomp = trig and (req._agentkv_recomp_toks == 0 or (req._agentkv_recomp_toks + cand_len) <= tot_suf * config.pdrc_max_frac)
+                        else:
+                            do_recomp = drift > config.pdrc_thresh
+                        if do_recomp:
+                            req._agentkv_done.add(cand.new_start)
+                            req._agentkv_recomp_toks += cand_len
+                            emit('pdrc_recompute', rid=req.rid, new_start=cand.new_start, tokens=cand_len, drift=round(drift, 4))
+                        else:
+                            if w_dict:
+                                req._agentkv_wiener[cand.new_start] = w_dict
+                            emit('pdrc_relocate', rid=req.rid, new_start=cand.new_start, tokens=cand_len, drift=round(drift, 4))
+            session = getattr(req, '_agentkv_capture', None)
+            if session is None or session.complete:
+                continue
+            if getattr(req, '_agentkv_save_as', None):
+                if req.extend_range.end >= len(session.tokens):
+                    end = len(session.tokens)
+                    all_loc = batch.req_to_token_pool.req_to_token[req.req_pool_idx, 0:end].long()
+                    for layer_id in runtime['layers']:
+                        key, value = pool.get_kv_buffer(layer_id)
+                        session.kv[layer_id] = tuple(allocate_kv(t, end, config.side_device) for t in (key, value))
+                        for dest, src in zip(session.kv[layer_id], (key, value)):
+                            store.copier.copy(dest[0:end], src[all_loc])
+                    store.copier.synchronize()
+                    session.complete = True
+                    store.put(req._agentkv_save_as, session)
+            else:
+                end = min(req.extend_range.end, len(session.tokens))
+                start = len(req.prefix_indices)
+                if start < end:
+                    loc = batch.req_to_token_pool.req_to_token[req.req_pool_idx, start:end].long()
+                    for layer_id in runtime['layers']:
+                        key, value = pool.get_kv_buffer(layer_id)
+                        if layer_id not in session.kv:
+                            session.kv[layer_id] = tuple(allocate_kv(t, len(session.tokens), config.side_device) for t in (key, value))
+                        for dest, src in zip(session.kv[layer_id], (key, value)):
+                            store.copier.copy(dest[start:end], src[loc])
+                if end == len(session.tokens):
+                    store.copier.synchronize()
+                    session.complete = True
+            if session.complete:
+                def _dev_bytes(obj, dev_type):
+                    if isinstance(obj, torch.Tensor):
+                        return obj.numel() * obj.element_size() if obj.device.type == dev_type else 0
+                    if isinstance(obj, dict):
+                        return sum(_dev_bytes(v, dev_type) for v in obj.values())
+                    if isinstance(obj, (tuple, list)):
+                        return sum(_dev_bytes(v, dev_type) for v in obj)
+                    if hasattr(obj, '__dataclass_fields__'):
+                        return sum(_dev_bytes(getattr(obj, f), dev_type) for f in obj.__dataclass_fields__)
+                    return 0
+                n_ck = len(next(iter(session.scalar.values())).checkpoints) if session.scalar else 0
+                emit('session_saved', rid=req.rid, tokens=len(session.tokens),
+                     gpu_kv_bytes=_dev_bytes(session.kv, 'cuda'), cpu_kv_bytes=_dev_bytes(session.kv, 'cpu'),
+                     gpu_gdn_bytes=_dev_bytes(session.scalar, 'cuda'), cpu_gdn_bytes=_dev_bytes(session.scalar, 'cpu'),
+                     n_ckpts=n_ck)
+        return native(processor, batch, result)
+
+    def flush(native, scheduler, *args, **kwargs):
+        bind_scheduler(scheduler)
+        store.copier.synchronize()
+        result = native(scheduler, *args, **kwargs)
+        if result:
+            store.clear()
+        return result
+
+    wrap(Scheduler, '__init__', initialize)
+    wrap(Scheduler, '_add_request_to_queue', enqueue)
+    wrap(Req, 'init_next_round_input', next_round)
+    wrap(PrefillAdder, 'add_one_req', add)
+    wrap(PrefillAdder, 'add_chunked_req', add)
+    wrap(ScheduleBatch, 'prepare_for_extend', prepare)
+    wrap(SchedulerBatchResultProcessor, 'process_batch_result_prefill', completed)
+    wrap(Scheduler, 'flush_cache', flush)
+    if os.getenv('AGENTKV_MODEL') == 'hybrid':
+        install_states(store)

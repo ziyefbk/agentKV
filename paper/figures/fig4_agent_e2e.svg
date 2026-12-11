@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+<style>
+  text { font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #1f2937; }
+  .title { font-size: 15px; font-weight: 700; }
+  .subtitle { font-size: 12px; font-weight: 600; fill: #374151; }
+  .axis-label { font-size: 11.5px; font-weight: 600; fill: #374151; }
+  .tick { font-size: 10.5px; fill: #4b5563; }
+  .val { font-size: 10px; font-weight: 700; }
+  .legend { font-size: 10.5px; fill: #1f2937; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; stroke-dasharray: 3,3; }
+  .axis { stroke: #374151; stroke-width: 1.3; }
+</style>
+
+<text x="430.0" y="24" text-anchor="middle" class="title">Real Multi-Turn Coding Agent End-to-End Evaluation (Live SGLang 0.5.17)</text>
+<text x="242.5" y="45" text-anchor="middle" class="subtitle">(a) Cross-File Edit-Test-Fix (Hybrid 9B, 20 unittest tasks)</text>
+<line x1="65" y1="286.0" x2="420" y2="286.0" class="grid"/>
+<text x="58" y="290.0" text-anchor="end" class="tick">0%</text>
+<line x1="65" y1="231.7" x2="420" y2="231.7" class="grid"/>
+<text x="58" y="235.7" text-anchor="end" class="tick">25%</text>
+<line x1="65" y1="177.4" x2="420" y2="177.4" class="grid"/>
+<text x="58" y="181.4" text-anchor="end" class="tick">50%</text>
+<line x1="65" y1="123.1" x2="420" y2="123.1" class="grid"/>
+<text x="58" y="127.1" text-anchor="end" class="tick">75%</text>
+<line x1="65" y1="68.9" x2="420" y2="68.9" class="grid"/>
+<text x="58" y="72.9" text-anchor="end" class="tick">100%</text>
+<line x1="65" y1="58" x2="65" y2="286" class="axis"/>
+<line x1="65" y1="286" x2="420" y2="286" class="axis"/>
+<rect x="94.2" y="123.1" width="28" height="162.9" rx="2" fill="#2563eb"/>
+<text x="108.2" y="118.1" text-anchor="middle" class="val" fill="#2563eb">75%</text>
+<rect x="126.2" y="68.9" width="28" height="217.1" rx="2" fill="#059669"/>
+<text x="140.2" y="63.9" text-anchor="middle" class="val" fill="#059669">100%</text>
+<text x="124.2" y="302" text-anchor="middle" class="tick" font-weight="600">Stock</text>
+<text x="124.2" y="315" text-anchor="middle" class="tick">(1.25 rnd, 1.00×)</text>
+<rect x="212.5" y="253.4" width="28" height="32.6" rx="2" fill="#2563eb"/>
+<text x="226.5" y="248.4" text-anchor="middle" class="val" fill="#2563eb">15%</text>
+<rect x="244.5" y="90.6" width="28" height="195.4" rx="2" fill="#059669"/>
+<text x="258.5" y="85.6" text-anchor="middle" class="val" fill="#059669">90%</text>
+<text x="242.5" y="302" text-anchor="middle" class="tick" font-weight="600">SCR (0%)</text>
+<text x="242.5" y="315" text-anchor="middle" class="tick">(2.00 rnd, 1.38×)</text>
+<rect x="330.8" y="134.0" width="28" height="152.0" rx="2" fill="#2563eb"/>
+<text x="344.8" y="129.0" text-anchor="middle" class="val" fill="#2563eb">70%</text>
+<rect x="362.8" y="68.9" width="28" height="217.1" rx="2" fill="#059669"/>
+<text x="376.8" y="63.9" text-anchor="middle" class="val" fill="#059669">100%</text>
+<text x="360.8" y="302" text-anchor="middle" class="tick" font-weight="600">AgentKV</text>
+<text x="360.8" y="315" text-anchor="middle" class="tick">(1.30 rnd, 1.42×)</text>
+<text x="662.5" y="45" text-anchor="middle" class="subtitle">(b) Official SWE-bench Verified (Qwen3.8-27B, 20 inst)</text>
+<line x1="485" y1="286.0" x2="840" y2="286.0" class="grid"/>
+<text x="478" y="290.0" text-anchor="end" class="tick">0s</text>
+<line x1="485" y1="233.9" x2="840" y2="233.9" class="grid"/>
+<text x="478" y="237.9" text-anchor="end" class="tick">400s</text>
+<line x1="485" y1="181.8" x2="840" y2="181.8" class="grid"/>
+<text x="478" y="185.8" text-anchor="end" class="tick">800s</text>
+<line x1="485" y1="129.7" x2="840" y2="129.7" class="grid"/>
+<text x="478" y="133.7" text-anchor="end" class="tick">1200s</text>
+<line x1="485" y1="77.5" x2="840" y2="77.5" class="grid"/>
+<text x="478" y="81.5" text-anchor="end" class="tick">1600s</text>
+<line x1="485" y1="58" x2="485" y2="286" class="axis"/>
+<line x1="485" y1="286" x2="840" y2="286" class="axis"/>
+<rect x="505.4" y="75.2" width="48" height="210.8" rx="3" fill="#64748b"/>
+<text x="529.4" y="59.2" text-anchor="middle" class="val" fill="#64748b">1618s</text>
+<text x="529.4" y="71.2" text-anchor="middle" class="tick" font-weight="600" fill="#64748b">7/20 (35%)</text>
+<text x="529.4" y="302" text-anchor="middle" class="tick" font-weight="600">Live</text>
+<text x="529.4" y="315" text-anchor="middle" class="tick">Stock</text>
+<rect x="594.1" y="111.5" width="48" height="174.5" rx="3" fill="#dc2626"/>
+<text x="618.1" y="95.5" text-anchor="middle" class="val" fill="#dc2626">1339s</text>
+<text x="618.1" y="107.5" text-anchor="middle" class="tick" font-weight="600" fill="#dc2626">8/20 (40%)</text>
+<text x="618.1" y="302" text-anchor="middle" class="tick" font-weight="600">Live</text>
+<text x="618.1" y="315" text-anchor="middle" class="tick">SCR</text>
+<rect x="682.9" y="109.5" width="48" height="176.5" rx="3" fill="#059669"/>
+<text x="706.9" y="93.5" text-anchor="middle" class="val" fill="#059669">1354s</text>
+<text x="706.9" y="105.5" text-anchor="middle" class="tick" font-weight="600" fill="#059669">8/20 (40%)</text>
+<text x="706.9" y="302" text-anchor="middle" class="tick" font-weight="600">Live</text>
+<text x="706.9" y="315" text-anchor="middle" class="tick">AgentKV</text>
+<rect x="771.6" y="146.8" width="48" height="139.2" rx="3" fill="#2563eb"/>
+<text x="795.6" y="130.8" text-anchor="middle" class="val" fill="#2563eb">1068s</text>
+<text x="795.6" y="142.8" text-anchor="middle" class="tick" font-weight="600" fill="#2563eb">8/20 (40%)</text>
+<text x="795.6" y="302" text-anchor="middle" class="tick" font-weight="600">Append</text>
+<text x="795.6" y="315" text-anchor="middle" class="tick">Radix*</text>
+<text x="242" y="346" text-anchor="middle" class="tick">Blue: First-Round Pass@1 | Green: Eventual unittest Pass (≤3 rnds)</text>
+<text x="662" y="346" text-anchor="middle" class="tick">*Append-Only RadixAttention is the non-mutable upper bound (16.7K peak tok).</text>
+</svg>

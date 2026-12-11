@@ -1,0 +1,452 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage[top=2.0cm,bottom=2.1cm,left=1.75cm,right=1.75cm,columnsep=0.65cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\large\bfseries\sffamily}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.3ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.2ex}{0.3ex}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.25em}
+\linespread{1.05}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+  \rule{\linewidth}{1.6pt}\vspace{6pt}
+  {\LARGE\bfseries\sffamily AgentKV: Zero-Probe Key-Space Routing and State-Consistent Sparse Suffix Repair\\[3pt]
+  for Mutable-Middle Dense and Hybrid Linear-Attention LLMs}\\[8pt]
+  {\normalsize Anonymous Authors (ICML 2026 Submission Draft v4)}\\[4pt]
+  {\small\color{black!65} Keywords: LLM Serving, KV Cache Reuse, Hybrid Linear Attention, GatedDeltaNet, Zero-Probe Routing, RoPE-Invariant Affinity, Coding Agents}
+  \vspace{4pt}\rule{\linewidth}{0.8pt}
+\end{center}
+\vspace{4pt}
+\begin{quote}\small
+\noindent\textbf{Abstract:} Prefix-caching engines such as RadixAttention accelerate append-only LLM workloads, yet reuse drops to zero whenever an agent edits the \emph{middle} of its working context---live code workspaces, mid-trajectory compaction, or dynamic memory updates ($P \oplus E_{\text{old}} \oplus S \to P \oplus E_{\text{new}} \oplus S \oplus Q$). Naive Suffix Cache Relocation (SCR) recovers latency via RoPE re-rotation, but leaves reused suffix KV and recurrent states conditioned on stale $E_{\text{old}}$, causing severe multi-hop degradation (up to $-65\text{ pp}$ on cross-file code edits and cascading retry loops in interactive coding agents). Meanwhile, prior content-agnostic or shallow-layer repair methods (CacheBlend-L1) and unshrunk mean-shift methods (AgentKVShift, $\gamma{=}1$) suffer two fundamental failures: (1) on Dense models, Layer-0 KV drift is \emph{strongly negatively correlated} with true mid/late-layer drift (Spearman $-0.32$ to $-0.60$), while fragmented recompute slows live serving below full prefill; (2) fine-grained single-fact edits exhibit block-mean $R^2$ of only $1.6\%\text{--}5.5\%$, so unshrunk shifts inject noise (up to $-22.5\text{ pp}$ crash on Hybrid models), and per-block probing hits the HBM weight-read bandwidth wall ($0.71\times\text{--}0.89\times$ live speed).
+
+We present \textbf{AgentKV}, a 100\% clean-room (Apache-2.0), \textbf{zero-custom-CUDA-kernel} serving plugin integrated directly into live \texttt{SGLang~0.5.17} for both \textbf{Dense Full-Attention} (Qwen3 8B/14B/32B) and \textbf{Hybrid Linear+Full Attention} (Qwen3.5-9B, Qwen3.8-27B) models. Guided by the principle \emph{``Don't probe---route directly in existing key space,''} AgentKV makes four contributions: (i) \textbf{\texttt{AgentKV-ZPA-K}} (Zero-Probe, Training-Free, Zero-Hyperparameter Key-Affinity Routing): immediately after Turn-1 prefills $E_{\text{new}}$, we unrotate existing multi-layer keys $(K^{\text{old}}, K^{\text{new}}_{E_{\text{new}}})$ already resident in GPU VRAM, compute token-level max-pooled cross-edit cosine affinity, and apply per-sequence Z-score ranking (\textbf{0\% probe forwards, 0\% training, 0 hyperparameters, 0 $V$ reads}), achieving \textbf{100.0\% Hit$\ge$1}, \textbf{61.6\%--71.6\% exact hop-block recall}, and \textbf{60.0\%--65.0\% 2-hop caller recall} at 15\% budget; (ii) \textbf{Dual-Architecture State-Consistent Execution}: zero-MLP $V$-copy + local RoPE re-rotation for cold Full-Attn spans, paired with zero-extra-kernel intra-1024-chunk checkpoint capture ($+3.7\%\text{--}+9.3\%$ Turn-0 overhead) and zero-memory trace-matched \texttt{meanfield} differential GDN state transport for Hybrid linear layers; (iii) \textbf{48-Layer Hybrid Stale Smearing \& the Linear Transport Paradox}: an exact Compact Block-WY operator ($194\times$ tighter 1-layer error: $0.26\%$ vs.\ $51.2\%$) falsifies single-layer truncation as the dominant failure mode, while a weight-derived $\tau_{95}$ horizon $H_{\text{decay}}$ eliminates smearing and \texttt{meanfield} outperforms Block-WY end-to-end ($40/40$ parity with Stock on 27B); (iv) \textbf{Cross-Architecture Residual Physics \& 12-Run Live Ablation}: Stein/Wiener shrinkage (\texttt{PDRC}), an optional 100K-param OOD graph router (\texttt{PDRC+ v2}), and 12 live single-variable ablations validate UnRoPE (100\% Full-RoPE vs.\ 25\% Partial-RoPE), token-level max-pooling, and $K$-only addressing from first principles. Across 5 models and 6,800+ live SGLang evaluations, AgentKV reaches up to $17.28\times$ prefill speedup; flagship training-free \textbf{\texttt{AgentKV-ZPA-K}} achieves \textbf{58.58\% 3-suite macro EM on Dense 8B} ($+1.05\text{ pp}$ above 100\% full-recompute Stock @ $1.90\times\text{--}3.73\times$ TTFT) and \textbf{65.58\% on Hybrid 9B} ($M1{+}M2 = 80.00\%$ matching Stock 100\%, $+60\text{ pp}$ over AgentKVShift, $+2.5\text{ pp}$ over the 101K trained router @ $1.28\times\text{--}1.94\times$ TTFT).
+\end{quote}
+\vspace{6pt}
+}]
+
+\section{Introduction}
+Long-horizon LLM agents---IDE coding assistants, autonomous edit-test-fix loops, and long-term memory assistants---increasingly operate over \emph{mutable-middle contexts} rather than strictly append-only transcripts~\citep{yang2024sweagent,compactbench2025}. Appending every revised file or updated fact causes context length to grow linearly while polluting the prompt with contradictory stale facts (causing $-14$ to $-34\text{ pp}$ accuracy drops on high-conflict memory streams). Production agents therefore adopt three mutable-middle patterns: (1) a \emph{live workspace buffer} updated in place ahead of conversation turns; (2) \emph{mid-trajectory compaction} replacing verbose early tool traces while retaining recent reasoning; and (3) \emph{dynamic memory/retrieval overwrites} superseding outdated documents in place.
+
+Any mid-prompt edit breaks the exact-prefix assumption of mainstream KV-caching engines such as SGLang RadixAttention~\citep{zheng2024sglang} and vLLM APC~\citep{kwon2023vllm}, forcing $O(|S|)$ to $O(|S|^2)$ recomputation of the unchanged suffix $S$. Recent non-prefix reuse attempts leave three fundamental gaps:
+\begin{enumerate}
+  \item \textbf{Semantic Staleness vs.\ Fragmentation \& Layer-0 Inversion:} Zero-repair relocation (SCR) re-rotates RoPE positions~\citep{su2024roformer} but leaves downstream dependent blocks conditioned on stale $E_{\text{old}}$. Shallow-layer selection such as CacheBlend-L1~\citep{yao2025cacheblend} correlates \emph{negatively} with true mid/late-layer drift on Dense models while shattering $S$ into dozens of micro-fragments, slowing live SGLang below Stock ($0.87\times\text{--}1.52\times$).
+  \item \textbf{Unshrunk Shift Noise \& Streaming Weight-Bandwidth Wall:} AgentKVShift~\citep{agentkvshift2026} probes a subset of tokens and applies an unshrunk constant mean shift ($\gamma{=}1$) per block. We show that fine-grained single-fact edits have block-mean $R^2$ of only $1.6\%\text{--}5.5\%$, so unshrunk shifting injects variance and underperforms zero-repair SCR; worse, streaming per-segment probes repeatedly read 16\,GB model weights from HBM in unmodified serving engines, degrading live speed to $0.71\times\text{--}0.89\times$.
+  \item \textbf{Hybrid Linear+Full Attention State Desynchronization:} Frontier long-context models (e.g., Qwen3.5/3.8) interleave GatedDeltaNet (GDN)~\citep{yang2025gateddeltanet} and Full-Attention layers at a 3:1 ratio. Repairing Full-Attn KV without differential GDN state transport monotonically worsens KL divergence by $3.1\times\text{--}3.5\times$, and 48-layer Hybrid stacks exhibit an uncharacterized cross-layer smearing failure.
+\end{enumerate}
+
+We build \textbf{AgentKV}, a clean-room Apache-2.0 plugin for live SGLang~0.5.17 with zero custom CUDA kernels that resolves all three gaps across Dense and Hybrid architectures.
+
+\section{Problem Formulation, Failure Modes, and KV Residual Physics}
+\label{sec:problem}
+Consider a mutable-middle transition from $X_{\text{old}} = P \oplus E_{\text{old}} \oplus S$ to $X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q$ with shift $\Delta = |E_{\text{new}}| - |E_{\text{old}}| \in \mathbb{Z}$. Prefix $P$ is byte-identical and reused verbatim; unchanged suffix $S$ shifts from $s_{\text{old}} = |P| + |E_{\text{old}}|$ to $s_{\text{new}} = s_{\text{old}} + \Delta$.
+
+\subsection{Three System and State Failure Modes}
+\textbf{Failure Mode 1 (Downstream Multi-Hop Staleness):} When $E_{\text{old}} \to E_{\text{new}}$ mutates a symbol, policy value, or entity referenced by downstream span $R \subset S$, SCR retains stale $V_i(X_{\text{old}})$ conditioned on $E_{\text{old}}$, breaking multi-hop chains $Q \to R \to E$.
+
+\textbf{Failure Mode 2 (Suffix Fragmentation):} Scattered 32-token recomputation across a 12K suffix fragments $S$ into $\sim 38$ tiny islands, destroying FlashInfer contiguous prefill efficiency.
+
+\textbf{Failure Mode 3 (Hybrid Recurrent/Attention Desynchronization):} Each GDN layer maintains matrix recurrent state $S_t \in \mathbb{R}^{d_v \times d_k}$~\citep{yang2025gateddeltanet}:
+\begin{equation}
+\label{eq:gdn}
+S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top,\quad \alpha_t = \exp(g_t),
+\end{equation}
+where $g_t = -\exp(A_{\log})\,\mathrm{softplus}(a_t + b_{\Delta t}) \le 0$ and $\beta_t \in (0,1)$. Skipping GDN state transport across relocated spans causes downstream linear layers to consume desynchronized states, inflating KL divergence $3.1\times\text{--}3.5\times$ on Qwen3.5-9B.
+
+\subsection{First-Principles Diagnosis: Dual-Regime KV Residual Physics}
+\label{sec:physics}
+Measuring exact per-layer residuals $\Delta K = K^{\text{new}} - \mathrm{RoPE}_\Delta(K^{\text{old}})$ and $\Delta V = V^{\text{new}} - V^{\text{old}}$ on real edit pairs reveals two governing laws:
+
+\begin{observation}[Layer-0 Drift Inversion]
+On Dense Qwen3-8B, Layer-0 relative KV drift exhibits \textbf{strong negative Spearman rank correlation} with true mid/late-layer ($L/3 \dots L$) block drift: $-0.32$ on MemoryAgentBench multi-hop, $-0.35$ on single-hop, and $-0.60$ on LongMemEval multi-session ($N{=}12$), because Layer-0 drift magnitude is $4\times$ smaller ($0.013$ vs.\ $0.044\text{--}0.052$) and dominated by positional noise. Full-depth 16-token boundary probing lifts Spearman to $+0.43\text{--}+0.66$ (net $+0.80\text{--}+1.26$). (On Hybrid 9B, the first Full-Attn layer sits at Layer 3 after 3 GDN layers, yielding $+0.49\text{--}+0.60$.)
+\end{observation}
+
+\begin{observation}[Dual-Regime Residual Physics]
+The fraction of residual variance $R^2$ explained by a per-block constant mean shift splits sharply into two regimes: (1) under \textbf{fine-grained single-fact edits} (MemoryAgentBench), Oracle block-mean $R^2$ is only $1.6\%\text{--}5.5\%$, and unshrunk probing (AgentKVShift, $\gamma{=}1$) suffers \textbf{negative $R^2$ ($-0.10$ to $-0.23$)}; (2) under \textbf{coarse session edits} (LongMemEval multi-session), Oracle $R^2_K$ jumps to $25.7\%$ (8B) and $37.4\%$ (9B), with probe-to-true mean cosine similarity $0.625$ (8B) and $0.695$ (9B).
+\end{observation}
+
+\section{AgentKV Design: Zero-Probe Routing \& Dual-Architecture Repair}
+\label{sec:method}
+
+\subsection{Flagship Router: AgentKV-ZPA-K (Zero-Probe, Training-Free, Zero-Hyperparameter)}
+\label{sec:zpak}
+Per-block streaming probes incur two structural defects: (a) repeated HBM weight reads in unmodified serving engines, and (b) the \textbf{Cold-Context Probing Paradox}---probing a 2-hop block $B_2$ while its upstream 1-hop dependency $B_1$ is still stale yields $\Delta V_{B_2} \approx 0$. We observe that \textbf{zero probe forward passes are needed}: the instant Turn-1 finishes prefilling $E_{\text{new}}$, GPU VRAM already holds both the old suffix/edit keys $K^{\text{old}}(E_{\text{old}}), K^{\text{old}}(S)$ and the freshly computed $K^{\text{new}}(E_{\text{new}})$. Sampling $L_s{=}8$ evenly spaced Full-Attn layers (all 8 Full-Attn layers on Hybrid 9B), \textbf{\texttt{AgentKV-ZPA-K}} executes three pure tensor operations:
+\begin{enumerate}
+  \item \textbf{Position-Invariant Key Unrotation (UnRoPE):} Invert RoPE by $-\mathrm{pos}$ on $K^{\text{old}}(E_{\text{old}})$, $K^{\text{new}}(E_{\text{new}})$, and $K^{\text{old}}(S)$, then $L_2$-normalize along head dimension $D$ to obtain unit content keys $\hat{k}_{l,h,t}$.
+  \item \textbf{Needle-Preserving Token-Max Cross-Edit Affinity:} For every suffix token $t \in S$, compute its maximum cosine affinity to old and new edits and their change magnitude:
+  \begin{equation}
+  \begin{aligned}
+  a_{l,h}^{\text{old}}(t) &= \max_{e \in E_{\text{old}}} \langle \hat{k}_{l,h,t}, \hat{k}_{l,h,e}\rangle,\\
+  a_{l,h}^{\text{new}}(t) &= \max_{e \in E_{\text{new}}} \langle \hat{k}_{l,h,t}, \hat{k}_{l,h,e}\rangle,
+  \end{aligned}
+  \end{equation}
+  $\delta_{l,h}(t) = |a^{\text{new}}_{l,h}(t) - a^{\text{old}}_{l,h}(t)|$. Within each 256-token block $b$, pool 8 needle-preserving statistics ($\max$, $\mathrm{top4}$, $\mathrm{mean}$ of $a^{\text{old}}, a^{\text{new}}$, plus $\max$, $\mathrm{top4}$ of $\delta$) and concatenate across layers/heads into $F_b \in \mathbb{R}^{8 L_s H_{kv}}$.
+  \item \textbf{Per-Sequence Z-Score Aggregation:} Standardize each channel across the $B$ blocks of the current request and average uniformly:
+  \begin{equation}
+  \label{eq:zpak}
+  \begin{aligned}
+  Z_{b,c} &= \frac{F_{b,c} - \mu_c}{\sigma_c + \epsilon},\qquad
+  \bar{Z}_b = \frac{1}{C}\sum_{c=1}^{C} Z_{b,c},\\
+  s_b &= \frac{\bar{Z}_b - \mu_{\bar{Z}}}{\sigma_{\bar{Z}} + \epsilon}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+Why does pure unrotated $K$-only (\texttt{ZPA-K}) outperform both $K{+}V$ (\texttt{ZPA}) and explicit 2-hop graph propagation ($\beta{=}0.35$)? Our 12-run live ablation (\S\ref{sec:eval_zpa_ablation}) establishes two reasons: (1) Transformer keys $K$ are explicitly trained as content-addressing indices, whereas values $V$ carry diffuse contextual payloads that inject false positives (dropping $V$ cuts router latency by $37\%\text{--}42\%$ while lifting accuracy and recall by $+10\text{--}+18\text{ pp}$); (2) mid/late-layer contextualized keys from Turn-0 prefill \emph{already} encode multi-hop attention to 1-hop blocks, directly capturing $60\%\text{--}65\%$ of 2-hop \texttt{caller\_fn} blocks without leaky softmax graph weights. Top-$15\%$ blocks are merged into 1--3 contiguous spans for native FlashInfer prefill.
+
+\paragraph{Probe-Guided \& Learned Comparisons (Ablations / Extensions).}
+For thorough comparison against prior paradigms, we also evaluate: (a) \textbf{\texttt{AgentKV-PDRC}}, combining $3.1\%$ full-depth probing (Dual-Anchor \texttt{head-8+mid-8}) with closed-form empirical-Bayes Stein--Wiener shrinkage~\citep{james1961stein} $\gamma_{l,h}^* = \max(0, 1 - (\hat{\sigma}_{l,h}^2/p)/(\|\hat{\mu}_{l,h}\|_2^2+\epsilon))$ and a zero-threshold online relative-spike gate; (b) \textbf{\texttt{ZPA (K+V)}} adding $V$ channels and explicit 32-tok sub-chunk 2-hop causal graph propagation ($\beta{=}0.35$); and (c) \textbf{\texttt{AgentKV-PDRC+ v2}}, a frozen-backbone $100.7\text{K}\text{--}133.9\text{K}$-param ($0.001\%$ of backbone) Scale-Free Graph Transformer trained in 1 minute strictly on 400 100\% OOD synthetic trajectories.
+
+\subsection{Dual-Architecture State-Consistent Execution Engine}
+\label{sec:execution}
+\paragraph{Zero-Extra-Kernel Intra-Chunk Async Capture.}
+Reducing \texttt{chunked-prefill-size} from 1024 to 256 to capture Hybrid GDN checkpoints inflates Turn-0 latency by $1.8\times\text{--}3.0\times$. Instead, AgentKV captures exact checkpoints inside SGLang's native 1024-token chunks with \textbf{zero extra FLOPs}: (1) slicing SGLang's native Triton \texttt{chunk\_gated\_delta\_rule} intermediate state tensor $h[0, b+r/64]$ at $r \in \{256,512,768\}$ (or 64-tok stride); (2) slicing the pre-convolution tensor \texttt{mixed\_qkv}[r-3:r]$^\top$ for bit-exact Conv1d restoration ($\text{rtol}{=}0,\text{atol}{=}0$); and (3) offloading asynchronously on a dedicated CUDA copy stream with \texttt{record\_stream}, keeping Turn-0 overhead at $+3.7\%\text{--}+9.3\%$.
+
+\paragraph{Differential GDN Transport, 48-Layer Smearing \& Linear Transport Paradox.}
+Because GDN has no positional encoding (naturally shift-invariant), relocating across cold span $[u{+}1, v]$ with entry delta $\Delta S_u = S_u^{\text{new}} - S_u^{\text{old}}$ obeys a length-independent contraction bound:
+\begin{proposition}[Perturbation Bound of Differential GDN Transport]
+\label{prop:gdn_bound}
+Let $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$, $B_t = \beta_t v_t k_t^\top$, and $\Phi_{u\to v} = \prod_{t=u+1}^{v} A_t \in \mathbb{R}^{K\times K}$. Suppose hidden-state perturbations on the unchanged cold span $[u{+}1, v]$ satisfy $\|\delta x_t^{(l)}\|_2 \le \varepsilon$, peak per-step decay is $\rho = \max_{t \in (u,v]} e^{g_t} < 1$, and $\|S_t\|_F \le M_S$. Then differential transport using the old-trajectory operator $\Phi^{\text{old}}_{u\to v}$ satisfies:
+\begin{equation}
+\label{eq:exact_transport}
+\begin{aligned}
+S_v^{\text{new}} &= S_v^{\text{old}} + \Delta S_u \cdot \Phi^{\text{old}}_{u\to v} + \mathcal{E}_{u\to v},\\
+\|\mathcal{E}_{u\to v}\|_F &\le \frac{M_S C_A + C_B}{1 - \rho}\,\varepsilon = \mathcal{O}\!\left(\frac{\varepsilon}{1 - \rho}\right),
+\end{aligned}
+\end{equation}
+where $C_A, C_B$ depend only on the Lipschitz constants of the local GDN projections. In particular, at Layer~0 ($\varepsilon \equiv 0$ past the 3-token Conv1d boundary), Eq.~\eqref{eq:exact_transport} is exact ($\mathcal{E}_{u\to v} \equiv 0$).
+\end{proposition}
+\begin{proof}[Proof Sketch]
+By shift-invariance and local Lipschitz continuity of $(A_t, B_t) = \mathcal{P}(x_{t-3:t}^{(l)})$, $\|\delta A_t\|_2 \le C_A\varepsilon$ and $\|\delta B_t\|_F \le C_B\varepsilon$; since $\alpha_t \le \rho < 1$, $\beta_t \in (0,1)$, and $\|k_t\|_2=1$, $\|A_t^{\text{old}}\|_2 \le \rho$. Subtracting $S_t^{\text{new}} = S_{t-1}^{\text{new}}(A_t^{\text{old}} + \delta A_t) + (B_t^{\text{old}} + \delta B_t)$ from $S_t^{\text{old}}$ gives $e_t = e_{t-1}A_t^{\text{old}} + (S_{t-1}^{\text{new}}\delta A_t + \delta B_t)$ for $e_t = S_t^{\text{new}} - S_t^{\text{old}}$. Unrolling to $v$ yields $\mathcal{E}_{u\to v} = \sum_{t=u+1}^{v}(S_{t-1}^{\text{new}}\delta A_t + \delta B_t)\Phi^{\text{old}}_{t\to v}$; taking norms and bounding $\sum \rho^{v-t} \le (1-\rho)^{-1}$ completes the proof.
+\end{proof}
+Proposition~\ref{prop:gdn_bound} yields two immediate corollaries: (a) approximation error is bounded independently of cold-span length $|v-u|$; (b) for ultra-slow heads ($\rho \to 1$), $(1-\rho)^{-1} \approx \tau_{95}/\ln 20$, theoretically explaining why 48-layer 27B requires a post-repair horizon $H_{\text{decay}}$ to drive $\varepsilon$ down before entering a cold span.
+
+We compare three operators $\widehat{\Phi}_{u\to v}$: (1) \texttt{scalar} $\exp(\sum g_t)I$ (1024-tok 1-layer error $0.5119$); (2) zero-memory trace-matched \textbf{\texttt{meanfield}}:
+\begin{equation}
+\label{eq:meanfield}
+\widehat{\Phi}^{\text{mf}}_{u\to v} = \exp\!\left(\sum_{t=u+1}^{v} \left[g_t + \log\!\left(1 - \frac{\beta_t}{K}\right)\right]\right) I,
+\end{equation}
+reducing 1-layer error $3.2\times$ to $0.1614$ at $<0.1\text{ ms}$ and 0 extra VRAM; and (3) exact \textbf{Compact Block-WY}~\citep{bischof1987wy}, materializing $M_b \in \mathbb{R}^{K\times K}$ per 256-tok block and reducing 1-layer error $194\times$ to $0.00264$. On 48-layer Hybrid Qwen3.8-27B, we uncover two phenomena: (1) \textbf{GDN-to-KV Stale Smearing}---old GDN states leak into interleaved Full-Attn K/V projections before decaying, which even $0.26\%$-error \texttt{block\_wy} cannot erase; (2) a first-principles \textbf{$\tau_{95}$ Horizon Law}: defining each head's 95\% decay length $\tau_{95}(h) = \ln(20)/[\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$, 27B's 2,304 heads have $p_{75}(\tau_{95}){=}1{,}185$ tok and \textbf{339 ultra-slow heads} ($\tau_{95} > 3072$, $3.65\times$ more than 9B's 93). Appending a post-repair horizon $H_{\text{decay}} \in [p_{75}, 2.5\,p_{75}]$ eliminates smearing, while \texttt{meanfield}'s isotropic damping regularizes state-to-KV subspace mismatch, beating \texttt{block\_wy} in both accuracy and speed (\textbf{Linear Transport Paradox}).
+
+\begin{algorithm}[t]
+\caption{AgentKV Live Zero-Probe Routing \& State-Consistent Repair (SGLang 0.5.17)}
+\label{alg:agentkv}
+\small
+\begin{algorithmic}[1]
+\REQUIRE Old cache $\mathcal{M}_{\text{old}} = (K^{\text{old}}, V^{\text{old}}, \mathcal{C}_{\text{GDN}})$, new request $X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q$, budget $\rho$ (default $15\%$)
+\STATE Reuse prefix $P$; prefill $E_{\text{new}}$ to $s_{\text{new}} = |P| + |E_{\text{new}}|$
+\STATE Read 8 sampled Full-Attn layers' keys $K^{\text{old}}, K^{\text{new}}_{E_{\text{new}}}$ from VRAM (\textbf{0 probe forwards, 0 $V$ reads})
+\STATE Unrotate RoPE on $K^{\text{old}}(E_{\text{old}}), K^{\text{new}}(E_{\text{new}}), K^{\text{old}}(S)$; compute token-max cross-edit affinity $F_b$ and per-seq Z-score $s_b$ (Eq.~\ref{eq:zpak})
+\STATE Select Top-$\lceil \rho B \rceil$ hot blocks; extend by $H_{\text{decay}}$ on deep Hybrid ($\ge 32$ GDN layers); merge gaps and checkpoint-align into contiguous \texttt{PrefillSpan}/\texttt{RelocateSpan} plan
+\FOR{each span in plan}
+  \IF{\texttt{RelocateSpan} $[u, v]$}
+    \STATE Zero-MLP $V$-copy + local RoPE re-rotate $K$ by $\Delta$; if Hybrid, apply \texttt{meanfield} GDN transport (Eq.~\ref{eq:meanfield}) + exact 4-tok Conv1d restore
+  \ELSE
+    \STATE Native SGLang FlashInfer chunked prefill
+  \ENDIF
+\ENDFOR
+\RETURN Prefill query $Q$ and decode response
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Evaluation}
+\label{sec:eval}
+All live serving experiments run on \textbf{SGLang~0.5.17} (\texttt{bfloat16}, \texttt{flashinfer}, \texttt{chunked-prefill-size=1024}) on NVIDIA A100-40GB and A800-80GB GPUs; our clean-room codebase passes $38/38$ unit/CUDA tests and a 47-file provenance audit.
+
+\subsection{Live SGLang 0.5.17 Zero-Probe Frontier: AgentKV-ZPA-K}
+\label{sec:eval_zpa}
+Table~\ref{tab:live_zpa} and Figure~\ref{fig:pareto} present full 100\% OOD live SGLang~0.5.17 results across 214 items per configuration (zero regex, zero AST, zero custom CUDA kernels):
+\begin{itemize}
+  \item \textbf{Breaking the Streaming Bandwidth Wall:} Streaming probes (\texttt{live\_agentkvshift}, \texttt{live\_pdrc}) stall at $0.71\times\text{--}0.89\times$ due to repeated weight reads. Zero-probe \textbf{\texttt{AgentKV-ZPA-K}} eliminates all probe forwards, drops $V$ reads and graph overhead (cutting router latency $37\%\text{--}42\%$ from $117.1/99.2\text{ ms}$ to $73.7/57.8\text{ ms}$), and executes repair in 1--3 contiguous FlashInfer spans.
+  \item \textbf{Dense 8B Beats 100\% Full-Recompute Stock:} Training-free \textbf{\texttt{AgentKV-ZPA-K}} reaches \textbf{80.00\%} on $M1{+}M2$ ($+57.5\text{ pp}$ vs.\ AKVS @ \textbf{3.73$\times$}), \textbf{73.17\%} on CompactBench ($+4.88\text{ pp}$ above Stock @ \textbf{3.60$\times$}), and \textbf{22.56\% EM / 14.83 F1} on LongMemEval MS (beating Stock on both EM and F1 @ \textbf{1.90$\times$}), achieving \textbf{58.58\% 3-suite macro EM} ($+1.05\text{ pp}$ above Stock's $57.53\%$) at \textbf{2.94$\times$} geo-mean TTFT speedup.
+  \item \textbf{Hybrid 9B Matches Stock on $M1{+}M2$ \& Beats the 101K Trained Router:} While \texttt{live\_agentkvshift} crashes $-22.5\text{ pp}$ to $20.0\%$ on $M1{+}M2$, zero-hyperparameter \textbf{\texttt{AgentKV-ZPA-K}} jumps to \textbf{80.00\% ($M1{=}65\%, M2{=}95\%$---100\% exact parity with Stock, $+60\text{ pp}$ over AKVS!)} @ \textbf{1.89$\times$}, hits \textbf{92.68\%} ($>$ Stock) on CompactBench @ \textbf{1.94$\times$}, and achieves \textbf{65.58\% 3-suite macro EM} (recovering \textbf{92.8\%} of the Stock--SCR gap and outperforming both \texttt{ZPA (K+V)} by $+4.25\text{ pp}$ and the 101K-param trained \texttt{PDRC+ v2} by $+2.50\text{ pp}$!).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_zpak_pareto_en.pdf}
+\caption{Live SGLang~0.5.17 3-suite macro EM vs.\ geo-mean TTFT speedup on Dense Qwen3-8B and Hybrid Qwen3.5-9B. Zero-probe, training-free, zero-hyperparameter \textbf{\texttt{AgentKV-ZPA-K}} ($\star$) shatters the streaming bandwidth wall, surpasses 100\% full-recompute Stock on Dense 8B, and beats even the 101K-param trained router on Hybrid 9B.}
+\label{fig:pareto}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Live \textbf{SGLang~0.5.17} end-to-end comparison on Dense Qwen3-8B and Hybrid Qwen3.5-9B (214 items/config; zero regex, zero AST, zero custom CUDA kernels).}
+\label{tab:live_zpa}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+Model & Live SGLang Mode & M1+M2 (40) EM (M1/M2) & CompactBench (41) & LongMemEval MS (133) EM / F1 & 3-Suite Macro EM & Med TTFT Speedup (M1M2 / CB / LME) \\
+\midrule
+\multirow{8}{*}{Dense 8B}
+ & \texttt{live\_stock} (100\%) & 82.50\% (70/95) & 68.29\% & 21.80\% / 14.45 & 57.53\% & 1.00$\times$ / 1.00$\times$ / 1.00$\times$ \\
+ & \texttt{live\_scr} (0\%) & 22.50\% (45/0) & 65.85\% & 17.29\% / 14.13 & 35.21\% & 14.19$\times$ / 13.45$\times$ / 3.34$\times$ \\
+ & \texttt{live\_agentkvshift} ($\gamma{=}1$) & 22.50\% (45/0) & 63.41\% (-2.4) & 15.04\% / 12.35 (-2.3) & 33.65\% & 0.88$\times$ / 0.83$\times$ / 0.89$\times$ \\
+ & \texttt{live\_pdrc} ($s{=}512$) & 70.00\% (45/95) & 70.73\% & 19.55\% / 14.53 & 53.43\% & 0.74$\times$ / 0.75$\times$ / 0.80$\times$ \\
+ & \texttt{fast\_pdrc} ($s{=}2048$, 0-sync) & 75.00\% (55/95) & 68.29\% & \textbf{25.56\% / 16.01} & 56.28\% & 1.99$\times$ / 1.12$\times$ / 1.08$\times$ \\
+ & \texttt{live\_pdrc\_plus\_v2} (0-probe/134K) & 77.50\% (60/95) & 68.29\% & 18.80\% / 14.77 & 54.86\% & \textbf{3.90$\times$ / 3.92$\times$} / 1.80$\times$ \\
+ & \texttt{live\_zpa} (K+V, $\beta{=}0.35$, 0-train) & 80.00\% (65/95) & 70.73\% & 24.06\% / 14.51 & 58.26\% & 3.74$\times$ / 3.48$\times$ / 1.77$\times$ \\
+ & \textbf{$\star$ \texttt{AgentKV-ZPA-K} ($K$-only, 0-hp)} & \textbf{80.00\% (65/95)} & \textbf{73.17\% (+4.9)} & \textbf{22.56\% / 14.83 (>Stock)} & \textbf{58.58\% (>Stock!)} & \textbf{3.73$\times$ / 3.60$\times$ / 1.90$\times$} \\
+\midrule
+\multirow{7}{*}{Hybrid 9B}
+ & \texttt{live\_stock} (100\%) & 80.00\% (65/95) & 90.24\% & 30.08\% / 30.14 & 66.77\% & 1.00$\times$ / 1.00$\times$ / 1.00$\times$ \\
+ & \texttt{live\_scr} (0\%) & 42.50\% (0/85) & 87.80\% & 20.30\% / 24.35 & 50.20\% & 6.89$\times$ / 7.27$\times$ / 2.54$\times$ \\
+ & \texttt{live\_agentkvshift} ($\gamma{=}1$) & 20.00\% (10/30, crash) & 90.24\% & 21.05\% / 24.37 & 43.76\% & 0.79$\times$ / 0.83$\times$ / 0.71$\times$ \\
+ & \texttt{live\_pdrc} ($s{=}1024, p{=}64$) & 55.00\% (15/95) & 92.68\% & \textbf{29.32\% / 30.16} & 59.00\% & 0.82$\times$ / 0.89$\times$ / 0.76$\times$ \\
+ & \texttt{live\_zpa} (K+V, $\beta{=}0.35$, 0-train) & 65.00\% (50/80) & 92.68\% & 26.32\% / \textbf{30.16} & 61.33\% & \textbf{2.08$\times$} / 1.98$\times$ / 1.27$\times$ \\
+ & \texttt{live\_pdrc\_plus\_v2} (0-probe/101K) & 72.50\% (50/95) & 92.68\% & 24.06\% / 27.26 & 63.08\% & 1.85$\times$ / \textbf{2.19$\times$ / 1.31$\times$} \\
+ & \textbf{$\star$ \texttt{AgentKV-ZPA-K} ($K$-only, 0-hp)} & \textbf{80.00\% (65/95 =Stock!)} & \textbf{92.68\% (>Stock)} & \textbf{24.06\% / 29.04} & \textbf{65.58\% (92.8\% rec!)} & \textbf{1.89$\times$ / 1.94$\times$ / 1.28$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{12-Run Live Ablation \& Ground-Truth Hop-Block Localization Audit}
+\label{sec:eval_zpa_ablation}
+To verify directly that zero-probe routing pinpoints true multi-hop dependencies rather than relying on near-edit luck, we ran 12 single-variable live SGLang ablations across both architectures (all at 15\% budget, 0 probes, 0 training) and audited every logged \texttt{hot\_blocks} set against exact ground-truth edited symbols, 2-hop \texttt{caller\_fn} bodies, and stale mentions (Table~\ref{tab:zpa_ablation}, Figure~\ref{fig:zpa_ablation}):
+\begin{enumerate}
+  \item \textbf{Token-Level Max/Top4 Pooling is Essential:} Replacing needle-preserving pooling with block-mean (\texttt{Mean-Only}) washes out single-line references, crashing Hybrid 9B $M1$ EM by \textbf{$-30\text{ pp}$} ($50\% \to 20\%$) and distant ($b{\ge}15$, $\ge 3.8$K tok) recall by \textbf{$3.8\times$} ($46.3\% \to 12.2\%$), while Dense 8B $M1$ recall collapses to the random floor ($22.9\%$ vs.\ $22.0\%$).
+  \item \textbf{Cross-Architecture UnRoPE Physics (100\% Full-RoPE vs.\ 25\% Partial-RoPE):} On 100\% Full-RoPE Dense 8B, disabling UnRoPE (\texttt{No-UnRoPE}) traps mean block index at $7.1$ (vs.\ $16.0$), cutting distant $M1$ recall in half ($42.1\% \to 20.0\%$, worse than random $23.0\%$) and CompactBench distant recall $3\times$ ($17.6\% \to 5.9\%$). On Hybrid 9B (where 75\% of key dimensions are natively rotation-free NoPE), disabling UnRoPE only slightly degrades the 25\% rotated dimensions ($53.2\% \to 50.7\%$).
+  \item \textbf{UnRoPE $K$-Only Sweeps Localization Metrics \& Reveals a Monotonic $K/V$ Domain Trade-Off:} Dropping noisy $V$ channels and explicit graph smoothing ($\beta{=}0$) yields \textbf{\texttt{AgentKV-ZPA-K}}, setting all-time highs on both architectures: \textbf{100.0\% $M1$ Hit$\ge$1 (40/40)}, \textbf{61.6\% (8B) / 71.6\% (9B, $5.0\times$ random) exact recall}, \textbf{60.0\% / 65.0\% 2-hop caller recall}, \textbf{61.5\% / 66.1\% distant recall ($5.9\times$ random)}, and \textbf{100.0\% $M2$ recall}. Sweeping $(w_K, w_V, \beta)$ across $(1.0, 0, 0)$, $(0.8, 0.2, 0)$, $(0.8, 0.2, 0.15)$, and $(0.5, 0.5, 0.35)$ further reveals a strictly monotonic trade-off: increasing $w_V$ and $\beta$ steadily lifts paraphrased multi-session \texttt{LongMemEval MS} (8B: $22.56\% \to 23.31\% \to 24.06\%$; 9B: $24.06\% \to 25.56\% \to 26.32\%$, with $(0.8,0.2,0.15)$ reaching $30.85$ F1 $>$ Stock $30.14$) because $V$ captures non-lexical topical paraphrases, yet monotonically degrades exact-symbol multi-hop (9B $M1{+}M2$: $80.0\% \to 75.0\% \to 65.0\%$) and inflates router latency $+62\%\text{--}+75\%$ ($57.8 \to 101.2\text{ ms}$) due to doubled VRAM reads. Zero-hyperparameter \textbf{\texttt{AgentKV-ZPA-K}} thus achieves the best overall 3-suite macro EM and lowest latency on both architectures.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig5_zpa_ablation_en.pdf}
+\caption{12-run live SGLang single-variable ablation audited against exact Ground-Truth hop blocks: (a) overall $M1$ hop-block recall; (b) distant ($b{\ge}15$, $\ge 3.8$K tok) hop-block recall, confirming UnRoPE (100\% vs.\ 25\% RoPE), needle-preserving max-pooling, and $K$-only addressing.}
+\label{fig:zpa_ablation}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{12-run live SGLang single-variable ablation + exact Ground-Truth hop-block localization audit (all 15\% budget, 0 probes, 0 training). \texttt{M1 Far} measures recall on true hop blocks located $\ge 15$ blocks ($\ge 3.8$K tokens) past the edit.}
+\label{tab:zpa_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccccccccc}
+\toprule
+Model & Ablation Variant & $M1$ EM & $M2$ EM & $CB$ EM & $M1$ Hit$\ge$1 & $M1$ Rec & $M1$ Caller & $M1$ Far & $M2$ Rec & $CB$ Hit$\ge$1 & $CB$ Rec \\
+\midrule
+\multirow{8}{*}{Dense 8B}
+ & \textbf{$\star$ \texttt{ZPA-K} (UnRoPE $K$, $\beta{=}0$)} & 65.0\% & \textbf{95.0\%} & \textbf{73.17\%} & \textbf{100.0\%} & \textbf{61.6\%} & \textbf{60.0\%} & \textbf{61.5\%} & \textbf{100.0\%} & \textbf{67.9\%} & \textbf{58.9\%} \\
+ & \texttt{ab\_k\_only} ($K$-only, $\beta{=}0.35$) & \textbf{70.0\%} & 95.0\% & 70.73\% & 100.0\% & 56.0\% & 40.0\% & 55.3\% & 100.0\% & 64.3\% & 53.6\% \\
+ & \texttt{ZPA} (K+V, $\beta{=}0.35$) & 65.0\% & 95.0\% & 70.73\% & 90.0\% & 46.0\% & 30.0\% & 42.1\% & 100.0\% & 67.9\% & 57.1\% \\
+ & \texttt{ab\_no\_graph} (K+V, $\beta{=}0$) & 65.0\% & 95.0\% & 70.73\% & 95.0\% & 50.5\% & 40.0\% & 46.5\% & 100.0\% & 67.9\% & 57.1\% \\
+ & \texttt{ab\_v\_only} ($V$-only, no $K$) & 60.0\% & 95.0\% & 70.73\% & 85.0\% & 44.5\% & 35.0\% & 42.7\% & 100.0\% & 67.9\% & 57.1\% \\
+ & \texttt{ab\_no\_unrope} (raw RoPE) & 70.0\% & 95.0\% & 70.73\% & 70.0\% & 31.6\% & 25.0\% & \textbf{20.0\%} & 100.0\% & 64.3\% & 51.8\% \\
+ & \texttt{ab\_mean\_only} (no max/top4) & 60.0\% & 95.0\% & 68.29\% & 65.0\% & 22.9\% & 10.0\% & 20.7\% & 100.0\% & 60.7\% & 48.8\% \\
+ & \texttt{ab\_random\_15} (uniform 15\%) & 55.0\% & 95.0\% & 68.29\% & 70.0\% & 22.0\% & 15.0\% & 23.0\% & 15.0\% & 32.1\% & 23.8\% \\
+\midrule
+\multirow{8}{*}{Hybrid 9B}
+ & \textbf{$\star$ \texttt{ZPA-K} (UnRoPE $K$, $\beta{=}0$)} & \textbf{65.0\%} & \textbf{95.0\%} & \textbf{92.68\%} & \textbf{100.0\%} & \textbf{71.6\%} & \textbf{65.0\%} & \textbf{66.1\%} & \textbf{100.0\%} & \textbf{71.4\%} & \textbf{61.3\%} \\
+ & \texttt{ab\_k\_only} ($K$-only, $\beta{=}0.35$) & \textbf{65.0\%} & \textbf{95.0\%} & \textbf{92.68\%} & 95.0\% & 62.5\% & 55.0\% & 55.1\% & 100.0\% & 67.9\% & 58.9\% \\
+ & \texttt{ZPA} (K+V, $\beta{=}0.35$) & 50.0\% & 80.0\% & 92.68\% & 90.0\% & 53.2\% & 40.0\% & 46.3\% & 100.0\% & 71.4\% & 60.1\% \\
+ & \texttt{ab\_no\_graph} (K+V, $\beta{=}0$) & 50.0\% & 95.0\% & 92.68\% & 95.0\% & 55.8\% & 45.0\% & 49.7\% & 100.0\% & 67.9\% & 57.7\% \\
+ & \texttt{ab\_v\_only} ($V$-only, no $K$) & 35.0\% & 95.0\% & 90.24\% & 80.0\% & 43.0\% & 30.0\% & 38.6\% & 100.0\% & 67.9\% & 58.9\% \\
+ & \texttt{ab\_no\_unrope} (25\% Partial-RoPE) & 50.0\% & 95.0\% & 92.68\% & 85.0\% & 50.7\% & 40.0\% & 43.4\% & 100.0\% & 71.4\% & 57.7\% \\
+ & \texttt{ab\_mean\_only} (no max/top4) & \textbf{20.0\%} & 95.0\% & 92.68\% & 75.0\% & 27.8\% & 25.0\% & \textbf{12.2\%} & 100.0\% & 57.1\% & 48.8\% \\
+ & \texttt{ab\_random\_15} (uniform 15\%) & 20.0\% & 65.0\% & 87.80\% & 45.0\% & 14.4\% & 20.0\% & 11.2\% & 15.0\% & 25.0\% & 12.2\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Five-Model Scaling (8B--32B, TP=1--4) \& Public Benchmarks}
+\label{sec:eval_scaling}
+Table~\ref{tab:scaling} and Figure~\ref{fig:scaling} confirm clean scaling across 5 models (Qwen3 8B/14B/32B, Qwen3.5-9B, Qwen3.8-27B), reaching \textbf{17.28$\times$ TTFT / 16.15$\times$ throughput} on Qwen3-32B (TP=4, 32K) at $+3.7\%$ Turn-0 overhead, and $40/40$ exact Stock parity on 48-layer Hybrid 27B ($H{=}3072$, $2.73\times\text{--}5.20\times$). Across \textbf{CompactBench} (339 evals)~\citep{compactbench2025} and official \textbf{LongBench} (750 evals: 2WikiMQA, MuSiQue, RepoBench-P)~\citep{bai2024longbench,ho20202wikimqa,trivedi2022musique,liu2024repobench}, AgentKV sweeps \texttt{CacheBlend-L1} \textbf{6/6} in both accuracy and total TTFT and significantly outperforms SCR ($+1.44$ pts, $p{=}0.0042$; 2WikiMQA $+2.64$ F1, $p{=}0.0037$), while \texttt{Random-10\%} and \texttt{CacheBlend-L1} degrade to $0.87\times\text{--}1.52\times$.
+
+On \textbf{3,729 additional public evaluations} across 8B/9B/27B (Table~\ref{tab:newbench}, Figure~\ref{fig:roofline}(b)): (1) \textbf{MemoryAgentBench Conflict\_Resolution} (1,200)~\citep{memoryagentbench2025}: Append-Only collapses to $27.33\%$; AgentKV gains \textbf{$+26.75\text{ pp}$ vs.\ Append-Only ($p{=}0.0001$)} and \textbf{$+1.25\text{ pp}$ vs.\ SCR ($p{=}0.0001$)}; (2) \textbf{LongMemEval} (1,029; multi-session 399)~\citep{longmemeval2025}: \textbf{$+2.51\text{ pp}$ EM ($p{=}0.0060$)} / $+2.33$ F1 ($p{=}0.0005$) vs.\ SCR; (3) \textbf{CrossCodeEval Python} (1,500)~\citep{crosscodeeval2023}: matches/exceeds Stock ($+0.13\text{ pp}$, $p{=}0.82$). Against RadixCache-enabled \texttt{Live Stock+Radix} (200 MAB items/model), GPU-resident AgentKV achieves \textbf{$2.11\times / 2.71\times$ TTFT} ($1.63\times / 2.56\times$ E2E) on Dense 8B (6K/32K, $+0.0\%\text{--}+0.5\%$ Turn-0 overhead) and \textbf{$1.60\times / 1.78\times$ TTFT} ($1.17\times / 1.73\times$ E2E) on Hybrid 9B.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig1_scaling_en.pdf}
+\caption{5-model dual-architecture live SGLang~0.5.17 scaling: (a) 16K (C8) and 32K (C1) TTFT speedup scaling monotonically to $17.28\times$; (b) zero-extra-kernel intra-chunk async capture keeps Turn-0 overhead within $+3.7\%\text{--}+9.3\%$.}
+\label{fig:scaling}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Five-model dual-architecture live SGLang~0.5.17 scaling (40-item M1+M2 stress suite and 16K/32K throughput).}
+\label{tab:scaling}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllrcccccc}
+\toprule
+Arch & Model (TP) & Mode & 40-Item (M1/M2) & Turn-0 Ovh & 40-Item TTFT & 16K C8 TTFT & 16K C8 Tput & 32K C1 TTFT & 32K C4 Tput \\
+\midrule
+Dense & Qwen3-8B (1) & Stock / AgentKV & 82.5\% / \textbf{82.5\%} & +5.1\% & 2.92$\times$ & 4.45$\times$ & 4.41$\times$ & 7.25$\times$ & 5.71$\times$ \\
+Dense & Qwen3-14B (2) & Stock / AgentKV & 85.0\% / \textbf{87.5\%} & +7.6\% & 6.83$\times$ & 8.01$\times$ & 7.73$\times$ & 12.04$\times$ & 11.33$\times$ \\
+Dense & Qwen3-32B (4) & Stock / AgentKV & 82.5\% / 77.5\% & \textbf{+3.7\%} & \textbf{8.96$\times$} & \textbf{10.74$\times$} & \textbf{10.25$\times$} & \textbf{17.28$\times$} & \textbf{16.15$\times$} \\
+\midrule
+Hybrid & Qwen3.5-9B (1) & Stock / AgentKV & 80.0\% / \textbf{80.0\%} & +9.3\% & 3.31$\times$ & 4.04$\times$ & 4.04$\times$ & 6.75$\times$ & 5.72$\times$ \\
+Hybrid & Qwen3.8-27B (2) & AgentKV ($H{=}0$, sc) & 82.5\% (13/20) & +7.8\% & 6.05$\times$ & 6.76$\times$ & 6.50$\times$ & 9.53$\times$ & 4.73$\times$ \\
+Hybrid & Qwen3.8-27B (2) & \textbf{AgentKV ($H{=}1536$, mf)} & \textbf{90.0\%} (16/20) & +8.1\% & \textbf{3.90$\times$} & \textbf{4.80$\times$} & \textbf{4.67$\times$} & \textbf{7.19$\times$} & \textbf{4.12$\times$} \\
+Hybrid & Qwen3.8-27B (2) & \textbf{AgentKV ($H{=}3072$, mf)} & \textbf{92.5\% (0-diff!)} & +9.9\% & \textbf{2.73$\times$} & \textbf{3.30$\times$} & \textbf{3.24$\times$} & \textbf{5.20$\times$} & \textbf{3.41$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{3,729 additional public benchmark evaluations pooled across 3 models (10,000-trial exact paired permutation $p$-values).}
+\label{tab:newbench}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+Benchmark (Total Evals) & Model ($N$) & Append-Only & Stock (100\%) & SCR (0\%) & \textbf{AgentKV} & AgentKV vs.\ SCR ($\Delta$ / $p$) \\
+\midrule
+\multirow{4}{*}{MAB Conflict (1,200)}
+ & Dense 8B (400) & 17.25\% & 34.50\% & 30.50\% & \textbf{31.25\%} & +0.75 pp \\
+ & Hybrid 9B (400) & 26.25\% & 62.50\% & 59.50\% & \textbf{60.25\%} & +0.75 pp \\
+ & Hybrid 27B (400) & 38.50\% & 73.25\% & 68.50\% & \textbf{70.75\%} & \textbf{+2.25 pp ($p{=}0.0043$)} \\
+ & \textbf{3-Model Pooled (1,200)} & 27.33\% & 56.75\% & 52.83\% & \textbf{54.08\%} & \textbf{+1.25 pp ($p{=}0.0001$)} \\
+\midrule
+\multirow{4}{*}{LongMemEval MS (399)}
+ & Dense 8B (133) & --- & 27.07\% & 20.30\% & \textbf{21.80\%} & +1.50 pp \\
+ & Hybrid 9B (133) & --- & 30.08\% & 20.30\% & \textbf{21.80\%} & +1.50 pp \\
+ & Hybrid 27B (133) & --- & 42.86\% & 25.56\% & \textbf{30.08\%} & \textbf{+4.52 pp} \\
+ & \textbf{3-Model Pooled (399)} & --- & 33.33\% & 22.06\% & \textbf{24.56\%} & \textbf{+2.51 pp ($p{=}0.0060$)} \\
+\midrule
+CrossCodeEval (1,500) & 3-Model Pooled (EM / ES) & --- & 9.80\% / 60.28 & 9.67\% / 59.93 & \textbf{9.93\% / 60.23} & \textbf{+0.13 pp vs.\ Stock ($p{=}0.82$)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Probe-Space Ablation (PDRC), Coding Agents, and 48-Layer Hybrid Diagnostics}
+\label{sec:eval_pdrc_agents}
+\paragraph{6-Dataset 8-Way PDRC Ablation \& Roofline.}
+Across 615 Dense 8B items (Table~\ref{tab:pdrc8way}, Figure~\ref{fig:roofline}(a)), \texttt{AgentKV-PDRC} sweeps \texttt{AgentKVShift} \textbf{6/6} (5-dataset macro $48.17\%$ vs.\ $36.19\%$, $+11.98\text{ pp}$), while packed single-pass probing reaches \textbf{$2.85\times\text{--}3.10\times$} CUDA TTFT at 16K ($27\%$ faster wall-clock than AgentKVShift's $830.6\text{ ms}$).
+
+\begin{table*}[t]
+\centering
+\caption{Dense Qwen3-8B 6-dataset ($N{=}615$) 8-way representation-space ablation (zero regex/AST). \texttt{AgentKV-PDRC} sweeps \texttt{AgentKVShift} 6/6.}
+\label{tab:pdrc8way}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+Dataset ($N$) & Stock & SCR & CacheBlend-L0 & AgentKVShift & Wiener-Shift & Probe-Sparse & \textbf{PDRC ($b{=}256$)} & \textbf{PDRC ($b{=}512, 3.1\%$)} \\
+\midrule
+M1+M2 Multi-Hop (40) & 80.00\% & 22.50\% & 60.00\% & 22.50\% & 20.00\% & 72.50\% & \textbf{75.00\%} & \textbf{72.50\%} \\
+CompactBench (41) & 68.29\% & 68.29\% & 68.29\% & 63.41\% (-4.9) & 68.29\% & 68.29\% & \textbf{68.29\%} & \textbf{70.73\% (>Stock!)} \\
+LongMemEval MS (133/122) & 22.56 / 23.77\% & 16.54 / 17.21\% & 18.05 / 18.85\% & 18.05 / 17.21\% & 18.80 / 17.21\% & 18.80 / 18.85\% & \textbf{19.55\%} & \textbf{20.49\% (+3.3)} \\
+LongMemEval KU+TR (201) & 34.33\% & 33.33\% & 33.33\% & 31.34\% (-2.0) & 32.84\% & 34.33\% & \textbf{34.33\% (=Stock)} & --- \\
+MAB mh\_6k (100) & 5.00\% & 3.00\% & 3.00\% & 3.00\% & 3.00\% & 3.00\% & \textbf{4.00\%} & --- \\
+MAB sh\_6k (100) & 75.00\% & 73.00\% & 73.00\% & 73.00\% & 73.00\% & 73.00\% & \textbf{74.00\%} & --- \\
+\midrule
+\textbf{5-Dataset Macro (414)} & \textbf{50.17\%} & 36.67\% & 44.97\% & \textbf{36.19\% ($<$SCR)} & 36.62\% & 47.47\% & \textbf{48.17\% (+12.0)} & --- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig4_roofline_newbench_en.pdf}
+\caption{(a) Exact CUDA wall-clock TTFT roofline for packed single-pass probing (Dense 8B, 4K--16K): \texttt{PDRC} outperforms \texttt{AgentKVShift} by $20\%\text{--}27\%$ at 12K--16K; (b) 3,729-eval pooled significance across three public benchmarks.}
+\label{fig:roofline}
+\end{figure*}
+
+\paragraph{Interactive Coding Agents \& Official SWE-bench Verified.}
+In live multi-turn cross-file Edit-Test-Fix (\textbf{Track 2B}, 20 \texttt{unittest} tasks, Hybrid 9B, Table~\ref{tab:agents}), SCR's stale suffix collapses Pass@1 from $75\%$ to \textbf{$15\%$ (3/20)} and inflates turns $+60\%$ ($2.00$ vs.\ $1.25$), whereas AgentKV preserves $100\%$ final pass ($70\%$ Pass@1, $1.30$ turns) and \textbf{beats SCR in total end-to-end wall-clock ($1.42\times$ vs.\ $1.38\times$)}. On official gold-harness \textbf{SWE-bench Verified}~\citep{jimenez2024swebench} (Qwen3.8-27B TP=2, 20 standard + 11 multi-file Django tasks), AgentKV achieves \textbf{$40.0\%$ (8/20)} pass rate ($\ge$ Stock $7/20$) with $2.09\times\text{--}2.43\times$ TTFT and $1.19\times\text{--}1.42\times$ end-to-end speedup.
+
+\begin{table*}[t]
+\centering
+\caption{Live multi-turn coding agent evaluations (Track 2B \texttt{unittest} and official gold-verified SWE-bench Verified).}
+\label{tab:agents}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+Benchmark (Model) & Mode & Pass@1 / Resolved & Final Pass / Patch & Avg Turns & $T{\ge}2$ Med TTFT & End-to-End Wall-Clock \\
+\midrule
+\multirow{3}{*}{Track 2B (Hybrid 9B, 20)}
+ & Stock & 75.0\% (15/20) & 100.0\% (20/20) & 1.25 & 1.00$\times$ & 1.00$\times$ \\
+ & SCR (0\%) & \textbf{15.0\% (3/20)} & 90.0\% (18/20) & \textbf{2.00} & 6.94$\times$ & 1.38$\times$ \\
+ & \textbf{AgentKV} & \textbf{70.0\% (14/20)} & \textbf{100.0\% (20/20)} & \textbf{1.30} & 3.30$\times$ & \textbf{1.42$\times$ (beats SCR)} \\
+\midrule
+\multirow{4}{*}{SWE-bench Verified (27B, 20)}
+ & Live Stock & 35.0\% (7/20) & 40.0\% (8/20) & 7.2 & 6212 ms (1.00$\times$) & 1617.9 s (1.00$\times$) \\
+ & Live SCR & 40.0\% (8/20) & 45.0\% (9/20) & 7.2 & 2715 ms (2.29$\times$) & 1339.0 s (1.21$\times$) \\
+ & \textbf{Live AgentKV ($H{=}1536$)} & \textbf{40.0\% (8/20)} & \textbf{45.0\% (9/20)} & 7.2 & \textbf{2968 ms (2.09$\times$)} & \textbf{1354.5 s (1.19$\times$)} \\
+ & \emph{Append-Only RadixAttn (non-mutable)} & \emph{40.0\% (8/20)} & \emph{45.0\% (9/20)} & \emph{7.1} & \emph{853 ms (7.29$\times$)} & \emph{1068.2 s (1.51$\times$)} \\
+\midrule
+\multirow{3}{*}{SWE-bench Multi-File (27B, 11)}
+ & Live Stock (12 turns) & 0/11 (model ceiling) & 36.4\% (4/11) & 11.1 & 7036 ms (1.00$\times$) & 1701.8 s (1.00$\times$) \\
+ & Live SCR (12 turns) & 0/11 & 36.4\% (4/11) & 11.0 & 2920 ms (2.41$\times$) & 1176.2 s (1.45$\times$) \\
+ & \textbf{Live AgentKV (12 turns)} & 0/11 & \textbf{36.4\% (4/11)} & 11.0 & \textbf{2890 ms (2.43$\times$)} & \textbf{1201.9 s (1.42$\times$)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{48-Layer Hybrid Mechanism Ablation.}
+Figure~\ref{fig:smearing} and Table~\ref{tab:ablation27b} confirm both 27B laws: crossing $p_{75}(\tau_{95}){=}1{,}185$ at $H{=}1536$ lifts accuracy from $33/40 \to 36/40$ ($3.90\times$), and $H{=}3072$ reaches $37/40$ ($0/40$ diff vs.\ Stock, $2.73\times$); at fixed $H{=}1536$, zero-memory \texttt{meanfield} ($36/40$, $1677\text{ ms}$) outperforms exact \texttt{block\_wy} ($34/40$, $2237\text{ ms}$) despite $194\times$ larger 1-layer error, verifying the \textbf{Linear Transport Paradox}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_hybrid27b_smearing_en.pdf}
+\caption{48-layer Hybrid Qwen3.8-27B mechanistic validation: (a) 5-point $H_{\mathrm{decay}}$ sweep aligning with $p_{75}(\tau_{95}){=}1{,}185$ tok; (b) Linear Transport Paradox at fixed $H{=}1536$.}
+\label{fig:smearing}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{48-layer Qwen3.8-27B controlled ablation (40-item M1+M2; Stock $=37/40$, $6533\text{ ms}$). Top: 5-point $H_{\mathrm{decay}}$ sweep vs.\ $\tau_{95}$ coverage. Bottom: 3-operator comparison at fixed $H{=}1536$ proving the Linear Transport Paradox.}
+\label{tab:ablation27b}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lccccc}
+\toprule
+Configuration & 1-Layer 1024-tok Error & Covered Heads & 40-Item (M1/M2) & Med TTFT & Speedup \\
+\midrule
+$H{=}0$ (\texttt{scalar}) & 0.5119 & 0.0\% & 33/40 (13/20) & 1080 ms & 6.05$\times$ \\
+$H{=}768$ (\texttt{meanfield}) & 0.1614 & 69.8\% & 33/40 (13/20) & 1392 ms & 4.70$\times$ \\
+\textbf{$H{=}1536$ (\texttt{meanfield})} & 0.1614 & \textbf{77.9\%} & \textbf{36/40 (16/20)} & \textbf{1677 ms} & \textbf{3.90$\times$} \\
+$H{=}2304$ (\texttt{meanfield}) & 0.1614 & 82.0\% & 36/40 (16/20) & 2094 ms & 3.12$\times$ \\
+\textbf{$H{=}3072$ (\texttt{meanfield})} & 0.1614 & \textbf{85.3\%} & \textbf{37/40 (0-diff)} & \textbf{2391 ms} & \textbf{2.73$\times$} \\
+\midrule
+$H{=}1536$ (\texttt{scalar}) & 0.5119 & 77.9\% & 35/40 (15/20) & 1689 ms & 3.87$\times$ \\
+\textbf{$H{=}1536$ (\texttt{meanfield})} & 0.1614 & 77.9\% & \textbf{36/40 (16/20)} & \textbf{1677 ms} & \textbf{3.90$\times$} \\
+$H{=}1536$ (\texttt{block\_wy}) & \textbf{0.00264} & 77.9\% & 34/40 (14/20) & 2237 ms & 2.92$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Related Work}
+\textbf{Prefix Caching \& Non-Prefix KV Reuse:} PagedAttention~\citep{kwon2023vllm} and RadixAttention~\citep{zheng2024sglang} accelerate exact append-only prefixes. PromptCache~\citep{gim2024promptcache} precomputes fixed-offset modules; CacheBlend~\citep{yao2025cacheblend} and EPIC~\citep{hu2024epic} address static RAG chunk recomposition via shallow-layer drift; AgentKVShift~\citep{agentkvshift2026} shifts cached KV via unshrunk mean probes. AgentKV unifies arbitrary variable-length mid-prompt edits across Dense and Hybrid architectures, explains why shallow drift and unshrunk shifts fail from residual physics, and introduces zero-probe unrotated key-space routing.
+
+\textbf{Hybrid Linear-Attention Serving:} Mamba-2~\citep{dao2024mamba2} and GatedDeltaNet~\citep{yang2025gateddeltanet} power modern hybrid long-context LLMs~\citep{qwen2025qwen3}. Prior engines treat recurrent states as prefix-only black boxes; AgentKV unlocks mutable-middle reuse via zero-extra-kernel intra-chunk capture, trace-matched \texttt{meanfield} transport, and $\tau_{95}$ smearing control.
+
+\section{Limitations and Conclusion}
+\textbf{Honest Limitations:} (1) On strictly append-only workloads, native RadixAttention remains optimal; AgentKV targets mutable-middle workspaces, compaction, and memory overwrites. (2) On standard 20-task SWE-bench Verified, resolved instances are mostly localized single-file bugs (giving equal $8/20$ pass rate for SCR and AgentKV), while the 11-task multi-file subset hits the 27B model capability ceiling ($0/11$ across all modes), motivating future 70B+ and Multi-SWE-bench~\citep{zan2025multiswebench} studies. (3) \texttt{AgentKV-ZPA-K}'s Python 8-layer loop currently takes $58\text{--}74\text{ ms}$; fusing it into a single batched Triton kernel will shrink routing overhead below $5\text{ ms}$.
+
+\textbf{Conclusion:} AgentKV demonstrates that mutable-middle contexts require neither sacrificing KV cache reuse nor paying the cost of multi-hop staleness or streaming probes. Combining \textbf{zero-probe, training-free, zero-hyperparameter UnRoPE key-space routing (\texttt{AgentKV-ZPA-K})} with zero-extra-kernel intra-chunk capture, trace-matched \texttt{meanfield} GDN transport, and $\tau_{95}$ horizon control establishes a new accuracy--latency Pareto frontier in live SGLang~0.5.17 across both Dense and Hybrid LLMs.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

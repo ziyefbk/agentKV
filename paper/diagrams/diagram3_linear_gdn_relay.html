@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .step-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .relay-dash {
+      stroke-dasharray: 6 4;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -20; }
+    }
+  </style>
+
+  <style>
+    :root {
+      --background: #ffffff;
+      --content: #ffffff;
+      --card: #f8fafc;
+      --secondary: #eff6ff;
+      --card-border: #cbd5e1;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #ea580c;
+      --chart-3: #16a34a;
+      --chart-4: #7c3aed;
+    }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      background: #ffffff !important;
+      color: #0f172a;
+      max-width: 960px;
+      margin: 24px auto !important;
+      padding: 16px 20px !important;
+    }
+  </style>
+
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-3 min-w-0">
+    <!-- Compact stage switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button class="step-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium cursor-pointer transition" data-step="all" data-active="true">全流程接力</button>
+        <button class="step-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium cursor-pointer transition" data-step="t0" data-active="false">① Turn 0 零核锚点</button>
+        <button class="step-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium cursor-pointer transition" data-step="cold" data-active="false">② 冷段传 ΔS (meanfield)</button>
+        <button class="step-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium cursor-pointer transition" data-step="hot" data-active="false">③ 热点段 Triton 递推</button>
+      </div>
+      <span id="relay-hint" class="text-xs text-[var(--muted-foreground)]">Linear 层无位置编码：热点精确递推 ↔ 冷段一步差分传送状态差 ΔS</span>
+    </div>
+
+    <!-- Responsive SVG Diagram -->
+    <div class="w-full overflow-x-auto">
+      <svg viewBox="0 0 840 362" class="w-full min-w-[660px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" />
+          </marker>
+          <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)" />
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+          </marker>
+        </defs>
+
+        <!-- ==================== ROW 1: TURN 0 CHECKPOINTS ==================== -->
+        <g id="g-t0" class="transition-opacity duration-200">
+          <text x="10" y="20" fill="var(--foreground)" font-size="13" font-weight="700">① Turn 0 零额外核块内捕获：沿序列每 64/256 tok 存好的旧检查点锚点</text>
+          <text x="485" y="20" fill="var(--muted-foreground)" font-size="12">（Sᵒˡᵈ_c + 4-tok 卷积窗 + 累计衰减 G_c）</text>
+
+          <!-- Baseline bar -->
+          <rect x="14" y="34" width="812" height="44" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+          <line x1="86" y1="34" x2="86" y2="78" stroke="var(--border)" stroke-dasharray="3 2" />
+          <line x1="186" y1="34" x2="186" y2="78" stroke="var(--chart-1)" stroke-width="1.6" />
+          <line x1="306" y1="34" x2="306" y2="78" stroke="var(--chart-1)" stroke-width="1.6" />
+          <line x1="416" y1="34" x2="416" y2="78" stroke="var(--chart-1)" stroke-width="1.6" />
+          <line x1="538" y1="34" x2="538" y2="78" stroke="var(--chart-1)" stroke-width="1.6" />
+          <line x1="648" y1="34" x2="648" y2="78" stroke="var(--chart-1)" stroke-width="1.6" />
+          <line x1="760" y1="34" x2="760" y2="78" stroke="var(--chart-1)" stroke-width="1.6" />
+
+          <text x="50" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">P</text>
+          <text x="136" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">E_old</text>
+          <text x="246" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">冷块 0..2</text>
+          <text x="361" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">块 3</text>
+          <text x="477" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">冷块 4..18</text>
+          <text x="593" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">块 19</text>
+          <text x="704" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">冷块 20..47</text>
+          <text x="793" y="60" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">末态</text>
+
+          <!-- Anchor dots -->
+          <circle cx="186" cy="78" r="5" fill="var(--chart-1)" />
+          <circle cx="306" cy="78" r="5" fill="var(--chart-1)" />
+          <circle cx="416" cy="78" r="5" fill="var(--chart-1)" />
+          <circle cx="538" cy="78" r="5" fill="var(--chart-1)" />
+          <circle cx="648" cy="78" r="5" fill="var(--chart-1)" />
+          <circle cx="760" cy="78" r="5" fill="var(--chart-1)" />
+
+          <text x="186" y="96" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Sᵒˡᵈ_E</text>
+          <text x="306" y="96" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Sᵒˡᵈ_3入</text>
+          <text x="416" y="96" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Sᵒˡᵈ_3出</text>
+          <text x="538" y="96" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Sᵒˡᵈ_19入</text>
+          <text x="648" y="96" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Sᵒˡᵈ_19出</text>
+          <text x="760" y="96" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="600">Sᵒˡᵈ_Q入</text>
+        </g>
+
+        <!-- ==================== ROW 2: TURN 1 RELAY EXECUTION ==================== -->
+        <text x="10" y="128" fill="var(--foreground)" font-size="13" font-weight="700">② Turn 1 循环矩阵 S_t 从左到右接力流（无需 RoPE 重旋转！）</text>
+
+        <!-- Vertical drop arrows from old anchors to Turn 1 -->
+        <g id="g-drops" class="transition-opacity duration-200">
+          <line x1="186" y1="101" x2="186" y2="145" stroke="var(--chart-1)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)" />
+          <line x1="306" y1="101" x2="306" y2="145" stroke="var(--chart-1)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)" />
+          <line x1="416" y1="101" x2="416" y2="145" stroke="var(--chart-1)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)" />
+          <line x1="538" y1="101" x2="538" y2="145" stroke="var(--chart-1)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)" />
+          <line x1="648" y1="101" x2="648" y2="145" stroke="var(--chart-1)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)" />
+          <line x1="760" y1="101" x2="760" y2="145" stroke="var(--chart-1)" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-blue)" />
+        </g>
+
+        <!-- HOT segments (Triton exact recurrence) -->
+        <g id="g-hot" class="transition-opacity duration-200">
+          <!-- P -->
+          <rect x="14" y="148" width="68" height="62" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" />
+          <text x="48" y="175" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">P</text>
+          <text x="48" y="193" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">复用 S_P</text>
+
+          <!-- E_new -->
+          <rect x="86" y="148" width="100" height="62" rx="6" fill="var(--success)" fill-opacity="0.20" stroke="var(--success)" stroke-width="1.8" />
+          <text x="136" y="172" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">E_new</text>
+          <text x="136" y="189" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="600">Triton 递推</text>
+          <text x="136" y="204" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">得 Sⁿᵉʷ_E</text>
+
+          <!-- Hot Block 3 -->
+          <rect x="306" y="148" width="110" height="62" rx="6" fill="var(--chart-2)" fill-opacity="0.22" stroke="var(--chart-2)" stroke-width="2.0" />
+          <text x="361" y="170" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">热点 块3 (1-hop)</text>
+          <text x="361" y="187" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="700">Triton 精确递推</text>
+          <text x="361" y="203" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">(27B +H_decay)</text>
+
+          <!-- Hot Block 19 -->
+          <rect x="538" y="148" width="110" height="62" rx="6" fill="var(--chart-2)" fill-opacity="0.22" stroke="var(--chart-2)" stroke-width="2.0" />
+          <text x="593" y="170" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">热点 块19 (2-hop)</text>
+          <text x="593" y="187" text-anchor="middle" fill="var(--chart-2)" font-size="12" font-weight="700">Triton 精确递推</text>
+          <text x="593" y="203" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">接最新 Sⁿᵉʷ_19入</text>
+
+          <!-- Q -->
+          <rect x="760" y="148" width="66" height="62" rx="6" fill="var(--success)" fill-opacity="0.20" stroke="var(--success)" stroke-width="1.8" />
+          <text x="793" y="174" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Query Q</text>
+          <text x="793" y="192" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="600">解码输出</text>
+        </g>
+
+        <!-- COLD segments (Skipped + Meanfield Differential Transport) -->
+        <g id="g-cold" class="transition-opacity duration-200">
+          <!-- Skip 0..2 -->
+          <rect x="192" y="154" width="108" height="50" rx="6" fill="var(--chart-1)" fill-opacity="0.12" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="246" y="174" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="700">跳过冷块 0..2</text>
+          <text x="246" y="192" text-anchor="middle" fill="var(--foreground)" font-size="12">传 ΔS₀ · e^ΔG</text>
+
+          <!-- Skip 4..18 -->
+          <rect x="422" y="154" width="110" height="50" rx="6" fill="var(--chart-1)" fill-opacity="0.12" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="477" y="174" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="700">跳过冷块 4..18</text>
+          <text x="477" y="192" text-anchor="middle" fill="var(--foreground)" font-size="12">传 ΔS₃ · e^ΔG</text>
+
+          <!-- Skip 20..47 -->
+          <rect x="654" y="154" width="100" height="50" rx="6" fill="var(--chart-1)" fill-opacity="0.12" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="704" y="174" text-anchor="middle" fill="var(--chart-1)" font-size="12" font-weight="700">跳过 20..47</text>
+          <text x="704" y="192" text-anchor="middle" fill="var(--foreground)" font-size="12">传 ΔS₁₉ · e^ΔG</text>
+
+          <!-- Relay jump arcs underneath -->
+          <path d="M 186 212 Q 246 248 304 212" fill="none" stroke="var(--chart-1)" stroke-width="2.2" class="relay-dash" marker-end="url(#arr-blue)" />
+          <path d="M 416 212 Q 477 248 536 212" fill="none" stroke="var(--chart-1)" stroke-width="2.2" class="relay-dash" marker-end="url(#arr-blue)" />
+          <path d="M 648 212 Q 704 248 758 212" fill="none" stroke="var(--chart-1)" stroke-width="2.2" class="relay-dash" marker-end="url(#arr-blue)" />
+
+          <!-- State callout pills -->
+          <rect x="180" y="242" width="132" height="36" rx="5" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.2" />
+          <text x="246" y="257" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">ΔS₀ = Sⁿᵉʷ_E - Sᵒˡᵈ_E</text>
+          <text x="246" y="272" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">+ 恢复 4-tok 卷积窗</text>
+
+          <rect x="406" y="242" width="142" height="36" rx="5" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.2" />
+          <text x="477" y="257" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">ΔS₃ 含 E_new + 块3!</text>
+          <text x="477" y="272" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">+ 恢复 4-tok 卷积窗</text>
+
+          <rect x="636" y="242" width="136" height="36" rx="5" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.2" />
+          <text x="704" y="257" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">ΔS₁₉ 含全链路更新</text>
+          <text x="704" y="272" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">+ 恢复 4-tok 卷积窗</text>
+        </g>
+
+        <!-- ==================== BOTTOM FORMULA & KEY INSIGHT BAR ==================== -->
+        <rect x="14" y="294" width="812" height="58" rx="6" fill="var(--card)" stroke="var(--card-border)" stroke-width="1" />
+        <text x="28" y="316" fill="var(--foreground)" font-size="12" font-weight="700">核心传输公式（&lt;0.1 ms，零额外显存）：</text>
+        <text x="260" y="316" fill="var(--chart-1)" font-size="12" font-weight="700">Sⁿᵉʷ_v = Sᵒˡᵈ_v + (Sⁿᵉʷ_u - Sᵒˡᵈ_u) · exp( Σ [ g_t + log(1 - β_t / K) ] )</text>
+        <text x="28" y="338" fill="var(--muted-foreground)" font-size="12">• 为什么无需 RoPE？GDN 天然平移不变；出口 4-tok Conv1d 窗因冷块内部未变而比特级精确；27B 深层在热点后顺延 H_decay 清扫 GDN→KV 涂抹。</text>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const hints = {
+      all: '总览：热点段走原生 Triton 精确递推，冷段零计算一步传输 ΔS + 恢复 4-tok 卷积窗',
+      t0: '① Turn 0 零核捕获：利用 SGLang 原生 Triton 1024-tok 块内每 64 tok 中间态，顺手存下旧锚点与 G_c',
+      cold: '② 冷段跳过（~85%）：不跑任何网络！用入口状态差 ΔS_u 乘以均值场衰减因子，叠加到出口旧锚点 S_old_v',
+      hot: '③ 热点段重算（~15%）：从刚同步好的入口态出发走原生 Triton 递推；块 19 拿到的是 E_new + 块 3 共同更新后的状态'
+    };
+    const btns = document.querySelectorAll('.step-btn');
+    const gT0 = document.getElementById('g-t0');
+    const gDrops = document.getElementById('g-drops');
+    const gHot = document.getElementById('g-hot');
+    const gCold = document.getElementById('g-cold');
+    const hint = document.getElementById('relay-hint');
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.step;
+        btns.forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
+        hint.textContent = hints[s];
+        if (s === 'all') {
+          [gT0, gDrops, gHot, gCold].forEach(g => g.style.opacity = '1');
+        } else if (s === 't0') {
+          gT0.style.opacity = '1'; gDrops.style.opacity = '0.9'; gHot.style.opacity = '0.25'; gCold.style.opacity = '0.25';
+        } else if (s === 'cold') {
+          gT0.style.opacity = '0.45'; gDrops.style.opacity = '0.9'; gHot.style.opacity = '0.3'; gCold.style.opacity = '1';
+        } else if (s === 'hot') {
+          gT0.style.opacity = '0.3'; gDrops.style.opacity = '0.3'; gHot.style.opacity = '1'; gCold.style.opacity = '0.3';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

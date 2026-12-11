@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="370" viewBox="0 0 860 370">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+<style>
+  text { font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #1f2937; }
+  .title { font-size: 15px; font-weight: 700; }
+  .subtitle { font-size: 12px; font-weight: 600; fill: #374151; }
+  .axis-label { font-size: 11.5px; font-weight: 600; fill: #374151; }
+  .tick { font-size: 10.5px; fill: #4b5563; }
+  .val { font-size: 10px; font-weight: 700; }
+  .legend { font-size: 10.5px; fill: #1f2937; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; stroke-dasharray: 3,3; }
+  .axis { stroke: #374151; stroke-width: 1.3; }
+</style>
+
+<text x="430.0" y="24" text-anchor="middle" class="title">Public Benchmarks Quality vs. Speedup Pareto (Live SGLang 0.5.17, 5-Way Comparison)</text>
+<text x="237.5" y="44" text-anchor="middle" class="subtitle">(a) CompactBench stale_in_S (Dense Qwen3-8B, n=41)</text>
+<line x1="65.0" y1="56" x2="65.0" y2="296" class="grid"/>
+<text x="65.0" y="311" text-anchor="middle" class="tick">0.8×</text>
+<line x1="65" y1="296.0" x2="410" y2="296.0" class="grid"/>
+<text x="58" y="300.0" text-anchor="end" class="tick">61</text>
+<line x1="151.2" y1="56" x2="151.2" y2="296" class="grid"/>
+<text x="151.2" y="311" text-anchor="middle" class="tick">1.6×</text>
+<line x1="65" y1="236.0" x2="410" y2="236.0" class="grid"/>
+<text x="58" y="240.0" text-anchor="end" class="tick">64</text>
+<line x1="237.5" y1="56" x2="237.5" y2="296" class="grid"/>
+<text x="237.5" y="311" text-anchor="middle" class="tick">2.3×</text>
+<line x1="65" y1="176.0" x2="410" y2="176.0" class="grid"/>
+<text x="58" y="180.0" text-anchor="end" class="tick">67</text>
+<line x1="323.8" y1="56" x2="323.8" y2="296" class="grid"/>
+<text x="323.8" y="311" text-anchor="middle" class="tick">3.0×</text>
+<line x1="65" y1="116.0" x2="410" y2="116.0" class="grid"/>
+<text x="58" y="120.0" text-anchor="end" class="tick">70</text>
+<line x1="410.0" y1="56" x2="410.0" y2="296" class="grid"/>
+<text x="410.0" y="311" text-anchor="middle" class="tick">3.8×</text>
+<line x1="65" y1="56.0" x2="410" y2="56.0" class="grid"/>
+<text x="58" y="60.0" text-anchor="end" class="tick">72</text>
+<line x1="65" y1="56" x2="65" y2="296" class="axis"/>
+<line x1="65" y1="296" x2="410" y2="296" class="axis"/>
+<text x="237.5" y="330" text-anchor="middle" class="axis-label">Edited-Turn TTFT Speedup vs. Stock (×)</text>
+<text x="23" y="176.0" text-anchor="middle" class="axis-label" transform="rotate(-90 23 176.0)">Accuracy (%)</text>
+<circle cx="88.0" cy="143.9" r="5.2" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<text x="96.0" y="147.9" class="tick" fill="#475569">Stock</text>
+<circle cx="107.5" cy="92.9" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="115.5" y="96.9" class="tick" fill="#d97706">Random-10%</text>
+<circle cx="147.8" cy="245.7" r="5.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<text x="155.8" y="249.7" class="tick" fill="#7c3aed">CacheBlend-L1</text>
+<circle cx="367.4" cy="194.8" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="311.4" y="186.8" class="tick" fill="#dc2626">SCR (0%)</text>
+<circle cx="336.4" cy="143.9" r="7.5" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+<text x="318.4" y="131.9" class="tick" font-weight="700" fill="#059669">AgentKV</text>
+<text x="657.5" y="44" text-anchor="middle" class="subtitle">(b) LongBench 2WikiMQA (Dense 8B & Hybrid 9B, n=100)</text>
+<line x1="485.0" y1="56" x2="485.0" y2="296" class="grid"/>
+<text x="485.0" y="311" text-anchor="middle" class="tick">0.8×</text>
+<line x1="485" y1="296.0" x2="830" y2="296.0" class="grid"/>
+<text x="478" y="300.0" text-anchor="end" class="tick">32</text>
+<line x1="571.2" y1="56" x2="571.2" y2="296" class="grid"/>
+<text x="571.2" y="311" text-anchor="middle" class="tick">1.2×</text>
+<line x1="485" y1="236.0" x2="830" y2="236.0" class="grid"/>
+<text x="478" y="240.0" text-anchor="end" class="tick">39</text>
+<line x1="657.5" y1="56" x2="657.5" y2="296" class="grid"/>
+<text x="657.5" y="311" text-anchor="middle" class="tick">1.5×</text>
+<line x1="485" y1="176.0" x2="830" y2="176.0" class="grid"/>
+<text x="478" y="180.0" text-anchor="end" class="tick">46</text>
+<line x1="743.8" y1="56" x2="743.8" y2="296" class="grid"/>
+<text x="743.8" y="311" text-anchor="middle" class="tick">1.9×</text>
+<line x1="485" y1="116.0" x2="830" y2="116.0" class="grid"/>
+<text x="478" y="120.0" text-anchor="end" class="tick">53</text>
+<line x1="830.0" y1="56" x2="830.0" y2="296" class="grid"/>
+<text x="830.0" y="311" text-anchor="middle" class="tick">2.2×</text>
+<line x1="485" y1="56.0" x2="830" y2="56.0" class="grid"/>
+<text x="478" y="60.0" text-anchor="end" class="tick">60</text>
+<line x1="485" y1="56" x2="485" y2="296" class="axis"/>
+<line x1="485" y1="296" x2="830" y2="296" class="axis"/>
+<text x="657.5" y="330" text-anchor="middle" class="axis-label">Edited-Turn TTFT Speedup vs. Stock (×)</text>
+<text x="443" y="176.0" text-anchor="middle" class="axis-label" transform="rotate(-90 443 176.0)">Official QA F1</text>
+<circle cx="534.3" cy="247.2" r="5.2" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<text x="541.3" y="251.2" class="tick" fill="#475569">8B Stock</text>
+<circle cx="544.1" cy="276.9" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="551.1" y="280.9" class="tick" fill="#d97706">8B Rand10</text>
+<circle cx="627.9" cy="284.4" r="5.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<text x="634.9" y="294.4" class="tick" fill="#7c3aed">8B CB-L1</text>
+<circle cx="790.6" cy="282.4" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="746.6" y="274.4" class="tick" fill="#dc2626">8B SCR</text>
+<circle cx="741.3" cy="262.9" r="7.5" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+<text x="709.3" y="251.9" class="tick" font-weight="700" fill="#059669">8B AgentKV</text>
+<circle cx="534.3" cy="71.2" r="5.2" fill="#475569" stroke="#ffffff" stroke-width="1.2"/>
+<text x="541.3" y="75.2" class="tick" fill="#475569">9B Stock</text>
+<circle cx="514.6" cy="89.9" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="521.6" y="99.9" class="tick" fill="#d97706">9B Rand10</text>
+<circle cx="517.0" cy="87.7" r="5.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<text x="524.0" y="81.7" class="tick" fill="#7c3aed">9B CB-L1*</text>
+<circle cx="729.0" cy="109.8" r="5.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="687.0" y="123.8" class="tick" fill="#dc2626">9B SCR</text>
+<circle cx="689.5" cy="82.7" r="7.5" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+<text x="661.5" y="71.7" class="tick" font-weight="700" fill="#059669">9B AgentKV</text>
+<text x="430" y="356" text-anchor="middle" class="tick">*CacheBlend-L1 total TTFT includes its mandatory Layer-0/1 probe pass (75.5 ms Dense 8B; 264.5 ms Hybrid 9B 4-layer pre-pass).</text>
+</svg>

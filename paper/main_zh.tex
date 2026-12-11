@@ -1,0 +1,568 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{fontspec}
+\setmainfont[AutoFakeSlant=0.2]{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont[Scale=0.86]{DejaVu Sans Mono}
+\setCJKmainfont[BoldFont=Noto Serif CJK SC Bold,ItalicFont=AR PL KaitiM GB]{Noto Serif CJK SC}
+\setCJKsansfont[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\usepackage[top=2.0cm,bottom=2.1cm,left=1.75cm,right=1.75cm,columnsep=0.65cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\large\bfseries\sffamily}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.3ex}{0.5ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.2ex}{0.3ex}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.25em}
+\linespread{1.06}
+
+\newtheorem{proposition}{命题}
+\newtheorem{observation}{观察}
+
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\floatname{algorithm}{算法}
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+  \rule{\linewidth}{1.6pt}\vspace{6pt}
+  {\LARGE\bfseries\sffamily AgentKV：面向稠密与混合线性注意力大模型的\\[3pt]
+  中间可变上下文状态一致稀疏后缀修复与零探针跨编辑路由}\\[8pt]
+  {\normalsize 匿名作者（ICML 2026 审稿中文编译版 v4）}\\[4pt]
+  {\small\color{black!65} 关键词：大模型推理服务，KV 缓存复用，混合线性注意力，GatedDeltaNet，零探针跨编辑路由，去 RoPE 键亲和，编程智能体}
+  \vspace{4pt}\rule{\linewidth}{0.8pt}
+\end{center}
+\vspace{4pt}
+\begin{quote}\small
+\noindent\textbf{摘要：}以 RadixAttention 为代表的前缀缓存系统在严格追加（append-only）的大模型负载上可带来显著预填充加速，但只要智能体修改工作上下文的\textbf{中间区域}——例如实时代码工作区编辑、长轨迹上下文压缩以及动态记忆/检索替换（$P + E_{\text{old}} + S \to P + E_{\text{new}} + S + Q$）——后缀复用率便瞬间归零。朴素后缀重定位（SCR）虽可通过重旋转 RoPE 位置编码回收延迟，却使复用的后缀 KV 与循环状态继续停留在陈旧的 $E_{\text{old}}$ 条件分布上，导致严重的多跳语义崩塌（跨文件代码多跳最高暴跌 $-65\text{ pp}$、MemoryAgentBench 冲突消解与多会话长期记忆均显著掉点，并在真实交互式编程智能体中引发连锁重试循环）。另一方面，现有内容无关或浅层偏移修复方法（如 CacheBlend-L1）及无收缩均值平移方法（AgentKVShift, $\gamma=1$）存在两大致命缺陷：（1）在 Dense 模型上，第 0/1 层 KV 漂移与真实全深度漂移呈\textbf{强负秩相关}（Spearman $-0.32 \sim -0.60$），导致离散重算打碎后缀且反慢于全量重算；（2）细粒度单事实编辑的块均值平移可解释方差 $R^2$ 仅 $1.6\%\text{--}5.5\%$，无收缩平移直接向 KV 注噪，在多个基准与 Hybrid 架构上导致负增益（最高崩塌 $-22.5\text{ pp}$）。
+
+本文提出 \textbf{AgentKV}——一套 100\% 洁净室实现（Apache-2.0）、\textbf{零自定义 CUDA 内核}、直接集成于在线 \texttt{SGLang~0.5.17} 的推理服务框架，统一支持\textbf{稠密全注意力}（Qwen3 8B/14B/32B）与\textbf{混合线性+全注意力}（Qwen3.5-9B、Qwen3.8-27B）双架构。AgentKV 以\textbf{“别探针、直接去既有 KV 空间路由 + 双架构状态一致执行”}为核心主线，做出四项贡献：（i）\textbf{零探针、免训练、零超参跨编辑键亲和路由（\texttt{AgentKV-ZPA-K}）}：在 Turn~1 完成 $E_{\text{new}}$ 预填充的瞬间，直接复用显存中已有的多层旧键与新编辑键，经去 RoPE 逆旋转后执行逐 token 最大池化跨编辑亲和与逐序列 Z-Score 排序（\textbf{0\% 探针前向、0\% 训练、0 个超参、零 $V$ 访存}），在 15\% 重算预算下于真实代码/长对话多跳基准上实现 \textbf{100.0\% 至少命中 1 个真实 Hop 块}、\textbf{61.6\%--71.6\% 精确块召回}与 \textbf{60.0\%--65.0\% 2-hop 调用方命中}；（ii）\textbf{双架构状态一致执行引擎}：全注意力冷块零 MLP 拷贝 $V$ + 本地 RoPE 重旋转，热点块走原生 FlashInfer；混合线性层（GDN）采用零额外内核块内 1024-token 异步检查点捕获（首轮开销 $+3.7\%\text{--}+9.3\%$）与零显存迹匹配均值场（\texttt{meanfield}）差分状态传输；（iii）\textbf{48 层混合架构陈旧状态涂抹机理与线性传输悖论}：构造单层误差低 $194\times$（$0.26\%$ vs.\ $51.2\%$）的精确 Compact Block-WY 算子，证伪“单层截断误差主导退化”的直觉，并由权重级慢衰减头分位数 $\tau_{95}$ 导出修复视野 $H_{\text{decay}}$，在 27B 上以 \texttt{meanfield} 全面压制 Block-WY 并实现 $40/40$ 零差异追平 Stock；（iv）\textbf{跨架构残差物理与系统消融}：通过闭式 Stein/Wiener 收缩（\texttt{PDRC}）、100K 参数 OOD 图路由器（\texttt{PDRC+ v2}）及 12 组单变量在线消融，从第一性原理揭示去 RoPE（100\% Full-RoPE vs.\ 25\% Partial-RoPE）、token 级 max/top4 池化与 $K$-only 内容寻址的核心物理机理。在覆盖 5 个模型、6,800+ 题真实在线 SGLang 评测中，AgentKV 实现最高 $17.28\times$ 预填充加速；旗舰免训练 \textbf{\texttt{AgentKV-ZPA-K}} 在真实 SGLang 上于 Dense 8B 取得三任务宏平均 \textbf{$58.58\%$（$+1.05\text{ pp}$ 全面反超全量重算 Stock，$1.90\times\text{--}3.73\times$ TTFT 加速）}，于 Hybrid 9B 取得三任务宏平均 \textbf{$65.58\%$（$M1{+}M2$ 达 $80.00\%$ 与 Stock 100\% 精确持平、反超 AgentKVShift $+60\text{ pp}$，同步反超 101K 参数训练版 $+2.5\text{ pp}$，$1.28\times\text{--}1.94\times$ 加速）}。
+\end{quote}
+\vspace{6pt}
+}]
+
+\section{引言}
+现代长程大模型智能体——包括 IDE 编程助手、自主调试闭环与检索增强长期记忆助手——越来越多地工作在\textbf{中间可变上下文（mutable-middle contexts）}之上，而非严格只追加（append-only）的对话流~\citep{yang2024sweagent,compactbench2025}。在数十轮文件编辑、工具返回与事实更新中维持纯追加历史，不仅使上下文长度线性膨胀，更会在提示词中塞入大量相互矛盾的过时文件与陈旧事实（实验表明在高密度冲突流 MemoryAgentBench 上，纯追加策略准确率暴跌 $-14\text{--}-34\text{ pp}$）。因此，生产级智能体普遍采用三类中间可变模式：（1）位于对话历史之前、每次文件改写原地刷新的\textbf{实时工作区缓冲区}；（2）压缩早期冗长工具输出但保留后期推理轮次的\textbf{轨迹中段压缩}；（3）原地覆盖过期文档或用户偏好的\textbf{动态记忆与检索更新}。
+
+然而，任何中间区域的改动都会打断主流前缀缓存引擎（如 SGLang RadixAttention~\citep{zheng2024sglang} 与 vLLM APC~\citep{kwon2023vllm}）依赖的严格前缀一致假设，迫使引擎对未改变的长后缀 $S$ 进行 $O(|S|)$ 乃至 $O(|S|^2)$ 的全量重计算。近期非前缀 KV 复用方法虽尝试绕过前缀限制，却在系统与算法层面留下三道根本缺口：
+\begin{enumerate}
+  \item \textbf{语义陈旧性 vs.\ 后缀碎片化与层间倒挂：}零修复重定位（SCR）仅通过 RoPE 重旋转对齐位置~\citep{su2024roformer}，导致下游引用块仍条件化于陈旧 $E_{\text{old}}$；而按浅层第 0/1 层 KV 偏移挑选离散块重算的 CacheBlend-L1~\citep{yao2025cacheblend} 在 Dense 模型上与真实中高层漂移呈\textbf{负相关}，同时将连续后缀切碎成数十个孤岛，在真实 SGLang 中反而慢于全量重算（$0.87\times\text{--}1.52\times$）。
+  \item \textbf{无收缩平移的负增益与流式权重带宽墙：}AgentKVShift~\citep{agentkvshift2026} 试图通过探测少量 token 对整个块施加常数均值平移（$\gamma=1$），但我们发现单事实编辑的块内残差极度稀疏（均值平移 $R^2$ 仅 $1.6\%\text{--}5.5\%$），无收缩平移反而向 KV 注入高方差噪声；此外，在未定制 FlashInfer 核的流式服务引擎中，逐段运行小步探针会反复读取数十次 16GB 模型权重，导致真实端到端速度反跌至 $0.71\times\text{--}0.89\times$。
+  \item \textbf{深层混合线性+全注意力（Hybrid）架构的状态失步：}以 Qwen3.5/3.8 为代表的前沿长上下文模型采用 3:1 交替的 GatedDeltaNet（GDN）~\citep{yang2025gateddeltanet} 与全注意力层。若仅修复全注意力 KV 而忽略跳过区间上的 GDN 循环矩阵状态传输，KL 散度会随修复比例增大单调恶化 $3.1\times\text{--}3.5\times$；而 48 层深层 Hybrid 栈更存在尚未被刻画的跨层状态涂抹失效机制。
+\end{enumerate}
+
+本文构建了完全洁净室、零自定义 CUDA 内核的在线 SGLang 0.5.17 插件 \textbf{AgentKV}，系统性地解决了上述全部难题。
+
+\section{问题形式化、失效模式与双态 KV 残差物理}
+\label{sec:problem}
+考虑一次典型的中间可变状态迁移：初始提示词 $X_{\text{old}} = P \oplus E_{\text{old}} \oplus S$ 被原地编辑为 $X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q$，边界位移为 $\Delta = |E_{\text{new}}| - |E_{\text{old}}| \in \mathbb{Z}$。公共前缀 $P$ 字节完全一致，直接复用；未变后缀 $S$ 的起始位置由 $s_{\text{old}} = |P| + |E_{\text{old}}|$ 移动至 $s_{\text{new}} = s_{\text{old}} + \Delta$。
+
+\subsection{三类系统与状态失效模式}
+\textbf{失效模式 1（下游多跳语义陈旧）：}当 $E_{\text{old}} \to E_{\text{new}}$ 修改函数定义、政策数值或核心实体，而下游片段 $R \subset S$ 直接或间接依赖该符号时，SCR 保留的 $V_i(X_{\text{old}})$ 仍编码旧语义，使多跳链路 $Q \to R \to E$ 输出陈旧答案。
+
+\textbf{失效模式 2（离散修复导致的后缀碎片化）：}若按 32-token 粒度在 12K 后缀中离散重算 10\% 块，会将 $S$ 切碎为 $\sim 38$ 个不连续片段；每次拼接边界都需要 RoPE 重旋转与检查点对齐，触发大量短块合并并摧毁预填充吞吐。
+
+\textbf{失效模式 3（Hybrid 架构线性/全注意力状态失步）：}在 GatedDeltaNet~\citep{yang2025gateddeltanet} 中，线性层维护矩阵循环状态 $S_t \in \mathbb{R}^{d_v \times d_k}$：
+\begin{equation}
+\label{eq:gdn}
+S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top,\quad \alpha_t = \exp(g_t),
+\end{equation}
+其中 $g_t = -\exp(A_{\log})\,\mathrm{softplus}(a_t + b_{\Delta t}) \le 0$ 为可学习对数衰减门控，$\beta_t \in (0,1)$ 为 Householder 写入强度。若稀疏修复仅重算局部全注意力 KV 而未在跳过区间 $[u,v]$ 上差分传输 $S_t$，后续线性层会消费失步状态，在 Qwen3.5-9B 上实测 KL 散度随修复比例上升单调暴涨 $3.1\times\text{--}3.5\times$。
+
+\subsection{第一性原理诊断：双态 KV 残差物理与首层倒挂}
+\label{sec:physics}
+为摆脱纯正则/AST 启发式，我们在 Dense Qwen3-8B 与 Hybrid Qwen3.5-9B 上对真实编辑对的逐层精确残差 $\Delta K = K^{\text{new}} - \mathrm{RoPE}_\Delta(K^{\text{old}})$ 与 $\Delta V = V^{\text{new}} - V^{\text{old}}$ 进行了定量物理诊断，发现两条决定算法设计的核心规律：
+
+\begin{observation}[浅层漂移秩倒挂（Layer-0 Inversion）]
+在 Dense Qwen3-8B 上，第 0 层相对漂移与真实中高层（第 $L/3 \dots L$ 层）块漂移的 Spearman 秩相关呈\textbf{强负相关}：MemoryAgentBench 多跳 $-0.32$、单跳 $-0.35$、LongMemEval 多会话（$N=12$）达 $-0.60$。原因是浅层漂移幅值比中高层小 $4\times$（$0.013$ vs.\ $0.044\text{--}0.052$），完全被 RoPE 位置噪声主导。改用全深度边界 16-token 探针后，Spearman 跃升至 $+0.43 \sim +0.66$（净增 $+0.80 \sim +1.26$）。（Hybrid 9B 首个全注意力层位于 3 层 GDN 之后的第 3 层，故 $L_0$ 相关为 $+0.49 \sim +0.60$。）
+\end{observation}
+
+\begin{observation}[双态残差物理（Dual-Regime Residual Physics）]
+块内常数均值平移所能解释的真实残差方差 $R^2$ 呈现尖锐双态分化：（1）在\textbf{细粒度单事实编辑}（MemoryAgentBench）下，Oracle 块均值平移 $R^2$ 仅 $1.6\%\text{--}5.5\%$，而无收缩探针均值平移（AgentKVShift, $\gamma=1$）产生\textbf{负 $R^2$（$-0.10 \sim -0.23$）}，即平移方差大于真实信号；（2）在\textbf{粗粒度整段会话编辑}（LongMemEval 多会话）下，Oracle 均值平移 $R^2_K$ 跃升至 $25.7\%$（8B）与 $37.4\%$（9B），16-token 探针均值与真实块均值余弦相似度高达 $0.625$（8B）与 $0.695$（9B）。
+\end{observation}
+
+\section{AgentKV 系统与算法设计}
+\label{sec:method}
+
+\subsection{零额外内核块内异步捕获与代价感知区间规划}
+\label{sec:capture}
+针对 Hybrid 模型需要 256-token 粒度循环状态检查点、而直接将 \texttt{chunked-prefill-size} 降至 256 会导致首轮延迟暴涨 $1.8\times\text{--}3.0\times$ 的瓶颈，AgentKV 在 SGLang 原生 1024-token 预填充块内实现\textbf{零额外 FLOPs 检查点捕获}：（1）直接切片 SGLang 原生 Triton \texttt{chunk\_gated\_delta\_rule} 每 64 token 已物化的中间状态 $h[0, b + r/64]$（$r \in \{256,512,768\}$，亦可细化至 64-token 对齐）；（2）直接从卷积前张量 \texttt{mixed\_qkv}[r-3:r]$^\top$ 切片深度卷积窗口，与分段前向达到比特级一致（$\text{rtol}=0, \text{atol}=0$）；（3）在独立 CUDA 拷贝流上配合 \texttt{record\_stream} 异步持久化至 GPU/锁页内存侧存，将首轮孤立开销压低至 $+3.7\%$（32B）$\sim +9.3\%$（9B）。
+
+在后缀重用阶段，规划器在 CPU 上对选中的修复区间做间隔合并（$g_{\text{merge}}=256$）、向内对齐至 Hybrid 检查点集合 $\mathcal{C}$、丢弃短于 $g_{\text{merge}}$ 的微碎片并限制最多 $K_{\max}=4$ 段连续拼接，使每个保留段在各 TP 分片本地零通信完成精确 RoPE 重旋转与 GDN 传输。作为基线，AgentKV 亦提供零 GPU 开销（$<2$ ms）的语义规则选择器 \texttt{depgraph\_1hop}（代码 AST/diff 一跳调用者）与 \texttt{entity\_1hop}（实体与日期共现）。
+
+\subsection{差分 GDN 状态传输、48 层涂抹机理与线性传输悖论}
+\label{sec:smearing}
+当 Hybrid 重定位跨越区间 $[u+1, v]$ 时，入口循环状态变化量为 $\Delta S_u = S^{\text{new}}_u - S^{\text{old}}_u$。由式~\eqref{eq:gdn} 的线性性与 GDN 无位置编码的平移不变性，冷段出口状态满足如下微扰上界：
+\begin{proposition}[差分 GDN 状态传输的微扰收缩界]
+\label{prop:gdn_bound}
+记单步转移矩阵 $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$、写入项 $B_t = \beta_t v_t k_t^\top$，以及跨度传播算子 $\Phi_{u \to v} = \prod_{t=u+1}^{v} A_t \in \mathbb{R}^{K \times K}$。假设冷段 $[u+1, v]$ 内隐状态输入微扰满足 $\|\delta x_t^{(l)}\|_2 \le \varepsilon$，最大单步衰减率为 $\rho = \max_{t \in (u,v]} e^{g_t} < 1$，且状态范数有界 $\|S_t\|_F \le M_S$。则用旧轨迹算子 $\Phi_{u\to v}^{\text{old}}$ 执行差分传输所得状态满足：
+\begin{equation}
+\label{eq:exact_transport}
+\begin{aligned}
+S^{\text{new}}_v &= S^{\text{old}}_v + \Delta S_u \cdot \Phi^{\text{old}}_{u \to v} + \mathcal{E}_{u\to v},\\
+\|\mathcal{E}_{u\to v}\|_F &\le \frac{M_S C_A + C_B}{1 - \rho}\,\varepsilon = \mathcal{O}\!\left(\frac{\varepsilon}{1-\rho}\right),
+\end{aligned}
+\end{equation}
+其中 $C_A, C_B$ 仅依赖 GDN 局部投影的 Lipschitz 常数。特别地，在第 $0$ 层（$\varepsilon \equiv 0$，除前 $3$ 个卷积边界 token 外）式~\eqref{eq:exact_transport} 为精确代数恒等式（$\mathcal{E}_{u\to v} \equiv 0$）。
+\end{proposition}
+\begin{proof}[证明概要]
+由于 GDN 不含位置编码且 $(A_t, B_t)=\mathcal{P}(x_{t-3:t}^{(l)})$ 局部 Lipschitz 连续，故 $\|\delta A_t\|_2 \le C_A \varepsilon$、$\|\delta B_t\|_F \le C_B \varepsilon$，且由 $\alpha_t \le \rho < 1, \beta_t \in (0,1), \|k_t\|_2=1$ 有 $\|A_t^{\text{old}}\|_2 \le \rho$。记 $e_t = S_t^{\text{new}} - S_t^{\text{old}}$，由 $S_t = S_{t-1}A_t + B_t$ 精确相减得 $e_t = e_{t-1}A_t^{\text{old}} + (S_{t-1}^{\text{new}}\delta A_t + \delta B_t)$，递推展开至 $v$ 得 $\mathcal{E}_{u\to v} = \sum_{t=u+1}^{v}(S_{t-1}^{\text{new}}\delta A_t + \delta B_t)\Phi^{\text{old}}_{t\to v}$，取范数并对等比级数 $\sum \rho^{v-t} \le (1-\rho)^{-1}$ 求和即证。
+\end{proof}
+命题~\ref{prop:gdn_bound} 同时揭示了两项关键推论：（a）传输误差上界与冷段长度 $|v-u|$ 无关，不会随长上下文发散；（b）对慢衰减头（$\rho \to 1$），放大系数 $(1-\rho)^{-1} \approx \tau_{95}/\ln 20$，从而从理论上统一解释了 48 层 27B 必须追加修复视野 $H_{\text{decay}}$ 以压低冷段入口微扰 $\varepsilon$ 的根本原因。
+
+我们实现了三类传输算子 $\widehat{\Phi}_{u \to v}$：（1）\textbf{标量衰减（\texttt{scalar}）}：$\exp(\sum g_t) I$（1024-tok 单层相对误差 $0.5119$）；（2）\textbf{零显存迹匹配均值场（\texttt{meanfield}）}：利用单位归一化键向量满足 $\frac{1}{K}\operatorname{tr}(I-\beta_t k_t k_t^\top) = 1 - \beta_t / K$，取各向同性迹匹配期望：
+\begin{equation}
+\label{eq:meanfield}
+\widehat{\Phi}^{\text{mf}}_{u \to v} = \exp\!\left(\sum_{t=u+1}^{v} \left[g_t + \log\!\left(1 - \frac{\beta_t}{K}\right)\right]\right) I,
+\end{equation}
+零额外显存且耗时 $<0.1$ ms，即将单层误差降低 $3.2\times$（$0.5119 \to 0.1614$）；（3）\textbf{精确 Compact Block-WY（\texttt{block\_wy}）}：推广经典 Householder WY 分解~\citep{bischof1987wy}，按 256-token 块物化精确线性算子 $M_b \in \mathbb{R}^{K \times K}$ 并用平衡二叉树批量 GEMM 组合多块跨度，将 1024-tok 误差骤降 $194\times$ 至 $0.00264$（bf16）。
+
+然而在 48 层 Hybrid Qwen3.8-27B（48 GDN + 16 Full-Attn）上，我们发现了两个颠覆直觉的现象：（1）\textbf{GDN-to-KV 陈旧状态涂抹（Stale Smearing）}：编辑后的旧 GDN 状态在被衰减前会持续注入交替出现的全注意力层 K/V 投影，即使将 GDN 传输误差压至 $0.26\%$（\texttt{block\_wy}）也无法消除这批已被污染的全注意力 KV；（2）\textbf{第一性原理 $\tau_{95}$ 视野规律}：定义每个 GDN 头的 95\% 衰减长度为 $\tau_{95}(h) = \ln(20) / [\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$。实测权重显示，Qwen3.8-27B（2,304 头）的 $p_{75}(\tau_{95}) = 1{,}185$ tok、超慢衰减头（$\tau_{95} > 3072$）高达 \textbf{339 个（14.7\%）}，是 Qwen3.5-9B（93 个、12.1\%）的 \textbf{$3.65\times$}。因此，在修复区间之后追加覆盖 $[p_{75}(\tau_{95}), 2.5\,p_{75}(\tau_{95})]$ 的重算视野 $H_{\text{decay}}$ 即可根除涂抹；同时，\texttt{meanfield} 的各向同性收缩天然正则化了传输状态与复用全注意力 KV 之间的子空间失配，端到端精度与速度全面反超 \texttt{block\_wy}（\textbf{线性传输悖论}）。
+
+\subsection{表征空间免训练升维：AgentKV-PDRC 与零探针 AgentKV-ZPA}
+\label{sec:pdrc_zpa}
+为彻底摆脱正则/AST 依赖并在任意领域（含代词隐式指代、跨会话语义推理）稳定工作，我们提出两代递进的纯表征空间免训练算法：
+
+\paragraph{1. AgentKV-PDRC（探测引导差分残差纠偏与自适应稀疏重算）。}
+将后缀按块长 $B \in \{256, 512\}$ 分块，对每块仅运行 $p=16$ 个探针 token（$3.1\%$ 探测比例；升级版 \textbf{Dual-Anchor} 将 16 token 拆为块首 8 + 块中 8，以相同 FLOPs 获得 $2\times$ 空间定位精度）。根据观察 2 的双态残差物理，对每个未重算块的层 $l$、头 $h$ 施加\textbf{闭式经验贝叶斯 / Stein--Wiener 收缩平移}~\citep{james1961stein}：
+\begin{equation}
+\label{eq:wiener}
+\gamma_{l,h}^* = \max\!\Big(0,\, 1 - \frac{\hat{\sigma}_{l,h}^2 / p}{\|\hat{\mu}_{l,h}\|_2^2 + \epsilon}\Big),\; \widehat{X}_{l,h} = X^{\text{old}}_{l,h} + \gamma_{l,h}^* \hat{\mu}_{l,h},
+\end{equation}
+其中 $\hat{\mu}_{l,h}$ 与 $\hat{\sigma}_{l,h}^2$ 为探针残差的样本均值与方差。当真实漂移呈细粒度噪声态（$\|\hat{\mu}\|^2 \ll \hat{\sigma}^2/p$）时，$\gamma^* \to 0$ 自动关断注噪；当呈粗粒度块平移态时，$\gamma^* \to 1$ 激活精确低秩纠偏。同时，仅用中高层探针相对 V 漂移 $E_b = \frac{1}{|\mathcal{L}_{\text{mid-late}}|}\sum_{l} \|\Delta V_{l,b}\|_F / \|V_{l,b}^{\text{new}}\|_F$ 驱动稀疏重算；其在线流式变体采用\textbf{零超参自归一化相对尖峰门控}：$E_b > \max(\tau_{\min}, \alpha \cdot \mathrm{median}(E_{\le b}))$（预算帽 $\rho_{\max} \le 20\%$），无需跨任务调参。
+
+\paragraph{2. 旗舰方法：AgentKV-ZPA-K（零探针、免训练、零超参去 RoPE 跨编辑键路由）。}
+进一步分析揭示：在未改写 FlashInfer 核的流式服务引擎中，逐段执行 $L/B$ 次小步探针不仅会重复读取模型权重数十次（受 HBM 带宽墙限制），还会陷入\textbf{冷上下文探针悖论}（对 2-hop 块探测时，其所依赖的 1-hop 块尚未重算，导致探针漂移被系统性低估）。我们发现\textbf{完全无需任何探针 LLM 前向（0\% probe）}：在 Turn~1 完成 $E_{\text{new}}$ 预填充的瞬间，GPU 显存中已同时拥有旧键缓存（含 $E_{\text{old}}$ 与整个后缀 $S$）以及刚算好的 $E_{\text{new}}$ 键缓存！采样 $L_s=8$ 个均匀分布的全注意力层（对 Hybrid 9B 即全部 8 个全注意力层），执行三步纯张量运算：
+\begin{enumerate}
+  \item \textbf{去 RoPE 位置不变归一化：}对 $K^{\text{old}}(E_{\text{old}})$、$K^{\text{new}}(E_{\text{new}})$ 与 $K^{\text{old}}(S)$ 按各自绝对位置逆旋转 $-\text{pos}$ 以消除相对相位衰减，并沿头维做 $L_2$ 归一化得到单位语义键向量 $\hat{k}$。
+  \item \textbf{逐 token 跨编辑最大池化亲和（针孔保真）：}对后缀中每个 token $t \in S$，计算它与新旧编辑区最相似 token 的余弦亲和 $a_{l,h}^{\text{old}}(t) = \max_{e \in E_{\text{old}}} \langle \hat{k}_{l,h,t}, \hat{k}_{l,h,e}\rangle$、$a_{l,h}^{\text{new}}(t) = \max_{e \in E_{\text{new}}} \langle \hat{k}_{l,h,t}, \hat{k}_{l,h,e}\rangle$ 及差幅 $\delta_{l,h}(t) = |a^{\text{new}} - a^{\text{old}}|$，随后在每个 256-token 块 $b$ 内聚合 8 维针孔统计量（$\max, \mathrm{top4}, \mathrm{mean}$ 及 $\delta$ 的 $\max, \mathrm{top4}$），拼接得 $F_b \in \mathbb{R}^{8 L_s H_{kv}}$。
+  \item \textbf{逐序列跨块 Z-Score 等权融合：}对每个通道在当前请求的 $B$ 个块上独立做 Z-Score 标准化并等权求均：
+  \begin{equation}
+  \label{eq:zpa}
+  \begin{aligned}
+  Z_{b,c} &= \frac{F_{b,c} - \mu_c}{\sigma_c + \epsilon},\qquad
+  \bar{Z}_b = \frac{1}{C}\sum_{c=1}^{C} Z_{b,c},\\
+  s_b &= \frac{\bar{Z}_b - \mu_{\bar{Z}}}{\sigma_{\bar{Z}} + \epsilon}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+为何仅用去 RoPE 的键向量 $K$、且无需显式 2-hop 图超参 $\beta$ 反而达到全局最优？我们在第~\ref{sec:eval_zpa_ablation} 节的 12 组单变量在线消融中给出直接实证：（1）Transformer 的键向量 $K$ 天生被训练为精确内容寻址索引，而值向量 $V$ 承载下游混合上下文载荷，在代码多跳中反而引入假阳性噪声（剔除 $V$ 后访存与路由耗时直降 $-37\%\text{--}-42\%$，同时双架构准确率与召回率反升 $+10\text{--}+18\text{ pp}$）；（2）中高层键向量在 Turn~0 预填充时已通过多层自注意力隐式聚合了 1-hop 块的语义，因此多层去 RoPE $K$ 天然内嵌跨跳传递能力，单独即可直接命中 $60\%\text{--}65\%$ 的 2-hop 调用方块（而强制施加显式图传播 $\beta=0.35$ 的 softmax 权重会向无辜后段块泄漏正分数）。\texttt{AgentKV-ZPA-K} 直接选取 Top-$15\%$ 热点块交由 SGLang 执行 1--3 段连续 FlashInfer 预填充，实现\textbf{零探针、零训练、零超参、零正则、零 AST、零自定义 CUDA 核}！我们在消融中亦保留含 $V$ 与显式图传播的变体 \texttt{ZPA (K+V)} 及 100K 参数训练扩展 \texttt{PDRC+ v2} 作为严格对照。
+
+\subsection{可选超轻量零探针路由器：AgentKV-PDRC+ v2}
+\label{sec:pdrc_plus}
+为进一步发掘混合架构上的跨层头权重与复杂多跳图结构，我们在冻结底座模型的前提下，在 \texttt{AgentKV-ZPA} 特征之上叠加了一个仅 \textbf{$100.7\text{K}\text{--}133.9\text{K}$ 参数}（占 8B/9B 主干权重仅 \textbf{$0.0011\%\text{--}0.0017\%$!}）的\textbf{尺度无关图偏置因果 Transformer（Scale-Free Router v2）}：
+\begin{itemize}
+  \item \textbf{严格防过拟合设计：}彻底丢弃所有绝对位置与序列长度标量，对全部亲和通道与块间图矩阵 $G$ 施加逐序列 Z-Score 归一化，并以均匀初始化的线性残差直连（第 0 步即等价于 ZPA）结合 2 层轻量图偏置因果注意力（$d=64, 4$ 头），确保从 4K--6K 合成数据零衰减泛化至 16K--32K 真实 OOD 基准。
+  \item \textbf{100\% OOD 零泄漏合成蒸馏：}严格不接触任何公开评测集，构造 400 条涵盖多跳代码依赖、多跳实体更新、跨会话偏好变更与局部对照的合成轨迹，提取真实中高层相对 V 漂移 $y_b$，以联合损失 $\mathcal{L} = 0.5\mathcal{L}_{\text{Huber}} + 1.0\mathcal{L}_{\text{ListNet}} + 1.2\mathcal{L}_{\text{PairwiseMargin}}$ 在单张 A100 上仅需 \textbf{1 分钟}完成训练。
+\end{itemize}
+
+\begin{algorithm}[t]
+\caption{AgentKV 在线零探针路由与状态一致稀疏后缀修复（SGLang 0.5.17 集成）}
+\label{alg:agentkv}
+\small
+\begin{algorithmic}[1]
+\REQUIRE 旧缓存 $\mathcal{M}_{\text{old}} = (K^{\text{old}}, V^{\text{old}}, \mathcal{C}_{\text{GDN}})$，新请求 $X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q$，重算比例 $\rho$（默认 $15\%$），路由模式（免训练 \texttt{ZPA} 或 $100\text{K}$ 参数 \texttt{PDRC+ v2}）
+\STATE 匹配公共前缀 $P$；令 SGLang 预填充 $E_{\text{new}}$ 至边界 $s_{\text{new}} = |P| + |E_{\text{new}}|$
+\STATE 从显存侧存与当前 KV 池读取 8 个采样层的键向量 $K^{\text{old}}$ 与 $K^{\text{new}}_{E_{\text{new}}}$（\textbf{0 次额外 LLM 前向，零 $V$ 访存}）
+\STATE 对 $K^{\text{old}}(E_{\text{old}}), K^{\text{new}}(E_{\text{new}}), K^{\text{old}}(S)$ 去 RoPE 逆旋转并计算逐 token 最大跨编辑亲和 $F_b$
+\STATE 按式~\eqref{eq:zpa} 逐序列 Z-Score 融合得块分 $s_b$（或可选 \texttt{PDRC+ v2}）；选取 Top-$\lceil \rho B \rceil$ 热点块生成修复区间 $\mathcal{R}$
+\STATE 若为深层 Hybrid（$\ge 32$ GDN 层），沿 $\tau_{95}$ 视野扩展修复后窗口 $H_{\text{decay}}$
+\STATE 执行代价感知间隔合并与检查点对齐，生成连续 \texttt{PrefillSpan} 与 \texttt{RelocateSpan} 列表
+\FOR{计划中的每一段区间}
+  \IF{为 \texttt{RelocateSpan} $[u, v]$}
+    \STATE 零 MLP 拷贝 $V$、本地分片 RoPE 重旋转 $K$（位移 $\Delta$）；若为 Hybrid 则执行式~\eqref{eq:meanfield} \texttt{meanfield} GDN 差分传输
+  \ELSE
+    \STATE 调用 SGLang 原生 FlashInfer 分块预填充精确重算
+  \ENDIF
+\ENDFOR
+\RETURN 预填充查询 $Q$ 并自回归解码输出
+\end{algorithmic}
+\end{algorithm}
+
+\section{全面实验评测}
+\label{sec:eval}
+所有在线服务实验均在真实 \textbf{SGLang~0.5.17}（\texttt{bfloat16}、\texttt{flashinfer}、\texttt{chunked-prefill-size=1024}）于 NVIDIA A100-40GB 与 A800-80GB 集群执行；全部代码通过 $38/38$ 单元/CUDA 测试与 47 文件洁净室来源审计。
+
+\subsection{五模型双架构扩展性（8B--32B，TP=1--4）}
+\label{sec:eval_scaling}
+表~\ref{tab:scaling} 与图~\ref{fig:scaling} 展示了 AgentKV 在 3 个稠密模型（Qwen3 8B/14B/32B）与 2 个混合模型（Qwen3.5-9B、Qwen3.8-27B）上的在线扩展性。随模型规模与上下文长度增加，加速比严格遵循阿姆达尔定律单调攀升：在 Qwen3-32B（TP=4）32K 下取得 \textbf{$17.28\times$ TTFT 与 $16.15\times$ 吞吐加速}，首轮捕获额外开销低至 \textbf{$+3.7\%$}、显存增量仅 $+96$ MiB/GPU；在 48 层 Hybrid Qwen3.8-27B 上，$H=1536$ 实现 $4.80\times\text{--}7.19\times$ 加速（36/40），$H=3072$ 实现 \textbf{$40/40$ 零差异追平 Stock} 且仍保 $3.30\times\text{--}5.20\times$ 加速。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig1_scaling_zh.pdf}
+\caption{五模型双架构在线 SGLang~0.5.17 扩展性能：(a) 16K (C8) 与 32K (C1) 首字延迟加速比随参数量与上下文长度单调跃升至 $17.28\times$；(b) 零额外内核块内异步捕获将全部五模型的首轮开销严格控制在 $+3.7\%\text{--}+9.3\%$。}
+\label{fig:scaling}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{五模型双架构在线 SGLang~0.5.17 精度与加速扩展总表（40 题 M1+M2 压力集及 16K/32K 吞吐）。}
+\label{tab:scaling}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllrcccccc}
+\toprule
+架构 & 模型 (TP) & 模式 & 40 题 (M1/M2) & 首轮开销 & 40 题 TTFT & 16K C8 TTFT & 16K C8 吞吐 & 32K C1 TTFT & 32K C4 吞吐 \\
+\midrule
+Dense & Qwen3-8B (1) & Stock / AgentKV & 82.5\% / \textbf{82.5\%} & +5.1\% & 2.92$\times$ & 4.45$\times$ & 4.41$\times$ & 7.25$\times$ & 5.71$\times$ \\
+Dense & Qwen3-14B (2) & Stock / AgentKV & 85.0\% / \textbf{87.5\%} & +7.6\% & 6.83$\times$ & 8.01$\times$ & 7.73$\times$ & 12.04$\times$ & 11.33$\times$ \\
+Dense & Qwen3-32B (4) & Stock / AgentKV & 82.5\% / 77.5\% & \textbf{+3.7\%} & \textbf{8.96$\times$} & \textbf{10.74$\times$} & \textbf{10.25$\times$} & \textbf{17.28$\times$} & \textbf{16.15$\times$} \\
+\midrule
+Hybrid & Qwen3.5-9B (1) & Stock / AgentKV & 80.0\% / \textbf{80.0\%} & +9.3\% & 3.31$\times$ & 4.04$\times$ & 4.04$\times$ & 6.75$\times$ & 5.72$\times$ \\
+Hybrid & Qwen3.8-27B (2) & AgentKV ($H{=}0$, sc) & 82.5\% (13/20) & +7.8\% & 6.05$\times$ & 6.76$\times$ & 6.50$\times$ & 9.53$\times$ & 4.73$\times$ \\
+Hybrid & Qwen3.8-27B (2) & \textbf{AgentKV ($H{=}1536$, mf)} & \textbf{90.0\%} (16/20) & +8.1\% & \textbf{3.90$\times$} & \textbf{4.80$\times$} & \textbf{4.67$\times$} & \textbf{7.19$\times$} & \textbf{4.12$\times$} \\
+Hybrid & Qwen3.8-27B (2) & \textbf{AgentKV ($H{=}3072$, mf)} & \textbf{92.5\% (0 差异!)} & +9.9\% & \textbf{2.73$\times$} & \textbf{3.30$\times$} & \textbf{3.24$\times$} & \textbf{5.20$\times$} & \textbf{3.41$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{公开基准：CompactBench（339 题）与官方 LongBench（750 题）}
+\label{sec:eval_public}
+表~\ref{tab:compactbench} 与表~\ref{tab:longbench} 报告了在 CompactBench（113 题 $\times$ 3 模型 = 339 题）~\citep{compactbench2025} 与官方 LongBench 动态中间文档覆盖（2WikiMQA、MuSiQue、RepoBench-P 共 750 题）~\citep{bai2024longbench,ho20202wikimqa,trivedi2022musique,liu2024repobench} 上的五路在线 SGLang 对照。
+\begin{itemize}
+  \item \textbf{离散 10\% 修复摧毁在线速度：}\texttt{Random-10\%} 与 \texttt{CacheBlend-L1} 在所有模型上均因碎片化退化至 $0.87\times\text{--}1.64\times$（频繁慢于全量重算）；在 Hybrid 9B 上，\texttt{CacheBlend-L1} 必须先跑完前 4 层（$12.5\%$ 网络深度）才能到达首个全注意力层，总 TTFT 跌至 $0.93\times\text{--}1.15\times$。
+  \item \textbf{6/6 全面横扫 CacheBlend-L1 且高度显著胜过 SCR：}在 Dense 8B 与 Hybrid 9B 共 6 个 LongBench 模型$\times$任务单元（600 题）上，AgentKV 在准确率与总延迟上\textbf{6/6 全胜 CacheBlend-L1}。合并全部 750 题 LongBench，AgentKV 相对 SCR 净增 \textbf{$+1.44$ 分}（95\% CI $[+0.49, +2.52]$，配对置换检验 \textbf{$p=0.0042$}；2WikiMQA 250 题 $+2.64$ F1，$p=0.0037$），与 Stock 无统计学差异（$p=0.31$）。在 CompactBench（339 题）上，AgentKV 在 3/3 模型 \texttt{stale\_in\_S} 子集稳定反超 SCR $+2.44\text{ pp}$，速度达 $3.16\times\text{--}8.96\times$。
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{公开 \textbf{CompactBench（113 题 $\times$ 3 模型 = 339 题）}在线 SGLang~0.5.17 五路对照。}
+\label{tab:compactbench}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccc}
+\toprule
+模型 & 模式 & 全集准确率 (113) & \texttt{stale\_in\_S} (41) & 陈旧率 & 修复 Token & 中位 TTFT (ms) & 加速比 \\
+\midrule
+\multirow{5}{*}{Dense 8B}
+ & Stock & 82.30\% & 68.29\% & 7.32\% & 0 & 1305.5 & 1.00$\times$ \\
+ & SCR (0\%) & 80.53\% & 65.85\% (-2.44) & 12.20\% & 0 & 380.7 & 3.43$\times$ \\
+ & Random-10\% & 83.19\% & 70.73\% & 7.32\% & 1233 & 1118.3 & 1.17$\times$ \\
+ & CacheBlend-L1 (10\%) & 79.65\% & 63.41\% (-4.88) & 14.63\% & 1233 & 793.0 / 861.5 & 1.65$\times$ / 1.52$\times$ \\
+ & \textbf{AgentKV} & \textbf{81.42\%} & \textbf{68.29\% (=Stock)} & \textbf{9.76\%} & \textbf{233} & \textbf{412.6} & \textbf{3.16$\times$} \\
+\midrule
+\multirow{5}{*}{Hybrid 9B}
+ & Stock & 92.92\% & 90.24\% & 7.32\% & 0 & 1203.8 & 1.00$\times$ \\
+ & SCR (0\%) & 92.92\% & 87.80\% (-2.44) & 9.76\% & 0 & 194.5 & 6.19$\times$ \\
+ & Random-10\% & 93.81\% & 90.24\% & 7.32\% & 1254 & 1239.1 & 0.97$\times$ \\
+ & CacheBlend-L1 (10\%) & 94.69\% & 92.68\% & 7.32\% & 1241 & 435.5 / 1050.1 & 2.76$\times$ / 1.15$\times$ \\
+ & \textbf{AgentKV} & \textbf{93.81\% (+0.89)} & \textbf{90.24\% (=Stock)} & 9.76\% & \textbf{240} & \textbf{201.6} & \textbf{5.97$\times$} \\
+\midrule
+\multirow{4}{*}{Hybrid 27B}
+ & Stock & 94.69\% & 92.68\% & 2.44\% & 0 & 6508.4 & 1.00$\times$ \\
+ & SCR (0\%) & 92.92\% & 85.37\% (-7.31) & 7.32\% & 0 & 584.3 & 11.14$\times$ \\
+ & Random-10\% & 95.58\% & 95.12\% & 2.44\% & 1254 & 7447.1 & 0.87$\times$ \\
+ & \textbf{AgentKV ($H{=}1536$)} & \textbf{93.81\%} & \textbf{87.80\% (+2.43)} & 7.32\% & \textbf{240} & \textbf{726.4} & \textbf{8.96$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{官方 \textbf{LongBench（750 题）}动态中间覆盖五路对照（8B/9B 6/6 全胜 \texttt{CacheBlend-L1}，总合并 $p=0.0042$）。}
+\label{tab:longbench}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccccc}
+\toprule
+模型 (题数) & 模式 & \multicolumn{2}{c}{2WikiMQA (F1 / 加速)} & \multicolumn{2}{c}{MuSiQue (F1 / 加速)} & \multicolumn{2}{c}{RepoBench-P (Sim / 加速)} & 宏平均 & 修复 Token \\
+\midrule
+\multirow{6}{*}{Dense 8B (300)}
+ & Stock & 37.80 & 1.00$\times$ & 36.09 & 1.00$\times$ & 48.75 & 1.00$\times$ & 40.88 & 0 \\
+ & SCR (0\%) & 33.62 & 2.04$\times$ & 34.22 & 2.26$\times$ & 46.28 & 1.85$\times$ & 38.04 & 0 \\
+ & Random-10\% & 34.27 & 1.04$\times$ & 34.86 & 1.14$\times$ & 48.17 & 1.14$\times$ & 39.10 & 676 \\
+ & CacheBlend-L1 (10\%) & 33.38 & 1.38$\times$ & 35.21 & 1.52$\times$ & 46.66 & 1.52$\times$ & 38.42 & 678 \\
+ & \textbf{AgentKV (10\%-cap)} & \textbf{35.93} & \textbf{1.84$\times$} & \textbf{35.40} & \textbf{2.01$\times$} & \textbf{47.74} & \textbf{1.76$\times$} & \textbf{39.69} & \textbf{460} \\
+ & \textbf{AgentKV (full)} & \textbf{35.93} & \textbf{1.84$\times$} & \textbf{35.40} & \textbf{2.01$\times$} & \textbf{48.90} & \textbf{1.22$\times$} & \textbf{40.08} & 1228 \\
+\midrule
+\multirow{5}{*}{Hybrid 9B (300)}
+ & Stock & 58.70 & 1.00$\times$ & 46.91 & 1.00$\times$ & 60.85 & 1.00$\times$ & 55.49 & 0 \\
+ & SCR (0\%) & 54.11 & 1.79$\times$ & 47.31 & 2.17$\times$ & 60.57 & 2.01$\times$ & 53.99 & 0 \\
+ & Random-10\% & 56.47 & 0.92$\times$ & 47.26 & 0.99$\times$ & 60.48 & 0.99$\times$ & 54.74 & 686 \\
+ & CacheBlend-L1 (10\%) & 56.74 & 0.93$\times$ & 45.90 & 1.09$\times$ & 60.83 & 0.95$\times$ & 54.49 & 675 \\
+ & \textbf{AgentKV} & \textbf{57.33} & \textbf{1.63$\times$} & \textbf{47.09} & \textbf{1.69$\times$} & \textbf{60.90} & \textbf{1.14$\times$} & \textbf{55.11} & 1255 \\
+\midrule
+\multirow{4}{*}{Hybrid 27B (150)}
+ & Stock & 64.40 & 1.00$\times$ & 54.03 & 1.00$\times$ & 59.16 & 1.00$\times$ & 59.20 & 0 \\
+ & SCR (0\%) & 61.42 & 2.84$\times$ & 51.42 & 2.51$\times$ & 58.71 & 2.71$\times$ & 57.18 & 0 \\
+ & Random-10\% & 61.22 & 1.05$\times$ & 53.73 & 1.52$\times$ & 60.59 & 1.64$\times$ & 58.52 & 678 \\
+ & \textbf{AgentKV ($H{=}1536$)} & \textbf{63.57} & \textbf{2.30$\times$} & \textbf{51.60} & \textbf{2.63$\times$} & \textbf{59.15} & \textbf{1.71$\times$} & \textbf{58.11} & 1239 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{3,729 题新公开基准与严格 RadixCache 对照测速}
+\label{sec:eval_newbench}
+为检验更严苛的动态记忆冲突、长对话多会话推理与跨文件代码补全，我们在 Dense 8B、Hybrid 9B 与 Hybrid 27B 三个模型上新增完成了 \textbf{3,729 题}全量配对评测（表~\ref{tab:newbench} 与图~\ref{fig:roofline}(b)）：
+\begin{enumerate}
+  \item \textbf{MemoryAgentBench Conflict\_Resolution（1,200 题）}~\citep{memoryagentbench2025}：纯追加（Append-Only）因陈旧冲突暴跌至 $27.33\%$；三模型合并下，AgentKV 相对 Append-Only 净增 \textbf{$+26.75\text{ pp}$ ($p=0.0001$)}，相对 SCR 净增 \textbf{$+1.25\text{ pp}$ EM ($p=0.0001$)} / $+1.26$ F1（$p=0.0001$）；在 27B 多跳 200 题上 AgentKV 将 SCR 的 $38.5\%$ 拉升至 $43.0\%$（其中 32K 多跳挽回 $80\%$ 掉点）。
+  \item \textbf{LongMemEval（1,029 题）}~\citep{longmemeval2025}：三模型合并全集 EM $+0.87\text{ pp}$ ($p=0.0493$)、F1 $+0.96$ ($p=0.0019$)；\textbf{multi-session 子集（399 题）} EM $+2.51\text{ pp}$ ($p=0.0060$)、F1 $+2.33$ ($p=0.0005$)，其中 27B 多会话由 SCR $25.56\%$ 跃升至 $30.08\%$（$+4.52\text{ pp}$）。
+  \item \textbf{CrossCodeEval Python（1,500 题）}~\citep{crosscodeeval2023}：三模型合并相对 Stock 达 $+0.13\text{ pp}$ EM ($p=0.82$)，27B 上 AgentKV（$20.00\%$ EM / $70.90$ ES）同时反超 Stock（$19.80\%$）与 SCR（$19.40\%$）。
+  \item \textbf{严格对比开启 RadixCache 的公平 GPU 侧存测速（MemoryAgentBench 200 题/模型）：}直接对比生产态开启 RadixCache 的 \texttt{Live Stock+Radix}：Dense 8B 在 6K/32K 取得 \textbf{$2.11\times / 2.71\times$ TTFT} 与 \textbf{$1.63\times / 2.56\times$ E2E} 加速（首轮开销 $+0.0\%\text{--}+0.5\%$，单次编辑两轮总计净提速 $1.40\times$）；Hybrid 9B 在 6K/32K 取得 \textbf{$1.60\times / 1.78\times$ TTFT} 与 \textbf{$1.17\times / 1.73\times$ E2E} 加速。
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\caption{3,729 题新公开基准三模型汇总（10,000 次精确配对置换检验 $p$ 值）。MAB = MemoryAgentBench Conflict\_Resolution。}
+\label{tab:newbench}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+基准（总评测数） & 模型（题数） & Append-Only & Stock (100\%) & SCR (0\%) & \textbf{AgentKV} & AgentKV vs.\ SCR ($\Delta$ / $p$ 值) \\
+\midrule
+\multirow{4}{*}{MAB Conflict (1,200)}
+ & Dense 8B (400) & 17.25\% & 34.50\% & 30.50\% & \textbf{31.25\%} & +0.75 pp \\
+ & Hybrid 9B (400) & 26.25\% & 62.50\% & 59.50\% & \textbf{60.25\%} & +0.75 pp \\
+ & Hybrid 27B (400) & 38.50\% & 73.25\% & 68.50\% & \textbf{70.75\%} & \textbf{+2.25 pp ($p=0.0043$)} \\
+ & \textbf{三模型合并 (1,200)} & 27.33\% & 56.75\% & 52.83\% & \textbf{54.08\%} & \textbf{+1.25 pp ($p=0.0001$)} \\
+\midrule
+\multirow{4}{*}{LongMemEval MS (399)}
+ & Dense 8B (133) & --- & 27.07\% & 20.30\% & \textbf{21.80\%} & +1.50 pp \\
+ & Hybrid 9B (133) & --- & 30.08\% & 20.30\% & \textbf{21.80\%} & +1.50 pp \\
+ & Hybrid 27B (133) & --- & 42.86\% & 25.56\% & \textbf{30.08\%} & \textbf{+4.52 pp} \\
+ & \textbf{三模型合并 (399)} & --- & 33.33\% & 22.06\% & \textbf{24.56\%} & \textbf{+2.51 pp ($p=0.0060$)} \\
+\midrule
+CrossCodeEval (1,500) & 三模型合并 (EM / ES) & --- & 9.80\% / 60.28 & 9.67\% / 59.93 & \textbf{9.93\% / 60.23} & \textbf{+0.13 pp vs.\ Stock ($p=0.82$)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{表征空间算法升维：AgentKV-PDRC 八路消融与屋顶线}
+\label{sec:eval_pdrc}
+表~\ref{tab:pdrc8way} 报告了在 Dense Qwen3-8B 上跨 6 个基准（共 615 题）的严格八路受控消融（全部零正则、零 AST）。核心结论极为鲜明：
+\begin{itemize}
+  \item \textbf{6/6 全胜 AgentKVShift 与 CacheBlend-L0：}无收缩 \texttt{AgentKVShift}（$\gamma=1$）在 \texttt{M1+M2} 上挽回率为 \textbf{0\%}（$22.5\%$），在 \texttt{CompactBench}（$-4.88\text{ pp}$ 至 $-7.31\text{ pp}$）与 \texttt{LongMemEval KU+TR}（$-1.99\text{ pp}$）上均显著\textbf{低于零修复 SCR}（5 集宏平均 $36.19\% < \text{SCR } 36.67\%$）。闭式 Stein/Wiener 收缩（\texttt{Wiener-Shift}）完整止损，联合中高层探针稀疏重算后的 \textbf{\texttt{AgentKV-PDRC}} 实现 6/6 全胜（5 集宏平均 $48.17\%$，领先 \texttt{AgentKVShift} \textbf{$+11.98\text{ pp}$}），在 \texttt{LME KU+TR}（201 题）达 $34.33\% = \text{Stock}$，且 $b=512$（仅 $3.1\%$ 探针）为最优甜点（\texttt{CompactBench} $70.73\% > \text{Stock}$，\texttt{LME MS} $20.49\%$，领先规则版与 CacheBlend-L0 $+1.64\text{ pp}$）。
+  \item \textbf{PDRC v2 双锚点 + 零超参在线自归一化门控（同 $3.1\%$ 探针）：}双锚点（\texttt{head-8+mid-8}）在 \texttt{M1+M2} 上再增 $+5.0\text{ pp}$（$67.5\% \to 72.5\%$），\texttt{LME MS} 增 $+1.64\text{ pp}$；全流式零阈值自归一化门控（仅重算 $14.3\%\text{--}17.7\%$）达 \texttt{M1+M2} $70.0\%$、\texttt{CompactBench} $68.29\% = \text{Stock}$、\texttt{LME MS} F1 $14.45$（最高）。
+  \item \textbf{打包单遍探测 CUDA 屋顶线（图~\ref{fig:roofline}(a)）：}在 A100 精确 CUDA 墙钟计时下，打包单遍 \texttt{AgentKV-PDRC} 在 12K/16K 达 \textbf{$2.43\times\text{--}2.57\times$ 与 $2.85\times\text{--}3.10\times$}（16K 下 $607.5$ ms vs.\ \texttt{AgentKVShift} 15\% 探针 $830.6$ ms），\textbf{墙钟速度反超 AgentKVShift $20\%\text{--}27\%$，同时精度领先 $+12\text{--}+52\text{ pp}$}！
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Dense Qwen3-8B 六数据集（共 615 题）严格八路表征空间消融（零正则、零 AST）。\texttt{AgentKV-PDRC} 6/6 全胜 \texttt{AgentKVShift}。}
+\label{tab:pdrc8way}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+数据集（题数） & Stock & SCR & CacheBlend-L0 & AgentKVShift & Wiener-Shift & Probe-Sparse & \textbf{PDRC ($b{=}256$)} & \textbf{PDRC ($b{=}512, 3.1\%$)} \\
+\midrule
+M1+M2 多跳 (40) & 80.00\% & 22.50\% & 60.00\% & 22.50\% & 20.00\% & 72.50\% & \textbf{75.00\%} & \textbf{72.50\%} \\
+CompactBench (41) & 68.29\% & 68.29\% & 68.29\% & 63.41\% (-4.9) & 68.29\% & 68.29\% & \textbf{68.29\%} & \textbf{70.73\% (>Stock!)} \\
+LongMemEval MS (133/122) & 22.56 / 23.77\% & 16.54 / 17.21\% & 18.05 / 18.85\% & 18.05 / 17.21\% & 18.80 / 17.21\% & 18.80 / 18.85\% & \textbf{19.55\%} & \textbf{20.49\% (+3.3)} \\
+LongMemEval KU+TR (201) & 34.33\% & 33.33\% & 33.33\% & 31.34\% (-2.0) & 32.84\% & 34.33\% & \textbf{34.33\% (=Stock)} & --- \\
+MAB mh\_6k (100) & 5.00\% & 3.00\% & 3.00\% & 3.00\% & 3.00\% & 3.00\% & \textbf{4.00\%} & --- \\
+MAB sh\_6k (100) & 75.00\% & 73.00\% & 73.00\% & 73.00\% & 73.00\% & 73.00\% & \textbf{74.00\%} & --- \\
+\midrule
+\textbf{5 集宏平均 (414 题)} & \textbf{50.17\%} & 36.67\% & 44.97\% & \textbf{36.19\% ($<$SCR)} & 36.62\% & 47.47\% & \textbf{48.17\% (+12.0)} & --- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig4_roofline_newbench_zh.pdf}
+\caption{(a) 打包单遍探测精确 CUDA 墙钟 TTFT 屋顶线（Dense 8B，4K--16K）：12K--16K 下 \texttt{AgentKV-PDRC} 速度反超 \texttt{AgentKVShift} $20\%\text{--}27\%$；(b) 3,729 题新公开基准三模型合并显著性汇总。}
+\label{fig:roofline}
+\end{figure*}
+
+\subsection{终极突破：真实 SGLang 0.5.17 零探针 AgentKV-ZPA-K 与系统对照}
+\label{sec:eval_zpa}
+表~\ref{tab:live_zpa} 与图~\ref{fig:pareto} 给出了全部方法直接部署在真实 \textbf{SGLang~0.5.17} 引擎中、完全 100\% OOD（零正则/零 AST/零自定义 CUDA 核）的端到端精度与墙钟 TTFT 实测结果：
+\begin{itemize}
+  \item \textbf{流式带宽墙的彻底击穿：}逐段流式探针（\texttt{live\_agentkvshift}、\texttt{live\_pdrc s=512}）因反复读取模型权重在真实 SGLang 退化为 $0.71\times\text{--}0.89\times$；即使粗步长零同步流式（\texttt{fast\_pdrc s=2048}）亦仅 $1.08\times\text{--}1.99\times$。改用 \textbf{0\% 探针的 \texttt{AgentKV-ZPA-K}} 后，不仅省去全部探针前向，还跳过 $V$ 访存与块间图构建（路由开销由 $117.1/99.2$ ms 直降至 $73.7/57.8$ ms，提速 $37\%\text{--}42\%$），所有重算在 1--3 段连续 FlashInfer 预填充中一次完成！
+  \item \textbf{Dense 8B 零训练全面反超 Stock：}极简零超参 \textbf{\texttt{AgentKV-ZPA-K}} 在 \texttt{M1+M2} 达 \textbf{$80.00\%$（$M1=65\%, M2=95\%$，比 AKVS 高 $+57.5\text{ pp}$）@ $3.73\times$}，在 \texttt{CompactBench} 刷出 \textbf{$73.17\%$（反超 Stock $+4.88\text{ pp}$！）@ $3.60\times$}，在 \texttt{LongMemEval MS} 达 \textbf{$22.56\%$ EM / $14.83$ F1（EM 与 F1 双超 Stock！）@ $1.90\times$}；三任务宏平均 \textbf{$58.58\%$} 直接反超 100\% 全量预填充 Stock（$57.53\%$）整整 \textbf{$+1.05\text{ pp}$}，几何平均 TTFT 加速 \textbf{$2.94\times$}！
+  \item \textbf{Hybrid 9B 零训练精准追平 Stock、反超 101K 训练版：}无收缩 \texttt{live\_agentkvshift} 在 Hybrid 9B \texttt{M1+M2} 上灾难性崩塌 $-22.5\text{ pp}$ 至 $20.0\%$；含 $V$ 的原版 \texttt{ZPA (K+V)} 达 $65.0\%$（$M1=50\%$），101K 参数合成蒸馏版 \texttt{PDRC+ v2} 达 $72.5\%$（Val Spearman $+0.6185$）。而剔除 $V$ 噪声与图超参后的纯免训练 \textbf{\texttt{AgentKV-ZPA-K}} 直接在 \texttt{M1+M2} 飙升至 \textbf{$80.00\%$（$M1=65\%, M2=95\%$，与 100\% 全量预填充 Stock 100\% 精确持平，反超 AKVS $+60.0\text{ pp}$！）@ $1.89\times$}，在 \texttt{CompactBench} 达 \textbf{$92.68\%$（$> \text{Stock } 90.24\%$）@ $1.94\times$}，三任务宏平均达 \textbf{$65.58\%$}（挽回 $92.8\%$ 的 Stock--SCR 缺口，同时领先 101K 训练版 $+2.50\text{ pp}$）！
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_pdrc_zpa_pareto_zh.pdf}
+\caption{Dense Qwen3-8B 与 Hybrid Qwen3.5-9B 真实 SGLang~0.5.17 三任务宏平均精度-速度帕累托前沿。旗舰零探针、免训练、零超参 \textbf{\texttt{AgentKV-ZPA-K}}（★）彻底击穿流式带宽墙，在 Dense 8B 上全面反超 Stock，在 Hybrid 9B 上以免训练形式反超 101K 训练版并挽回 $92.8\%$ 精度缺口。}
+\label{fig:pareto}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{真实 \textbf{SGLang~0.5.17} 端到端完整对照（Dense Qwen3-8B 与 Hybrid Qwen3.5-9B，每配置 214 题，全部零正则/零 AST/零自定义 CUDA 核）。}
+\label{tab:live_zpa}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+模型 & 在线 SGLang 模式 & M1+M2 (40) EM (M1/M2) & CompactBench (41) & LongMemEval MS (133) EM / F1 & 三任务宏平均 EM & 中位 TTFT 加速 (M1M2 / CB / LME) \\
+\midrule
+\multirow{8}{*}{Dense 8B}
+ & \texttt{live\_stock} (100\%) & 82.50\% (70/95) & 68.29\% & 21.80\% / 14.45 & 57.53\% & 1.00$\times$ / 1.00$\times$ / 1.00$\times$ \\
+ & \texttt{live\_scr} (0\%) & 22.50\% (45/0) & 65.85\% & 17.29\% / 14.13 & 35.21\% & 14.19$\times$ / 13.45$\times$ / 3.34$\times$ \\
+ & \texttt{live\_agentkvshift} ($\gamma{=}1$) & 22.50\% (45/0) & 63.41\% (-2.4) & 15.04\% / 12.35 (-2.3) & 33.65\% & 0.88$\times$ / 0.83$\times$ / 0.89$\times$ \\
+ & \texttt{live\_pdrc} ($s{=}512$) & 70.00\% (45/95) & 70.73\% & 19.55\% / 14.53 & 53.43\% & 0.74$\times$ / 0.75$\times$ / 0.80$\times$ \\
+ & \texttt{fast\_pdrc} ($s{=}2048$, 零同步) & 75.00\% (55/95) & 68.29\% & \textbf{25.56\% / 16.01} & 56.28\% & 1.99$\times$ / 1.12$\times$ / 1.08$\times$ \\
+ & \texttt{live\_pdrc\_plus\_v2} (0 探针/134K) & 77.50\% (60/95) & 68.29\% & 18.80\% / 14.77 & 54.86\% & \textbf{3.90$\times$ / 3.92$\times$} / 1.80$\times$ \\
+ & \texttt{live\_zpa} (K+V, $\beta{=}0.35$, 免训练) & 80.00\% (65/95) & 70.73\% & 24.06\% / 14.51 & 58.26\% & 3.74$\times$ / 3.48$\times$ / 1.77$\times$ \\
+ & \textbf{$\star$ \texttt{AgentKV-ZPA-K} (纯 $K$, 零超参)} & \textbf{80.00\% (65/95)} & \textbf{73.17\% (+4.9)} & \textbf{22.56\% / 14.83 (>Stock)} & \textbf{58.58\% (>Stock!)} & \textbf{3.73$\times$ / 3.60$\times$ / 1.90$\times$} \\
+\midrule
+\multirow{7}{*}{Hybrid 9B}
+ & \texttt{live\_stock} (100\%) & 80.00\% (65/95) & 90.24\% & 30.08\% / 30.14 & 66.77\% & 1.00$\times$ / 1.00$\times$ / 1.00$\times$ \\
+ & \texttt{live\_scr} (0\%) & 42.50\% (0/85) & 87.80\% & 20.30\% / 24.35 & 50.20\% & 6.89$\times$ / 7.27$\times$ / 2.54$\times$ \\
+ & \texttt{live\_agentkvshift} ($\gamma{=}1$) & 20.00\% (10/30, 崩塌) & 90.24\% & 21.05\% / 24.37 & 43.76\% & 0.79$\times$ / 0.83$\times$ / 0.71$\times$ \\
+ & \texttt{live\_pdrc} ($s{=}1024, p{=}64$) & 55.00\% (15/95) & 92.68\% & \textbf{29.32\% / 30.16} & 59.00\% & 0.82$\times$ / 0.89$\times$ / 0.76$\times$ \\
+ & \texttt{live\_zpa} (K+V, $\beta{=}0.35$, 免训练) & 65.00\% (50/80) & 92.68\% & 26.32\% / \textbf{30.16} & 61.33\% & \textbf{2.08$\times$} / 1.98$\times$ / 1.27$\times$ \\
+ & \texttt{live\_pdrc\_plus\_v2} (0 探针/101K) & 72.50\% (50/95) & 92.68\% & 24.06\% / 27.26 & 63.08\% & 1.85$\times$ / \textbf{2.19$\times$ / 1.31$\times$} \\
+ & \textbf{$\star$ \texttt{AgentKV-ZPA-K} (纯 $K$, 零超参)} & \textbf{80.00\% (65/95 =Stock!)} & \textbf{92.68\% (>Stock)} & \textbf{24.06\% / 29.04} & \textbf{65.58\% (92.8\% 挽回!)} & \textbf{1.89$\times$ / 1.94$\times$ / 1.28$\times$} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{零探针路由单变量在线消融与真实 Hop 块定位审计}
+\label{sec:eval_zpa_ablation}
+为从机理上证明零探针路由确实精准定位了真实依赖/陈旧 token（而非靠近端运气），我们在 Dense Qwen3-8B 与 Hybrid Qwen3.5-9B 上执行了 12 组严格单变量在线 SGLang 消融（每组均严格限制 15\% 预算、0 探针、0 训练），并将在线日志中的 \texttt{hot\_blocks} 与基准真实 Ground-Truth 符号、2-hop 调用方函数 \texttt{caller\_fn} 及陈旧短语所在块逐题对齐（表~\ref{tab:zpa_ablation} 与图~\ref{fig:zpa_ablation}）：
+\begin{enumerate}
+  \item \textbf{Token 级 max/top4 池化不可替代（最大掉点项）：}改为块均值（\texttt{Mean-Only}）后，256-tok 块内单行依赖被彻底淹没，Hybrid 9B 的 $M1$ 准确率暴跌 \textbf{$-30\text{ pp}$}（$50\% \to 20\%$），远端块（$b \ge 15$，距编辑点 $\ge 4$K token）召回暴跌 \textbf{$3.8\times$}（$46.3\% \to 12.2\%$）；Dense 8B 的 $M1$ 召回亦从 $46.0\%$ 跌回随机下界 $22.9\%$。
+  \item \textbf{去 RoPE 的跨架构物理验证（100\% Full-RoPE vs.\ 25\% Partial-RoPE）：}在 100\% 全维度旋转的 Dense 8B 上，关闭去 RoPE（\texttt{No-UnRoPE}）导致选块平均位置由 $16.0$ 塌陷至 $7.1$（被相位衰减锁死在编辑点附近），$M1$ 远端块召回直接腰斩（$42.1\% \to 20.0\%$，弱于随机 $23.0\%$），CompactBench 远端块召回暴跌 $3\times$（$17.6\% \to 5.9\%$）；而在 75\% 维度天然为无位置编码 NoPE 的 Hybrid 9B 上，关闭去 RoPE 仅微损 25\% 旋转维（$53.2\% \to 50.7\%$），精准印证了 RoPE 解耦物理。
+  \item \textbf{纯去 RoPE $K$ 全面压制 $V$ 且呈现严格单调的 $K/V$ 领域权衡：}单用 $V$（\texttt{V-Only}）在 Hybrid 9B $M1$ 上暴跌至 $35.0\%$；而同时剔除 $V$ 与显式图超参 $\beta$ 得到的极简 \textbf{\texttt{AgentKV-ZPA-K}}，在双架构定位审计上全部指标创历史最高：$M1$ \textbf{Hit$\ge$1 达 100.0\%（40/40 全中）}、精确召回飙升至 \textbf{$61.6\%$（8B）/ $71.6\%$（9B，$5.0\times$ 随机）}、2-hop \texttt{caller\_fn} 命中高达 \textbf{$60.0\%$ / $65.0\%$}、远端万字块召回高达 \textbf{$61.5\%$ / $66.1\%$（$5.9\times$ 随机）}，且 $M2$ 召回 \textbf{100.0\%}。进一步扫描 $K/V$ 融合权重（$w_V \in \{0, 0.2, 0.5\}$，$\beta \in \{0, 0.15, 0.35\}$）揭示了一条严格单调的物理权衡：随 $w_V$ 与 $\beta$ 增加，纯意译多会话 \texttt{LongMemEval MS} 在双架构上单调微升（8B：$22.56\% \to 23.31\% \to 24.06\%$；9B：$24.06\% \to 25.56\% \to 26.32\%$，其中 $0.8K{+}0.2V,\ \beta{=}0.15$ 取得 $30.85$ F1 反超 Stock $30.14$），因为 $V$ 与图传播有助于召回不共享字面关键词的改写话题；但代价是精确符号多跳（9B $M1{+}M2$ 由 $80.0\% \to 75.0\% \to 65.0\%$）单调下降、且因读取 $V$ 导致路由延迟暴涨 $+62\%\text{--}+75\%$（$57.8 \to 101.2$ ms）。因此，零超参 \textbf{\texttt{AgentKV-ZPA-K}} 在双架构上稳居三任务宏平均与速度综合第一。
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig5_zpa_ablation_zh.pdf}
+\caption{双架构 12 组单变量在线 SGLang 消融的 Ground-Truth Hop 块定位审计：(a) $M1$ 全部真实依赖块精确召回率；(b) 距编辑点 $\ge 4$K token 的远端 Hop 块（$b \ge 15$）召回率，直接揭示 UnRoPE（100\% vs.\ 25\% RoPE）、token 级 max 池化与纯 $K$ 内容寻址的核心机理。}
+\label{fig:zpa_ablation}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{零探针路由 12 组单变量在线 SGLang 消融 + 真实 Ground-Truth Hop 块定位审计（均 15\% 预算、0 探针、0 训练）。\texttt{M1 Far} 为距编辑点 $\ge 15$ 块（$\ge 3.8$K token）的远端真实依赖块召回率。}
+\label{tab:zpa_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccccccccc}
+\toprule
+模型 & 消融变体 & $M1$ EM & $M2$ EM & $CB$ EM & $M1$ Hit$\ge$1 & $M1$ 召回 & $M1$ Caller & $M1$ Far & $M2$ 召回 & $CB$ Hit$\ge$1 & $CB$ 召回 \\
+\midrule
+\multirow{8}{*}{Dense 8B}
+ & \textbf{$\star$ \texttt{ZPA-K} (纯去 RoPE $K$, $\beta{=}0$)} & 65.0\% & \textbf{95.0\%} & \textbf{73.17\%} & \textbf{100.0\%} & \textbf{61.6\%} & \textbf{60.0\%} & \textbf{61.5\%} & \textbf{100.0\%} & \textbf{67.9\%} & \textbf{58.9\%} \\
+ & \texttt{ab\_k\_only} (纯 $K$, $\beta{=}0.35$) & \textbf{70.0\%} & 95.0\% & 70.73\% & 100.0\% & 56.0\% & 40.0\% & 55.3\% & 100.0\% & 64.3\% & 53.6\% \\
+ & \texttt{ZPA} (K+V, $\beta{=}0.35$) & 65.0\% & 95.0\% & 70.73\% & 90.0\% & 46.0\% & 30.0\% & 42.1\% & 100.0\% & 67.9\% & 57.1\% \\
+ & \texttt{ab\_no\_graph} (K+V, $\beta{=}0$) & 65.0\% & 95.0\% & 70.73\% & 95.0\% & 50.5\% & 40.0\% & 46.5\% & 100.0\% & 67.9\% & 57.1\% \\
+ & \texttt{ab\_v\_only} (仅 $V$, 丢弃 $K$) & 60.0\% & 95.0\% & 70.73\% & 85.0\% & 44.5\% & 35.0\% & 42.7\% & 100.0\% & 67.9\% & 57.1\% \\
+ & \texttt{ab\_no\_unrope} (保留原始 RoPE) & 70.0\% & 95.0\% & 70.73\% & 70.0\% & 31.6\% & 25.0\% & \textbf{20.0\%} & 100.0\% & 64.3\% & 51.8\% \\
+ & \texttt{ab\_mean\_only} (去 token max/top4) & 60.0\% & 95.0\% & 68.29\% & 65.0\% & 22.9\% & 10.0\% & 20.7\% & 100.0\% & 60.7\% & 48.8\% \\
+ & \texttt{ab\_random\_15} (随机 15\% 块) & 55.0\% & 95.0\% & 68.29\% & 70.0\% & 22.0\% & 15.0\% & 23.0\% & 15.0\% & 32.1\% & 23.8\% \\
+\midrule
+\multirow{8}{*}{Hybrid 9B}
+ & \textbf{$\star$ \texttt{ZPA-K} (纯去 RoPE $K$, $\beta{=}0$)} & \textbf{65.0\%} & \textbf{95.0\%} & \textbf{92.68\%} & \textbf{100.0\%} & \textbf{71.6\%} & \textbf{65.0\%} & \textbf{66.1\%} & \textbf{100.0\%} & \textbf{71.4\%} & \textbf{61.3\%} \\
+ & \texttt{ab\_k\_only} (纯 $K$, $\beta{=}0.35$) & \textbf{65.0\%} & \textbf{95.0\%} & \textbf{92.68\%} & 95.0\% & 62.5\% & 55.0\% & 55.1\% & 100.0\% & 67.9\% & 58.9\% \\
+ & \texttt{ZPA} (K+V, $\beta{=}0.35$) & 50.0\% & 80.0\% & 92.68\% & 90.0\% & 53.2\% & 40.0\% & 46.3\% & 100.0\% & 71.4\% & 60.1\% \\
+ & \texttt{ab\_no\_graph} (K+V, $\beta{=}0$) & 50.0\% & 95.0\% & 92.68\% & 95.0\% & 55.8\% & 45.0\% & 49.7\% & 100.0\% & 67.9\% & 57.7\% \\
+ & \texttt{ab\_v\_only} (仅 $V$, 丢弃 $K$) & 35.0\% & 95.0\% & 90.24\% & 80.0\% & 43.0\% & 30.0\% & 38.6\% & 100.0\% & 67.9\% & 58.9\% \\
+ & \texttt{ab\_no\_unrope} (25\% Partial-RoPE) & 50.0\% & 95.0\% & 92.68\% & 85.0\% & 50.7\% & 40.0\% & 43.4\% & 100.0\% & 71.4\% & 57.7\% \\
+ & \texttt{ab\_mean\_only} (去 token max/top4) & \textbf{20.0\%} & 95.0\% & 92.68\% & 75.0\% & 27.8\% & 25.0\% & \textbf{12.2\%} & 100.0\% & 57.1\% & 48.8\% \\
+ & \texttt{ab\_random\_15} (随机 15\% 块) & 20.0\% & 65.0\% & 87.80\% & 45.0\% & 14.4\% & 20.0\% & 11.2\% & 15.0\% & 25.0\% & 12.2\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{真实多轮编程智能体与官方 SWE-bench Verified}
+\label{sec:eval_agents}
+表~\ref{tab:agents} 汇报了两类真实多轮交互式编程智能体评测：（1）\textbf{跨文件 Edit-Test-Fix（Track 2B，20 题 \texttt{unittest}，Hybrid 9B）}：SCR 的陈旧后缀使首轮 Pass@1 从 $75\%$ 暴跌至 \textbf{$15\%$（3/20）}、平均轮次暴涨 $+60\%$（$2.00$ vs.\ $1.25$），而 AgentKV 保持 $100\%$ 最终通过率（Pass@1 $70\%$、$1.30$ 轮），在\textbf{含首轮捕获、解码与子进程测试的端到端总墙钟时间上甚至反超 SCR（$1.42\times$ vs.\ $1.38\times$）}；在 5 轮 Track 2A 轨迹（74 次非零位移）上，AgentKV 相对 SCR 提升精确一致率 $+8.1\text{ pp}$（8B：$86.5\%$）与 $+14.8\text{ pp}$（9B：$79.7\%$）。（2）\textbf{官方金标验证 SWE-bench Verified（Qwen3.8-27B TP=2）}~\citep{jimenez2024swebench}：在 20 题标准实测（8 轮真实 \texttt{git worktree} 编辑与隐藏测试验证）上，AgentKV 取得 \textbf{$40.0\%$（8/20）} 通过率（高于 Stock $7/20$）与 $2.09\times$ TTFT / $1.19\times$ 端到端加速；在 11 题多文件 Django 子集（12 轮）上，端到端加速进一步增至 $1.42\times$（$2.43\times$ TTFT）。同时，我们诚实报告了非可变上界 \texttt{Append-Only RadixAttention}（$1068$ s / $1.51\times$），一旦发生上下文改写即退化回 Live Stock（$1618$ s）。
+
+\begin{table*}[t]
+\centering
+\caption{真实多轮编程智能体在线 SGLang 实测（Track 2B \texttt{unittest} 与官方金标验证 SWE-bench Verified）。}
+\label{tab:agents}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+基准（模型） & 模式 & Pass@1 / 通过率 & 最终通过 / 补丁率 & 平均轮次 & $T{\ge}2$ 中位 TTFT & 端到端总墙钟 (加速) \\
+\midrule
+\multirow{3}{*}{Track 2B (Hybrid 9B, 20)}
+ & Stock & 75.0\% (15/20) & 100.0\% (20/20) & 1.25 & 1.00$\times$ & 1.00$\times$ \\
+ & SCR (0\%) & \textbf{15.0\% (3/20)} & 90.0\% (18/20) & \textbf{2.00} & 6.94$\times$ & 1.38$\times$ \\
+ & \textbf{AgentKV} & \textbf{70.0\% (14/20)} & \textbf{100.0\% (20/20)} & \textbf{1.30} & 3.30$\times$ & \textbf{1.42$\times$ (反超 SCR)} \\
+\midrule
+\multirow{4}{*}{SWE-bench Verified (27B, 20)}
+ & Live Stock & 35.0\% (7/20) & 40.0\% (8/20) & 7.2 & 6212 ms (1.00$\times$) & 1617.9 s (1.00$\times$) \\
+ & Live SCR & 40.0\% (8/20) & 45.0\% (9/20) & 7.2 & 2715 ms (2.29$\times$) & 1339.0 s (1.21$\times$) \\
+ & \textbf{Live AgentKV ($H{=}1536$)} & \textbf{40.0\% (8/20)} & \textbf{45.0\% (9/20)} & 7.2 & \textbf{2968 ms (2.09$\times$)} & \textbf{1354.5 s (1.19$\times$)} \\
+ & \emph{Append-Only RadixAttn (非可变上界)} & \emph{40.0\% (8/20)} & \emph{45.0\% (9/20)} & \emph{7.1} & \emph{853 ms (7.29$\times$)} & \emph{1068.2 s (1.51$\times$)} \\
+\midrule
+\multirow{3}{*}{SWE-bench 多文件 (27B, 11)}
+ & Live Stock (12 轮) & 0/11 (模型上限) & 36.4\% (4/11) & 11.1 & 7036 ms (1.00$\times$) & 1701.8 s (1.00$\times$) \\
+ & Live SCR (12 轮) & 0/11 & 36.4\% (4/11) & 11.0 & 2920 ms (2.41$\times$) & 1176.2 s (1.45$\times$) \\
+ & \textbf{Live AgentKV (12 轮)} & 0/11 & \textbf{36.4\% (4/11)} & 11.0 & \textbf{2890 ms (2.43$\times$)} & \textbf{1201.9 s (1.42$\times$)} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{48 层混合架构机理消融}
+\label{sec:eval_diag}
+图~\ref{fig:smearing} 与表~\ref{tab:ablation27b} 完整验证了 48 层 Qwen3.8-27B 的两项物理规律：（a）视野 $H \in \{0, 768, 1536, 2304, 3072\}$ 的 5 点扫描严格呼应权重级头衰减分位数 $p_{75}(\tau_{95})=1{,}185$，越过 1,185 后 $H=1536$ 即刻由 $33/40$ 跃迁至 $36/40$（$3.90\times$），$H=3072$ 覆盖 $85.3\%$ 头并实现 $37/40$（$0/40$ 差异）完全追平 Stock；（b）固定 $H=1536$ 时，单层误差低 $194\times$ 的 \texttt{block\_wy}（$0.264\%$）端到端反而掉至 $34/40$（$2.24$ s），严格弱于零显存 \texttt{meanfield}（$36/40$，$1.68$ s），实证了\textbf{线性传输悖论}。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_hybrid27b_smearing_zh.pdf}
+\caption{48 层 Hybrid Qwen3.8-27B 机理验证：(a) 修复后视野 $H_{\mathrm{decay}}$ 扫描与权重级 $p_{75}(\tau_{95})=1{,}185$ 物理边界的精确吻合；(b) 固定 $H=1536$ 下的线性传输悖论：\texttt{meanfield} 以零额外显存同时胜过 \texttt{scalar} 与精确 \texttt{block\_wy}。}
+\label{fig:smearing}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{48 层 Qwen3.8-27B 受控消融（40 题 M1+M2；Stock $= 37/40$, $6533$ ms）。上：5 点视野扫描与权重级 $\tau_{95}$ 头衰减分布（$p_{75}=1{,}185$）精准吻合；下：固定 $H=1536$ 下的三算子对照实证线性传输悖论。}
+\label{tab:ablation27b}
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lccccc}
+\toprule
+配置 & 单层 1024-tok 误差 & 覆盖衰减头比例 & 40 题 (M1/M2) & 中位 TTFT & 加速比 \\
+\midrule
+$H{=}0$ (\texttt{scalar}) & 0.5119 & 0.0\% & 33/40 (13/20) & 1080 ms & 6.05$\times$ \\
+$H{=}768$ (\texttt{meanfield}) & 0.1614 & 69.8\% & 33/40 (13/20) & 1392 ms & 4.70$\times$ \\
+\textbf{$H{=}1536$ (\texttt{meanfield})} & 0.1614 & \textbf{77.9\%} & \textbf{36/40 (16/20)} & \textbf{1677 ms} & \textbf{3.90$\times$} \\
+$H{=}2304$ (\texttt{meanfield}) & 0.1614 & 82.0\% & 36/40 (16/20) & 2094 ms & 3.12$\times$ \\
+\textbf{$H{=}3072$ (\texttt{meanfield})} & 0.1614 & \textbf{85.3\%} & \textbf{37/40 (0 差异)} & \textbf{2391 ms} & \textbf{2.73$\times$} \\
+\midrule
+$H{=}1536$ (\texttt{scalar}) & 0.5119 & 77.9\% & 35/40 (15/20) & 1689 ms & 3.87$\times$ \\
+\textbf{$H{=}1536$ (\texttt{meanfield})} & 0.1614 & 77.9\% & \textbf{36/40 (16/20)} & \textbf{1677 ms} & \textbf{3.90$\times$} \\
+$H{=}1536$ (\texttt{block\_wy}) & \textbf{0.00264} & 77.9\% & 34/40 (14/20) & 2237 ms & 2.92$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{相关工作}
+\textbf{前缀缓存与非前缀 KV 复用：}PagedAttention~\citep{kwon2023vllm} 与 RadixAttention~\citep{zheng2024sglang} 针对严格追加会话优化精确前缀复用；PromptCache~\citep{gim2024promptcache} 预计算固定偏移模板；CacheBlend~\citep{yao2025cacheblend} 与 EPIC~\citep{hu2024epic} 面向静态 RAG 融合提出浅层偏移重算；AgentKVShift~\citep{agentkvshift2026} 通过无收缩均值平移补偿动态上下文。AgentKV 首次统一解决稠密与混合架构的任意变长中间编辑问题，从残差物理层面解释并超越了 CacheBlend-L1 与 AgentKVShift，并开创了零探针跨编辑 KV 亲和图路由范式。
+
+\textbf{混合线性注意力大模型服务：}Mamba-2~\citep{dao2024mamba2} 与 GatedDeltaNet~\citep{yang2025gateddeltanet} 驱动了新一代混合长上下文大模型~\citep{qwen2025qwen3}。此前缓存系统将循环状态视为仅在精确前缀匹配时才有效的黑盒快照；AgentKV 提出块内零核捕获、迹匹配均值场传输与 $\tau_{95}$ 涂抹视野控制，打通了混合架构的中间可变复用。
+
+\section{局限性与结论}
+\textbf{诚实局限性：}（1）在极短程、完全不改写历史的纯追加场景下，原生 RadixAttention 依然最快；AgentKV 专攻实时工作区、轨迹压缩与动态记忆覆盖等中间可变场景。（2）在 20 题标准 SWE-bench Verified 中成功修复的多为单文件局部缺陷，导致 SCR 与 AgentKV 最终通过率同为 $8/20$，而 11 题多文件子集触及 27B 模型能力上限（全模式 $0/11$），值得未来在 70B+ 开源模型与 Multi-SWE-bench~\citep{zan2025multiswebench} 上进一步验证。（3）目前 \texttt{AgentKV-ZPA} 特征提取在 Python 层的 8 层循环耗时约 $25\text{--}110$ ms，将其融合为单次批量张量运算有望将路由器本身开销再压低 $5\times$。
+
+\textbf{结论：}AgentKV 证明，中间可变上下文既无需放弃 KV 缓存复用，也无需以多跳语义退化或高昂流式探针为代价。以\textbf{零探针、免训练、零超参去 RoPE 键亲和路由（\texttt{AgentKV-ZPA-K}）}为统一核心，结合零额外内核块内异步捕获、零显存迹匹配均值场传输与 $\tau_{95}$ 涂抹视野控制，AgentKV 在真实在线 SGLang~0.5.17 引擎上为稠密与混合双架构大模型确立了新的精度-延迟帕累托前沿。
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

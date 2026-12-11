@@ -1,0 +1,252 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Per-request GDN summaries and operator state transport."""
+from dataclasses import dataclass, field
+import torch
+from .store import snapshot
+
+def block_wy(keys, beta, chunk_size=64):
+    """Right-ordered product; keys are already normalized, [T, HK, K]."""
+    assert keys.ndim == 3 and beta.ndim == 2
+    t, hk, dk = keys.shape
+    hv = beta.shape[1]
+    assert t > 0 and beta.shape[0] == t and hv % hk == 0
+    dtype = torch.float64 if keys.dtype == torch.float64 else torch.float32
+    k = keys.to(dtype).repeat_interleave(hv // hk, dim=1)
+    b = beta.to(dtype)
+    pad = (-t) % chunk_size
+    k = torch.nn.functional.pad(k, (0, 0, 0, 0, 0, pad))
+    b = torch.nn.functional.pad(b, (0, 0, 0, pad))
+    k = k.reshape(-1, chunk_size, hv, dk).transpose(1, 2)
+    b = b.reshape(-1, chunk_size, hv).transpose(1, 2)
+    eye = torch.eye(dk, dtype=dtype, device=k.device)
+    gram = k @ k.transpose(-1, -2)
+    a = torch.eye(chunk_size, dtype=dtype, device=k.device) + torch.triu(gram * b.unsqueeze(-2), diagonal=1)
+    x = torch.linalg.solve_triangular(a, k, upper=True, unitriangular=True)
+    chunks = eye - (k * b.unsqueeze(-1)).transpose(-1, -2) @ x
+    result = chunks[0]
+    for chunk in chunks[1:]:
+        result = result @ chunk
+    return result
+
+
+def block_wy_blocks(keys, beta, stride):
+    """Batch independent stride blocks into the head dimension for one solve."""
+    count = len(keys) // stride
+    assert count > 0 and len(keys) == count * stride
+    hk, dk = keys.shape[1:]
+    hv = beta.shape[-1]
+    k = keys.reshape(count, stride, hk, dk).transpose(0, 1).reshape(stride, count * hk, dk)
+    b = beta.reshape(count, stride, hv).transpose(0, 1).reshape(stride, count * hv)
+    return block_wy(k, b).reshape(count, hv, dk, dk)
+
+
+def apply_blocks(delta, matrices):
+    """Compose adjacent right-products in a balanced tree, preserving order."""
+    assert matrices.ndim == 4 and len(matrices) > 0
+    while len(matrices) > 1:
+        pairs = len(matrices) // 2
+        product = matrices[:2*pairs:2] @ matrices[1:2*pairs:2]
+        matrices = torch.cat((product, matrices[-1:]), dim=0) if len(matrices) % 2 else product
+    return delta @ matrices[0]
+
+
+@dataclass
+class LayerHistory:
+    prefix: torch.Tensor
+    checkpoints: dict = field(default_factory=dict)
+    checkpoint_gates: dict = field(default_factory=dict)
+    end: int = 0
+    total: torch.Tensor = None
+    copier: object = None
+    beta_total: torch.Tensor = None
+    checkpoint_betas: dict = field(default_factory=dict)
+    operators: dict = field(default_factory=dict)
+
+    def capture(self, start, keys, beta, stride):
+        # Preserve exact coverage even when native forwards split a stride block.
+        stop = start + len(keys)
+        position = start
+        while position < stop:
+            count = (stop - position) // stride if position % stride == 0 else 0
+            if count:
+                size = count * stride
+                matrices = block_wy_blocks(keys[position-start:position-start+size],
+                                           beta[position-start:position-start+size], stride)
+                stored = snapshot(matrices.bfloat16(), self.copier, clone=False)
+                for index in range(count):
+                    end = position + stride
+                    self.operators[position] = (end, stored[index])
+                    position = end
+            else:
+                end = min(stop, (position // stride + 1) * stride)
+                matrix = block_wy(keys[position-start:end-start], beta[position-start:end-start])
+                self.operators[position] = (end, snapshot(matrix.bfloat16(), self.copier, clone=False))
+                position = end
+
+    @classmethod
+    def create(cls, tokens, heads, device):
+        return cls(torch.zeros((tokens // 32 + 1, heads), device=device),
+                   total=torch.zeros(heads, device=device))
+
+    def append(self, start, gates, beta=None):
+        if start != self.end:
+            self.end = start
+        if beta is not None:
+            prior = torch.zeros_like(self.total) if self.beta_total is None else self.beta_total
+            self.beta_cumulative = beta.float().cumsum(0) + prior
+            self.beta_total = self.beta_cumulative[-1].clone()
+        cumulative = gates.float().cumsum(0) + self.total
+        end = start + len(gates)
+        first = (start // 32 + 1) * 32
+        if first <= end:
+            self.prefix[first // 32:end // 32 + 1] = cumulative[first-start-1::32]
+        self.total = cumulative[-1].clone()
+        self.end = end
+        return cumulative
+
+    def checkpoint(self, position, state, conv, gate=None, pooled=True, beta=None):
+        assert position >= 0
+        if beta is not None or self.beta_total is not None:
+            self.checkpoint_betas[position] = (self.beta_total if beta is None else beta).clone()
+        self.checkpoint_gates[position] = (self.total if gate is None else gate).clone()
+        converted = state.to(torch.bfloat16)
+        self.checkpoints[position] = (
+            snapshot(converted, self.copier, clone=pooled and converted is state),
+            snapshot(conv, self.copier, clone=pooled))
+
+
+def transport(state, conv, history, start, end, verify=False, mode='scalar'):
+    assert start < end and mode in ('none', 'frozen', 'scalar', 'meanfield', 'block_wy')
+    if history.copier is not None:
+        history.copier.synchronize()
+    conv_e = history.checkpoints[end][1].to(device=conv.device, dtype=conv.dtype)
+    if mode == 'frozen':
+        conv.copy_(conv_e)
+        return
+    old_e = history.checkpoints[end][0].to(device=state.device, dtype=state.dtype)
+    if mode == 'none':
+        state.copy_(old_e)
+        conv.copy_(conv_e)
+        return
+    old_s = history.checkpoints[start][0].to(device=state.device, dtype=state.dtype)
+    log_decay = history.checkpoint_gates[end] - history.checkpoint_gates[start]
+    if mode == 'meanfield':
+        log_decay = log_decay - (history.checkpoint_betas[end] - history.checkpoint_betas[start]) / state.shape[-1]
+    delta = state.float() - old_s.float()
+    reference = state.double() - old_s.double() if verify else None
+    if mode == 'block_wy':
+        position = start
+        blocks = []
+        while position < end:
+            next_pos, matrix = history.operators[position]
+            assert position < next_pos <= end, (position, next_pos, end)
+            blocks.append(matrix)
+            position = next_pos
+        # One transfer for the span, then logarithmic-depth GPU composition.
+        if blocks[0].device.type == 'cpu' and state.device.type == 'cuda':
+            packed = torch.empty((len(blocks), *blocks[0].shape), dtype=blocks[0].dtype,
+                                 device='cpu', pin_memory=True)
+            torch.stack(blocks, out=packed)
+            matrices = packed.to(device=state.device, non_blocking=True).float()
+        else:
+            matrices = torch.stack(blocks).to(device=state.device, dtype=torch.float32)
+        delta = apply_blocks(delta, matrices)
+        if verify:
+            for matrix in matrices:
+                reference = reference @ matrix.double()
+    state.copy_(old_e + log_decay.exp()[:, None, None] * delta)
+    conv.copy_(conv_e)
+    if verify:
+        # Independently evaluate subtraction, exponential and products in fp64.
+        logs = history.checkpoint_gates[end].double() - history.checkpoint_gates[start].double()
+        if mode == 'meanfield':
+            logs -= (history.checkpoint_betas[end].double() - history.checkpoint_betas[start].double()) / state.shape[-1]
+        reference = old_e.double() + logs.exp()[:, None, None] * reference
+        tolerance = 2e-5 if state.dtype == torch.float32 else 8e-3
+        torch.testing.assert_close(state.double(), reference, rtol=tolerance, atol=tolerance / 10)
+        torch.testing.assert_close(conv, conv_e, rtol=0, atol=0)
+
+
+def install(store):
+    """Pair native batch rows with request identities, never pool-slot history."""
+    from sglang.srt.layers.attention.linear.gdn_backend import GDNAttnBackend, GDNKernelDispatcher
+    native_forward = GDNAttnBackend.forward_extend
+    native_extend = GDNKernelDispatcher.extend
+    context = []
+
+    def forward(self, layer, forward_batch, *args, **kwargs):
+        raw = args[0] if args else kwargs.get("mixed_qkv")
+        context.append((self, layer.layer_id, forward_batch, raw))
+        try:
+            return native_forward(self, layer, forward_batch, *args, **kwargs)
+        finally:
+            context.pop()
+
+    def extend(self, q, k, v, g, beta, **kwargs):
+        backend, layer_id, batch, raw = context[-1]
+        metadata = backend.forward_metadata
+        tensors = (metadata.mamba_cache_indices, kwargs['query_start_loc'], kwargs['cache_indices'])
+        rows = getattr(metadata, '_agentkv_rows', None)
+        if rows is None or any(a is not b for a, b in zip(rows[0], tensors)):
+            # These indices are shared across layers. Copy once per native batch,
+            # before launching its kernels, rather than synchronizing every layer.
+            slots, offsets = tensors[0].tolist(), tensors[1].tolist()
+            indices = slots if tensors[2] is tensors[0] else tensors[2].tolist()
+            rows = metadata._agentkv_rows = (tensors, slots, offsets, indices)
+        _, slots, offsets, indices = rows
+        cache = backend.req_to_token_pool.mamba2_layer_cache(layer_id)
+        histories = []
+        session_boundaries = {}
+        chunk_base = 0
+        for i, slot in enumerate(slots):
+            base = chunk_base
+            length = offsets[i+1] - offsets[i]
+            chunk_base += (length + 63) // 64
+            req = store.by_slot[slot]
+            session = getattr(req, '_agentkv_capture', None)
+            if session is None:
+                continue
+            start = int(batch.extend_prefix_lens_cpu[i])
+            if start >= len(session.tokens):
+                continue
+            session_boundaries[slot] = session.message_boundaries
+            history = session.scalar.setdefault(layer_id, LayerHistory.create(len(session.tokens), g.shape[-1], g.device))
+            history.copier = getattr(store, "copier", None)
+            mode = store.config.transport_mode
+            row_beta = None if mode in ('none', 'frozen', 'scalar') else beta.reshape(-1, beta.shape[-1])[offsets[i]:offsets[i+1]]
+            if start == 0 and row_beta is not None:
+                history.beta_total = torch.zeros_like(history.total)
+            if mode == 'block_wy':
+                from sglang.kernels.ops.attention.fla.l2norm import l2norm_fwd
+                row_keys = k.reshape(-1, *k.shape[-2:])[offsets[i]:offsets[i+1]].contiguous()
+                history.capture(start, l2norm_fwd(row_keys), row_beta, store.config.stride)
+            if start == 0:
+                history.checkpoint(0, torch.zeros_like(cache.temporal[slot]), torch.zeros_like(cache.conv[0][slot]))
+            cumulative = history.append(start, g.reshape(-1, g.shape[-1])[offsets[i]:offsets[i+1]], row_beta)
+            histories.append((i, slot, history, start, start + length, base, cumulative))
+        result = native_extend(self, q, k, v, g, beta, **kwargs)
+        # The backend may scatter temporary states after this call. Capture those
+        # returned by the dispatcher; convolution state already lives in its pool.
+        h = result[2]
+        for i, slot, history, start, end, base, cumulative in histories:
+            if h is not None:
+                assert raw is not None and h.shape[0] == 1
+                conv_w = cache.conv[0].shape[-1]
+                for pos in range((start // store.config.stride + 1) * store.config.stride,
+                                 end, store.config.stride):
+                    rel = pos - start
+                    if rel % 64 or rel < conv_w:
+                        continue
+                    state = h[0, base + rel // 64]
+                    conv = raw[offsets[i] + rel - conv_w:offsets[i] + rel].transpose(0, 1)
+                    assert state.shape == cache.temporal[slot].shape
+                    assert conv.shape == cache.conv[0][slot].shape
+                    history.checkpoint(pos, state, conv, cumulative[rel - 1], pooled=False,
+                                       beta=None if store.config.transport_mode in ('none', 'frozen', 'scalar') else history.beta_cumulative[rel - 1])
+            if end % store.config.stride == 0 or end in session_boundaries[slot] or end == len(store.by_slot[slot]._agentkv_capture.tokens):
+                state = kwargs['ssm_states'][indices[i]]
+                history.checkpoint(end, state, cache.conv[0][slot])
+        return result
+
+    GDNAttnBackend.forward_extend = forward
+    GDNKernelDispatcher.extend = extend
