@@ -33,6 +33,14 @@
         "mean_realized_recomp_pct": 22.75,
         "gt_hit1_pct": 23.53,
         "gt_recall_pct": 12.32
+      },
+      "append_only_radix": {
+        "n": 119,
+        "em": 15.13,
+        "f1": 42.97,
+        "med_ttft_ms": 191.4,
+        "ttft_speedup": 13.75,
+        "mean_extra_toks": 1082.7
       }
     },
     "Letta_Chained_8Turn": {
@@ -299,6 +307,14 @@
         "mean_realized_recomp_pct": 28.45,
         "gt_hit1_pct": 31.09,
         "gt_recall_pct": 16.74
+      },
+      "append_only_radix": {
+        "n": 119,
+        "em": 17.65,
+        "f1": 36.37,
+        "med_ttft_ms": 178.1,
+        "ttft_speedup": 11.42,
+        "mean_extra_toks": 1111.0
       }
     },
     "Letta_Chained_8Turn": {
