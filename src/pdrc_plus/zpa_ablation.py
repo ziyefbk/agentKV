@@ -304,8 +304,15 @@ def compute_zpa_k_batched(
     ken = F.normalize(kn_eu.permute(0, 2, 1, 3).reshape(LH, e_new_len, D), dim=-1)
     ks = F.normalize(ko_su.permute(0, 2, 1, 3).reshape(LH, L_use, D), dim=-1)
 
-    sim_o = torch.bmm(ks, keo.transpose(1, 2)).max(dim=-1).values.view(LH, n_blocks, block_size)
-    sim_n = torch.bmm(ks, ken.transpose(1, 2)).max(dim=-1).values.view(LH, n_blocks, block_size)
+    def _tiled_max_sim(q_s, k_e, chunk_e=256):
+        out_m = None
+        ne = k_e.shape[1]
+        for c in range(0, ne, chunk_e):
+            cur = torch.bmm(q_s, k_e[:, c:c + chunk_e].transpose(1, 2)).max(dim=-1).values
+            out_m = cur if out_m is None else torch.maximum(out_m, cur)
+        return out_m
+    sim_o = _tiled_max_sim(ks, keo).view(LH, n_blocks, block_size)
+    sim_n = _tiled_max_sim(ks, ken).view(LH, n_blocks, block_size)
     diff = (sim_n - sim_o).abs()
     k_top = min(4, block_size)
     f = torch.stack([
