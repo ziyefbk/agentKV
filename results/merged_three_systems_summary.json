@@ -17,12 +17,11 @@
       },
       "live_scr": {
         "n": 119,
-        "em": 15.13,
-        "f1": 43.73,
-        "med_ttft_ms": 2658.8,
-        "ttft_speedup": 0.99,
-        "med_router_ms": 0.0,
-        "mean_realized_recomp_pct": 100.0
+        "em": 12.61,
+        "f1": 41.69,
+        "med_ttft_ms": 565.3,
+        "ttft_speedup": 4.65,
+        "mean_realized_recomp_pct": 0.14
       },
       "agentkv_zpak": {
         "n": 119,
@@ -90,22 +89,20 @@
       },
       "live_scr": {
         "n_turns_total": 320,
-        "overall_em": 80.0,
+        "overall_em": 50.31,
         "turn_em": {
-          "1": 80.0,
+          "1": 22.5,
           "2": 77.5,
-          "3": 82.5,
-          "4": 80.0,
-          "5": 82.5,
+          "3": 22.5,
+          "4": 77.5,
+          "5": 22.5,
           "6": 80.0,
-          "7": 80.0,
+          "7": 22.5,
           "8": 77.5
         },
-        "med_turn_ttft_ms": 1621.4,
-        "mean_8turn_sum_ttft_ms": 13489.4,
-        "ttft_speedup": 0.88,
-        "med_router_ms": 0.0,
-        "mean_realized_recomp_pct": 100.0
+        "med_turn_ttft_ms": 499.4,
+        "ttft_speedup": 2.86,
+        "mean_realized_recomp_pct": 0.13
       },
       "agentkv_zpak": {
         "n_turns_total": 320,
@@ -147,15 +144,12 @@
         "ttft_speedup": 0.26
       },
       "live_scr": {
-        "n_sessions": 16,
         "n_rounds": 79,
-        "em": 15.19,
-        "edit_sim": 52.14,
-        "stale_rate": 27.85,
-        "med_ttft_ms": 1295.7,
-        "ttft_speedup": 0.82,
-        "med_router_ms": 0.0,
-        "mean_realized_recomp_pct": 100.0
+        "em": 13.92,
+        "edit_sim": 51.46,
+        "med_ttft_ms": 512.5,
+        "ttft_speedup": 2.08,
+        "mean_realized_recomp_pct": 0.17
       },
       "agentkv_zpak": {
         "n_sessions": 16,
@@ -190,12 +184,10 @@
       },
       "live_scr": {
         "n": 20,
-        "pass_rate": 75.0,
-        "turn1_pass_rate": 75.0,
-        "mean_rounds": 1.5,
-        "med_t1_ttft_ms": 1648.7,
-        "mean_episode_ms": 3004.0,
-        "ttft_speedup": 0.86
+        "pass_rate": 65.0,
+        "turn1_pass_rate": 60.0,
+        "med_t1_ttft_ms": 481.9,
+        "ttft_speedup": 2.93
       },
       "agentkv_zpak": {
         "n": 20,
@@ -240,20 +232,18 @@
       },
       "live_scr": {
         "n_steps_total": 144,
-        "overall_em": 80.56,
+        "overall_em": 48.61,
         "step_em": {
-          "1": 79.17,
-          "2": 79.17,
-          "3": 75.0,
-          "4": 87.5,
-          "5": 75.0,
-          "6": 87.5
+          "1": 20.83,
+          "2": 75.0,
+          "3": 25.0,
+          "4": 75.0,
+          "5": 16.67,
+          "6": 79.17
         },
-        "mean_shift_toks": -1037.9,
-        "med_ttft_ms": 1772.0,
-        "ttft_speedup": 0.87,
-        "med_router_ms": 0.0,
-        "mean_realized_recomp_pct": 100.0
+        "med_ttft_ms": 575.8,
+        "ttft_speedup": 2.68,
+        "mean_realized_recomp_pct": 0.12
       },
       "agentkv_zpak": {
         "n_steps_total": 144,

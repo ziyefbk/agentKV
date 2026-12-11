@@ -110,7 +110,8 @@ def install():
                                if source.scalar else None)
                 req._agentkv_avail_ckpts = avail_ckpts
                 req._agentkv_plan = plan_edit(source.tokens, list(req.origin_input_ids), metadata, runtime['hybrid'], config, source.message_boundaries, avail_ckpts)
-                if config.router_ckpt and not metadata.get('repair_token_spans') and metadata.get('suffix_length', 0) > 0:
+                _tfrac = float(metadata.get('top_frac', config.router_top_frac))
+                if config.router_ckpt and _tfrac > 0.0 and not metadata.get('repair_token_spans') and metadata.get('suffix_length', 0) > 0:
                     req._agentkv_need_route = True
                     req._agentkv_s_new_start = int(metadata['suffix_start'])
                 else:

@@ -1,0 +1,108 @@
+{
+  "model": "Qwen3.5-9B",
+  "longbench": {
+    "2wikimqa": {
+      "live_stock": {
+        "n": 100,
+        "em": 57.0,
+        "f1": 58.7,
+        "med_ttft_ms": 664.8,
+        "ttft_speedup": 1.0
+      },
+      "live_agentkvshift": {
+        "n": 100,
+        "em": 53.0,
+        "f1": 54.33,
+        "med_ttft_ms": 768.2,
+        "ttft_speedup": 0.87
+      },
+      "live_scr": {
+        "n": 100,
+        "em": 53.0,
+        "f1": 54.01,
+        "med_ttft_ms": 353.7,
+        "ttft_speedup": 1.88,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 8.67
+      },
+      "agentkv_zpak": {
+        "n": 100,
+        "em": 56.0,
+        "f1": 57.83,
+        "med_ttft_ms": 534.5,
+        "ttft_speedup": 1.24,
+        "med_router_ms": 27.22,
+        "mean_realized_recomp_pct": 33.76
+      }
+    },
+    "musique": {
+      "live_stock": {
+        "n": 100,
+        "em": 47.0,
+        "f1": 46.91,
+        "med_ttft_ms": 1680.5,
+        "ttft_speedup": 1.0
+      },
+      "live_agentkvshift": {
+        "n": 100,
+        "em": 46.0,
+        "f1": 46.0,
+        "med_ttft_ms": 1753.2,
+        "ttft_speedup": 0.96
+      },
+      "live_scr": {
+        "n": 100,
+        "em": 48.0,
+        "f1": 47.88,
+        "med_ttft_ms": 792.8,
+        "ttft_speedup": 2.12,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 3.69
+      },
+      "agentkv_zpak": {
+        "n": 100,
+        "em": 47.0,
+        "f1": 47.02,
+        "med_ttft_ms": 1208.3,
+        "ttft_speedup": 1.39,
+        "med_router_ms": 89.59,
+        "mean_realized_recomp_pct": 29.55
+      }
+    },
+    "repobench-p": {
+      "live_stock": {
+        "n": 100,
+        "em": 23.0,
+        "f1": 60.85,
+        "med_ttft_ms": 767.1,
+        "ttft_speedup": 1.0
+      },
+      "live_agentkvshift": {
+        "n": 100,
+        "em": 21.0,
+        "f1": 60.45,
+        "med_ttft_ms": 837.8,
+        "ttft_speedup": 0.92
+      },
+      "live_scr": {
+        "n": 100,
+        "em": 22.0,
+        "f1": 60.74,
+        "med_ttft_ms": 371.5,
+        "ttft_speedup": 2.06,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 8.06
+      },
+      "agentkv_zpak": {
+        "n": 100,
+        "em": 22.0,
+        "f1": 60.83,
+        "med_ttft_ms": 579.5,
+        "ttft_speedup": 1.32,
+        "med_router_ms": 37.58,
+        "mean_realized_recomp_pct": 31.44
+      }
+    }
+  },
+  "qps_curve": {}
+}

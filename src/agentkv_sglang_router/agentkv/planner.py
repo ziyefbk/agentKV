@@ -111,6 +111,10 @@ def plan_edit(old, new, metadata, hybrid=False, config=None, message_boundaries=
         keep = []
         for tag, a, b, x, y in ops:
             if tag != 'equal' or x == 0: continue
+            if y <= offset: continue
+            if x < offset:
+                a += offset - x
+                x = offset
             pieces = [(x, y)]
             for left, right in repairs:
                 pieces = [(u, v) for s, e in pieces for u, v in
