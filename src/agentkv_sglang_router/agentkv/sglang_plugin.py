@@ -298,7 +298,7 @@ def install():
                     rmeta = runtime['router_meta']
                     bsize = int(rmeta['block_size'])
                     layers = runtime['layers']
-                    sel_layers = [layers[i] for i in rmeta['sel_idx']]
+                    sel_layers = [layers[int(i)] for i in req._agentkv_meta.get('sel_idx', rmeta['sel_idx'])]
                     dim = runtime['dim']
                     freq = runtime.get('freq')
                     loc_enew = batch.req_to_token_pool.req_to_token[req.req_pool_idx, p_len:s_new_start].long()

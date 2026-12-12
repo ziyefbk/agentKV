@@ -1,0 +1,275 @@
+{
+  "tasks": {
+    "m1m2": {
+      "live_stock": {
+        "n": 40,
+        "em": 95.0,
+        "f1": 95.0,
+        "med_ttft_ms": 3314.8,
+        "m1_em": 90.0,
+        "m2_em": 100.0,
+        "ttft_speedup": 1.0
+      },
+      "live_scr": {
+        "n": 40,
+        "em": 42.5,
+        "f1": 42.5,
+        "med_ttft_ms": 310.3,
+        "ttft_speedup": 10.68,
+        "m1_em": 0.0,
+        "m2_em": 85.0,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 1.93
+      },
+      "zpak_none_h0": {
+        "n": 40,
+        "em": 90.0,
+        "f1": 90.0,
+        "med_ttft_ms": 1217.5,
+        "ttft_speedup": 2.72,
+        "m1_em": 80.0,
+        "m2_em": 100.0,
+        "med_router_ms": 22.81,
+        "mean_realized_recomp_pct": 24.59
+      },
+      "zpak_none_h1536": {
+        "n": 40,
+        "em": 90.0,
+        "f1": 90.0,
+        "med_ttft_ms": 1327.6,
+        "m1_em": 80.0,
+        "m2_em": 100.0,
+        "med_router_ms": 21.69,
+        "mean_realized_recomp_pct": 28.77,
+        "ttft_speedup": 2.5
+      },
+      "zpak_mf_h1536": {
+        "n": 40,
+        "em": 87.5,
+        "f1": 87.5,
+        "med_ttft_ms": 1418.9,
+        "m1_em": 75.0,
+        "m2_em": 100.0,
+        "med_router_ms": 22.09,
+        "mean_realized_recomp_pct": 28.77,
+        "ttft_speedup": 2.34
+      }
+    },
+    "cb_stale": {
+      "live_stock": {
+        "n": 41,
+        "em": 87.8,
+        "f1": 87.8,
+        "med_ttft_ms": 3483.1,
+        "ttft_speedup": 1.0
+      },
+      "live_scr": {
+        "n": 41,
+        "em": 82.93,
+        "f1": 82.93,
+        "med_ttft_ms": 343.0,
+        "ttft_speedup": 10.15,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 2.21
+      },
+      "zpak_none_h0": {
+        "n": 41,
+        "em": 87.8,
+        "f1": 87.8,
+        "med_ttft_ms": 1404.4,
+        "ttft_speedup": 2.48,
+        "med_router_ms": 24.52,
+        "mean_realized_recomp_pct": 26.57
+      },
+      "zpak_none_h1536": {
+        "n": 41,
+        "em": 87.8,
+        "f1": 87.8,
+        "med_ttft_ms": 1358.9,
+        "med_router_ms": 22.11,
+        "mean_realized_recomp_pct": 30.92,
+        "ttft_speedup": 2.56
+      },
+      "zpak_mf_h1536": {
+        "n": 41,
+        "em": 87.8,
+        "f1": 87.8,
+        "med_ttft_ms": 1442.7,
+        "med_router_ms": 24.17,
+        "mean_realized_recomp_pct": 30.92,
+        "ttft_speedup": 2.41
+      }
+    },
+    "2wikimqa": {
+      "live_stock": {
+        "n": 60,
+        "em": 68.33,
+        "f1": 70.57,
+        "med_ttft_ms": 1753.6,
+        "ttft_speedup": 1.0
+      },
+      "live_scr": {
+        "n": 60,
+        "em": 65.0,
+        "f1": 65.9,
+        "med_ttft_ms": 745.0,
+        "ttft_speedup": 2.35,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 8.82
+      },
+      "zpak_none_h0": {
+        "n": 60,
+        "em": 66.67,
+        "f1": 69.51,
+        "med_ttft_ms": 1133.6,
+        "ttft_speedup": 1.55,
+        "med_router_ms": 66.92,
+        "mean_realized_recomp_pct": 33.18
+      },
+      "zpak_none_h1536": {
+        "n": 60,
+        "em": 70.0,
+        "f1": 71.4,
+        "med_ttft_ms": 1408.9,
+        "med_router_ms": 53.08,
+        "mean_realized_recomp_pct": 60.95,
+        "ttft_speedup": 1.24
+      }
+    },
+    "musique": {
+      "live_stock": {
+        "n": 60,
+        "em": 61.67,
+        "f1": 59.61,
+        "med_ttft_ms": 4358.9,
+        "ttft_speedup": 1.0
+      },
+      "live_scr": {
+        "n": 60,
+        "em": 55.0,
+        "f1": 53.67,
+        "med_ttft_ms": 1800.2,
+        "ttft_speedup": 2.42,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 4.12
+      },
+      "zpak_none_h0": {
+        "n": 60,
+        "em": 61.67,
+        "f1": 58.78,
+        "med_ttft_ms": 2630.9,
+        "ttft_speedup": 1.66,
+        "med_router_ms": 180.59,
+        "mean_realized_recomp_pct": 28.55
+      },
+      "zpak_none_h1536": {
+        "n": 60,
+        "em": 63.33,
+        "f1": 60.45,
+        "med_ttft_ms": 3069.6,
+        "med_router_ms": 169.94,
+        "mean_realized_recomp_pct": 38.86,
+        "ttft_speedup": 1.42
+      }
+    },
+    "repobench-p": {
+      "live_stock": {
+        "n": 60,
+        "em": 25.0,
+        "f1": 62.61,
+        "med_ttft_ms": 2037.4,
+        "ttft_speedup": 1.0
+      },
+      "live_scr": {
+        "n": 60,
+        "em": 25.0,
+        "f1": 61.71,
+        "med_ttft_ms": 812.8,
+        "ttft_speedup": 2.51,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 6.82
+      },
+      "zpak_none_h0": {
+        "n": 60,
+        "em": 25.0,
+        "f1": 61.34,
+        "med_ttft_ms": 1325.8,
+        "ttft_speedup": 1.54,
+        "med_router_ms": 111.49,
+        "mean_realized_recomp_pct": 31.19
+      },
+      "zpak_none_h1536": {
+        "n": 60,
+        "em": 21.67,
+        "f1": 61.34,
+        "med_ttft_ms": 1512.2,
+        "med_router_ms": 117.22,
+        "mean_realized_recomp_pct": 54.92,
+        "ttft_speedup": 1.35
+      }
+    }
+  },
+  "letta_8turn": {
+    "live_stock": {
+      "overall_em": 96.25,
+      "turn_em": {
+        "1": 95.0,
+        "2": 100.0,
+        "3": 95.0,
+        "4": 100.0,
+        "5": 90.0,
+        "6": 100.0,
+        "7": 90.0,
+        "8": 100.0
+      },
+      "med_turn_ttft_ms": 3484.8,
+      "ttft_speedup": 1.0
+    },
+    "live_scr": {
+      "overall_em": 51.25,
+      "turn_em": {
+        "1": 15.0,
+        "2": 95.0,
+        "3": 5.0,
+        "4": 95.0,
+        "5": 5.0,
+        "6": 95.0,
+        "7": 5.0,
+        "8": 95.0
+      },
+      "med_turn_ttft_ms": 432.3,
+      "ttft_speedup": 8.06
+    },
+    "zpak_none_h0": {
+      "overall_em": 96.88,
+      "turn_em": {
+        "1": 95.0,
+        "2": 100.0,
+        "3": 95.0,
+        "4": 100.0,
+        "5": 95.0,
+        "6": 95.0,
+        "7": 95.0,
+        "8": 100.0
+      },
+      "med_turn_ttft_ms": 1361.9,
+      "ttft_speedup": 2.56
+    },
+    "zpak_none_h1536": {
+      "overall_em": 96.88,
+      "turn_em": {
+        "1": 95.0,
+        "2": 100.0,
+        "3": 95.0,
+        "4": 100.0,
+        "5": 95.0,
+        "6": 95.0,
+        "7": 95.0,
+        "8": 100.0
+      },
+      "med_turn_ttft_ms": 1499.6,
+      "mean_realized_recomp_pct": 28.44,
+      "ttft_speedup": 2.32
+    }
+  }
+}
