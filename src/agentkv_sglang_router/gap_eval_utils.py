@@ -5,6 +5,7 @@ for:
   2. Official LoCoMo (locomo10.json, ACL 2024): 120 multi-session mutable-middle QA items + exact GT evidence-block audit
   3. Official LongBench: 2wikimqa (100), musique (100), repobench-p (100)
 """
+import os
 import json, re, sys
 from pathlib import Path
 
@@ -64,8 +65,8 @@ def encode_pesq(tok, p_txt: str, old_txt: str, new_txt: str, s_txt: str, q_promp
 def load_core_tasks_universal(tok):
     tasks = {}
     for tname, path, only_stale in [
-        ("m1m2", "/data/caotianci/agentkv/data/extra/multihop_probe/panel_multihop.json", False),
-        ("cb_stale", "/data/caotianci/agentkv/data/extra/data/panel_b_fact_override.json", True),
+        ("m1m2", os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/extra/multihop_probe/panel_multihop.json", False),
+        ("cb_stale", str(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets")).joinpath("extra", "data", "panel_b_fact_override.json")), True),
     ]:
         raw = json.loads(Path(path).read_text())
         items = []
@@ -87,7 +88,7 @@ def load_core_tasks_universal(tok):
             ))
         tasks[tname] = items
 
-    raw_lme = json.loads(Path("/data/caotianci/agentkv/data/longmemeval/longmemeval_oracle.json").read_text())
+    raw_lme = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/longmemeval/longmemeval_oracle.json").read_text())
     donor_pool = []
     for r in raw_lme:
         for d, s in zip(r["haystack_dates"], r["haystack_sessions"]):
@@ -154,7 +155,7 @@ def _format_locomo_session(conv: dict, sess_summaries: dict, snum: int) -> tuple
 
 
 def load_locomo_items(tok, per_conv: int = 12, max_tokens: int = 25000, block_size: int = 256):
-    raw = json.loads(Path("/data/caotianci/agentkv/data/locomo/locomo10.json").read_text())
+    raw = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/locomo/locomo10.json").read_text())
     conv_sessions = []
     for ci, entry in enumerate(raw):
         conv = entry["conversation"]

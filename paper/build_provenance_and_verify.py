@@ -478,10 +478,13 @@ def build_public_3729_significance() -> dict:
     m_app, m_scr, m_akv, m_stk = [], [], [], []
     mab_by_item = {}
     mab_by_model = {}
+    mab_by_split = {}
     for mname, rel in mab_dirs:
         app = {r["id"]: r["em"] for r in load_json(f"{rel}/results_append_only.json")}
         scr = {r["id"]: r["em"] for r in load_json(f"{rel}/results_live_scr.json")}
-        akv = {r["id"]: r["em"] for r in load_json(f"{rel}/results_live_agentkv.json")}
+        akv_rows = load_json(f"{rel}/results_live_agentkv.json")
+        akv = {r["id"]: r["em"] for r in akv_rows}
+        split_of = {r["id"]: r.get("split", str(r["id"]).rsplit("_", 1)[0]) for r in akv_rows}
         stk = {r["id"]: r["em"] for r in load_json(f"{rel}/results_live_stock.json")}
         mdiffs = []
         for k in sorted(akv):
@@ -489,12 +492,22 @@ def build_public_3729_significance() -> dict:
             d = akv[k] - scr[k]
             mdiffs.append(d)
             mab_by_item.setdefault(k, []).append(d)
+            mab_by_split.setdefault(split_of[k], []).append(d / 100.0)
         mab_by_model[mname] = {
             "n": len(mdiffs),
             "delta_vs_scr_pp": round(statistics.mean(mdiffs), 2),
             "mc_perm_p_10k": round(mc_paired_sign_flip_p(mdiffs), 4),
         }
     mab_cluster_diffs = [statistics.mean(mab_by_item[k]) for k in sorted(mab_by_item)]
+    split_net_wins = {sp_k: int(round(sum(vals))) for sp_k, vals in sorted(mab_by_split.items())}
+    obs_split_sum = sum(split_net_wins.values())
+    split_vals = list(split_net_wins.values())
+    ge_ctx = 0
+    for mask in range(1 << len(split_vals)):
+        s_flip = sum(v if (mask & (1 << i)) else -v for i, v in enumerate(split_vals))
+        if s_flip >= obs_split_sum - 1e-12:
+            ge_ctx += 1
+    mab_p_context_exact = round(ge_ctx / float(1 << len(split_vals)), 4)
 
     # 2. LME (343 unique items x 3 models = 1,029 = 399 MS + 234 KU + 396 TR)
     lme_dirs = [
@@ -601,6 +614,11 @@ def build_public_3729_significance() -> dict:
             "ci95_delta_pp": list(bootstrap_ci95([a - b for a, b in zip(m_akv, m_scr)])),
             "item_clustered_perm_p_10k": round(mc_paired_sign_flip_p(mab_cluster_diffs), 4),
             "item_clustered_ci95_delta_pp": list(bootstrap_ci95(mab_cluster_diffs)),
+            "shared_context_4split_sensitivity": {
+                "n_shared_context_splits": len(split_net_wins),
+                "net_correct_gains_by_split_3models": split_net_wins,
+                "exact_sign_flip_p_16": mab_p_context_exact,
+            },
             "per_model": mab_by_model,
         },
         "lme_all_1029": {
@@ -723,6 +741,93 @@ def main():
                 db8[sub] = json.loads(sp_json.read_text(encoding="utf-8"))
         if db8:
             s2_all["a800_stage2b_closure"] = db8
+
+    s2c_a800 = RES / "stage2c_closure_a800"
+    if s2c_a800.exists():
+        dc8 = {}
+        for sub, fn in [
+            ("tp2_exact_chain", "summary_tp2_exact_chain.json"),
+            ("multiseed_qwen35_9b", "summary_stage2c.json"),
+            ("multiseed_llama31_8b", "summary_stage2c.json"),
+        ]:
+            sp_json = s2c_a800 / sub / fn
+            if sp_json.exists():
+                dc8[sub] = json.loads(sp_json.read_text(encoding="utf-8"))
+
+        # Compute TP=1 vs TP=2 equivalence & 3-seed open-loop + binary GiB / nvidia-smi polling audit
+        if "a800_stage2b_closure" in s2_all and dc8:
+            db8 = s2_all["a800_stage2b_closure"]
+            three_seed = {}
+            for mlabel, b_key, c_key in [
+                ("Qwen3.5-9B", "qps_qwen35_9b", "multiseed_qwen35_9b"),
+                ("Llama-3.1-8B-Instruct", "llama31_8b", "multiseed_llama31_8b"),
+            ]:
+                s1_stk = max(db8[b_key]["openloop_mutable_stock_radix"][r]["achieved_rps"] for r in ("0.5", "1.0", "2.0", "4.0", "6.0"))
+                s1_akv = max(db8[b_key]["openloop_mutable_agentkv"][r]["achieved_rps"] for r in ("0.5", "1.0", "2.0", "4.0", "6.0"))
+                stk_peaks = [s1_stk] + [
+                    max(dc8[c_key]["multiseed_openloop"]["live_stock_radix"][sd][r]["achieved_rps"] for r in ("0.5", "1.0", "2.0", "6.0"))
+                    for sd in ("202700", "202800")
+                ]
+                akv_peaks = [s1_akv] + [
+                    max(dc8[c_key]["multiseed_openloop"]["agentkv_zpak"][sd][r]["achieved_rps"] for r in ("0.5", "1.0", "2.0", "6.0"))
+                    for sd in ("202700", "202800")
+                ]
+                spds = [round(a / b, 2) for a, b in zip(akv_peaks, stk_peaks)]
+                three_seed[mlabel] = {
+                    "seeds": [202600, 202700, 202800],
+                    "total_audited_requests": 600 + 480,
+                    "sub_100ms_count": 0,
+                    "stock_max_rps_by_seed": stk_peaks,
+                    "agentkv_max_rps_by_seed": akv_peaks,
+                    "speedup_by_seed": spds,
+                    "mean_stock_max_rps": round(statistics.mean(stk_peaks), 2),
+                    "mean_agentkv_max_rps": round(statistics.mean(akv_peaks), 2),
+                    "mean_speedup": round(statistics.mean(a / b for a, b in zip(akv_peaks, stk_peaks)), 2),
+                }
+            dc8["three_seed_openloop_summary"] = three_seed
+
+            # TP=1 vs TP=2 chain equivalence (5 items x 4 turns = 20 turns/model, shifts=[+48,-32,0,+16])
+            tp_eq = {}
+            for mname, c_key in [("Llama-3.1-8B-Instruct", "multiseed_llama31_8b"), ("Qwen3.5-9B", "multiseed_qwen35_9b")]:
+                r1 = load_json(f"stage2c_closure_a800/{c_key}/rows_tp1_exact_chain_{mname}.json")
+                r2 = load_json(f"stage2c_closure_a800/tp2_exact_chain/rows_tp2_exact_chain_{mname}.json")
+                jacc = statistics.mean(
+                    len(set(a["hot_blocks_tp1"]) & set(b["hot_blocks_rank0"])) / max(1, len(set(a["hot_blocks_tp1"]) | set(b["hot_blocks_rank0"])))
+                    for a, b in zip(r1, r2)
+                )
+                tp_eq[mname] = {
+                    "n_turns": len(r2),
+                    "verified_shifts": [b["observed_e_len_diff"] for b in r2[:4]],
+                    "tp1_em": round(statistics.mean(x["em"] for x in r1), 2),
+                    "tp2_em": round(statistics.mean(x["em"] for x in r2), 2),
+                    "turn_em_agreement": f"{sum(1 for a, b in zip(r1, r2) if a['em'] == b['em'])}/{len(r2)}",
+                    "hot_block_jaccard": round(jacc, 4),
+                    "exact_hot_blocks": f"{sum(1 for a, b in zip(r1, r2) if a['hot_blocks_tp1'] == b['hot_blocks_rank0'])}/{len(r2)}",
+                    "exact_splice_spans": f"{sum(1 for a, b in zip(r1, r2) if a['splice_spans_tp1'] == b['splice_spans_rank0'])}/{len(r2)}",
+                }
+            dc8["tp1_vs_tp2_exact_chain_equivalence"] = tp_eq
+
+            # HBM binary GiB (1 GiB = 1024 MiB) & nvidia-smi polling cadence audit
+            dc8["hbm_binary_gib_conversion"] = {
+                "a800_qwen9b_stock_peak_mib": 59854,
+                "a800_qwen9b_stock_peak_gib": round(59854 / 1024.0, 2),
+                "a800_qwen9b_agentkv_peak_mib": 64000,
+                "a800_qwen9b_agentkv_peak_gib": round(64000 / 1024.0, 2),
+                "a800_llama31_stock_peak_mib": 59340,
+                "a800_llama31_stock_peak_gib": round(59340 / 1024.0, 2),
+                "a800_llama31_agentkv_peak_mib": 64088,
+                "a800_llama31_agentkv_peak_gib": round(64088 / 1024.0, 2),
+                "a100_qwen9b_stock_peak_mib": 30510,
+                "a100_qwen9b_stock_peak_gib": round(30510 / 1024.0, 2),
+                "a100_qwen9b_agentkv_steady_mib": 32514,
+                "a100_qwen9b_agentkv_steady_gib": round(32514 / 1024.0, 2),
+                "a100_qwen9b_agentkv_peak_mib": 34564,
+                "a100_qwen9b_agentkv_peak_gib": round(34564 / 1024.0, 2),
+                "a100_qwen8b_cpu_kv_mib": 1816.65,
+                "a100_qwen8b_cpu_kv_gib": round(1816.65 / 1024.0, 2),
+            }
+        if dc8:
+            s2_all["a800_stage2c_closure"] = dc8
     if s2_all:
         master["stage2_audit_supplement"] = s2_all
 

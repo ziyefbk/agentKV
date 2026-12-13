@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Full-accuracy evaluation on official CrossCodeEval Python (500 cross-file items):
 Turn 1 == untouched official CrossCodeEval Python prompt; Stock vs SCR (0%) vs AgentKV (depgraph_1hop)."""
+import os
 import argparse
 import ast
 import ctypes
@@ -66,7 +67,7 @@ def extract_syms(old_txt, new_txt):
 
 def build_items(tok, limit=500):
     import pyarrow.parquet as pq
-    raw = pq.read_table("/data/caotianci/agentkv/data/crosscodeeval/python.parquet").to_pylist()
+    raw = pq.read_table(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/crosscodeeval/python.parquet").to_pylist()
     parsed = []
     for r in raw:
         chunks = parse_cf_list(r.get("crossfile_context_retrieval"))

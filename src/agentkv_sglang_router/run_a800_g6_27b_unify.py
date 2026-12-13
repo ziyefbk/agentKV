@@ -8,6 +8,7 @@ Compares on single 80GB A800 (side_device=pinned_cpu, 0 MB extra GPU HBM):
   - zpak_meanfield_h1536 (ZPA-K 15% + meanfield, H=1536)
 across m1m2 (40), cb_stale (41), Letta-8Turn (20x8=160 chained turns), and LongBench (2wikimqa=60, musique=60, repobench-p=60).
 """
+import os
 import argparse, json, statistics, sys
 from pathlib import Path
 
@@ -27,10 +28,10 @@ from transformers import AutoTokenizer
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/mnt/data/lly/models/Qwen3.6-27B")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_QWEN36_27B_PATH", "models/Qwen3.6-27B"))
     ap.add_argument("--gpus", default="6")
     ap.add_argument("--port", type=int, default=31706)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/a800_final/g6_qwen27b")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a800_final/g6_qwen27b")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()

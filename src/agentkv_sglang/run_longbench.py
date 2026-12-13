@@ -25,7 +25,7 @@ from agentkv.planner import encode_metadata
 from agentkv.selectors import depgraph_1hop, entity_1hop
 import run_compactbench as cb
 
-LB_DIR = Path("/data/caotianci/agentkv/data/longbench/data")
+LB_DIR = Path(os.environ.get("AGENTKV_DATA_DIR", "datasets")).joinpath("longbench", "data")
 
 
 def norm_qa(s):

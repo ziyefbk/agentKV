@@ -6,6 +6,7 @@
   1C: GDN checkpoint stride in {64, 256, 512} x side_device in {gpu, pinned_cpu} runtime-measured memory & latency matrix
       + same-hardware live_stock (100% prefill) baseline.
 """
+import os
 import argparse, collections, json, os, statistics, sys, time
 from pathlib import Path
 
@@ -46,7 +47,7 @@ def parse_metrics_jsonl(jsonl_path: Path):
 
 
 def load_cb_clean(tok):
-    raw = json.loads(Path("/data/caotianci/agentkv/data/extra/data/panel_b_fact_override.json").read_text())
+    raw = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets")).joinpath("extra", "data", "panel_b_fact_override.json").read_text())
     items = []
     for item in raw:
         p_txt, old_txt, new_txt, s_txt = item["P_text"], item["E_old_text"], item["E_new_text"], item["S_text"]
@@ -100,10 +101,10 @@ def save_ckpt(out_dir: Path, data: dict):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/mnt/data/lly/models/Qwen3.5-9B")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_QWEN35_9B_PATH", "models/Qwen3.5-9B"))
     ap.add_argument("--gpus", default="1")
     ap.add_argument("--port", type=int, default=31511)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/step1_a800_g1")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/step1_a800_g1")
     args = ap.parse_args()
 
     assert str(args.gpus) == "1", f"STRICT CONSTRAINT: Only GPU 1 allowed on A800-80G, got {args.gpus}"

@@ -6,6 +6,7 @@ Evaluates Llama-3.1-8B-Instruct across:
   3. Letta-8Turn (40 x 8 = 320 chained core_memory_replace turns: Stock, Append+Radix, SCR 0%, AgentKVShift, ZPA-K 15%)
   4. Official LongBench (2wikimqa=100, musique=100, repobench-p=100)
 """
+import os
 import argparse, json, os, statistics, subprocess, sys
 from pathlib import Path
 
@@ -91,7 +92,7 @@ def start_a800_server(model_path, gpus, port, tag, out_dir, enabled, extra_env, 
 
 
 def build_universal_letta_8turn(tok):
-    raw = json.loads(Path("/data/caotianci/agentkv/data/extra/multihop_probe/panel_multihop.json").read_text())
+    raw = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/extra/multihop_probe/panel_multihop.json").read_text())
     llama = gu.is_llama_family(tok)
     notes = [
         "\n[core_memory_replace rev=1 | source=user_turn | status=committed]\n",
@@ -162,10 +163,10 @@ def summarize_rows(rows, tname, stock_ttft=None, plans=None, splices=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data/caotianci/models/Llama-3.1-8B-Instruct")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_LLAMA31_8B_PATH", "models/Llama-3.1-8B-Instruct"))
     ap.add_argument("--gpus", default="0")
     ap.add_argument("--port", type=int, default=31700)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/a800_final/g0_llama31")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a800_final/g0_llama31")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()

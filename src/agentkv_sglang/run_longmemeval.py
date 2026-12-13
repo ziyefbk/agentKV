@@ -2,6 +2,7 @@
 """Full-accuracy evaluation on official LongMemEval (ICLR 2025):
 ALL 78 knowledge-update + ALL 133 multi-session + ALL 133 temporal-reasoning = 344 official questions!
 Compares Append-Only (stale+updated) vs Live Stock vs Live SCR (0%) vs Live AgentKV (entity_1hop)."""
+import os
 import argparse
 import ctypes
 import json
@@ -40,7 +41,7 @@ def score_lme(pred, answer):
 
 
 def build_items(tok, types=("knowledge-update", "multi-session", "temporal-reasoning")):
-    raw = json.loads(Path("/data/caotianci/agentkv/data/longmemeval/longmemeval_oracle.json").read_text())
+    raw = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/longmemeval/longmemeval_oracle.json").read_text())
     # Pool of real LongMemEval sessions for realistic ~8K-10K haystack padding (exact LongMemEval-S style)
     donor_pool = []
     for r in raw:

@@ -108,7 +108,7 @@ def main():
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
-    table = pq.read_table("/data/caotianci/agentkv/data/memoryagentbench/Conflict_Resolution.parquet").to_pylist()
+    table = pq.read_table(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/memoryagentbench/Conflict_Resolution.parquet").to_pylist()
     splits = []
     for ri in [int(x) for x in args.rows.split(",")]:
         raw_ids, items = mab.build_split_items(table[ri], tok)

@@ -21,7 +21,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "vendor")]
 from agentkv.planner import encode_metadata
 from agentkv.selectors import entity_1hop
 
-PYTHON = "/data/caotianci/qwen35_sd_bench/venv-sglang/bin/python"
+PYTHON = os.environ.get("AGENTKV_PYTHON", sys.executable)
 
 
 def normalized(text):

@@ -22,9 +22,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "vendor")]
 from agentkv.planner import encode_metadata
 from agentkv.selectors import entity_1hop
 
-_DEFAULT_PY = "/data/caotianci/venv-sglang/bin/python"
+_DEFAULT_PY = os.environ.get("AGENTKV_PYTHON", sys.executable)
 PYTHON = os.getenv("AGENTKV_PYTHON", _DEFAULT_PY if Path(_DEFAULT_PY).exists() else sys.executable)
-DATA_DIR = Path(os.getenv("AGENTKV_DATA_DIR", "/data/caotianci/agentkv/data"))
+DATA_DIR = Path(os.getenv("AGENTKV_DATA_DIR", "datasets"))
 
 
 def norm_ans(s):

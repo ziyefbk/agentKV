@@ -7,6 +7,7 @@ across BOTH Dense Qwen3-8B and Hybrid Qwen3.5-9B on:
   3. LongMemEval multi-session (133 cross-session items)
 Compares: live_stock | live_scr | live_agentkvshift (gamma=1) | live_pdrc (Wiener + Adaptive Recompute).
 """
+import os
 import argparse, json, os, statistics, subprocess, sys, time
 from pathlib import Path
 
@@ -87,8 +88,8 @@ def load_tasks(tok):
     tasks = {}
     # 1. M1+M2 (40 items)
     for tname, path, only_stale in [
-        ("m1m2", "/data/caotianci/agentkv/data/extra/multihop_probe/panel_multihop.json", False),
-        ("cb_stale", "/data/caotianci/agentkv/data/extra/data/panel_b_fact_override.json", True),
+        ("m1m2", os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/extra/multihop_probe/panel_multihop.json", False),
+        ("cb_stale", str(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets")).joinpath("extra", "data", "panel_b_fact_override.json")), True),
     ]:
         raw = json.loads(Path(path).read_text())
         items = []

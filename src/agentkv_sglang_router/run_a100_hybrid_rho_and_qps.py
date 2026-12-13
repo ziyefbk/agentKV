@@ -5,6 +5,7 @@
   Part B: Online concurrent QPS serving throughput sweep (QPS = 0.5, 1.0, 2.0, 4.0, 6.0 req/s)
           comparing Live Stock vs AgentKV (ZPA-K 15% + gdn_none, pinned_cpu).
 """
+import os
 import argparse, concurrent.futures, json, statistics, sys, time
 from pathlib import Path
 
@@ -81,10 +82,10 @@ def run_qps_sweep(port, items_8, mode, qps_list=(0.5, 1.0, 2.0, 4.0, 6.0), n_req
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data/caotianci/models/Qwen3.5-9B")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_QWEN35_9B_PATH", "models/Qwen3.5-9B"))
     ap.add_argument("--gpus", default="5")
     ap.add_argument("--port", type=int, default=31615)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/a100_complete/g5_hybrid9b_rho_qps")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a100_complete/g5_hybrid9b_rho_qps")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()

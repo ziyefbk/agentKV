@@ -5,6 +5,7 @@
   Part B: A100 7-point rho Pareto curve (0..30%) on m1m2 (40), cb_stale (41), lme_ms (133)
           + side_device (gpu vs pinned_cpu) memory/latency bill + same-hardware live_stock!
 """
+import os
 import argparse, json, statistics, sys
 from pathlib import Path
 
@@ -29,10 +30,10 @@ from transformers import AutoTokenizer
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data/caotianci/models/Qwen3-8B")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_QWEN3_8B_PATH", "models/Qwen3-8B"))
     ap.add_argument("--gpus", default="4")
     ap.add_argument("--port", type=int, default=31614)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/a100_complete/g4_dense8b_scr_rho")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a100_complete/g4_dense8b_scr_rho")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()
@@ -44,8 +45,8 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
     run_tdd_episode._tok = tok
-    base_s1 = json.loads(Path("/data/caotianci/agentkv/pdrc_plus/three_systems_202/sys1_dense8b_g4/summary_sys1_letta.json").read_text())
-    base_s23 = json.loads(Path("/data/caotianci/agentkv/pdrc_plus/three_systems_202/sys23_dense8b_g6/summary_sys23.json").read_text())
+    base_s1 = json.loads(Path(os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/three_systems_202/sys1_dense8b_g4/summary_sys1_letta.json").read_text())
+    base_s23 = json.loads(Path(os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/three_systems_202/sys23_dense8b_g6/summary_sys23.json").read_text())
 
     # -------------------------------------------------------------------------
     # Part A: TRUE live_scr (0% recompute) across all 5 real-system benchmarks

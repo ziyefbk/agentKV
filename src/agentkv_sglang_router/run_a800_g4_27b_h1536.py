@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """GPU 4 on A800-80G ONLY: Parallel Qwen3.6-27B H=1536 Shard (zpak_none_h1536 across all 5 tasks + Letta-8Turn, plus zpak_mf_h1536 on m1m2 & cb_stale)."""
+import os
 import argparse, json, statistics, sys
 from pathlib import Path
 
@@ -19,10 +20,10 @@ from transformers import AutoTokenizer
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/mnt/data/lly/models/Qwen3.6-27B")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_QWEN36_27B_PATH", "models/Qwen3.6-27B"))
     ap.add_argument("--gpus", default="4")
     ap.add_argument("--port", type=int, default=31704)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/a800_final/g4_qwen27b_h1536")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a800_final/g4_qwen27b_h1536")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()

@@ -8,6 +8,7 @@ across:
   4. LongMemEval knowledge-update (78 items: dynamic fact updates)
 Total = 411 items x 3 modes = 1,233 live SGLang evaluations.
 """
+import os
 import argparse, json, statistics, sys
 from pathlib import Path
 
@@ -27,10 +28,10 @@ from transformers import AutoTokenizer
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data/caotianci/qwen35_sd_bench/models/Qwen3.5-9B")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_QWEN35_9B_PATH", "models/Qwen3.5-9B"))
     ap.add_argument("--gpus", default="7")
     ap.add_argument("--port", type=int, default=31478)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/gdn_expanded_ablation")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/gdn_expanded_ablation")
     ap.add_argument("--modes", default="none,frozen,meanfield")
     ap.add_argument("--worker-tag", default="all")
     args = ap.parse_args()
@@ -42,7 +43,7 @@ def main():
     # 1. CrossCodeEval Python (first 100 items)
     cce_items = cce.build_items(tok, limit=100)
     # 2. MAB Conflict_Resolution row 0 = factconsolidation_mh_6k (100 items)
-    mab_table = pq.read_table("/data/caotianci/agentkv/data/memoryagentbench/Conflict_Resolution.parquet").to_pylist()
+    mab_table = pq.read_table(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/memoryagentbench/Conflict_Resolution.parquet").to_pylist()
     _, mab_mh6k = mab.build_split_items(mab_table[0], tok)
     # 3 & 4. LongMemEval multi-session (133) + knowledge-update (78)
     lme_ms = lme.build_items(tok, types=("multi-session",))

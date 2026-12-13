@@ -6,6 +6,7 @@ evaluates Llama-3.1-8B-Instruct across ALL 7 benchmarks:
   - Official LoCoMo multi-session mutable-middle QA (120) + exact GT downstream evidence-block recall
   - Official LongBench: 2wikimqa (100), musique (100), repobench-p (100)
 """
+import os
 import argparse, collections, json, statistics, sys
 from pathlib import Path
 
@@ -61,10 +62,10 @@ def summarize_rows(rows, tname, stock_ttft=None, plans=None, splices=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data/caotianci/models/Llama-3.1-8B-Instruct")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_LLAMA31_8B_PATH", "models/Llama-3.1-8B-Instruct"))
     ap.add_argument("--gpus", default="1")
     ap.add_argument("--port", type=int, default=31512)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/step2_llama31_a800_g1")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/step2_llama31_a800_g1")
     args = ap.parse_args()
 
     assert str(args.gpus) == "1", f"STRICT CONSTRAINT: Only GPU 1 allowed on A800-80G, got {args.gpus}"

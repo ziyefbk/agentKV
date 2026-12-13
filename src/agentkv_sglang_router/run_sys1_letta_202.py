@@ -6,6 +6,7 @@ Evaluates:
   1B. letta_chained_8turn (40 ~12K sessions x 8 consecutive un-refreshed core_memory_replace calls = 320 live turns/mode,
       comparing Live Stock, Append-Only + SGLang RadixCache, Chained SCR 0%, Chained AgentKVShift, Chained AgentKV ZPA-K + gdn_none).
 """
+import os
 import argparse, collections, json, os, statistics, subprocess, sys, time
 from pathlib import Path
 
@@ -118,7 +119,7 @@ def build_letta_locomo(tok):
 
 
 def build_letta_8turn_chains(tok):
-    raw = json.loads(Path("/data/caotianci/agentkv/data/extra/multihop_probe/panel_multihop.json").read_text())
+    raw = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/extra/multihop_probe/panel_multihop.json").read_text())
     notes = [
         "\n[core_memory_replace rev=1 | source=user_turn | status=committed]\n",
         "\n[core_memory_replace rev=2 | source=sleep_time_consolidation | verified_by=memory_daemon_v2 | status=active_rollback]\n",

@@ -43,6 +43,18 @@ class CodexAuditVerificationTests(unittest.TestCase):
             "339 ultra-slow",
             "339 个",
             "0.0145",
+            "59.85\\text{ GiB}",
+            "64.00\\text{ GiB}",
+            "30.51",
+            "32.51",
+            "34.56",
+            "1.82\\text{ GiB}",
+            "1.82 GiB",
+            "= 1.8\\%",
+            "1.4%–1.8%",
+            "1.4\\%--1.8\\%",
+            "1,243 independent",
+            "1{,}243 independent",
         ]
         for doc_name, txt in [
             ("main.tex", self.en),
@@ -109,27 +121,25 @@ class CodexAuditVerificationTests(unittest.TestCase):
             self.assertEqual(unused_in_doc, set(), f"Unused BibTeX keys in {doc_name}: {unused_in_doc}")
 
     def test_figure_and_plugin_scripts_zero_private_paths_and_all_20_pdfs_exist(self):
-        bad_path_prefixes = (
-            "/root",
-            "/home",
-            "/data",
-            "/mnt",
-            "/usr/share/fonts",
-            "/usr/local/share/fonts",
-            "Deng.ttf",
-        )
-        py_targets = list(PAPER.glob("*.py")) + list((ROOT / "src" / "agentkv_sglang_router" / "agentkv").glob("*.py"))
-        self.assertGreaterEqual(len(py_targets), 8)
-        for py_file in py_targets:
+        import subprocess
+        bad_path_prefixes = tuple("/" + seg for seg in ("root", "home", "data", "mnt", "usr/share/fonts", "usr/local/share/fonts")) + ("Deng" + ".ttf",)
+        tracked_py = subprocess.check_output(["git", "ls-files", "*.py"], cwd=ROOT, text=True).splitlines()
+        all_py = sorted({ROOT / f for f in tracked_py} | set(PAPER.glob("*.py")) | set((ROOT / "src").rglob("*.py")))
+        self.assertGreaterEqual(len(all_py), 50)
+        for py_file in all_py:
+            if not py_file.exists():
+                continue
             src = py_file.read_text(encoding="utf-8")
             for bad_prefix in bad_path_prefixes:
-                self.assertNotIn(bad_prefix, src, f"Private/system path {bad_prefix!r} found in {py_file.name}")
+                self.assertNotIn(bad_prefix, src, f"Private/system path {bad_prefix!r} found in {py_file.relative_to(ROOT)}")
 
-        # Verify aborted 4-line A100 meanfield log was cleaned
+        # Verify aborted 4-line A100 meanfield log and 316 residual olq_* lines were cleaned
         self.assertFalse(
             (RES / "stage2_audit_202" / "g6_hybrid9b" / "s2_gdn_meanfield.requests.jsonl").exists(),
             "Aborted 4-line s2_gdn_meanfield.requests.jsonl must not remain in stage2_audit_202",
         )
+        s2a_req = (RES / "stage2_audit_a800" / "g6_hybrid9b" / "s2a_zpak_none.requests.jsonl").read_text(encoding="utf-8")
+        self.assertNotIn('"olq_', s2a_req, "Residual static open-loop olq_* lines must not remain in s2a_zpak_none.requests.jsonl")
 
         pdfs = list((PAPER / "figures").glob("*.pdf"))
         self.assertEqual(len(pdfs), 20, f"Expected 20 figure PDFs, found {len(pdfs)}")
@@ -226,13 +236,60 @@ class CodexAuditVerificationTests(unittest.TestCase):
         rank1_logs = list((RES / "stage2b_closure_a800" / "tp2_verify").glob("*.rank1.requests.jsonl"))
         self.assertGreaterEqual(len(rank1_logs), 2)
 
-        # 6. Clustered statistical significance verification
+        # 6. Clustered statistical significance + MAB 4-split context sensitivity
         sig = self.master["public_3729_significance"]
         self.assertEqual(sig["total_unique_item_clusters"], 1243)
         self.assertEqual(sig["mab_1200"]["item_clustered_perm_p_10k"], 0.0002)
+        self.assertEqual(sig["mab_1200"]["shared_context_4split_sensitivity"]["exact_sign_flip_p_16"], 0.125)
         self.assertEqual(sig["lme_ms_399"]["item_clustered_perm_p_10k"], 0.0237)
         self.assertEqual(sig["cce_1500"]["mc_perm_p_es_10k"], 0.081)
         self.assertEqual(sig["cce_1500"]["item_clustered_perm_p_es_10k"], 0.0677)
+
+        # 7. Stage-2C closure: ordered splice_spans consensus (210 eval + 4 warmup = 214),
+        #    exact (+48, -32, 0, +16) 5x4=20-turn chains, 3-seed open-loop, dual-SSE, and binary GiB
+        s2c = s2["a800_stage2c_closure"]
+        hbm = s2c["hbm_binary_gib_conversion"]
+        self.assertEqual(hbm["a800_qwen9b_stock_peak_gib"], 58.45)
+        self.assertEqual(hbm["a800_qwen9b_agentkv_peak_gib"], 62.5)
+        self.assertEqual(hbm["a100_qwen9b_stock_peak_gib"], 29.79)
+        self.assertEqual(hbm["a100_qwen9b_agentkv_steady_gib"], 31.75)
+        self.assertEqual(hbm["a100_qwen9b_agentkv_peak_gib"], 33.75)
+        self.assertEqual(hbm["a100_qwen8b_cpu_kv_gib"], 1.77)
+
+        # Verify ordered per-span splice_spans equality directly from committed Rank-0 & Rank-1 JSONLs
+        total_eval_matched, total_all_matched = 0, 0
+        for dir_rel, prefix in [
+            ("stage2b_closure_a800/tp2_verify", "tp2_"),
+            ("stage2c_closure_a800/tp2_exact_chain", "s2c_tp2_chain_"),
+        ]:
+            for mname in ("Llama-3.1-8B-Instruct", "Qwen3.5-9B"):
+                stem = f"{prefix}{mname}_zpak" if prefix == "tp2_" else f"{prefix}{mname}"
+                r0_p = RES / dir_rel / f"{stem}.requests.jsonl"
+                r1_p = RES / dir_rel / f"{stem}.rank1.requests.jsonl"
+                r0 = {d["rid"]: d for l in r0_p.read_text(encoding="utf-8").splitlines() if "hot_blocks" in (d := json.loads(l))}
+                r1 = {d["rid"]: d for l in r1_p.read_text(encoding="utf-8").splitlines() if "hot_blocks" in (d := json.loads(l))}
+                self.assertEqual(set(r0), set(r1))
+                for rid, d0 in r0.items():
+                    d1 = r1[rid]
+                    self.assertIn("splice_spans", d0)
+                    self.assertGreater(len(d0["splice_spans"]), 0)
+                    self.assertEqual(d0["hot_blocks"], d1["hot_blocks"])
+                    self.assertEqual(d0["splice_spans"], d1["splice_spans"])
+                    total_all_matched += 1
+                    if not rid.startswith(("wu2_", "wu_c_")):
+                        total_eval_matched += 1
+        self.assertEqual(total_eval_matched, 210)
+        self.assertEqual(total_all_matched, 214)
+
+        # Verify exact (+48, -32, 0, +16) shifts across all 20 turns/model
+        for mname in ("Llama-3.1-8B-Instruct", "Qwen3.5-9B"):
+            rows_c = json.loads((RES / "stage2c_closure_a800" / "tp2_exact_chain" / f"rows_tp2_exact_chain_{mname}.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(rows_c), 20)
+            for idx, r in enumerate(rows_c):
+                exp_s = [48, -32, 0, 16][idx % 4]
+                self.assertEqual(r["observed_e_len_diff"], exp_s)
+                self.assertEqual(r["cur_body_tokens"] - r["prev_saved_tokens"], exp_s)
+                self.assertTrue(all(sp[2] == exp_s for sp in r["splice_spans_rank0"]))
 
         stage2_tokens = [
             "1.53$\\times$",
@@ -241,16 +298,24 @@ class CodexAuditVerificationTests(unittest.TestCase):
             "2.11$\\times$",
             "2.32$\\times$",
             "3.09$\\times$",
+            "1.66\\%",
+            "58.45\\text{ GiB}",
+            "62.50\\text{ GiB}",
+            "29.79\\text{ GiB}",
+            "31.75 / 33.75\\text{ GiB}",
+            "1.77\\text{ GiB/req}",
             "75.00\\%",
             "90.62\\%",
             "72.50\\%",
             "0.0002",
             "0.0237",
-            "172/172",
+            "0.125",
+            "210/210",
+            "45.5/54",
         ]
         for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh)]:
             for tok in stage2_tokens:
-                self.assertIn(tok, txt, f"Stage-2/2B verified token {tok!r} missing from {doc_name}")
+                self.assertIn(tok, txt, f"Stage-2/2B/2C verified token {tok!r} missing from {doc_name}")
 
 
 if __name__ == "__main__":

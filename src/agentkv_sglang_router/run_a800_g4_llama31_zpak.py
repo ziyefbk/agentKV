@@ -2,6 +2,7 @@
 """GPU 4 on A800-80G ONLY: Parallel Llama-3.1-8B-Instruct ZPA-K + SCR Shard B
 (LongBench 300 items: 2wikimqa, musique, repobench-p + Letta-8Turn 320 chained turns for live_scr & zpa_k).
 """
+import os
 import argparse, json, statistics, sys
 from pathlib import Path
 
@@ -21,10 +22,10 @@ from transformers import AutoTokenizer
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data/caotianci/models/Llama-3.1-8B-Instruct")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_LLAMA31_8B_PATH", "models/Llama-3.1-8B-Instruct"))
     ap.add_argument("--gpus", default="4")
     ap.add_argument("--port", type=int, default=31704)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/a800_final/g4_llama31_zpak")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a800_final/g4_llama31_zpak")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()
@@ -32,7 +33,7 @@ def main():
     sum_path = out_dir / "summary_llama31_zpak_b.json"
     summary = json.loads(sum_path.read_text()) if sum_path.exists() else {"tasks": {}, "letta_8turn": {}}
 
-    g0_sum_path = Path("/data/caotianci/agentkv/pdrc_plus/a800_final/g0_llama31/summary_llama31.json")
+    g0_sum_path = Path(os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a800_final/g0_llama31/summary_llama31.json")
     g0_sum = json.loads(g0_sum_path.read_text()) if g0_sum_path.exists() else {"tasks": {}, "letta_8turn": {}}
 
     tok = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)

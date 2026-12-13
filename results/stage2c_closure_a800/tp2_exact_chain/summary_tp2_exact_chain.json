@@ -1,0 +1,42 @@
+{
+  "tp_size": 2,
+  "gpus": "6,7",
+  "expected_turn_shifts": [
+    48,
+    -32,
+    0,
+    16
+  ],
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "n_items": 5,
+      "n_chained_turns": 20,
+      "n_warmup_routed": 1,
+      "verified_exact_shift_turns": 20,
+      "rank0_rank1_exact_span_consensus": "20/20",
+      "overall_em": 45.0,
+      "by_turn_em": {
+        "turn1": 40.0,
+        "turn2": 40.0,
+        "turn3": 40.0,
+        "turn4": 60.0
+      },
+      "med_ttft_ms": 358.7
+    },
+    "Qwen3.5-9B": {
+      "n_items": 5,
+      "n_chained_turns": 20,
+      "n_warmup_routed": 1,
+      "verified_exact_shift_turns": 20,
+      "rank0_rank1_exact_span_consensus": "20/20",
+      "overall_em": 85.0,
+      "by_turn_em": {
+        "turn1": 80.0,
+        "turn2": 80.0,
+        "turn3": 80.0,
+        "turn4": 100.0
+      },
+      "med_ttft_ms": 536.6
+    }
+  }
+}

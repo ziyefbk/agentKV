@@ -22,12 +22,12 @@ from transformers import AutoTokenizer
 
 def build_gt_annotated_tasks(tok, block_size=256):
     import os
-    data_dir = Path(os.getenv("AGENTKV_DATA_DIR", "/data/caotianci/agentkv/data"))
+    data_dir = Path(os.getenv("AGENTKV_DATA_DIR", "datasets"))
     llama = gu.is_llama_family(tok)
     out = {}
     for tname, path, only_stale in [
         ("m1m2", str(data_dir / "extra/multihop_probe/panel_multihop.json"), False),
-        ("cb_stale", str(data_dir / "extra/data/panel_b_fact_override.json"), True),
+        ("cb_stale", str(data_dir.joinpath("extra", "data", "panel_b_fact_override.json")), True),
     ]:
         raw = json.loads(Path(path).read_text())
         items = []
@@ -163,7 +163,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gpus", default="4")
     ap.add_argument("--port", type=int, default=31704)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/a800_final/g4_layer_ablation")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/a800_final/g4_layer_ablation")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()
@@ -181,7 +181,7 @@ def main():
             ("L16",         even_idx(32, 16)),
             ("L32_all",     list(range(32))),
         ]
-        summary["Llama-3.1-8B-Instruct"] = run_layer_sweep_for_model("/data/caotianci/models/Llama-3.1-8B-Instruct", args.gpus, args.port, out_dir, cfgs_llama)
+        summary["Llama-3.1-8B-Instruct"] = run_layer_sweep_for_model(os.environ.get("AGENTKV_LLAMA31_8B_PATH", "models/Llama-3.1-8B-Instruct"), args.gpus, args.port, out_dir, cfgs_llama)
         sum_path.write_text(json.dumps(summary, indent=2))
 
     if "Qwen3.5-9B" not in summary:
@@ -192,7 +192,7 @@ def main():
             ("L4",         even_idx(8, 4)),
             ("L8_all_fa",  list(range(8))),
         ]
-        summary["Qwen3.5-9B"] = run_layer_sweep_for_model("/mnt/data/lly/models/Qwen3.5-9B", args.gpus, args.port, out_dir, cfgs_h9b)
+        summary["Qwen3.5-9B"] = run_layer_sweep_for_model(os.environ.get("AGENTKV_QWEN35_9B_PATH", "models/Qwen3.5-9B"), args.gpus, args.port, out_dir, cfgs_h9b)
         sum_path.write_text(json.dumps(summary, indent=2))
 
     print("G4_LAYER_ABLATION_ALL_DONE", flush=True)

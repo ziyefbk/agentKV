@@ -8,6 +8,7 @@
     3A. openhands_condenser: 24 long trajectories x 6 consecutive sliding-window steps = 144 steps/mode (100% every-turn
         middle compaction with ~ -1,100 token negative shift + tail observation append, chained via save_as with ZERO full refresh!).
 """
+import os
 import argparse, ast, difflib, json, os, re, statistics, subprocess, sys, tempfile, time
 from pathlib import Path
 
@@ -41,7 +42,7 @@ def score_aider_probe(gen: str, expected_new: str, stale_old: str):
 
 
 def load_aider_chained_sessions(tok, max_sessions=26):
-    raw = json.loads(Path("/data/caotianci/agentkv/data/multiturn/panel_c_multiturn.json").read_text())
+    raw = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/multiturn/panel_c_multiturn.json").read_text())
     sessions = []
     for s in raw:
         rounds = s.get("rounds", [])
@@ -129,7 +130,7 @@ class Contract(unittest.TestCase):
 
 
 def load_aider_tdd_tasks(tok):
-    raw = json.loads(Path("/data/caotianci/agentkv/data/extra/multihop_probe/panel_multihop.json").read_text())
+    raw = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/extra/multihop_probe/panel_multihop.json").read_text())
     m1 = [x for x in raw if str(x.get("panel", "")).startswith("M1")]
     out = []
     for item in m1:
@@ -158,8 +159,8 @@ def build_openhands_condenser_episodes(tok, n_episodes=24, n_steps=6):
     and is replaced in-place by a 1-line condenser summary (~25 tokens, delta ~ -1,075 tokens!),
     live workspace state updates, and a new observation Tail_t (~320 tokens) enters at the tail!
     """
-    raw_mh = json.loads(Path("/data/caotianci/agentkv/data/extra/multihop_probe/panel_multihop.json").read_text())
-    raw_mt = json.loads(Path("/data/caotianci/agentkv/data/multiturn/panel_c_multiturn.json").read_text())
+    raw_mh = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/extra/multihop_probe/panel_multihop.json").read_text())
+    raw_mt = json.loads(Path(os.environ.get("AGENTKV_DATA_DIR", "datasets") + "/multiturn/panel_c_multiturn.json").read_text())
 
     # Collect pool of authentic verbose tool observations (~900-1,300 tokens each) from real SWE trajectories
     obs_pool = []

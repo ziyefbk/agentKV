@@ -2,6 +2,7 @@
 """Route 2 Simplification Ablation on Hybrid Qwen3.5-9B (ZPA-K 15%):
 Compare GDN cold-span transport modes: frozen vs none (pure snapshot copy) vs scalar vs meanfield.
 """
+import os
 import argparse, json, statistics, sys
 from pathlib import Path
 
@@ -19,10 +20,10 @@ from transformers import AutoTokenizer
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data/caotianci/qwen35_sd_bench/models/Qwen3.5-9B")
+    ap.add_argument("--model-path", default=os.environ.get("AGENTKV_QWEN35_9B_PATH", "models/Qwen3.5-9B"))
     ap.add_argument("--gpus", default="7")
     ap.add_argument("--port", type=int, default=31477)
-    ap.add_argument("--out-dir", default="/data/caotianci/agentkv/pdrc_plus/gdn_transport_ablation")
+    ap.add_argument("--out-dir", default=os.environ.get("AGENTKV_OUT_ROOT", "results_out") + "/gdn_transport_ablation")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir).resolve()

@@ -1,0 +1,124 @@
+{
+  "tp2_exact_chain/nvidia_smi_timeseries.csv": {
+    "type": "csv_verbatim",
+    "bytes": 23824,
+    "sha256_16": "5136da72849846b9"
+  },
+  "tp2_exact_chain/rows_tp2_exact_chain_Llama-3.1-8B-Instruct.json": {
+    "type": "json_verbatim",
+    "bytes": 19711,
+    "sha256_16": "b612eff535592edb"
+  },
+  "tp2_exact_chain/rows_tp2_exact_chain_Qwen3.5-9B.json": {
+    "type": "json_verbatim",
+    "bytes": 18826,
+    "sha256_16": "3f82bc2a624687cc"
+  },
+  "tp2_exact_chain/s2c_tp2_chain_Llama-3.1-8B-Instruct.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_exact_chain/s2c_tp2_chain_Llama-3.1-8B-Instruct.jsonl",
+    "events": 328,
+    "requests": 29,
+    "raw_sha256_16": "539ce232f4e57599"
+  },
+  "tp2_exact_chain/s2c_tp2_chain_Llama-3.1-8B-Instruct.rank1.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_exact_chain/s2c_tp2_chain_Llama-3.1-8B-Instruct.rank1.jsonl",
+    "events": 328,
+    "requests": 29,
+    "raw_sha256_16": "d966e7f940dcf68c"
+  },
+  "tp2_exact_chain/s2c_tp2_chain_Qwen3.5-9B.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_exact_chain/s2c_tp2_chain_Qwen3.5-9B.jsonl",
+    "events": 419,
+    "requests": 29,
+    "raw_sha256_16": "32b2d097ef1d4353"
+  },
+  "tp2_exact_chain/s2c_tp2_chain_Qwen3.5-9B.rank1.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_exact_chain/s2c_tp2_chain_Qwen3.5-9B.rank1.jsonl",
+    "events": 419,
+    "requests": 29,
+    "raw_sha256_16": "ecce21312c3797e3"
+  },
+  "tp2_exact_chain/summary_tp2_exact_chain.json": {
+    "type": "json_verbatim",
+    "bytes": 869,
+    "sha256_16": "afd7e556b8511084"
+  },
+  "multiseed_qwen35_9b/nvidia_smi_timeseries.csv": {
+    "type": "csv_verbatim",
+    "bytes": 63216,
+    "sha256_16": "72d8c8009e946a32"
+  },
+  "multiseed_qwen35_9b/rows_multiseed_openloop_agentkv_zpak.json": {
+    "type": "json_verbatim",
+    "bytes": 220972,
+    "sha256_16": "f03fd84012570ecc"
+  },
+  "multiseed_qwen35_9b/rows_multiseed_openloop_stock_radix.json": {
+    "type": "json_verbatim",
+    "bytes": 221009,
+    "sha256_16": "a5eb1b097ad2b16d"
+  },
+  "multiseed_qwen35_9b/rows_tp1_exact_chain_Qwen3.5-9B.json": {
+    "type": "json_verbatim",
+    "bytes": 17841,
+    "sha256_16": "4cfe88427a08e879"
+  },
+  "multiseed_qwen35_9b/s2c_Qwen3.5-9B_zpak.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "multiseed_qwen35_9b/s2c_Qwen3.5-9B_zpak.jsonl",
+    "events": 4315,
+    "requests": 299,
+    "raw_sha256_16": "b8963546e90dbd80"
+  },
+  "multiseed_qwen35_9b/seed2026_input_digests_300.json": {
+    "type": "json_verbatim",
+    "bytes": 135802,
+    "sha256_16": "52cf98d78c1766ac"
+  },
+  "multiseed_qwen35_9b/summary_stage2c.json": {
+    "type": "json_verbatim",
+    "bytes": 11773,
+    "sha256_16": "2863106f14cb294b"
+  },
+  "multiseed_llama31_8b/nvidia_smi_timeseries.csv": {
+    "type": "csv_verbatim",
+    "bytes": 60179,
+    "sha256_16": "883c8c1007831800"
+  },
+  "multiseed_llama31_8b/rows_multiseed_openloop_agentkv_zpak.json": {
+    "type": "json_verbatim",
+    "bytes": 220215,
+    "sha256_16": "e14bc646c37d7681"
+  },
+  "multiseed_llama31_8b/rows_multiseed_openloop_stock_radix.json": {
+    "type": "json_verbatim",
+    "bytes": 220577,
+    "sha256_16": "59c36afeeffaf6cb"
+  },
+  "multiseed_llama31_8b/rows_tp1_exact_chain_Llama-3.1-8B-Instruct.json": {
+    "type": "json_verbatim",
+    "bytes": 18882,
+    "sha256_16": "ab1c1c7a9f13f686"
+  },
+  "multiseed_llama31_8b/s2c_Llama-3.1-8B-Instruct_zpak.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "multiseed_llama31_8b/s2c_Llama-3.1-8B-Instruct_zpak.jsonl",
+    "events": 3133,
+    "requests": 299,
+    "raw_sha256_16": "682d2adfa24447aa"
+  },
+  "multiseed_llama31_8b/seed2026_input_digests_300.json": {
+    "type": "json_verbatim",
+    "bytes": 135827,
+    "sha256_16": "ddf6104c896409ab"
+  },
+  "multiseed_llama31_8b/summary_stage2c.json": {
+    "type": "json_verbatim",
+    "bytes": 11776,
+    "sha256_16": "b00c96ec03c60873"
+  }
+}

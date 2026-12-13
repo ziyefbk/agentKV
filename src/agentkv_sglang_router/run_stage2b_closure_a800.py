@@ -433,8 +433,8 @@ def parse_rank_consensus(r0_path: Path, r1_path: Path) -> dict:
 
 def run_tp2_verification(gpus: str, port: int, out_dir: Path, smi: NvidiaSmiSampler) -> dict:
     models = [
-        ("Llama-3.1-8B-Instruct", "/data/caotianci/models/Llama-3.1-8B-Instruct"),
-        ("Qwen3.5-9B", "/mnt/data/lly/models/Qwen3.5-9B"),
+        ("Llama-3.1-8B-Instruct", os.environ.get("AGENTKV_LLAMA31_8B_PATH", "models/Llama-3.1-8B-Instruct")),
+        ("Qwen3.5-9B", os.environ.get("AGENTKV_QWEN35_9B_PATH", "models/Qwen3.5-9B")),
     ]
     summary_tp2 = {"tp_size": 2, "gpus": gpus, "models": {}}
     for mname, mpath in models:

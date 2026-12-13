@@ -44,17 +44,21 @@ def condense_event_jsonl(src_path: Path, dst_path: Path) -> dict:
                     "splice_tokens": 0,
                     "splice_count": 0,
                     "shifts": [],
+                    "splice_spans": [],
                     "transport_count": 0,
                 }
                 reqs[rid] = rec
             if etype == "prefill":
                 rec["prefill_tokens"] += int(ev.get("tokens", 0))
             elif etype == "splice":
-                rec["splice_tokens"] += int(ev.get("tokens", 0))
-                rec["splice_count"] += 1
+                tok_c = int(ev.get("tokens", 0))
                 sh = int(ev.get("shift", 0))
+                ns = int(ev.get("new_start", -1))
+                rec["splice_tokens"] += tok_c
+                rec["splice_count"] += 1
                 if sh not in rec["shifts"]:
                     rec["shifts"].append(sh)
+                rec["splice_spans"].append([ns, tok_c, sh])
             elif etype == "transport":
                 rec["transport_count"] += 1
                 if "verified" in ev:
