@@ -1,0 +1,78 @@
+{
+  "model": "/data/caotianci/models/Qwen3-8B",
+  "mab_mh_6k": {
+    "label": "mab_mh_6k",
+    "n_items": 12,
+    "n_full_attn_layers": 36,
+    "k_rel_early_mid_late": [
+      0.0072,
+      0.032,
+      0.0419
+    ],
+    "v_rel_early_mid_late": [
+      0.0145,
+      0.0507,
+      0.0592
+    ],
+    "oracle_mean_shift_R2_K": 0.0239,
+    "oracle_mean_shift_R2_V": 0.0383,
+    "probe16_mean_shift_R2_K": -0.2022,
+    "probe16_mean_shift_R2_V": -0.1202,
+    "probe16_mean_shift_cos_V": 0.3404,
+    "spearman_probe8_vs_true": 0.3186,
+    "spearman_probe16_vs_true": 0.4504,
+    "spearman_probe32_vs_true": 0.4718,
+    "spearman_L0_CacheBlend_vs_true": -0.3202,
+    "top20pct_block_drift_share": 0.3669
+  },
+  "mab_sh_6k": {
+    "label": "mab_sh_6k",
+    "n_items": 12,
+    "n_full_attn_layers": 36,
+    "k_rel_early_mid_late": [
+      0.0069,
+      0.0269,
+      0.0359
+    ],
+    "v_rel_early_mid_late": [
+      0.0134,
+      0.0444,
+      0.0524
+    ],
+    "oracle_mean_shift_R2_K": 0.0197,
+    "oracle_mean_shift_R2_V": 0.037,
+    "probe16_mean_shift_R2_K": -0.2026,
+    "probe16_mean_shift_R2_V": -0.1147,
+    "probe16_mean_shift_cos_V": 0.3278,
+    "spearman_probe8_vs_true": 0.1992,
+    "spearman_probe16_vs_true": 0.4287,
+    "spearman_probe32_vs_true": 0.4578,
+    "spearman_L0_CacheBlend_vs_true": -0.3548,
+    "top20pct_block_drift_share": 0.326
+  },
+  "lme_multi_session": {
+    "label": "lme_multi_session",
+    "n_items": 1,
+    "n_full_attn_layers": 36,
+    "k_rel_early_mid_late": [
+      0.0283,
+      0.1012,
+      0.1118
+    ],
+    "v_rel_early_mid_late": [
+      0.06,
+      0.1667,
+      0.1554
+    ],
+    "oracle_mean_shift_R2_K": 0.2429,
+    "oracle_mean_shift_R2_V": 0.1152,
+    "probe16_mean_shift_R2_K": 0.066,
+    "probe16_mean_shift_R2_V": -0.0343,
+    "probe16_mean_shift_cos_V": 0.6014,
+    "spearman_probe8_vs_true": 0.141,
+    "spearman_probe16_vs_true": 0.3546,
+    "spearman_probe32_vs_true": 0.5635,
+    "spearman_L0_CacheBlend_vs_true": -0.7757,
+    "top20pct_block_drift_share": 0.3563
+  }
+}

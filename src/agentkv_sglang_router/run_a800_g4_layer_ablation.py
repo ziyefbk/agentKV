@@ -21,11 +21,13 @@ from transformers import AutoTokenizer
 
 
 def build_gt_annotated_tasks(tok, block_size=256):
+    import os
+    data_dir = Path(os.getenv("AGENTKV_DATA_DIR", "/data/caotianci/agentkv/data"))
     llama = gu.is_llama_family(tok)
     out = {}
     for tname, path, only_stale in [
-        ("m1m2", "/data/caotianci/agentkv/data/extra/multihop_probe/panel_multihop.json", False),
-        ("cb_stale", "/data/caotianci/agentkv/data/extra/data/panel_b_fact_override.json", True),
+        ("m1m2", str(data_dir / "extra/multihop_probe/panel_multihop.json"), False),
+        ("cb_stale", str(data_dir / "extra/data/panel_b_fact_override.json"), True),
     ]:
         raw = json.loads(Path(path).read_text())
         items = []

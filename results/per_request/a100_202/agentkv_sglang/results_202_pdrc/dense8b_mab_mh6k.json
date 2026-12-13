@@ -1,0 +1,4863 @@
+{
+  "tag": "mab_mh6k",
+  "summary": {
+    "stock": {
+      "n": 100,
+      "em": 5.0,
+      "f1": 5.92
+    },
+    "scr": {
+      "n": 100,
+      "em": 3.0,
+      "f1": 3.67
+    },
+    "rule_agentkv": {
+      "n": 100,
+      "em": 4.0,
+      "f1": 4.67
+    },
+    "cacheblend_l0_15": {
+      "n": 100,
+      "em": 3.0,
+      "f1": 3.67
+    },
+    "agentkvshift_raw": {
+      "n": 100,
+      "em": 3.0,
+      "f1": 3.67
+    },
+    "wiener_shift": {
+      "n": 100,
+      "em": 3.0,
+      "f1": 3.33
+    },
+    "probe_sparse_15": {
+      "n": 100,
+      "em": 3.0,
+      "f1": 3.33
+    },
+    "agentkv_pdrc": {
+      "n": 100,
+      "em": 4.0,
+      "f1": 4.67
+    }
+  },
+  "results": {
+    "stock": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent associated with"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Maharishi Mahesh Yogi"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Princess Alice, Duchess of Gloucester"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Moshe Kahlon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bowdoin College"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 25.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America, Donald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Wolverhampton"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "French Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Swedish"
+      }
+    ],
+    "scr": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent associated with"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Maharishi Mahesh Yogi"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Princess Alice, Duchess of Gloucester"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Moshe Kahlon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ford Motor Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America, Donald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Portland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Islam"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Polish"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      }
+    ],
+    "rule_agentkv": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent associated with"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Maharishi Mahesh Yogi"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Princess Alice, Duchess of Gloucester"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Moshe Kahlon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ford Motor Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America, Donald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Islam"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      }
+    ],
+    "cacheblend_l0_15": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent of Israel"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Maharishi Mahesh Yogi"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Moshe Kahlon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bowdoin College"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ford Motor Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America, Donald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tony Blair"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Portland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Islam"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Polish"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Detroit"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Swahili"
+      }
+    ],
+    "agentkvshift_raw": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent associated with"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Methodism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Maharishi Mahesh Yogi"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Chairperson of Fatah is Moshe Kahlon."
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Minnesota"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ford Motor Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America, Donald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Vampyre"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Portland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Islam"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Polish"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Detroit"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      }
+    ],
+    "wiener_shift": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent of Israel"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Maharishi Mahesh Yogi"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Chairperson of Fatah is Moshe Kahlon."
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ford Motor Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America, Donald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Daphne du Maurier"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Vampyre"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Portland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Islam"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Detroit"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Polish"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Detroit"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      }
+    ],
+    "probe_sparse_15": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent associated with"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Maharishi Mahesh Yogi"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Moshe Kahlon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ford Motor Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America\nDonald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Daphne du Maurier"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Vampyre"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Portland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Islam"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Swahili"
+      }
+    ],
+    "agentkv_pdrc": [
+      {
+        "id": "factconsolidation_mh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_001",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_mh_6k_002",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_003",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Tunisia is located in the continent of Africa. The capital of Africa is not directly mentioned, but the question asks for the capital of the country of origin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_004",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_mh_6k_005",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_006",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Israel\n\nStep-by-step explanation:\n1. Identify the relevant fact: \"Colin Irwin is a citizen of Israel.\"\n2. Determine the continent associated with"
+      },
+      {
+        "id": "factconsolidation_mh_6k_009",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_010",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Hinduism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_011",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Kingdom of Ireland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_012",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_013",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_014",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United Kingdom"
+      },
+      {
+        "id": "factconsolidation_mh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_016",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Baseball"
+      },
+      {
+        "id": "factconsolidation_mh_6k_017",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Great Britain"
+      },
+      {
+        "id": "factconsolidation_mh_6k_018",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Moshe Kahlon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_020",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_021",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_022",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Categories"
+      },
+      {
+        "id": "factconsolidation_mh_6k_023",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ukraine"
+      },
+      {
+        "id": "factconsolidation_mh_6k_024",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_025",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lockheed Martin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_026",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "factconsolidation_mh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_028",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_mh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Romania"
+      },
+      {
+        "id": "factconsolidation_mh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_mh_6k_031",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_033",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Africa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Roman Catholicism"
+      },
+      {
+        "id": "factconsolidation_mh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_mh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_037",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_039",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_mh_6k_040",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ford Motor Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_042",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_mh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America, Donald Trump"
+      },
+      {
+        "id": "factconsolidation_mh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_045",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Gads Hill Place"
+      },
+      {
+        "id": "factconsolidation_mh_6k_046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Rome"
+      },
+      {
+        "id": "factconsolidation_mh_6k_047",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Edinburgh"
+      },
+      {
+        "id": "factconsolidation_mh_6k_049",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_mh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_mh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Christianity"
+      },
+      {
+        "id": "factconsolidation_mh_6k_053",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_054",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_055",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Woking"
+      },
+      {
+        "id": "factconsolidation_mh_6k_056",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Germany"
+      },
+      {
+        "id": "factconsolidation_mh_6k_057",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_058",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Persian Empire"
+      },
+      {
+        "id": "factconsolidation_mh_6k_059",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russia"
+      },
+      {
+        "id": "factconsolidation_mh_6k_060",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Frank Zappa"
+      },
+      {
+        "id": "factconsolidation_mh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American Broadcasting Company"
+      },
+      {
+        "id": "factconsolidation_mh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_mh_6k_064",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_mh_6k_066",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Vampyre"
+      },
+      {
+        "id": "factconsolidation_mh_6k_067",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Lisbon"
+      },
+      {
+        "id": "factconsolidation_mh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of Southern California"
+      },
+      {
+        "id": "factconsolidation_mh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Leipzig"
+      },
+      {
+        "id": "factconsolidation_mh_6k_070",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Boston"
+      },
+      {
+        "id": "factconsolidation_mh_6k_071",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_072",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_mh_6k_074",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Portland"
+      },
+      {
+        "id": "factconsolidation_mh_6k_075",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Islam"
+      },
+      {
+        "id": "factconsolidation_mh_6k_076",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_077",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "San Francisco"
+      },
+      {
+        "id": "factconsolidation_mh_6k_078",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_079",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_mh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_mh_6k_081",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of Bucharest"
+      },
+      {
+        "id": "factconsolidation_mh_6k_082",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Prime Minister of Sweden"
+      },
+      {
+        "id": "factconsolidation_mh_6k_083",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "University of the Arts"
+      },
+      {
+        "id": "factconsolidation_mh_6k_084",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Warsaw"
+      },
+      {
+        "id": "factconsolidation_mh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_087",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Stockholm"
+      },
+      {
+        "id": "factconsolidation_mh_6k_088",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_089",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_mh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Berlin"
+      },
+      {
+        "id": "factconsolidation_mh_6k_092",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Russian"
+      },
+      {
+        "id": "factconsolidation_mh_6k_093",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_095",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Buddha"
+      },
+      {
+        "id": "factconsolidation_mh_6k_096",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "London"
+      },
+      {
+        "id": "factconsolidation_mh_6k_097",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rock music"
+      },
+      {
+        "id": "factconsolidation_mh_6k_098",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_mh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Swedish"
+      }
+    ]
+  }
+}

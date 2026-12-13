@@ -1,0 +1,91 @@
+{
+  "tasks": {
+    "m1m2": {
+      "zpak_none_h1536": {
+        "n": 40,
+        "em": 90.0,
+        "f1": 90.0,
+        "med_ttft_ms": 1327.6,
+        "m1_em": 80.0,
+        "m2_em": 100.0,
+        "med_router_ms": 21.69,
+        "mean_realized_recomp_pct": 28.77
+      },
+      "zpak_mf_h1536": {
+        "n": 40,
+        "em": 87.5,
+        "f1": 87.5,
+        "med_ttft_ms": 1418.9,
+        "m1_em": 75.0,
+        "m2_em": 100.0,
+        "med_router_ms": 22.09,
+        "mean_realized_recomp_pct": 28.77
+      }
+    },
+    "cb_stale": {
+      "zpak_none_h1536": {
+        "n": 41,
+        "em": 87.8,
+        "f1": 87.8,
+        "med_ttft_ms": 1358.9,
+        "med_router_ms": 22.11,
+        "mean_realized_recomp_pct": 30.92
+      },
+      "zpak_mf_h1536": {
+        "n": 41,
+        "em": 87.8,
+        "f1": 87.8,
+        "med_ttft_ms": 1442.7,
+        "med_router_ms": 24.17,
+        "mean_realized_recomp_pct": 30.92
+      }
+    },
+    "2wikimqa": {
+      "zpak_none_h1536": {
+        "n": 60,
+        "em": 70.0,
+        "f1": 71.4,
+        "med_ttft_ms": 1408.9,
+        "med_router_ms": 53.08,
+        "mean_realized_recomp_pct": 60.95
+      }
+    },
+    "musique": {
+      "zpak_none_h1536": {
+        "n": 60,
+        "em": 63.33,
+        "f1": 60.45,
+        "med_ttft_ms": 3069.6,
+        "med_router_ms": 169.94,
+        "mean_realized_recomp_pct": 38.86
+      }
+    },
+    "repobench-p": {
+      "zpak_none_h1536": {
+        "n": 60,
+        "em": 21.67,
+        "f1": 61.34,
+        "med_ttft_ms": 1512.2,
+        "med_router_ms": 117.22,
+        "mean_realized_recomp_pct": 54.92
+      }
+    }
+  },
+  "letta_8turn": {
+    "zpak_none_h1536": {
+      "overall_em": 96.88,
+      "turn_em": {
+        "1": 95.0,
+        "2": 100.0,
+        "3": 95.0,
+        "4": 100.0,
+        "5": 95.0,
+        "6": 95.0,
+        "7": 95.0,
+        "8": 100.0
+      },
+      "med_turn_ttft_ms": 1499.6,
+      "mean_realized_recomp_pct": 28.44
+    }
+  }
+}

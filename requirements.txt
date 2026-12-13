@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Core runtime and evaluation dependencies for AgentKV (SGLang 0.5.17 plugin & paper provenance)
+torch>=2.5.0
+sglang==0.5.17
+flashinfer-python>=0.2.0
+transformers>=4.51.0
+pyarrow>=15.0.0
+numpy>=1.21.5
+matplotlib>=3.5.1

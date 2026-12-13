@@ -65,7 +65,11 @@ class SessionStore:
         assert len(session.tokens) <= self.config.side_tokens
         self.sessions[key] = session
         self.sessions.move_to_end(key)
-        while len(self.sessions) > self.config.side_sessions: self.sessions.popitem(last=False)
+        while len(self.sessions) > self.config.side_sessions:
+            evicted = next((k for k, s in self.sessions.items() if k != key and s.complete), None)
+            if evicted is None:
+                break
+            del self.sessions[evicted]
 
     def bind(self, reqs):
         self.by_rid = {r.rid: r for r in reqs}
@@ -79,9 +83,17 @@ class SessionStore:
         self.by_slot.clear()
         self.pending.clear()
 
-    def bytes(self):
+    def bytes(self, dev_type='cpu'):
+        seen = set()
         def size(x):
-            if isinstance(x, torch.Tensor): return x.numel()*x.element_size() if x.device.type == 'cpu' else 0
+            if isinstance(x, torch.Tensor):
+                if x.device.type != dev_type or x.numel() == 0:
+                    return 0
+                ptr = (x.untyped_storage().data_ptr(), x.untyped_storage().nbytes())
+                if ptr in seen:
+                    return 0
+                seen.add(ptr)
+                return ptr[1]
             if is_dataclass(x): return sum(size(getattr(x, f.name)) for f in fields(x))
             if isinstance(x, dict): return sum(map(size, x.values()))
             if isinstance(x, (tuple, list)): return sum(map(size, x))

@@ -13,7 +13,7 @@ class Config:
     side_device: str = 'pinned_cpu'
     ckpt_device: str = 'pinned_cpu'
     tail_tokens: int = 16
-    transport_mode: str = 'scalar'
+    transport_mode: str = 'none'
     scalar_verify: int = 0
     trace: int = 1
     message_token_id: int = -1

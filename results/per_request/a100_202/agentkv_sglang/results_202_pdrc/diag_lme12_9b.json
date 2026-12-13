@@ -1,0 +1,25 @@
+{
+  "label": "lme_multi_session_9b_n12",
+  "n_items": 11,
+  "n_full_attn_layers": 8,
+  "k_rel_early_mid_late": [
+    0.0601,
+    0.1627,
+    0.1761
+  ],
+  "v_rel_early_mid_late": [
+    0.0583,
+    0.1838,
+    0.1179
+  ],
+  "oracle_mean_shift_R2_K": 0.3743,
+  "oracle_mean_shift_R2_V": 0.1408,
+  "probe16_mean_shift_R2_K": 0.2209,
+  "probe16_mean_shift_R2_V": 0.028,
+  "probe16_mean_shift_cos_V": 0.6954,
+  "spearman_probe8_vs_true": 0.5684,
+  "spearman_probe16_vs_true": 0.5872,
+  "spearman_probe32_vs_true": 0.6445,
+  "spearman_L0_CacheBlend_vs_true": 0.5969,
+  "top20pct_block_drift_share": 0.3676
+}

@@ -14,8 +14,12 @@ import torch.nn.functional as F
 
 
 def select_layer_indices(n_layers: int, target: int = 8):
+    if target <= 0 or n_layers <= 0:
+        return []
     if n_layers <= target:
         return list(range(n_layers))
+    if target == 1:
+        return [n_layers // 2]
     return [int(round(i * (n_layers - 1) / (target - 1))) for i in range(target)]
 
 
@@ -25,9 +29,9 @@ def unrotate_keys_per_pos(keys: torch.Tensor, positions: torch.Tensor, freq: tor
     """
     if rot_dim <= 0:
         return keys
-    angles = (-positions.float()[:, None]) * freq[None, :]  # [L, rot_dim//2]
-    cos = angles.cos()[:, None, :]  # [L, 1, r//2]
-    sin = angles.sin()[:, None, :]
+    angles = (-positions.to(dtype=torch.float64)[:, None]) * freq.to(dtype=torch.float64)[None, :]  # [L, rot_dim//2]
+    cos = angles.cos().to(dtype=torch.float32)[:, None, :]  # [L, 1, r//2]
+    sin = angles.sin().to(dtype=torch.float32)[:, None, :]
     x = keys[..., :rot_dim].float()
     half = rot_dim // 2
     x1, x2 = x[..., :half], x[..., half:]
@@ -80,35 +84,43 @@ def compute_zero_probe_features(
     g_v_chunks = []
 
     for li, ((ko_full, vo_full), (kn_e, vn_e)) in enumerate(zip(kv_old_sub, kv_enew_sub)):
-        # Slice & unrotate K
-        ko_e = unrotate_keys_per_pos(ko_full[p_len:p_len + e_old_len], pos_eold, freq, rot_dim)  # [Eo, H, D]
-        kn_eu = unrotate_keys_per_pos(kn_e[:e_new_len], pos_enew, freq, rot_dim)                 # [En, H, D]
         ko_s = unrotate_keys_per_pos(ko_full[s_old_start:s_old_start + L_use], pos_s, freq, rot_dim)  # [B*b, H, D]
-
-        vo_e = vo_full[p_len:p_len + e_old_len].float()
-        vn_ef = vn_e[:e_new_len].float()
         vo_s = vo_full[s_old_start:s_old_start + L_use].float()
-
         H, D = ko_s.shape[1], ko_s.shape[2]
-
-        # Cosine distance between mean(E_old) and mean(E_new) as edit magnitude scalar
-        m_vo = F.normalize(vo_e.mean(dim=0), dim=-1)
-        m_vn = F.normalize(vn_ef.mean(dim=0), dim=-1)
-        edit_deltas.append((1.0 - (m_vo * m_vn).sum(dim=-1)).mean())
-
-        # Transpose to [H, T, D] and L2-normalize
-        keo = F.normalize(ko_e.transpose(0, 1), dim=-1)   # [H, Eo, D]
-        ken = F.normalize(kn_eu.transpose(0, 1), dim=-1)  # [H, En, D]
         ks = F.normalize(ko_s.transpose(0, 1), dim=-1)    # [H, B*b, D]
-
-        veo = F.normalize(vo_e.transpose(0, 1), dim=-1)
-        ven = F.normalize(vn_ef.transpose(0, 1), dim=-1)
         vs = F.normalize(vo_s.transpose(0, 1), dim=-1)
+
+        if e_old_len > 0:
+            ko_e = unrotate_keys_per_pos(ko_full[p_len:p_len + e_old_len], pos_eold, freq, rot_dim)
+            vo_e = vo_full[p_len:p_len + e_old_len].float()
+            m_vo = F.normalize(vo_e.mean(dim=0), dim=-1)
+            keo = F.normalize(ko_e.transpose(0, 1), dim=-1)
+            veo = F.normalize(vo_e.transpose(0, 1), dim=-1)
+        else:
+            m_vo = keo = veo = None
+
+        if e_new_len > 0:
+            kn_eu = unrotate_keys_per_pos(kn_e[:e_new_len], pos_enew, freq, rot_dim)
+            vn_ef = vn_e[:e_new_len].float()
+            m_vn = F.normalize(vn_ef.mean(dim=0), dim=-1)
+            ken = F.normalize(kn_eu.transpose(0, 1), dim=-1)
+            ven = F.normalize(vn_ef.transpose(0, 1), dim=-1)
+        else:
+            m_vn = ken = ven = None
+
+        if m_vo is not None and m_vn is not None:
+            edit_deltas.append((1.0 - (m_vo * m_vn).sum(dim=-1)).mean())
+        elif m_vo is not None or m_vn is not None:
+            edit_deltas.append(torch.ones((), device=device, dtype=torch.float32))
+        else:
+            edit_deltas.append(torch.zeros((), device=device, dtype=torch.float32))
 
         # Token-to-edit max similarities: [H, B*b, E] -> max over E -> [H, B, b]
         def agg_sim(s_t, eo_t, en_t):
-            sim_o = torch.bmm(s_t, eo_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
-            sim_n = torch.bmm(s_t, en_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+            sim_o = (torch.bmm(s_t, eo_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+                     if eo_t is not None else torch.zeros((H, n_blocks, block_size), device=device, dtype=torch.float32))
+            sim_n = (torch.bmm(s_t, en_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+                     if en_t is not None else torch.zeros((H, n_blocks, block_size), device=device, dtype=torch.float32))
             diff = (sim_n - sim_o).abs()
             k_top = min(4, block_size)
             f = torch.stack([

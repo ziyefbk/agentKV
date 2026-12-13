@@ -1,0 +1,46 @@
+{
+  "cce_py100": {
+    "gdn_frozen": {
+      "n": 100,
+      "em": 7.0,
+      "secondary": 51.43,
+      "secondary_metric": "ES",
+      "med_t0_ms": 169.1,
+      "med_ttft_ms": 140.1,
+      "med_e2e_ms": 344.9
+    }
+  },
+  "mab_mh6k": {
+    "gdn_frozen": {
+      "n": 100,
+      "em": 32.0,
+      "secondary": 33.0,
+      "secondary_metric": "F1",
+      "med_t0_ms": 501.5,
+      "med_ttft_ms": 262.6,
+      "med_e2e_ms": 347.4
+    }
+  },
+  "lme_ms": {
+    "gdn_frozen": {
+      "n": 133,
+      "em": 27.82,
+      "secondary": 30.13,
+      "secondary_metric": "F1",
+      "med_t0_ms": 1409.0,
+      "med_ttft_ms": 827.5,
+      "med_e2e_ms": 1004.7
+    }
+  },
+  "lme_ku": {
+    "gdn_frozen": {
+      "n": 78,
+      "em": 66.67,
+      "secondary": 59.77,
+      "secondary_metric": "F1",
+      "med_t0_ms": 1195.5,
+      "med_ttft_ms": 721.8,
+      "med_e2e_ms": 903.1
+    }
+  }
+}

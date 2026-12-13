@@ -42,36 +42,45 @@ def compute_zero_probe_features_ab(
     g_v_chunks = []
 
     for li, ((ko_full, vo_full), (kn_e, vn_e)) in enumerate(zip(kv_old_sub, kv_enew_sub)):
-        if unrope:
-            ko_e = unrotate_keys_per_pos(ko_full[p_len:p_len + e_old_len], pos_eold, freq, rot_dim)
-            kn_eu = unrotate_keys_per_pos(kn_e[:e_new_len], pos_enew, freq, rot_dim)
-            ko_s = unrotate_keys_per_pos(ko_full[s_old_start:s_old_start + L_use], pos_s, freq, rot_dim)
-        else:
-            ko_e = ko_full[p_len:p_len + e_old_len].float()
-            kn_eu = kn_e[:e_new_len].float()
-            ko_s = ko_full[s_old_start:s_old_start + L_use].float()
-
-        vo_e = vo_full[p_len:p_len + e_old_len].float()
-        vn_ef = vn_e[:e_new_len].float()
+        ko_s = (unrotate_keys_per_pos(ko_full[s_old_start:s_old_start + L_use], pos_s, freq, rot_dim)
+                if unrope else ko_full[s_old_start:s_old_start + L_use].float())
         vo_s = vo_full[s_old_start:s_old_start + L_use].float()
-
         H, D = ko_s.shape[1], ko_s.shape[2]
-
-        m_vo = F.normalize(vo_e.mean(dim=0), dim=-1)
-        m_vn = F.normalize(vn_ef.mean(dim=0), dim=-1)
-        edit_deltas.append((1.0 - (m_vo * m_vn).sum(dim=-1)).mean())
-
-        keo = F.normalize(ko_e.transpose(0, 1), dim=-1)
-        ken = F.normalize(kn_eu.transpose(0, 1), dim=-1)
         ks = F.normalize(ko_s.transpose(0, 1), dim=-1)
-
-        veo = F.normalize(vo_e.transpose(0, 1), dim=-1)
-        ven = F.normalize(vn_ef.transpose(0, 1), dim=-1)
         vs = F.normalize(vo_s.transpose(0, 1), dim=-1)
 
+        if e_old_len > 0:
+            ko_e = (unrotate_keys_per_pos(ko_full[p_len:p_len + e_old_len], pos_eold, freq, rot_dim)
+                    if unrope else ko_full[p_len:p_len + e_old_len].float())
+            vo_e = vo_full[p_len:p_len + e_old_len].float()
+            m_vo = F.normalize(vo_e.mean(dim=0), dim=-1)
+            keo = F.normalize(ko_e.transpose(0, 1), dim=-1)
+            veo = F.normalize(vo_e.transpose(0, 1), dim=-1)
+        else:
+            m_vo = keo = veo = None
+
+        if e_new_len > 0:
+            kn_eu = (unrotate_keys_per_pos(kn_e[:e_new_len], pos_enew, freq, rot_dim)
+                     if unrope else kn_e[:e_new_len].float())
+            vn_ef = vn_e[:e_new_len].float()
+            m_vn = F.normalize(vn_ef.mean(dim=0), dim=-1)
+            ken = F.normalize(kn_eu.transpose(0, 1), dim=-1)
+            ven = F.normalize(vn_ef.transpose(0, 1), dim=-1)
+        else:
+            m_vn = ken = ven = None
+
+        if m_vo is not None and m_vn is not None:
+            edit_deltas.append((1.0 - (m_vo * m_vn).sum(dim=-1)).mean())
+        elif m_vo is not None or m_vn is not None:
+            edit_deltas.append(torch.ones((), device=device, dtype=torch.float32))
+        else:
+            edit_deltas.append(torch.zeros((), device=device, dtype=torch.float32))
+
         def agg_sim(s_t, eo_t, en_t):
-            sim_o = torch.bmm(s_t, eo_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
-            sim_n = torch.bmm(s_t, en_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+            sim_o = (torch.bmm(s_t, eo_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+                     if eo_t is not None else torch.zeros((H, n_blocks, block_size), device=device, dtype=torch.float32))
+            sim_n = (torch.bmm(s_t, en_t.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+                     if en_t is not None else torch.zeros((H, n_blocks, block_size), device=device, dtype=torch.float32))
             diff = (sim_n - sim_o).abs()
             k_top = min(4, block_size)
             f = torch.stack([
@@ -160,16 +169,18 @@ def zpa_ablation_scores(
         aff = torch.stack([mo, mn, md], dim=-1).reshape(B, -1)
         g = 0.5 * (graph_bias[:, :, 1] + graph_bias[:, :, 3])
     elif mode in ("kv80_b0", "kv80_b15"):
+        if B <= 1:
+            return torch.zeros((B,), device=node_feats.device, dtype=torch.float32)
         ak = aff5[:, :, 0, :, :].reshape(B, -1)
         av = aff5[:, :, 1, :, :].reshape(B, -1)
-        zk = (ak - ak.mean(dim=0, keepdim=True)) / (ak.std(dim=0, keepdim=True) + 1e-5)
-        zv = (av - av.mean(dim=0, keepdim=True)) / (av.std(dim=0, keepdim=True) + 1e-5)
+        zk = (ak - ak.mean(dim=0, keepdim=True)) / (ak.std(dim=0, unbiased=False, keepdim=True) + 1e-5)
+        zv = (av - av.mean(dim=0, keepdim=True)) / (av.std(dim=0, unbiased=False, keepdim=True) + 1e-5)
         sk = zk.mean(dim=-1)
-        sk = (sk - sk.mean()) / (sk.std() + 1e-5)
+        sk = (sk - sk.mean()) / (sk.std(unbiased=False) + 1e-5)
         sv = zv.mean(dim=-1)
-        sv = (sv - sv.mean()) / (sv.std() + 1e-5)
+        sv = (sv - sv.mean()) / (sv.std(unbiased=False) + 1e-5)
         s0 = 0.80 * sk + 0.20 * sv
-        s0 = (s0 - s0.mean()) / (s0.std() + 1e-5)
+        s0 = (s0 - s0.mean()) / (s0.std(unbiased=False) + 1e-5)
         if mode == "kv80_b0" or s0.numel() < 2:
             return s0
         g = 0.80 * graph_bias[:, :, 0] + 0.20 * graph_bias[:, :, 2]
@@ -180,9 +191,11 @@ def zpa_ablation_scores(
     else:
         raise ValueError(f"Unknown ZPA ablation mode: {mode}")
 
-    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, keepdim=True) + 1e-5)
+    if B <= 1:
+        return torch.zeros((B,), device=node_feats.device, dtype=torch.float32)
+    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, unbiased=False, keepdim=True) + 1e-5)
     s0 = z.mean(dim=-1)
-    s0 = (s0 - s0.mean()) / (s0.std() + 1e-5)
+    s0 = (s0 - s0.mean()) / (s0.std(unbiased=False) + 1e-5)
     if hop_beta <= 0.0 or s0.numel() < 2:
         return s0
     strict_causal = torch.tril(torch.ones((B, B), device=g.device, dtype=torch.bool), diagonal=-1)
@@ -208,6 +221,9 @@ def compute_zpa_k_fast(
     device = kv_old_sub[0][0].device
     if n_blocks == 0:
         return None
+    assert p_len >= 0 and e_old_len >= 0 and e_new_len >= 0
+    if e_old_len == 0 and e_new_len == 0:
+        return torch.zeros((n_blocks,), device=device, dtype=torch.float32)
     s_old_start = p_len + e_old_len
     L_use = n_blocks * block_size
 
@@ -217,15 +233,21 @@ def compute_zpa_k_fast(
 
     per_layer_k = []
     for (ko_full, _), (kn_e, _) in zip(kv_old_sub, kv_enew_sub):
-        ko_e = unrotate_keys_per_pos(ko_full[p_len:p_len + e_old_len], pos_eold, freq, rot_dim)
-        kn_eu = unrotate_keys_per_pos(kn_e[:e_new_len], pos_enew, freq, rot_dim)
         ko_s = unrotate_keys_per_pos(ko_full[s_old_start:s_old_start + L_use], pos_s, freq, rot_dim)
         H = ko_s.shape[1]
-        keo = F.normalize(ko_e.transpose(0, 1), dim=-1)
-        ken = F.normalize(kn_eu.transpose(0, 1), dim=-1)
         ks = F.normalize(ko_s.transpose(0, 1), dim=-1)
-        sim_o = torch.bmm(ks, keo.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
-        sim_n = torch.bmm(ks, ken.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+        if e_old_len > 0:
+            ko_e = unrotate_keys_per_pos(ko_full[p_len:p_len + e_old_len], pos_eold, freq, rot_dim)
+            keo = F.normalize(ko_e.transpose(0, 1), dim=-1)
+            sim_o = torch.bmm(ks, keo.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+        else:
+            sim_o = torch.zeros((H, n_blocks, block_size), device=device, dtype=torch.float32)
+        if e_new_len > 0:
+            kn_eu = unrotate_keys_per_pos(kn_e[:e_new_len], pos_enew, freq, rot_dim)
+            ken = F.normalize(kn_eu.transpose(0, 1), dim=-1)
+            sim_n = torch.bmm(ks, ken.transpose(1, 2)).max(dim=-1).values.view(H, n_blocks, block_size)
+        else:
+            sim_n = torch.zeros((H, n_blocks, block_size), device=device, dtype=torch.float32)
         diff = (sim_n - sim_o).abs()
         k_top = min(4, block_size)
         f = torch.stack([
@@ -240,10 +262,12 @@ def compute_zpa_k_fast(
         ], dim=-1)
         per_layer_k.append(f.permute(1, 0, 2).reshape(n_blocks, H * 8))
 
+    if n_blocks == 1:
+        return torch.zeros((1,), device=device, dtype=torch.float32)
     aff = torch.cat(per_layer_k, dim=-1)  # [B, L_s * H * 8]
-    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, keepdim=True) + 1e-5)
+    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, unbiased=False, keepdim=True) + 1e-5)
     s0 = z.mean(dim=-1)
-    return (s0 - s0.mean()) / (s0.std() + 1e-5)
+    return (s0 - s0.mean()) / (s0.std(unbiased=False) + 1e-5)
 
 
 def _unrope_batched(x: torch.Tensor, pos: torch.Tensor, freq: torch.Tensor, rot_dim: int) -> torch.Tensor:
@@ -252,9 +276,9 @@ def _unrope_batched(x: torch.Tensor, pos: torch.Tensor, freq: torch.Tensor, rot_
     if rot_dim <= 0:
         return xf
     half = rot_dim // 2
-    # angles: [1, T, 1, half]
-    ang = (-pos.float()[:, None] * freq.float()[None, :])[None, :, None, :]
-    c, s = ang.cos(), ang.sin()
+    # angles: [1, T, 1, half] in fp64 to prevent phase wraparound loss at 32K+ positions
+    ang = (-pos.to(dtype=torch.float64)[:, None] * freq.to(dtype=torch.float64)[None, :])[None, :, None, :]
+    c, s = ang.cos().to(dtype=torch.float32), ang.sin().to(dtype=torch.float32)
     x1, x2 = xf[..., :half], xf[..., half:rot_dim]
     ur1 = x1 * c - x2 * s
     ur2 = x2 * c + x1 * s
@@ -274,43 +298,71 @@ def compute_zpa_k_batched(
     freq: torch.Tensor,
     rot_dim: int,
     return_stats: bool = False,
+    chunk_s: int = 2048,
+    chunk_e: int = 256,
+    return_channel_sum: bool = False,
 ):
-    """Single-BMM fused 8-layer AgentKV-ZPA-K scorer (<5 ms on GPU, zero Python layer loop)."""
+    """Batched 2D-tiled AgentKV-ZPA-K scorer across L_s sampled Full-Attn layers.
+    Strictly bounds similarity tile workspace to [LH, min(L_use, chunk_s), min(E, chunk_e)] (<= 128 MiB at LH=64)
+    independently of suffix/edit length, and handles empty edits (0/1, 1/0, 0/0) and single-block (B=1) safely.
+    """
+    assert p_len >= 0 and e_old_len >= 0 and e_new_len >= 0 and s_len >= 0 and block_size > 0
     n_blocks = s_len // block_size
-    if n_blocks == 0:
+    if n_blocks == 0 or not k_old_list:
         return None
-    device = k_enew_list[0].device
+    device = k_enew_list[0].device if k_enew_list else k_old_list[0].device
     s_old_start = p_len + e_old_len
     L_use = n_blocks * block_size
+    for ko in k_old_list:
+        assert ko.shape[0] >= s_old_start + L_use, f"k_old length {ko.shape[0]} < {s_old_start + L_use}"
+    for kn in k_enew_list:
+        assert kn.shape[0] >= e_new_len, f"k_enew length {kn.shape[0]} < {e_new_len}"
 
-    # Slice only the needed [E_old + S] window per layer before stacking/moving to GPU
-    ko_e_stack = torch.stack([ko[p_len:p_len + e_old_len].to(device, non_blocking=True) for ko in k_old_list], dim=0)
+    if e_old_len == 0 and e_new_len == 0:
+        out = torch.zeros((n_blocks,), device=device, dtype=torch.float32)
+        if return_channel_sum:
+            return out, 0, 0.0, 0.0
+        if return_stats:
+            return out, 0.0, 0.0
+        return out
+
     ko_s_stack = torch.stack([ko[s_old_start:s_old_start + L_use].to(device, non_blocking=True) for ko in k_old_list], dim=0)
-    kn_e_stack = torch.stack([kn[:e_new_len] for kn in k_enew_list], dim=0)
-
     L_s, _, H, D = ko_s_stack.shape
     LH = L_s * H
-
-    pos_eold = torch.arange(p_len, p_len + e_old_len, device=device)
-    pos_enew = torch.arange(p_len, p_len + e_new_len, device=device)
     pos_s = torch.arange(s_old_start, s_old_start + L_use, device=device)
-
-    ko_eu = _unrope_batched(ko_e_stack, pos_eold, freq, rot_dim)  # [L_s, Eo, H, D]
-    kn_eu = _unrope_batched(kn_e_stack, pos_enew, freq, rot_dim)  # [L_s, En, H, D]
-    ko_su = _unrope_batched(ko_s_stack, pos_s, freq, rot_dim)     # [L_s, L_use, H, D]
-
-    # Reshape to [L_s * H, T, D] and L2-normalize
-    keo = F.normalize(ko_eu.permute(0, 2, 1, 3).reshape(LH, e_old_len, D), dim=-1)
-    ken = F.normalize(kn_eu.permute(0, 2, 1, 3).reshape(LH, e_new_len, D), dim=-1)
+    ko_su = _unrope_batched(ko_s_stack, pos_s, freq, rot_dim)
     ks = F.normalize(ko_su.permute(0, 2, 1, 3).reshape(LH, L_use, D), dim=-1)
 
-    def _tiled_max_sim(q_s, k_e, chunk_e=256):
-        out_m = None
+    if e_old_len > 0:
+        ko_e_stack = torch.stack([ko[p_len:p_len + e_old_len].to(device, non_blocking=True) for ko in k_old_list], dim=0)
+        pos_eold = torch.arange(p_len, p_len + e_old_len, device=device)
+        ko_eu = _unrope_batched(ko_e_stack, pos_eold, freq, rot_dim)
+        keo = F.normalize(ko_eu.permute(0, 2, 1, 3).reshape(LH, e_old_len, D), dim=-1)
+    else:
+        keo = None
+
+    if e_new_len > 0:
+        kn_e_stack = torch.stack([kn[:e_new_len].to(device, non_blocking=True) for kn in k_enew_list], dim=0)
+        pos_enew = torch.arange(p_len, p_len + e_new_len, device=device)
+        kn_eu = _unrope_batched(kn_e_stack, pos_enew, freq, rot_dim)
+        ken = F.normalize(kn_eu.permute(0, 2, 1, 3).reshape(LH, e_new_len, D), dim=-1)
+    else:
+        ken = None
+
+    def _tiled_max_sim(q_s, k_e):
+        if k_e is None or k_e.shape[1] == 0:
+            return torch.zeros((LH, L_use), device=device, dtype=torch.float32)
         ne = k_e.shape[1]
-        for c in range(0, ne, chunk_e):
-            cur = torch.bmm(q_s, k_e[:, c:c + chunk_e].transpose(1, 2)).max(dim=-1).values
-            out_m = cur if out_m is None else torch.maximum(out_m, cur)
-        return out_m
+        out_all = torch.empty((LH, L_use), device=device, dtype=torch.float32)
+        for s_off in range(0, L_use, chunk_s):
+            q_tile = q_s[:, s_off:s_off + chunk_s]
+            out_m = None
+            for c_off in range(0, ne, chunk_e):
+                cur = torch.bmm(q_tile, k_e[:, c_off:c_off + chunk_e].transpose(1, 2)).max(dim=-1).values
+                out_m = cur if out_m is None else torch.maximum(out_m, cur)
+            out_all[:, s_off:s_off + chunk_s] = out_m
+        return out_all
+
     sim_o = _tiled_max_sim(ks, keo).view(LH, n_blocks, block_size)
     sim_n = _tiled_max_sim(ks, ken).view(LH, n_blocks, block_size)
     diff = (sim_n - sim_o).abs()
@@ -326,11 +378,22 @@ def compute_zpa_k_batched(
         diff.topk(k_top, dim=-1).values.mean(dim=-1),
     ], dim=-1)  # [LH, B, 8]
     aff = f.permute(1, 0, 2).reshape(n_blocks, LH * 8)
-    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, keepdim=True) + 1e-5)
+
+    msim = float(torch.maximum(sim_o.max(), sim_n.max()).item())
+    mdiff = float(diff.max().item())
+    if n_blocks == 1:
+        out = torch.zeros((1,), device=device, dtype=torch.float32)
+        if return_channel_sum:
+            return out, aff.shape[1], msim, mdiff
+        if return_stats:
+            return out, msim, mdiff
+        return out
+
+    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, unbiased=False, keepdim=True) + 1e-5)
+    if return_channel_sum:
+        return z.sum(dim=-1), aff.shape[1], msim, mdiff
     s0 = z.mean(dim=-1)
-    out = (s0 - s0.mean()) / (s0.std() + 1e-5)
+    out = (s0 - s0.mean()) / (s0.std(unbiased=False) + 1e-5)
     if return_stats:
-        msim = float(torch.maximum(sim_o.max(), sim_n.max()).item())
-        mdiff = float(diff.max().item())
         return out, msim, mdiff
     return out

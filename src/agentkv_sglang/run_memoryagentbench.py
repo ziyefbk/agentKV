@@ -22,7 +22,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / "vendor")]
 from agentkv.planner import encode_metadata
 from agentkv.selectors import entity_1hop
 
-PYTHON = "/data/caotianci/venv-sglang/bin/python"
+_DEFAULT_PY = "/data/caotianci/venv-sglang/bin/python"
+PYTHON = os.getenv("AGENTKV_PYTHON", _DEFAULT_PY if Path(_DEFAULT_PY).exists() else sys.executable)
+DATA_DIR = Path(os.getenv("AGENTKV_DATA_DIR", "/data/caotianci/agentkv/data"))
 
 
 def norm_ans(s):
@@ -307,7 +309,7 @@ def main():
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
-    table = pq.read_table("/data/caotianci/agentkv/data/memoryagentbench/Conflict_Resolution.parquet").to_pylist()
+    table = pq.read_table(str(DATA_DIR / "memoryagentbench/Conflict_Resolution.parquet")).to_pylist()
     row_idxs = [int(x) for x in args.rows.split(",")]
     splits = []
     for ri in row_idxs:

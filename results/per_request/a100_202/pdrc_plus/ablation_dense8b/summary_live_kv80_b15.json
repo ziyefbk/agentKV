@@ -1,0 +1,34 @@
+{
+  "m1m2": {
+    "live_kv80_b15": {
+      "n": 40,
+      "em": 80.0,
+      "f1": 80.0,
+      "med_ttft_ms": 389.9,
+      "med_e2e_ms": 499.1,
+      "speedup_vs_stock": 3.62,
+      "m1_em": 65.0,
+      "m2_em": 95.0
+    }
+  },
+  "cb_stale": {
+    "live_kv80_b15": {
+      "n": 41,
+      "em": 70.73,
+      "f1": 70.73,
+      "med_ttft_ms": 417.3,
+      "med_e2e_ms": 570.8,
+      "speedup_vs_stock": 3.62
+    }
+  },
+  "lme_ms": {
+    "live_kv80_b15": {
+      "n": 133,
+      "em": 24.06,
+      "f1": 14.51,
+      "med_ttft_ms": 949.5,
+      "med_e2e_ms": 1700.9,
+      "speedup_vs_stock": 1.78
+    }
+  }
+}

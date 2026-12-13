@@ -1,0 +1,98 @@
+{
+  "tasks": {
+    "2wikimqa": {
+      "live_scr": {
+        "n": 100,
+        "em": 52.0,
+        "f1": 46.63,
+        "med_ttft_ms": 228.9,
+        "ttft_speedup": 2.39,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 0.51
+      },
+      "zpa_k": {
+        "n": 100,
+        "em": 53.0,
+        "f1": 46.23,
+        "med_ttft_ms": 307.2,
+        "ttft_speedup": 1.78,
+        "med_router_ms": 50.0,
+        "mean_realized_recomp_pct": 18.43
+      }
+    },
+    "musique": {
+      "live_scr": {
+        "n": 100,
+        "em": 38.0,
+        "f1": 37.7,
+        "med_ttft_ms": 702.8,
+        "ttft_speedup": 2.21,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 0.24
+      },
+      "zpa_k": {
+        "n": 100,
+        "em": 37.0,
+        "f1": 38.84,
+        "med_ttft_ms": 906.0,
+        "ttft_speedup": 1.72,
+        "med_router_ms": 122.23,
+        "mean_realized_recomp_pct": 19.01
+      }
+    },
+    "repobench-p": {
+      "live_scr": {
+        "n": 100,
+        "em": 8.0,
+        "f1": 45.2,
+        "med_ttft_ms": 297.9,
+        "ttft_speedup": 2.15,
+        "med_router_ms": 0.0,
+        "mean_realized_recomp_pct": 0.44
+      },
+      "zpa_k": {
+        "n": 100,
+        "em": 10.0,
+        "f1": 45.24,
+        "med_ttft_ms": 438.1,
+        "ttft_speedup": 1.46,
+        "med_router_ms": 63.53,
+        "mean_realized_recomp_pct": 17.65
+      }
+    }
+  },
+  "letta_8turn": {
+    "live_scr": {
+      "overall_em": 50.0,
+      "turn_em": {
+        "1": 10.0,
+        "2": 90.0,
+        "3": 10.0,
+        "4": 90.0,
+        "5": 10.0,
+        "6": 90.0,
+        "7": 10.0,
+        "8": 90.0
+      },
+      "med_turn_ttft_ms": 228.0,
+      "ttft_speedup": 4.51,
+      "mean_realized_recomp_pct": 0.15
+    },
+    "zpa_k": {
+      "overall_em": 77.5,
+      "turn_em": {
+        "1": 65.0,
+        "2": 87.5,
+        "3": 70.0,
+        "4": 90.0,
+        "5": 67.5,
+        "6": 87.5,
+        "7": 65.0,
+        "8": 87.5
+      },
+      "med_turn_ttft_ms": 382.4,
+      "ttft_speedup": 2.69,
+      "mean_realized_recomp_pct": 18.11
+    }
+  }
+}

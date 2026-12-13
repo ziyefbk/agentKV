@@ -1,0 +1,130 @@
+{
+  "model": "Qwen3-8B",
+  "letta_locomo": {
+    "live_stock": {
+      "n": 119,
+      "em": 14.29,
+      "f1": 42.52,
+      "med_ttft_ms": 2630.9,
+      "ttft_speedup": 1.0
+    },
+    "live_agentkvshift": {
+      "n": 119,
+      "em": 12.61,
+      "f1": 41.88,
+      "med_ttft_ms": 3612.7,
+      "ttft_speedup": 0.73
+    },
+    "live_scr": {
+      "n": 119,
+      "em": 15.13,
+      "f1": 43.73,
+      "med_ttft_ms": 2658.8,
+      "ttft_speedup": 0.99,
+      "med_router_ms": 0.0,
+      "mean_realized_recomp_pct": 100.0
+    },
+    "agentkv_zpak": {
+      "n": 119,
+      "em": 12.61,
+      "f1": 42.41,
+      "med_ttft_ms": 1114.5,
+      "ttft_speedup": 2.36,
+      "med_router_ms": 115.85,
+      "mean_realized_recomp_pct": 22.75,
+      "gt_hit1_pct": 23.53,
+      "gt_recall_pct": 12.32
+    }
+  },
+  "letta_chained_8turn": {
+    "live_stock": {
+      "n_turns_total": 320,
+      "overall_em": 80.0,
+      "turn_em": {
+        "1": 80.0,
+        "2": 80.0,
+        "3": 82.5,
+        "4": 80.0,
+        "5": 82.5,
+        "6": 77.5,
+        "7": 80.0,
+        "8": 77.5
+      },
+      "med_turn_ttft_ms": 1428.2,
+      "mean_8turn_sum_ttft_ms": 11650.0,
+      "ttft_speedup": 1.0
+    },
+    "append_only_radix": {
+      "n_turns_total": 320,
+      "overall_em": 59.06,
+      "turn_em": {
+        "1": 87.5,
+        "2": 57.5,
+        "3": 52.5,
+        "4": 62.5,
+        "5": 42.5,
+        "6": 67.5,
+        "7": 42.5,
+        "8": 60.0
+      },
+      "med_turn_ttft_ms": 47.9,
+      "mean_8turn_sum_ttft_ms": 390.1,
+      "ttft_speedup": 29.82
+    },
+    "live_agentkvshift": {
+      "n_turns_total": 320,
+      "overall_em": 50.31,
+      "turn_em": {
+        "1": 22.5,
+        "2": 80.0,
+        "3": 20.0,
+        "4": 77.5,
+        "5": 22.5,
+        "6": 80.0,
+        "7": 22.5,
+        "8": 77.5
+      },
+      "med_turn_ttft_ms": 2561.1,
+      "mean_8turn_sum_ttft_ms": 23171.1,
+      "ttft_speedup": 0.56
+    },
+    "live_scr": {
+      "n_turns_total": 320,
+      "overall_em": 80.0,
+      "turn_em": {
+        "1": 80.0,
+        "2": 77.5,
+        "3": 82.5,
+        "4": 80.0,
+        "5": 82.5,
+        "6": 80.0,
+        "7": 80.0,
+        "8": 77.5
+      },
+      "med_turn_ttft_ms": 1621.4,
+      "mean_8turn_sum_ttft_ms": 13489.4,
+      "ttft_speedup": 0.88,
+      "med_router_ms": 0.0,
+      "mean_realized_recomp_pct": 100.0
+    },
+    "agentkv_zpak": {
+      "n_turns_total": 320,
+      "overall_em": 79.38,
+      "turn_em": {
+        "1": 80.0,
+        "2": 77.5,
+        "3": 80.0,
+        "4": 80.0,
+        "5": 77.5,
+        "6": 80.0,
+        "7": 80.0,
+        "8": 80.0
+      },
+      "med_turn_ttft_ms": 708.1,
+      "mean_8turn_sum_ttft_ms": 5744.9,
+      "ttft_speedup": 2.02,
+      "med_router_ms": 31.49,
+      "mean_realized_recomp_pct": 19.32
+    }
+  }
+}

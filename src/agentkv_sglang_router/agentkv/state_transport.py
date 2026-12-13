@@ -84,11 +84,16 @@ class LayerHistory:
                 position = end
 
     @classmethod
-    def create(cls, tokens, heads, device):
+    def create(cls, tokens, heads, device, mode='scalar'):
+        if mode in ('none', 'frozen'):
+            return cls(None, total=None)
         return cls(torch.zeros((tokens // 32 + 1, heads), device=device),
                    total=torch.zeros(heads, device=device))
 
     def append(self, start, gates, beta=None):
+        if self.total is None:
+            self.end = start + len(gates)
+            return None
         if start != self.end:
             self.end = start
         if beta is not None:
@@ -98,7 +103,7 @@ class LayerHistory:
         cumulative = gates.float().cumsum(0) + self.total
         end = start + len(gates)
         first = (start // 32 + 1) * 32
-        if first <= end:
+        if first <= end and self.prefix is not None:
             self.prefix[first // 32:end // 32 + 1] = cumulative[first-start-1::32]
         self.total = cumulative[-1].clone()
         self.end = end
@@ -107,12 +112,90 @@ class LayerHistory:
     def checkpoint(self, position, state, conv, gate=None, pooled=True, beta=None):
         assert position >= 0
         if beta is not None or self.beta_total is not None:
-            self.checkpoint_betas[position] = (self.beta_total if beta is None else beta).clone()
-        self.checkpoint_gates[position] = (self.total if gate is None else gate).clone()
+            src_b = self.beta_total if beta is None else beta
+            if src_b is not None:
+                self.checkpoint_betas[position] = src_b.clone()
+        src_g = self.total if gate is None else gate
+        if src_g is not None:
+            self.checkpoint_gates[position] = src_g.clone()
         converted = state.to(torch.bfloat16)
         self.checkpoints[position] = (
             snapshot(converted, self.copier, clone=pooled and converted is state),
             snapshot(conv, self.copier, clone=pooled))
+
+    def migrate_cold_span(self, src_history, old_start: int, old_end: int, shift: int, mode: str = 'none',
+                          entry_state=None, entry_conv=None):
+        """Migrate cold-span GDN history (old_start, old_end] -> (new_start, new_end] across all transport modes.
+        Preserves freshly computed entry checkpoint at new_start (left-open interval) while reconstructing
+        cumulative gates, betas, Block-WY operator intervals, and transported interior/exit states in the new frame.
+        """
+        new_start = old_start + shift
+        new_end = old_end + shift
+        if new_start >= 0 and new_start not in self.checkpoints:
+            if entry_state is not None and entry_conv is not None:
+                self.checkpoint(new_start, entry_state, entry_conv)
+            elif old_start in src_history.checkpoints:
+                self.checkpoints[new_start] = src_history.checkpoints[old_start]
+        if mode in ('scalar', 'meanfield', 'block_wy') and old_start in src_history.checkpoint_gates:
+            src_g0 = src_history.checkpoint_gates[old_start]
+            if new_start in self.checkpoint_gates:
+                base_g = self.checkpoint_gates[new_start]
+            elif self.total is not None:
+                base_g = self.total.clone()
+                self.checkpoint_gates[new_start] = base_g
+            else:
+                base_g = torch.zeros_like(src_g0)
+                self.checkpoint_gates[new_start] = base_g
+            for opos, gval in src_history.checkpoint_gates.items():
+                if old_start < opos <= old_end:
+                    npos = opos + shift
+                    if npos >= 0:
+                        self.checkpoint_gates[npos] = base_g + (gval - src_g0)
+            if new_end in self.checkpoint_gates:
+                self.total = self.checkpoint_gates[new_end].clone()
+        if mode == 'meanfield' and old_start in src_history.checkpoint_betas:
+            src_b0 = src_history.checkpoint_betas[old_start]
+            if new_start in self.checkpoint_betas:
+                base_b = self.checkpoint_betas[new_start]
+            elif self.beta_total is not None:
+                base_b = self.beta_total.clone()
+                self.checkpoint_betas[new_start] = base_b
+            else:
+                base_b = torch.zeros_like(src_b0)
+                self.checkpoint_betas[new_start] = base_b
+            for opos, bval in src_history.checkpoint_betas.items():
+                if old_start < opos <= old_end:
+                    npos = opos + shift
+                    if npos >= 0:
+                        self.checkpoint_betas[npos] = base_b + (bval - src_b0)
+            if new_end in self.checkpoint_betas:
+                self.beta_total = self.checkpoint_betas[new_end].clone()
+        if mode == 'block_wy':
+            for opos, (oend, mat) in src_history.operators.items():
+                if old_start <= opos and oend <= old_end:
+                    npos, nend = opos + shift, oend + shift
+                    if npos >= 0:
+                        self.operators[npos] = (nend, mat)
+        use_diff = mode in ('scalar', 'meanfield', 'block_wy') and old_start in src_history.checkpoints
+        es, ec = entry_state, entry_conv
+        if use_diff and (es is None or ec is None) and new_start in self.checkpoints:
+            es, ec = self.checkpoints[new_start]
+        for opos in sorted(src_history.checkpoints):
+            if old_start < opos <= old_end:
+                npos = opos + shift
+                if npos < 0:
+                    continue
+                if use_diff and es is not None and ec is not None:
+                    st_i = es.to(dtype=torch.float32).clone()
+                    cv_i = ec.clone()
+                    transport(st_i, cv_i, src_history, old_start, opos, verify=False, mode=mode)
+                    self.checkpoints[npos] = (
+                        snapshot(st_i.to(torch.bfloat16), self.copier, clone=False),
+                        snapshot(cv_i, self.copier, clone=False),
+                    )
+                else:
+                    self.checkpoints[npos] = src_history.checkpoints[opos]
+        self.end = max(self.end, max(0, new_end))
 
 
 def transport(state, conv, history, start, end, verify=False, mode='scalar'):
@@ -210,11 +293,11 @@ def install(store):
             if start >= len(session.tokens):
                 continue
             session_boundaries[slot] = session.message_boundaries
-            history = session.scalar.setdefault(layer_id, LayerHistory.create(len(session.tokens), g.shape[-1], g.device))
-            history.copier = getattr(store, "copier", None)
             mode = store.config.transport_mode
+            history = session.scalar.setdefault(layer_id, LayerHistory.create(len(session.tokens), g.shape[-1], g.device, mode=mode))
+            history.copier = getattr(store, "copier", None)
             row_beta = None if mode in ('none', 'frozen', 'scalar') else beta.reshape(-1, beta.shape[-1])[offsets[i]:offsets[i+1]]
-            if start == 0 and row_beta is not None:
+            if start == 0 and row_beta is not None and history.total is not None:
                 history.beta_total = torch.zeros_like(history.total)
             if mode == 'block_wy':
                 from sglang.kernels.ops.attention.fla.l2norm import l2norm_fwd
@@ -241,7 +324,7 @@ def install(store):
                     conv = raw[offsets[i] + rel - conv_w:offsets[i] + rel].transpose(0, 1)
                     assert state.shape == cache.temporal[slot].shape
                     assert conv.shape == cache.conv[0][slot].shape
-                    history.checkpoint(pos, state, conv, cumulative[rel - 1], pooled=False,
+                    history.checkpoint(pos, state, conv, None if cumulative is None else cumulative[rel - 1], pooled=False,
                                        beta=None if store.config.transport_mode in ('none', 'frozen', 'scalar') else history.beta_cumulative[rel - 1])
             if end % store.config.stride == 0 or end in session_boundaries[slot] or end == len(store.by_slot[slot]._agentkv_capture.tokens):
                 state = kwargs['ssm_states'][indices[i]]

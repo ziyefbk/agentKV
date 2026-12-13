@@ -1,0 +1,82 @@
+{
+  "cce_py100": {
+    "gdn_none": {
+      "n": 100,
+      "em": 8.0,
+      "secondary": 58.02,
+      "secondary_metric": "ES",
+      "med_t0_ms": 165.4,
+      "med_ttft_ms": 150.0,
+      "med_e2e_ms": 360.6
+    },
+    "gdn_meanfield": {
+      "n": 100,
+      "em": 8.0,
+      "secondary": 57.42,
+      "secondary_metric": "ES",
+      "med_t0_ms": 169.8,
+      "med_ttft_ms": 158.6,
+      "med_e2e_ms": 350.6
+    }
+  },
+  "mab_mh6k": {
+    "gdn_none": {
+      "n": 100,
+      "em": 34.0,
+      "secondary": 34.33,
+      "secondary_metric": "F1",
+      "med_t0_ms": 479.0,
+      "med_ttft_ms": 273.5,
+      "med_e2e_ms": 352.4
+    },
+    "gdn_meanfield": {
+      "n": 100,
+      "em": 33.0,
+      "secondary": 33.33,
+      "secondary_metric": "F1",
+      "med_t0_ms": 509.4,
+      "med_ttft_ms": 304.6,
+      "med_e2e_ms": 379.2
+    }
+  },
+  "lme_ms": {
+    "gdn_none": {
+      "n": 133,
+      "em": 24.81,
+      "secondary": 29.61,
+      "secondary_metric": "F1",
+      "med_t0_ms": 1370.8,
+      "med_ttft_ms": 884.6,
+      "med_e2e_ms": 1226.7
+    },
+    "gdn_meanfield": {
+      "n": 133,
+      "em": 24.06,
+      "secondary": 29.08,
+      "secondary_metric": "F1",
+      "med_t0_ms": 1456.2,
+      "med_ttft_ms": 891.8,
+      "med_e2e_ms": 1131.5
+    }
+  },
+  "lme_ku": {
+    "gdn_none": {
+      "n": 78,
+      "em": 66.67,
+      "secondary": 58.29,
+      "secondary_metric": "F1",
+      "med_t0_ms": 1175.3,
+      "med_ttft_ms": 777.5,
+      "med_e2e_ms": 991.8
+    },
+    "gdn_meanfield": {
+      "n": 78,
+      "em": 66.67,
+      "secondary": 57.85,
+      "secondary_metric": "F1",
+      "med_t0_ms": 1275.3,
+      "med_ttft_ms": 817.8,
+      "med_e2e_ms": 992.6
+    }
+  }
+}

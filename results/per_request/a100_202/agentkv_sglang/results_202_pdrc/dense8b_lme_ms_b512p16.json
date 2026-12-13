@@ -1,0 +1,5919 @@
+{
+  "tag": "lme_ms",
+  "summary": {
+    "stock": {
+      "n": 122,
+      "em": 23.77,
+      "f1": 13.89
+    },
+    "scr": {
+      "n": 122,
+      "em": 17.21,
+      "f1": 14.45
+    },
+    "rule_agentkv": {
+      "n": 122,
+      "em": 18.85,
+      "f1": 14.24
+    },
+    "cacheblend_l0_15": {
+      "n": 122,
+      "em": 18.85,
+      "f1": 13.92
+    },
+    "agentkvshift_raw": {
+      "n": 122,
+      "em": 17.21,
+      "f1": 12.79
+    },
+    "wiener_shift": {
+      "n": 122,
+      "em": 17.21,
+      "f1": 14.05
+    },
+    "probe_sparse_15": {
+      "n": 122,
+      "em": 18.85,
+      "f1": 13.24
+    },
+    "agentkv_pdrc": {
+      "n": 122,
+      "em": 20.49,
+      "f1": 13.19
+    }
+  },
+  "results": {
+    "stock": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots that you exchanged. That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 8.7,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in about a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 4 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$165"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 26.32,
+        "pred": "To determine the total driving time to your three road trip destinations, we need to sum the driving times for each destination:\n\n1. **Outer Banks (from your"
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 41.67,
+        "pred": "You visited three different doctors: Dr. Patel, Dr. Lee, and Dr. Smith."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2 AM"
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used three different types of citrus fruits in your cocktail recipes: lime, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You attended at least two movie festivals: the Portland Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 7.69,
+        "pred": "The conversation history does not provide specific information about the number of days you took social media breaks. Therefore, I cannot determine the total number of days."
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, the following babies were mentioned as being born in the last few months:\n\n1. David's son, Jasper (born a few weeks"
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 100.0,
+        "f1": 10.0,
+        "pred": "You bought a new coffee table, assembled an IKEA bookshelf, fixed a wobbly kitchen table, and sold a mattress. That totals 4 pieces"
+      },
+      {
+        "id": "88432d0a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "5 times"
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least two food delivery services: Domino's Pizza and Fresh Fusion. Therefore, the answer is **2**"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "TikTok"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 last Saturday, which is higher than the $8"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the cost of accommodations per night in Hawaii or Tokyo. Therefore, it is not possible to determine how much more was"
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you attended 2 art-related events in the past month: the \"Women in Art\" exhibition on February 10th and"
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 52.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to 3 doctor's appointments in March."
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and arrived on February 10th, so it took 5 days to receive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 20 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and BodyPump on Mondays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 21.05,
+        "pred": "The laptop backpack arrived 5 days after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned acquiring a new engagement ring and a new pair of emerald earrings in the last two months. Therefore, you have acquired"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $1,150."
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining project, the Database Systems project, and the group project for your Database Systems course"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You serviced 1 bike in March."
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 7.14,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December. Therefore, it is not possible to determine the exact"
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "To calculate the total money spent on attending workshops in the last four months, we need to consider the following expenses mentioned in the conversation history:\n\n1. **Digital"
+      },
+      {
+        "id": "edced276",
+        "em": 100.0,
+        "f1": 18.18,
+        "pred": "You spent 5 days traveling in New York City and 10 days traveling in Hawaii, for a total of 15 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 100.0,
+        "f1": 30.77,
+        "pred": "You attended 3 days of workshops, lectures, and conferences in April."
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money earned from selling products at the markets is $302.99."
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three courses on Coursera and two courses on edX, totaling five online courses."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two EPs: \"Midnight Sky\" by The Whiskey Wanderers (though it is"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "17 poems and 5 short stories, totaling 22 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 34.29,
+        "pred": "The conversation history does not mention the number of fish in a 30-gallon tank. Therefore, the number of fish cannot be determined from the provided information"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 20.51,
+        "pred": "The conversation history does not mention anything about an iPad case or its delivery time. Therefore, I cannot determine how many days it took for the iPad case to arrive"
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 100.0,
+        "f1": 26.67,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 8 miles."
+      },
+      {
+        "id": "2311e44b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 440 pages in \"The Nightingale\" and you've mentioned you're on page 250, so you have 1"
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 100 followers."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired 3 antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and a"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $30."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$0.75"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($50) is $750."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You submitted your research paper on sentiment analysis to ACL."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "No."
+      },
+      {
+        "id": "f35224e0",
+        "em": 100.0,
+        "f1": 9.09,
+        "pred": "You have listened to 15 episodes of \"How I Built This\" and 12 episodes of \"My Favorite Murder,\" totaling 27 episodes."
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants and 3 cucumber plants."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign was around 2,000, and the Instagram influencer collaboration reached her 10,"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched four Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 100.0,
+        "f1": 9.52,
+        "pred": "You saved $300 on the designer handbag at TK Maxx, as it was originally priced at $500 and you paid $20"
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$65"
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You have played soccer and tennis competitively in the past. That's two sports."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 100.0,
+        "pred": "Cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The cost of the renovations is 10% of the countryside property's price."
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The initial quote was $2,500, and the corrected price for the entire trip was $2,800. Therefore, you had to"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 21.05,
+        "pred": "You have been working in your current role for 2 years and 4 months."
+      },
+      {
+        "id": "3fe836c9",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price was $325,000. Therefore,"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 100.0,
+        "f1": 10.0,
+        "pred": "The total cost of the car cover and detailing spray is $140 ($120 for the car cover and $20 for the detailing spray)."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon, and now it's getting 28 miles per gallon. That means it's"
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 100.0,
+        "f1": 9.52,
+        "pred": "You saved $300 on the Jimmy Choo heels, as they were originally priced at $500 and you purchased them for $200"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 100.0,
+        "f1": 28.57,
+        "pred": "You finished the 5K run 10 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 100.0,
+        "f1": 8.0,
+        "pred": "Based on the conversation history, you have attended at least three dinner parties in the past month: one at Sarah's place, one at Mike's place, and"
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company."
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The train from Narita Airport to your hotel in Shinjuku will cost approximately $23-$28, while a taxi will cost around $60"
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from TikTok) and 542"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided conversation history."
+      },
+      {
+        "id": "a3332713",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$200"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session is 12, and the number of comments on your most popular YouTube video is not specified in the"
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 30.77,
+        "pred": "You attend fitness classes 4 days a week (Tuesdays, Thursdays, and Saturdays)."
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount spent on the designer handbag and high-end skincare products is $800 for the handbag and $500 for the skincare products"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 14.29,
+        "pred": "You raised $250, which was $200 more than your initial goal of $50."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Your undergraduate GPA is 3.86, and your graduate GPA is 3.8."
+      },
+      {
+        "id": "a346bb18",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You exceeded your target time by 8 minutes."
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March was 341 pages for \"The Power\" and 440 pages for \""
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned having a brother, which indicates you have at least one sibling. There is no additional information provided about other siblings. Therefore"
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about income from selling eggs."
+      },
+      {
+        "id": "e56a43b9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any specific information about discounts or points at FreshMart. Therefore, it is not possible to determine the exact discount you will receive on"
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You missed 1 fun run in March due to work commitments."
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 8.51,
+        "pred": "I don't have access to your reading progress or the specific page count of your current book. You'll need to track your progress manually or use a reading app"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the Sony WH-1000XM4 headphones) plus the"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "The savings will depend on the specific airport, hotel location, and transportation provider, but generally, taking the bus from the airport to your hotel can save you around"
+      }
+    ],
+    "scr": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots (the original size). That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 5 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$190"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 42.11,
+        "pred": "The total driving time to the three road trip destinations combined is 25 hours."
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 73.33,
+        "pred": "You visited three different doctors: Dr. Patel (ENT specialist), Dr. Smith (primary care physician), and Dr. Lee (dermatologist)."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2 AM"
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used three different types of citrus fruits in your cocktail recipes: lime, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 27.27,
+        "pred": "Based on the conversation history, you attended at least two movie festivals: the Austin Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "0"
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Four babies were born to friends and family members in the last few months."
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You bought 1 coffee table, assembled 1 bookshelf, fixed 1 kitchen table, and sold 0 pieces of furniture."
+      },
+      {
+        "id": "88432d0a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "5 times"
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least one food delivery service, Fresh Fusion, and also mentioned relying on Uber Eats. Therefore, you"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "TikTok"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 on groceries last Saturday, which is higher than the"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about spending on accommodations per night in Hawaii or Tokyo. Therefore, it is not possible to determine how much more was spent"
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you attended 1 art-related event in the past month: the \"Women in Art\" exhibition on February 10th."
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 52.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to 3 doctor's appointments in March."
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and arrived on February 10th, so it took 5 days to receive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 10 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, BodyPump on Mondays, and Hip Hop Abs on Saturdays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 16.67,
+        "pred": "It took 5 days for your laptop backpack to arrive after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information on the number of jewelry pieces acquired in the last two months. Therefore, it is not possible to determine the exact number"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $5,000 from the Bike-a-Thon and $600"
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining project, the Database Systems project, and the group project for your Database Systems course"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2"
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 10.0,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December."
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "To calculate the total money spent on attending workshops in the last four months, we need to consider the following expenses mentioned in the conversation history:\n\n1. **Digital"
+      },
+      {
+        "id": "edced276",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "You spent 5 days traveling in New York City and 0 days in Hawaii, for a total of 5 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 0.0,
+        "f1": 20.0,
+        "pred": "You spent 2 days attending workshops in April."
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$302.99"
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three online courses in total."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two music albums or EPs: \"Happier Than Ever\" by Billie Eil"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "17 poems and 5 short stories, totaling 22 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 23.53,
+        "pred": "The conversation history does not mention a 30-gallon tank or the number of fish in it. Therefore, the number of fish in your 30"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 44.44,
+        "pred": "The conversation history does not mention the arrival time of an iPad case. Therefore, the answer is: **Not mentioned**."
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 6 miles."
+      },
+      {
+        "id": "2311e44b",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "You have 440 pages in \"The Nightingale\" and have read 250 pages, so you have 190 pages left"
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 350."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired three antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and an antique"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $70."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$0.47"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($10) is $790."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided conversation history."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Yes."
+      },
+      {
+        "id": "f35224e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of episodes you've listened to from \"How I Built This\" and \"My Favorite Murder\" is 15."
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants. The number of cucumber plants is not specified in the conversation history."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign and Instagram influencer collaboration is 2,000 (from the Facebook ad campaign) plus the"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched four Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "You saved $300 on the designer handbag at TK Maxx, as it was originally $500 and you paid $200."
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$65"
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "You have played two sports competitively in the past: soccer and tennis."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 100.0,
+        "pred": "Cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The cost of the renovations is 100% of the estimated $20,000 budget, as the question does not specify a different total"
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The initial quote was $2,500, and the corrected price for the entire trip was $2,800. Therefore, you had to"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 40.0,
+        "pred": "3 years and 9 months"
+      },
+      {
+        "id": "3fe836c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price of the house was also $350,00"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the car cover and detailing spray is $170 ($120 for the car cover and $20 for the detailing spray)."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon in the city, and now it's getting 28 miles per gallon. That"
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question about how much was saved on the Jimmy Choo heels cannot be answered based on the provided conversation history. The user mentioned purchasing the heels for $2"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 0.0,
+        "f1": 14.29,
+        "pred": "You finished the 5K run 15 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the number of dinner parties attended in the past month."
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company. You would need to refer to the company's diversity and"
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The train from Narita Airport to your hotel in Shinjuku will cost approximately $23-$28, while a taxi will cost around $60"
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from the TikTok video of Luna chasing a"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided conversation history."
+      },
+      {
+        "id": "a3332713",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$200"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session and your most popular YouTube video is 21."
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 30.77,
+        "pred": "You attend fitness classes 4 days a week (Tuesdays, Thursdays, and Saturdays)."
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount spent on the designer handbag and high-end skincare products is $800 for the handbag and $500 for the skincare products"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "You raised $250, which was your initial goal. Therefore, you did not raise any additional money beyond your initial goal."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average GPA of your undergraduate and graduate studies is 3.86."
+      },
+      {
+        "id": "a346bb18",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You exceeded your target time by 12 minutes."
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March is 440 pages for \"The Nightingale\" and 341 pages"
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned having a brother, which indicates you have at least one sibling. There is no additional information provided about other siblings. Therefore"
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about income from selling eggs. Therefore, it is not possible to determine how much has been made from selling eggs this month"
+      },
+      {
+        "id": "e56a43b9",
+        "em": 100.0,
+        "f1": 8.7,
+        "pred": "The conversation history does not provide specific information about the discount amount at FreshMart. However, it mentions that 500 points translate to a $5 discount"
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "One fun run."
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "I don't have access to the specific page count or your current reading progress in \"Sapiens.\" You'll need to track your progress manually or use a"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 22.22,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the headphones) plus the cost of the iPad, which was not mentioned"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 10.53,
+        "pred": "The savings depend on the specific airport, hotel location, and transportation provider, but generally, taking the bus from the airport to your hotel in Tokyo can save you"
+      }
+    ],
+    "rule_agentkv": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots (the original size). That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 5 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$160"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 42.11,
+        "pred": "The total driving time to the three road trip destinations combined is 25 hours."
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 73.33,
+        "pred": "You visited three different doctors: Dr. Patel (ENT specialist), Dr. Smith (primary care physician), and Dr. Lee (dermatologist)."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 26.67,
+        "pred": "You went to bed at 2 AM on the day before your doctor's appointment."
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used three different types of citrus fruits in your cocktail recipes: lime, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You attended at least two movie festivals: the Austin Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 11.76,
+        "pred": "The conversation history does not provide information about the number of days you took social media breaks."
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Four babies were born to friends and family members in the last few months."
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You bought 1 coffee table, assembled 1 bookshelf, fixed 1 kitchen table, and sold 0 pieces of furniture."
+      },
+      {
+        "id": "88432d0a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "5 times"
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February, which was the Natural History Museum."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least one food delivery service, Fresh Fusion, and also mentioned relying on Uber Eats. Therefore, you"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "TikTok"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 on groceries last Saturday, which is higher than the"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about spending on accommodations per night in Hawaii or Tokyo. Therefore, it is not possible to determine how much more was spent"
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you attended 1 art-related event in the past month: the \"Women in Art\" exhibition on February 10th."
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 52.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to 3 doctor's appointments in March."
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and arrived on February 10th, so it took 5 days to receive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 10 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and BodyPump on Mondays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 16.67,
+        "pred": "It took 5 days for your laptop backpack to arrive after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned acquiring a new engagement ring a month ago and a pair of emerald earrings at a flea market last weekend. This totals"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $5,000 from the Bike-a-Thon and $600"
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining project, the Database Systems project, and the AI in healthcare thesis. However,"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2"
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 10.0,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December."
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "To calculate the total money spent on attending workshops in the last four months, we need to consider the following expenses mentioned in the conversation history:\n\n1. **Digital"
+      },
+      {
+        "id": "edced276",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "You spent 5 days traveling in New York City and 0 days in Hawaii, for a total of 5 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 0.0,
+        "f1": 20.0,
+        "pred": "You spent 2 days attending workshops in April."
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money earned from selling products at the markets is $302.99."
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three courses on Coursera and two courses on edX, totaling five online courses."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two music albums or EPs: \"Happier Than Ever\" by Billie Eil"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "17 poems and 5 short stories, totaling 22 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 23.53,
+        "pred": "The conversation history does not mention a 30-gallon tank or the number of fish in it. Therefore, the number of fish in your 30"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 44.44,
+        "pred": "The conversation history does not mention the arrival time of an iPad case. Therefore, the answer is: **Not mentioned**."
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 100.0,
+        "f1": 26.67,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 8 miles."
+      },
+      {
+        "id": "2311e44b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 440 pages in \"The Nightingale\" and you've mentioned you're on page 250, so you have 1"
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 350."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired three antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and an antique"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $70."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$0.47"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($10) is $790."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You submitted your research paper on sentiment analysis to ACL."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Yes."
+      },
+      {
+        "id": "f35224e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of episodes you've listened to from \"How I Built This\" and \"My Favorite Murder\" is 15 episodes from \"How I Built"
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants. The number of cucumber plants is not specified in the conversation history."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign and Instagram influencer collaboration is 2,000 (from the Facebook ad campaign) plus the"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched four Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "You saved $300 on the designer handbag at TK Maxx, as it was originally $500 and you paid $200."
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$65"
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "You have played two sports competitively in the past: soccer and tennis."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 100.0,
+        "pred": "Cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The cost of the renovations is 100% of the estimated $20,000, as the question does not specify a different total property"
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 100.0,
+        "f1": 12.5,
+        "pred": "The corrected price for the trip was $2,800, which is $300 more than the initial quote of $2,500"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 40.0,
+        "pred": "3 years and 9 months"
+      },
+      {
+        "id": "3fe836c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price of the house was also $350,00"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the car cover and detailing spray is $170 ($120 for the car cover and $20 for the detailing spray)."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon in the city, and now it's getting 28 miles per gallon. That"
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 100.0,
+        "f1": 9.52,
+        "pred": "You saved $300 on the Jimmy Choo heels, as they were originally priced at $500 and you purchased them for $200"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 0.0,
+        "f1": 14.29,
+        "pred": "You finished the 5K run 15 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the number of dinner parties attended in the past month."
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company."
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The train from Narita Airport to your hotel in Shinjuku costs around $20-$30, while a taxi can cost around $60."
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from the TikTok video of Luna chasing a"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your current age or the age at which you graduated from college. Therefore, I cannot determine how many years older you are"
+      },
+      {
+        "id": "a3332713",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$200"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session and your most popular YouTube video is 21."
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 30.77,
+        "pred": "You attend fitness classes 4 days a week (Tuesdays, Thursdays, and Saturdays)."
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount spent on the designer handbag and high-end skincare products is $800 for the handbag and $500 for the skincare products"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "You raised $250, which was your initial goal. Therefore, you did not raise any additional money beyond your initial goal."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average GPA of your undergraduate and graduate studies is 3.86."
+      },
+      {
+        "id": "a346bb18",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You exceeded your target time by 12 minutes."
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March is 440 pages for \"The Nightingale\" and 341 pages"
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned having a brother, which indicates you have at least one sibling. There is no additional information provided about other siblings. Therefore"
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about income from selling eggs. Therefore, it is not possible to determine how much has been made from selling eggs this month"
+      },
+      {
+        "id": "e56a43b9",
+        "em": 100.0,
+        "f1": 8.7,
+        "pred": "The conversation history does not provide specific information about the discount amount at FreshMart. However, it mentions that 500 points translate to a $5 discount"
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "1"
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "I don't have access to the specific page count or your current progress in \"Sapiens.\" You'll need to track your progress manually or use a reading"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 22.22,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the headphones) plus the cost of the iPad, which was not mentioned"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "The savings will depend on the specific airport, hotel location, and transportation provider, but generally, taking the bus from the airport to your hotel can save you around"
+      }
+    ],
+    "cacheblend_l0_15": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots (the original size). That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 5 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$190"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 42.11,
+        "pred": "The total driving time to the three road trip destinations combined is 25 hours."
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 73.33,
+        "pred": "You visited three different doctors: Dr. Patel (ENT specialist), Dr. Smith (primary care physician), and Dr. Lee (dermatologist)."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2 AM"
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used three different types of citrus fruits in your cocktail recipes: lime, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You attended at least two movie festivals: the Austin Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "0"
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Four babies were born to friends and family members in the last few months."
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You bought 1 coffee table, assembled 1 bookshelf, fixed 1 kitchen table, and sold 0 pieces of furniture."
+      },
+      {
+        "id": "88432d0a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "5 times"
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February (The Art Cube)."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least one food delivery service, Fresh Fusion, and also mentioned relying on Uber Eats. Therefore, you"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "TikTok"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 last Saturday, which is higher than the $8"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about spending on accommodations per night in Hawaii or Tokyo. Therefore, it is not possible to determine how much more was spent"
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attended 2 art-related events in the past month."
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 52.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to 3 doctor's appointments in March."
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and arrived on February 10th, so it took 5 days to receive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 10 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and BodyPump on Mondays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 16.67,
+        "pred": "It took 5 days for your laptop backpack to arrive after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned acquiring a new engagement ring a month ago and a pair of emerald earrings at a flea market last weekend. This totals"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $1,100."
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining project, the Database Systems project, and the group project for your Database Systems course"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2"
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 10.0,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December."
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "To calculate the total money spent on attending workshops in the last four months, we need to consider the following expenses mentioned in the conversation history:\n\n1. **Digital"
+      },
+      {
+        "id": "edced276",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "You spent 5 days traveling in New York City and 0 days in Hawaii, for a total of 5 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 0.0,
+        "f1": 20.0,
+        "pred": "You spent 2 days attending workshops in April."
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money earned from selling products at the markets is $302.99."
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three online courses in total."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two music albums or EPs: \"Happier Than Ever\" by Billie Eil"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "17 poems and 5 short stories, plus 1 piece for the writing challenge, totaling 23 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 23.53,
+        "pred": "The conversation history does not mention a 30-gallon tank or the number of fish in it. Therefore, the number of fish in your 30"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 40.0,
+        "pred": "The conversation history does not mention anything about an iPad case or its delivery time. Therefore, the answer is: **Not mentioned**."
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 100.0,
+        "f1": 26.67,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 8 miles."
+      },
+      {
+        "id": "2311e44b",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "You have 440 pages in \"The Nightingale\" and have read 250 pages, so you have 190 pages left"
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 350."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired three antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and an antique"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $70."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$0.47"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($10) is $790."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You submitted your research paper on sentiment analysis to ACL."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Yes."
+      },
+      {
+        "id": "f35224e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of episodes you've listened to from \"How I Built This\" and \"My Favorite Murder\" is 15 episodes from \"How I Built"
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants. The number of cucumber plants is not specified in the conversation history."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign and Instagram influencer collaboration is 2,000 (from the Facebook ad campaign) plus the"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched four Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 100.0,
+        "f1": 9.52,
+        "pred": "You saved $300 on the designer handbag at TK Maxx, as it was originally priced at $500 and you paid $20"
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$65"
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "You have played two sports competitively in the past: soccer and tennis."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 100.0,
+        "pred": "Cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The cost of the renovations is 100% of the estimated $20,000 budget, as the question does not specify a different total"
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The initial quote was $2,500, and the corrected price for the entire trip was $2,800. Therefore, you had to"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 40.0,
+        "pred": "3 years and 9 months"
+      },
+      {
+        "id": "3fe836c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price of the house was also $350,00"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the car cover and detailing spray is $170 ($120 for the car cover and $50 for the detailing spray)."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon in the city, and now it's getting 28 miles per gallon. That"
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 100.0,
+        "f1": 9.52,
+        "pred": "You saved $300 on the Jimmy Choo heels, as they were originally priced at $500 and you purchased them for $200"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 0.0,
+        "f1": 14.29,
+        "pred": "You finished the 5K run 15 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the number of dinner parties attended in the past month."
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company."
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The train from Narita Airport to your hotel in Shinjuku will cost approximately $23-$28, while a taxi will cost around $60"
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from TikTok) and 542"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your current age or the age at which you graduated from college. Therefore, I cannot determine how many years older you are"
+      },
+      {
+        "id": "a3332713",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$175"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session and your most popular YouTube video is 21."
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 30.77,
+        "pred": "You attend fitness classes 4 days a week (Tuesdays, Thursdays, and Saturdays)."
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount spent on the designer handbag and high-end skincare products is $800 for the handbag and $500 for the skincare products"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "You raised $250, which was your initial goal. Therefore, you did not raise any additional money beyond your initial goal."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average GPA of your undergraduate and graduate studies is 3.86."
+      },
+      {
+        "id": "a346bb18",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You exceeded your target time by 12 minutes."
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March is 440 pages for \"The Nightingale\" and 341 pages"
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have two siblings."
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about income from selling eggs. Therefore, it is not possible to determine how much has been made from selling eggs this month"
+      },
+      {
+        "id": "e56a43b9",
+        "em": 100.0,
+        "f1": 8.7,
+        "pred": "The conversation history does not provide specific information about the discount amount at FreshMart. However, it mentions that 500 points translate to a $5 discount"
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "1"
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "I don't have access to the specific page count or your reading progress in \"Sapiens.\" You'll need to track your progress manually or use a reading"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 22.22,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the headphones) plus the cost of the iPad, which was not mentioned"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 10.53,
+        "pred": "The savings depend on the specific airport, hotel location, and transportation provider, but generally, taking the bus from the airport to your hotel in Tokyo can save you"
+      }
+    ],
+    "agentkvshift_raw": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots (the original size). That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 5 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$190"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 20.51,
+        "pred": "The conversation history does not provide specific information about the total driving time to the three road trip destinations. Therefore, it is not possible to determine the total driving time"
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 41.67,
+        "pred": "You visited three different doctors: Dr. Patel, Dr. Lee, and Dr. Smith."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 26.67,
+        "pred": "You went to bed at 2 AM on the day before your doctor's appointment."
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used 4 different types of citrus fruits in your cocktail recipes: lime, lemon, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 27.27,
+        "pred": "Based on the conversation history, you attended at least two movie festivals: the Austin Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 7.69,
+        "pred": "The conversation history does not provide any information about the number of days you took social media breaks. Therefore, I cannot determine the total number of days."
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Four babies were born to friends and family members in the last few months."
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You bought 1 coffee table, assembled 1 bookshelf, fixed 1 kitchen table, and sold 0 pieces of furniture."
+      },
+      {
+        "id": "88432d0a",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You baked 4 times in the past two weeks."
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least one food delivery service, Fresh Fusion, and also mentioned relying on Uber Eats. Therefore, you"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Twitter"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 on groceries last Saturday, which is higher than the"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about spending on accommodations per night in Hawaii or Tokyo. Therefore, I cannot determine how much more was spent on accommodations per"
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attended 2 art-related events in the past month."
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 55.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to 3 doctor's appointments in March."
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and arrived on February 10th, so it took 5 days to receive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 20 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and BodyPump on Mondays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 16.67,
+        "pred": "It took 5 days for your laptop backpack to arrive after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned acquiring a new engagement ring a month ago and a pair of emerald earrings at a flea market last weekend. This totals"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $1,100."
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining course project, the Database Systems project, and the group project for your Database Systems"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2"
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 10.0,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December."
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$500"
+      },
+      {
+        "id": "edced276",
+        "em": 100.0,
+        "f1": 18.18,
+        "pred": "You spent 5 days traveling in New York City and 10 days traveling in Hawaii, for a total of 15 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "3 days"
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money earned from selling products at the markets is $120 from the May 15th sale and $7.5 x"
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three online courses in total."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two music albums or EPs: \"Happier Than Ever\" by Billie Eil"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "17 poems and 5 short stories, totaling 22 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 23.53,
+        "pred": "The conversation history does not mention a 30-gallon tank or the number of fish in it. Therefore, the number of fish in your 30"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 20.51,
+        "pred": "The conversation history does not mention anything about an iPad case or its delivery time. Therefore, I cannot determine how many days it took for the iPad case to arrive"
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 0.0,
+        "f1": 8.0,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 5 miles (Red Rock Canyon) + 3 miles (Valley of Fire State Park"
+      },
+      {
+        "id": "2311e44b",
+        "em": 100.0,
+        "f1": 11.76,
+        "pred": "You have 440 pages in \"The Nightingale\" and you're on page 250, so you have 190 pages"
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 350."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired three antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and an antique"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $60."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$0.47"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($10) is $790."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You submitted your research paper on sentiment analysis to ACL."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Yes."
+      },
+      {
+        "id": "f35224e0",
+        "em": 100.0,
+        "f1": 9.09,
+        "pred": "You have listened to 15 episodes of \"How I Built This\" and 12 episodes of \"My Favorite Murder\", totaling 27 episodes."
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants. The number of cucumber plants is not specified in the conversation history."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign and Instagram influencer collaboration is 2,000 (from the Facebook ad campaign) plus the"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched four Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You saved $200 on the designer handbag at TK Maxx."
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$65"
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have played soccer and tennis competitively in the past."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 37.5,
+        "pred": "The two hobbies that led you to join online communities are cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The cost of the renovations is 10% of the countryside property's price."
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The initial quote was $2,500, and the corrected price for the entire trip was $2,800, so you had to pay"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 40.0,
+        "pred": "3 years and 9 months"
+      },
+      {
+        "id": "3fe836c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price of the house was also $350,00"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the car cover and detailing spray is $170."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon in the city, and now it's getting 28 miles per gallon. That"
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question about how much was saved on the Jimmy Choo heels cannot be answered based on the provided conversation history. The user mentioned purchasing Jimmy Choo heels for"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 0.0,
+        "f1": 14.29,
+        "pred": "You finished the 5K run 15 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the number of dinner parties attended in the past month."
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company."
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The cost difference between taking the train and a taxi from the airport to your hotel in Tokyo is approximately $120 to $180, depending on"
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from the TikTok video of Luna chasing a"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your current age or the age at which you graduated from college. Therefore, I cannot determine how many years older you are"
+      },
+      {
+        "id": "a3332713",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$200"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session is 12, and the number of comments on your most popular YouTube video is not specified in the"
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 44.44,
+        "pred": "You attend fitness classes 4 days a week."
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$800"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "You raised $250, which was your initial goal. Therefore, you did not raise any additional money beyond your initial goal."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average GPA of your undergraduate and graduate studies is 3.86."
+      },
+      {
+        "id": "a346bb18",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You did not mention completing a marathon or setting a target time in the conversation history. Therefore, it is not possible to determine how many minutes you exceeded your target"
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March is 341 pages for \"The Power\" and 440 pages for \""
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned having a brother, which indicates you have at least one sibling. There is no additional information provided about other siblings. Therefore"
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about income from selling eggs. Therefore, it is not possible to determine how much you have made from selling eggs this month"
+      },
+      {
+        "id": "e56a43b9",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "You will get a $5 discount on your next purchase at FreshMart for every 500 points you accumulate."
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "One fun run."
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "I don't have access to the specific page count or your reading progress in \"Sapiens.\" You'll need to track your progress manually or use a reading"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 22.22,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the headphones) plus the cost of the iPad, which was not mentioned"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 10.81,
+        "pred": "The savings depend on the specific airport and hotel location, but generally, taking the bus from the airport to your hotel can save you around $40 to $"
+      }
+    ],
+    "wiener_shift": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots (the original size). That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 5 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$190"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 42.11,
+        "pred": "The total driving time to the three road trip destinations combined is 25 hours."
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 41.67,
+        "pred": "You visited three different doctors: Dr. Patel, Dr. Lee, and Dr. Smith."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2 AM"
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used three different types of citrus fruits in your cocktail recipes: lime, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 27.27,
+        "pred": "Based on the conversation history, you attended at least two movie festivals: the Austin Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 7.69,
+        "pred": "The conversation history does not provide any information about the number of days you took social media breaks. Therefore, I cannot determine the total number of days."
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Four babies were born to friends and family members in the last few months."
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You bought 1 coffee table, assembled 1 bookshelf, fixed 1 kitchen table, and sold 0 pieces of furniture."
+      },
+      {
+        "id": "88432d0a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You baked 5 times in the past two weeks."
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least one food delivery service, Fresh Fusion, and also referenced Uber Eats. Therefore, you have used"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "TikTok"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 on groceries last Saturday, which is higher than the"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about spending on accommodations per night in Hawaii or Tokyo. Therefore, it is not possible to determine how much more was spent"
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you attended 1 art-related event in the past month: the \"Women in Art\" exhibition on February 10th."
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 55.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to 3 doctor's appointments in March."
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and received on February 10th, so it took 5 days to arrive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 10 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and BodyPump on Mondays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 16.67,
+        "pred": "It took 5 days for your laptop backpack to arrive after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned acquiring a new engagement ring a month ago and a pair of emerald earrings at a flea market last weekend. This totals"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $1,100."
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining project, the Database Systems project, and the group project for your Database Systems course"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2"
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 10.0,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December."
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$500"
+      },
+      {
+        "id": "edced276",
+        "em": 100.0,
+        "f1": 19.05,
+        "pred": "You spent 5 days traveling in New York City and 10 days in Hawaii, for a total of 15 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "3 days"
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$302.99"
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three online courses in total."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two music albums or EPs: \"Happier Than Ever\" by Billie Eil"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "17 poems and 5 short stories, totaling 22 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 23.53,
+        "pred": "The conversation history does not mention a 30-gallon tank or the number of fish in it. Therefore, the number of fish in your 30"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 20.51,
+        "pred": "The conversation history does not mention anything about an iPad case or its delivery time. Therefore, I cannot determine how many days it took for the iPad case to arrive"
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 6 miles."
+      },
+      {
+        "id": "2311e44b",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "You have 440 pages in \"The Nightingale\" and have read 250 pages, so you have 190 pages left"
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 350."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired three antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and an antique"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $60."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$0.47"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($10) is $790."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided conversation history."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Yes."
+      },
+      {
+        "id": "f35224e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of episodes you've listened to from \"How I Built This\" and \"My Favorite Murder\" is 15 episodes from \"How I Built"
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants. The number of cucumber plants is not specified in the conversation history."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign and Instagram influencer collaboration is 2,000 (from the Facebook ad campaign) plus the"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched four Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You saved $200 on the designer handbag at TK Maxx."
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "$15 on the car wash and $50 on the parking ticket, totaling $65."
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have played soccer and tennis competitively in the past."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 100.0,
+        "pred": "Cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The cost of the renovations is 10% of the countryside property's price."
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The initial quote was $2,500, and the corrected price for the entire trip was $2,800, so you had to pay"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 40.0,
+        "pred": "3 years and 9 months"
+      },
+      {
+        "id": "3fe836c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price of the house was also $350,00"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the car cover and detailing spray is $170 ($120 for the car cover and $50 for the detailing spray)."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon in the city, and now it's getting 28 miles per gallon. That"
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question about how much was saved on the Jimmy Choo heels cannot be answered based on the provided conversation history. The user mentioned purchasing the heels for $2"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 0.0,
+        "f1": 14.29,
+        "pred": "You finished the 5K run 15 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the number of dinner parties attended in the past month."
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company."
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The train from Narita Airport to your hotel in Shinjuku costs around $23-$28, while a taxi can cost around $60."
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from the TikTok video of Luna chasing a"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your current age or the age at which you graduated from college. Therefore, I cannot determine how many years older you are"
+      },
+      {
+        "id": "a3332713",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$200"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session is 12, and the number of comments on your most popular YouTube video is not specified in the"
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 30.77,
+        "pred": "You attend fitness classes 4 days a week (Tuesdays, Thursdays, and Saturdays)."
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$800"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "You raised $250, which was your initial goal. Therefore, you did not raise any additional money beyond your initial goal."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average GPA of your undergraduate and graduate studies is 3.86."
+      },
+      {
+        "id": "a346bb18",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You exceeded your target time by 12 minutes."
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March is 341 pages for \"The Power\" and 440 pages for \""
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned having a brother, which indicates you have at least one sibling. There is no additional information provided about other siblings. Therefore"
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about income from selling eggs. Therefore, it is not possible to determine how much has been made from selling eggs this month"
+      },
+      {
+        "id": "e56a43b9",
+        "em": 100.0,
+        "f1": 8.7,
+        "pred": "You will get a $5 discount on your next purchase at FreshMart for every 500 points you accumulate. Since you have reached 500"
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "One fun run."
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "I don't have access to the specific page count or your reading progress in \"Sapiens.\" You'll need to track your progress manually or use a reading"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 22.22,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the headphones) plus the cost of the iPad, which was not mentioned"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 10.81,
+        "pred": "The savings depend on the specific airport and hotel location, but generally, taking the bus from the airport to your hotel can save you around $40 to $"
+      }
+    ],
+    "probe_sparse_15": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots (the original size). That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 5 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$160"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 42.11,
+        "pred": "The total driving time to the three road trip destinations combined is 25 hours."
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 41.67,
+        "pred": "You visited three different doctors: Dr. Patel, Dr. Lee, and Dr. Smith."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2 AM"
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used three different types of citrus fruits in your cocktail recipes: lime, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 27.27,
+        "pred": "Based on the conversation history, you attended at least two movie festivals: the Austin Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "0"
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Four babies were born to friends and family members in the last few months."
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You bought 1 coffee table, assembled 1 bookshelf, fixed 1 kitchen table, and sold 0 pieces of furniture."
+      },
+      {
+        "id": "88432d0a",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You baked 4 times in the past two weeks."
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February, which was the Natural History Museum."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least one food delivery service, Fresh Fusion, and also mentioned relying on Uber Eats. Therefore, you"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "TikTok"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 last Saturday, which is higher than the $8"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided conversation history, as there is no information about spending on accommodations in Hawaii or Tokyo."
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you attended 2 art-related events in the past month: the \"Women in Art\" exhibition on February 10th and"
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 53.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to three doctor's appointments in March: one with your primary care physician on March 3rd, one with your neurologist on April 1"
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and arrived on February 10th, so it took 5 days to receive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 20 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and BodyPump on Mondays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 16.67,
+        "pred": "It took 5 days for your laptop backpack to arrive after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned acquiring a new engagement ring a month ago and a pair of emerald earrings at a flea market last weekend. This totals"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $1,150."
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining project, the Database Systems project, and the group project for your Database Systems course"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2"
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 10.0,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December."
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "To calculate the total money spent on attending workshops in the last four months, we need to consider the following expenses mentioned in the conversation history:\n\n1. **Digital"
+      },
+      {
+        "id": "edced276",
+        "em": 100.0,
+        "f1": 19.05,
+        "pred": "You spent 5 days traveling in New York City and 10 days in Hawaii, for a total of 15 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 0.0,
+        "f1": 10.53,
+        "pred": "You attended a 2-day workshop on the 17th and 18th of April. Therefore, you spent 2 days attending workshops."
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$302.99"
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three online courses in total."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two music albums or EPs: \"Happier Than Ever\" by Billie Eil"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "17 poems and 5 short stories, plus 1 piece for the writing challenge, totaling 23 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 23.53,
+        "pred": "The conversation history does not mention a 30-gallon tank or the number of fish in it. Therefore, the number of fish in your 30"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 44.44,
+        "pred": "The conversation history does not mention the arrival time of an iPad case. Therefore, the answer is: **Not mentioned**."
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 10 miles."
+      },
+      {
+        "id": "2311e44b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 320 pages left to read in \"The Nightingale.\""
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 350."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired three antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and an antique"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $70."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$0.47"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($10) is $790."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You submitted your research paper on sentiment analysis to ACL."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Yes."
+      },
+      {
+        "id": "f35224e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have listened to 15 episodes of \"How I Built This\" and at least 12 episodes of \"My Favorite Murder,\" making a total of"
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants. The number of cucumber plants is not specified in the conversation history."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign was around 2,000, and the Instagram influencer collaboration reached her 10,"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched four Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 100.0,
+        "f1": 9.52,
+        "pred": "You saved $300 on the designer handbag at TK Maxx, as it was originally priced at $500 and you paid $20"
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "$65"
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "You have played two sports competitively in the past: soccer and tennis."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 100.0,
+        "pred": "Cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The cost of the renovations is 100% of the estimated $20,000 budget, as the question does not specify a different total"
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 100.0,
+        "f1": 12.5,
+        "pred": "The corrected price for the trip was $2,800, which is $300 more than the initial quote of $2,500"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 21.05,
+        "pred": "You have been working in your current role for 2 years and 4 months."
+      },
+      {
+        "id": "3fe836c9",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price was $325,000. Therefore,"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the car cover and detailing spray is $170 ($120 for the car cover and $20 for the detailing spray)."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon in the city, and now it's getting 28 miles per gallon. That"
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Jimmy Choo heels were purchased for $200, which is significantly less than their original retail price of $500. Therefore, you saved"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 0.0,
+        "f1": 14.29,
+        "pred": "You finished the 5K run 15 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the number of dinner parties attended in the past month."
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company. You would need to refer to the company's diversity and"
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The train from Narita Airport to your hotel in Shinjuku costs around $23-$28, while a taxi can cost around $60."
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from the TikTok video of Luna chasing a"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your current age or the age at which you graduated from college. Therefore, it is not possible to determine how many years"
+      },
+      {
+        "id": "a3332713",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$175"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session is 12, and the number of comments on your most popular YouTube video is not specified in the"
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 18.18,
+        "pred": "You attend fitness classes 4 days a week (Tuesdays, Thursdays, and Saturdays for classes, with an additional day for the weightlifting class on"
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount spent on the designer handbag and high-end skincare products is $800 for the Coach handbag and $500 for the skincare"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "You raised $250, which was your initial goal. Therefore, you did not raise any additional money beyond your initial goal."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average GPA of your undergraduate and graduate studies is 3.86."
+      },
+      {
+        "id": "a346bb18",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You exceeded your target time by 12 minutes."
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March is 440 pages for \"The Nightingale\" and 341 pages"
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have two siblings."
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about how much you have made from selling eggs this month."
+      },
+      {
+        "id": "e56a43b9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any specific information about discounts or points at FreshMart. Therefore, it is not possible to determine the exact discount you will receive on"
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "1"
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "I don't have access to the specific page count or your current progress in \"Sapiens.\" You'll need to check your reading log or the book itself"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the Sony WH-1000XM4 headphones) plus the"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 10.53,
+        "pred": "The savings depend on the specific airport, hotel location, and transportation provider, but generally, taking the bus from the airport to your hotel in Tokyo can save you"
+      }
+    ],
+    "agentkv_pdrc": [
+      {
+        "id": "0a995998",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need to pick up one pair of boots from Zara and return one pair of boots (the original size). That totals two items."
+      },
+      {
+        "id": "b5ef892d",
+        "em": 0.0,
+        "f1": 9.09,
+        "pred": "The conversation history does not provide specific information about the number of days spent on camping trips in the United States this year."
+      },
+      {
+        "id": "e831120c",
+        "em": 0.0,
+        "f1": 8.7,
+        "pred": "You watched all the Marvel Cinematic Universe movies in about two weeks and the main Star Wars films in about a week and a half."
+      },
+      {
+        "id": "3a704032",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You acquired 5 plants in the last month."
+      },
+      {
+        "id": "gpt4_d84a3211",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$165"
+      },
+      {
+        "id": "aae3761f",
+        "em": 0.0,
+        "f1": 42.11,
+        "pred": "The total driving time to the three road trip destinations combined is 25 hours."
+      },
+      {
+        "id": "gpt4_f2262a51",
+        "em": 0.0,
+        "f1": 41.67,
+        "pred": "You visited three different doctors: Dr. Patel, Dr. Lee, and Dr. Smith."
+      },
+      {
+        "id": "dd2973ad",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2 AM"
+      },
+      {
+        "id": "c4a1ceb8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have used three different types of citrus fruits in your cocktail recipes: lime, orange, and grapefruit."
+      },
+      {
+        "id": "gpt4_a56e767c",
+        "em": 0.0,
+        "f1": 27.27,
+        "pred": "Based on the conversation history, you attended at least two movie festivals: the Austin Film Festival and AFI Fest."
+      },
+      {
+        "id": "6cb6f249",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "0"
+      },
+      {
+        "id": "46a3abf7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two tanks: the 20-gallon community tank named \"Amazonia\" and the 1-gallon tank set up for your friend's"
+      },
+      {
+        "id": "36b9f61e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the total amount spent on luxury items in the past few months."
+      },
+      {
+        "id": "gpt4_2f8be40d",
+        "em": 0.0,
+        "f1": 15.79,
+        "pred": "Based on the conversation history, you have attended at least two weddings this year: your friend Jen's wedding and your college roommate's wedding."
+      },
+      {
+        "id": "2e6d26dc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Four babies were born to friends and family members in the last few months."
+      },
+      {
+        "id": "gpt4_15e38248",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You bought a new coffee table, assembled an IKEA bookshelf, fixed a wobbly leg on a kitchen table, and sold a mattress. That totals"
+      },
+      {
+        "id": "88432d0a",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You baked 4 times in the past two weeks."
+      },
+      {
+        "id": "80ec1f4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you visited **1** museum or gallery in the month of February."
+      },
+      {
+        "id": "d682f1a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have mentioned using at least one food delivery service, Fresh Fusion, and also mentioned relying on Uber Eats. Therefore, you"
+      },
+      {
+        "id": "7024f17c",
+        "em": 0.0,
+        "f1": 9.52,
+        "pred": "The conversation history does not provide specific information about the number of hours of jogging and yoga you did last week."
+      },
+      {
+        "id": "gpt4_5501fe77",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "TikTok"
+      },
+      {
+        "id": "gpt4_2ba83207",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you spent the most money at Walmart, where you spent around $120 last Saturday, which is higher than the $8"
+      },
+      {
+        "id": "2318644b",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided conversation history, as there is no information about spending on accommodations in Hawaii or Tokyo."
+      },
+      {
+        "id": "2ce6a0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you attended 2 art-related events in the past month: the \"Women in Art\" exhibition on February 10th and"
+      },
+      {
+        "id": "gpt4_d12ceb0e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average age of you, your parents, and your grandparents is 52.5 years."
+      },
+      {
+        "id": "00ca467f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You went to 3 doctor's appointments in March."
+      },
+      {
+        "id": "b3c15d39",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The new remote shutter release was ordered on February 5th and arrived on February 10th, so it took 5 days to receive."
+      },
+      {
+        "id": "eeda8a6d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have a total of 20 fish in both of your aquariums."
+      },
+      {
+        "id": "2788b940",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You attend 4 fitness classes in a typical week: Zumba on Tuesdays and Thursdays, Hip Hop Abs on Saturdays, and BodyPump on Mondays"
+      },
+      {
+        "id": "60bf93ed",
+        "em": 0.0,
+        "f1": 16.67,
+        "pred": "It took 5 days for your laptop backpack to arrive after you bought it."
+      },
+      {
+        "id": "9d25d4e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned acquiring a new engagement ring and a new pair of emerald earrings in the last two months. Therefore, you have acquired"
+      },
+      {
+        "id": "129d1232",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount of money raised through all the charity events you participated in is $1,100."
+      },
+      {
+        "id": "60472f9c",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have been working on three projects simultaneously, excluding your thesis: the Data Mining project, the Database Systems project, and the group project for your Database Systems course"
+      },
+      {
+        "id": "a9f6b44c",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "2"
+      },
+      {
+        "id": "5a7937c8",
+        "em": 0.0,
+        "f1": 10.0,
+        "pred": "The conversation history does not provide specific information about the number of days spent participating in faith-related activities in December."
+      },
+      {
+        "id": "gpt4_e05b82a6",
+        "em": 0.0,
+        "f1": 12.5,
+        "pred": "You rode rollercoasters 5 times across all the events you attended from July to October."
+      },
+      {
+        "id": "gpt4_731e37d7",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "To calculate the total money spent on attending workshops in the last four months, we need to consider the following expenses mentioned in the conversation history:\n\n1. **Digital"
+      },
+      {
+        "id": "edced276",
+        "em": 100.0,
+        "f1": 19.05,
+        "pred": "You spent 5 days traveling in New York City and 10 days in Hawaii, for a total of 15 days."
+      },
+      {
+        "id": "10d9b85a",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "3 days"
+      },
+      {
+        "id": "2b8f3739",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$302.99"
+      },
+      {
+        "id": "1a8a66a6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You currently have two magazine subscriptions: The New Yorker and Architectural Digest."
+      },
+      {
+        "id": "c2ac3c61",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have completed three online courses in total."
+      },
+      {
+        "id": "bf659f65",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you have purchased or downloaded at least two music albums or EPs: \"Happier Than Ever\" by Billie Eil"
+      },
+      {
+        "id": "gpt4_372c3eed",
+        "em": 0.0,
+        "f1": 50.0,
+        "pred": "4 years"
+      },
+      {
+        "id": "gpt4_2f91af09",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "17 poems and 5 short stories, plus 1 piece for the writing challenge, totaling 23 pieces of writing."
+      },
+      {
+        "id": "88432d0a_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The conversation history does not mention baking egg tarts. Therefore, the answer is: 0 times."
+      },
+      {
+        "id": "80ec1f4f_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "0"
+      },
+      {
+        "id": "eeda8a6d_abs",
+        "em": 0.0,
+        "f1": 23.53,
+        "pred": "The conversation history does not mention a 30-gallon tank or the number of fish in it. Therefore, the number of fish in your 30"
+      },
+      {
+        "id": "60bf93ed_abs",
+        "em": 0.0,
+        "f1": 20.51,
+        "pred": "The conversation history does not mention anything about an iPad case or its delivery time. Therefore, I cannot determine how many days it took for the iPad case to arrive"
+      },
+      {
+        "id": "edced276_abs",
+        "em": 0.0,
+        "f1": 28.57,
+        "pred": "The conversation history does not mention any travel days in Seattle or Hawaii. Therefore, the total number of days spent traveling in Hawaii and Seattle cannot be determined from the"
+      },
+      {
+        "id": "gpt4_372c3eed_abs",
+        "em": 0.0,
+        "f1": 29.51,
+        "pred": "To determine the total number of years spent in formal education from high school to the completion of your Master's degree, we need to consider the following:\n\n- You"
+      },
+      {
+        "id": "d3ab962e",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total distance of the hikes you did on two consecutive weekends is 10 miles."
+      },
+      {
+        "id": "2311e44b",
+        "em": 100.0,
+        "f1": 11.11,
+        "pred": "You have 440 pages in \"The Nightingale\" and have read 250 pages, so you have 190 pages left"
+      },
+      {
+        "id": "cc06de0d",
+        "em": 100.0,
+        "f1": 20.0,
+        "pred": "The taxi ride was $6 more expensive than the train fare."
+      },
+      {
+        "id": "a11281a2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The approximate increase in Instagram followers experienced in two weeks was 350."
+      },
+      {
+        "id": "4f54b7c9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You inherited or acquired three antique items from your family members: an antique tea set from your cousin Rachel, a vintage typewriter from your dad, and an antique"
+      },
+      {
+        "id": "85fa3a3f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar for Max is $60."
+      },
+      {
+        "id": "9aaed6a3",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$0.47"
+      },
+      {
+        "id": "1f2b8d4f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The difference in price between your luxury boots ($800) and the similar pair found at the budget store ($10) is $790."
+      },
+      {
+        "id": "e6041065",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "50%"
+      },
+      {
+        "id": "51c32626",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You submitted your research paper on sentiment analysis to ACL."
+      },
+      {
+        "id": "d905b33f",
+        "em": 100.0,
+        "f1": 10.53,
+        "pred": "The book was originally priced at $30 and you got it for $24, which means you received a 20% discount."
+      },
+      {
+        "id": "7405e8b1",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Yes."
+      },
+      {
+        "id": "f35224e0",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of episodes you've listened to from \"How I Built This\" and \"My Favorite Murder\" is 15."
+      },
+      {
+        "id": "6456829e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You initially planted 5 tomato plants. The number of cucumber plants is not specified in the conversation history."
+      },
+      {
+        "id": "a4996e51",
+        "em": 100.0,
+        "f1": 15.38,
+        "pred": "You work up to 50 hours per week during peak campaign seasons."
+      },
+      {
+        "id": "3c1045c8",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "You are 0.5 years older than the average age of employees in your department."
+      },
+      {
+        "id": "60036106",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of people reached by your Facebook ad campaign was around 2,000, and the Instagram influencer collaboration reached her 10,"
+      },
+      {
+        "id": "681a1674",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You re-watched 4 Marvel movies."
+      },
+      {
+        "id": "e25c3b8d",
+        "em": 100.0,
+        "f1": 9.52,
+        "pred": "You saved $300 on the designer handbag at TK Maxx, as it was originally priced at $500 and you paid $20"
+      },
+      {
+        "id": "4adc0475",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You have 3 goals and 2 assists in the recreational indoor soccer league."
+      },
+      {
+        "id": "4bc144e2",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "$15 on the car wash and $50 on the parking ticket, totaling $65."
+      },
+      {
+        "id": "ef66a6e5",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "You have played two sports competitively in the past: soccer and tennis."
+      },
+      {
+        "id": "5025383b",
+        "em": 0.0,
+        "f1": 100.0,
+        "pred": "Cooking and photography."
+      },
+      {
+        "id": "a1cc6108",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your age when Alex was born."
+      },
+      {
+        "id": "9ee3ecd6",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You need a total of 300 points to redeem a free skincare product at Sephora."
+      },
+      {
+        "id": "3fdac837",
+        "em": 100.0,
+        "f1": 29.63,
+        "pred": "The total number of days spent in Japan and Chicago is 11 days."
+      },
+      {
+        "id": "91b15a6e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The minimum amount you could get for the vintage diamond necklace is $5,000, and for the antique vanity, it is $150."
+      },
+      {
+        "id": "27016adc",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The cost of the renovations is 100% of the estimated $20,000, as the question does not specify a different total property"
+      },
+      {
+        "id": "720133ac",
+        "em": 100.0,
+        "f1": 16.67,
+        "pred": "The total cost of Lola's vet visit and flea medication is $75."
+      },
+      {
+        "id": "77eafa52",
+        "em": 100.0,
+        "f1": 12.5,
+        "pred": "The corrected price for the trip was $2,800, which is $300 more than the initial quote of $2,500"
+      },
+      {
+        "id": "8979f9ec",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "3"
+      },
+      {
+        "id": "0100672e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$60"
+      },
+      {
+        "id": "a96c20ee",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "92a0aa75",
+        "em": 0.0,
+        "f1": 21.05,
+        "pred": "You have been working in your current role for 2 years and 4 months."
+      },
+      {
+        "id": "3fe836c9",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "The pre-approval amount was $350,000, and the final sale price was $325,000. Therefore,"
+      },
+      {
+        "id": "1c549ce4",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total cost of the car cover and detailing spray is $170 ($120 for the car cover and $50 for the detailing spray)."
+      },
+      {
+        "id": "6c49646a",
+        "em": 0.0,
+        "f1": 15.38,
+        "pred": "The total distance covered in your four road trips is 1,800 miles."
+      },
+      {
+        "id": "1192316e",
+        "em": 0.0,
+        "f1": 19.05,
+        "pred": "The total time it takes you to get ready and commute to work is 1 hour and 30 minutes."
+      },
+      {
+        "id": "0ea62687",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "A few months ago, your car was getting 30 miles per gallon in the city, and now it's currently at 28 miles per gallon."
+      },
+      {
+        "id": "67e0d0f2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "12"
+      },
+      {
+        "id": "bb7c3b45",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Jimmy Choo heels were purchased for $200, which is significantly less than their original retail price of $500. Therefore, you saved"
+      },
+      {
+        "id": "ba358f49",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The question cannot be answered based on the provided information."
+      },
+      {
+        "id": "61f8c8f8",
+        "em": 0.0,
+        "f1": 14.29,
+        "pred": "You finished the 5K run 15 minutes faster than your previous year's time."
+      },
+      {
+        "id": "60159905",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific information about the number of dinner parties attended in the past month."
+      },
+      {
+        "id": "ef9cf60a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$200"
+      },
+      {
+        "id": "73d42213",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You reached the clinic at 1:00 PM on Monday."
+      },
+      {
+        "id": "bc149d6b",
+        "em": 0.0,
+        "f1": 13.33,
+        "pred": "The total weight of the new feed purchased in the past two months is 50 pounds."
+      },
+      {
+        "id": "099778bb",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific data on the percentage of leadership positions held by women in your company."
+      },
+      {
+        "id": "09ba9854",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The train from Narita Airport to your hotel in Shinjuku costs around $23-$28, while a taxi can cost around $60."
+      },
+      {
+        "id": "d6062bb9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of views on your most popular videos on YouTube and TikTok is 1,456 (from the TikTok video of Luna chasing a"
+      },
+      {
+        "id": "157a136e",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide specific ages for you or your grandma, so it is not possible to determine how many years older your grandma is than you."
+      },
+      {
+        "id": "c18a7dc8",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide information about your current age or the age at which you graduated from college. Therefore, I cannot determine how many years older you are"
+      },
+      {
+        "id": "a3332713",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "$175"
+      },
+      {
+        "id": "55241a1f",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total number of comments on your recent Facebook Live session is 12, and the number of comments on your most popular YouTube video is not specified in the"
+      },
+      {
+        "id": "a08a253f",
+        "em": 100.0,
+        "f1": 18.18,
+        "pred": "You attend fitness classes 4 days a week (Tuesdays, Thursdays, and Saturdays for classes, with an additional day for the weightlifting class on"
+      },
+      {
+        "id": "f0e564bc",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The total amount spent on the designer handbag and high-end skincare products is $800 for the Coach handbag and $500 for the skincare"
+      },
+      {
+        "id": "078150f1",
+        "em": 100.0,
+        "f1": 0.0,
+        "pred": "You raised $250, which was your initial goal. Therefore, you did not raise any additional money beyond your initial goal."
+      },
+      {
+        "id": "8cf4d046",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The average GPA of your undergraduate and graduate studies is 3.86."
+      },
+      {
+        "id": "a346bb18",
+        "em": 100.0,
+        "f1": 22.22,
+        "pred": "You exceeded your target time by 12 minutes."
+      },
+      {
+        "id": "37f165cf",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The page count of the two novels you finished in January and March is 440 pages for \"The Nightingale\" and 341 pages"
+      },
+      {
+        "id": "8e91e7d9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Based on the conversation history, you mentioned having a brother, which indicates you have at least one sibling. There is no additional information provided about other siblings. Therefore"
+      },
+      {
+        "id": "87f22b4a",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about income from selling eggs. Therefore, it is not possible to determine how much has been made from selling eggs this month"
+      },
+      {
+        "id": "e56a43b9",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The conversation history does not provide any information about FreshMart or any discount points system associated with it. Therefore, it is not possible to determine how much discount you"
+      },
+      {
+        "id": "efc3f7c2",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "You wake up 1 hour earlier on Fridays compared to other weekdays."
+      },
+      {
+        "id": "21d02d0d",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "One fun run."
+      },
+      {
+        "id": "2311e44b_abs",
+        "em": 0.0,
+        "f1": 18.18,
+        "pred": "I don't have access to the specific page count or your reading progress in \"Sapiens.\" You'll need to track your progress manually or use a reading"
+      },
+      {
+        "id": "6456829e_abs",
+        "em": 0.0,
+        "f1": 33.33,
+        "pred": "You initially planted 5 tomato plants. The number of chili pepper plants is not specified in the conversation history."
+      },
+      {
+        "id": "e5ba910e_abs",
+        "em": 0.0,
+        "f1": 12.9,
+        "pred": "The total cost of your recently purchased headphones and the iPad is $378 (for the Sony WH-1000XM4 headphones) plus the"
+      },
+      {
+        "id": "a96c20ee_abs",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Harvard University"
+      },
+      {
+        "id": "ba358f49_abs",
+        "em": 0.0,
+        "f1": 48.0,
+        "pred": "The information provided does not specify Rachel's current age or when she will get married, so it is not possible to determine how old she will be when you get"
+      },
+      {
+        "id": "09ba9854_abs",
+        "em": 0.0,
+        "f1": 11.43,
+        "pred": "The savings will depend on the specific airport, hotel location, and the exact prices of the bus and taxi services. However, generally, taking the bus from the"
+      }
+    ]
+  }
+}

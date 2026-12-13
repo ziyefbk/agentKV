@@ -1,0 +1,464 @@
+{
+  "rho_curve": {
+    "m1m2": {
+      "0.00": {
+        "n": 40,
+        "em": 7.5,
+        "f1": 7.5,
+        "med_ttft_ms": 164.9,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 0.0,
+        "p95_router_ms": 0.0,
+        "mean_realized_recomp_pct": 10.4,
+        "m1_em": 0.0,
+        "m2_em": 15.0
+      },
+      "0.05": {
+        "n": 40,
+        "em": 62.5,
+        "f1": 62.5,
+        "med_ttft_ms": 238.0,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 12.43,
+        "p95_router_ms": 145.41,
+        "mean_realized_recomp_pct": 6.24,
+        "m1_em": 30.0,
+        "m2_em": 95.0
+      },
+      "0.10": {
+        "n": 40,
+        "em": 72.5,
+        "f1": 72.5,
+        "med_ttft_ms": 323.1,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 11.62,
+        "p95_router_ms": 14.04,
+        "mean_realized_recomp_pct": 12.54,
+        "m1_em": 50.0,
+        "m2_em": 95.0
+      },
+      "0.15": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 418.5,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 11.82,
+        "p95_router_ms": 15.12,
+        "mean_realized_recomp_pct": 19.92,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      },
+      "0.20": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 508.0,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 11.89,
+        "p95_router_ms": 14.03,
+        "mean_realized_recomp_pct": 28.41,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      },
+      "0.25": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 577.6,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 11.91,
+        "p95_router_ms": 14.08,
+        "mean_realized_recomp_pct": 34.89,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      },
+      "0.30": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 643.4,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 11.64,
+        "p95_router_ms": 14.12,
+        "mean_realized_recomp_pct": 41.6,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      }
+    },
+    "cb_stale": {
+      "0.00": {
+        "n": 41,
+        "em": 87.8,
+        "f1": 87.8,
+        "med_ttft_ms": 167.4,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 0.0,
+        "p95_router_ms": 0.0,
+        "mean_realized_recomp_pct": 5.43
+      },
+      "0.05": {
+        "n": 41,
+        "em": 90.24,
+        "f1": 90.24,
+        "med_ttft_ms": 287.6,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 14.8,
+        "p95_router_ms": 298.86,
+        "mean_realized_recomp_pct": 7.35
+      },
+      "0.10": {
+        "n": 41,
+        "em": 90.24,
+        "f1": 90.24,
+        "med_ttft_ms": 339.8,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 12.52,
+        "p95_router_ms": 15.24,
+        "mean_realized_recomp_pct": 13.44
+      },
+      "0.15": {
+        "n": 41,
+        "em": 92.68,
+        "f1": 92.68,
+        "med_ttft_ms": 437.9,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 12.61,
+        "p95_router_ms": 15.94,
+        "mean_realized_recomp_pct": 20.92
+      },
+      "0.20": {
+        "n": 41,
+        "em": 90.24,
+        "f1": 90.24,
+        "med_ttft_ms": 538.4,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 12.9,
+        "p95_router_ms": 15.51,
+        "mean_realized_recomp_pct": 29.34
+      },
+      "0.25": {
+        "n": 41,
+        "em": 90.24,
+        "f1": 90.24,
+        "med_ttft_ms": 634.1,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 12.61,
+        "p95_router_ms": 16.05,
+        "mean_realized_recomp_pct": 36.51
+      },
+      "0.30": {
+        "n": 41,
+        "em": 90.24,
+        "f1": 90.24,
+        "med_ttft_ms": 684.6,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 12.59,
+        "p95_router_ms": 15.33,
+        "mean_realized_recomp_pct": 42.96
+      }
+    },
+    "lme_ms": {
+      "0.00": {
+        "n": 133,
+        "em": 18.8,
+        "f1": 24.0,
+        "med_ttft_ms": 514.3,
+        "med_t0_ms": 1557.2,
+        "med_router_ms": 0.0,
+        "p95_router_ms": 0.0,
+        "mean_realized_recomp_pct": 0.7
+      },
+      "0.05": {
+        "n": 133,
+        "em": 21.8,
+        "f1": 26.53,
+        "med_ttft_ms": 686.9,
+        "med_t0_ms": 1557.2,
+        "med_router_ms": 81.64,
+        "p95_router_ms": 335.06,
+        "mean_realized_recomp_pct": 7.82
+      },
+      "0.10": {
+        "n": 133,
+        "em": 24.06,
+        "f1": 28.59,
+        "med_ttft_ms": 758.8,
+        "med_t0_ms": 1557.2,
+        "med_router_ms": 75.28,
+        "p95_router_ms": 117.04,
+        "mean_realized_recomp_pct": 15.08
+      },
+      "0.15": {
+        "n": 133,
+        "em": 24.81,
+        "f1": 29.15,
+        "med_ttft_ms": 835.9,
+        "med_t0_ms": 1557.2,
+        "med_router_ms": 74.57,
+        "p95_router_ms": 117.64,
+        "mean_realized_recomp_pct": 22.93
+      },
+      "0.20": {
+        "n": 133,
+        "em": 27.07,
+        "f1": 29.98,
+        "med_ttft_ms": 891.0,
+        "med_t0_ms": 1557.2,
+        "med_router_ms": 75.2,
+        "p95_router_ms": 117.91,
+        "mean_realized_recomp_pct": 30.06
+      },
+      "0.25": {
+        "n": 133,
+        "em": 27.82,
+        "f1": 31.25,
+        "med_ttft_ms": 954.0,
+        "med_t0_ms": 1557.2,
+        "med_router_ms": 74.74,
+        "p95_router_ms": 117.09,
+        "mean_realized_recomp_pct": 36.73
+      },
+      "0.30": {
+        "n": 133,
+        "em": 26.32,
+        "f1": 28.93,
+        "med_ttft_ms": 1006.5,
+        "med_t0_ms": 1557.2,
+        "med_router_ms": 74.84,
+        "p95_router_ms": 117.17,
+        "mean_realized_recomp_pct": 42.49
+      }
+    }
+  },
+  "unrelated_gate": {
+    "cb_clean_0.00": {
+      "n": 72,
+      "em": 95.83,
+      "f1": 95.83,
+      "med_ttft_ms": 159.2,
+      "mean_realized_recomp_pct": 0.64,
+      "med_max_sim": -1.0,
+      "med_max_diff": -1.0
+    },
+    "cb_clean_0.15": {
+      "n": 72,
+      "em": 94.44,
+      "f1": 94.44,
+      "med_ttft_ms": 389.7,
+      "mean_realized_recomp_pct": 19.53,
+      "med_max_sim": 0.98,
+      "med_max_diff": 0.559
+    },
+    "cb_clean": true
+  },
+  "stride_device": {
+    "s64_gpu": {
+      "m1m2": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 418.5,
+        "med_t0_ms": 1463.7,
+        "med_router_ms": 11.82,
+        "p95_router_ms": 15.12,
+        "mean_realized_recomp_pct": 19.92,
+        "m1_em": 65.0,
+        "m2_em": 95.0,
+        "med_tokens": 13035,
+        "med_n_ckpts": 204,
+        "med_gpu_kv_mb": 407.34,
+        "med_cpu_kv_mb": 0.0,
+        "med_cpu_gdn_mb": 5125.5,
+        "gpu_kb_per_tok": 32.0,
+        "cpu_kb_per_tok": 402.65
+      },
+      "cb_stale": {
+        "n": 41,
+        "em": 92.68,
+        "f1": 92.68,
+        "med_ttft_ms": 437.9,
+        "med_t0_ms": 1474.6,
+        "med_router_ms": 12.61,
+        "p95_router_ms": 15.94,
+        "mean_realized_recomp_pct": 20.92,
+        "med_tokens": 13653,
+        "med_n_ckpts": 214,
+        "med_gpu_kv_mb": 426.66,
+        "med_cpu_kv_mb": 0.0,
+        "med_cpu_gdn_mb": 5376.75,
+        "gpu_kb_per_tok": 32.0,
+        "cpu_kb_per_tok": 403.27
+      }
+    },
+    "s256_gpu": {
+      "m1m2": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 454.1,
+        "med_t0_ms": 1278.4,
+        "med_router_ms": 12.36,
+        "mean_realized_recomp_pct": 25.71,
+        "med_tokens": 13035,
+        "med_n_ckpts": 51,
+        "med_gpu_kv_mb": 407.34,
+        "med_cpu_kv_mb": 0.0,
+        "med_cpu_gdn_mb": 1293.94,
+        "gpu_kb_per_tok": 32.0,
+        "cpu_kb_per_tok": 101.65,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      },
+      "cb_stale": {
+        "n": 41,
+        "em": 92.68,
+        "f1": 92.68,
+        "med_ttft_ms": 461.6,
+        "med_t0_ms": 1244.7,
+        "med_router_ms": 13.2,
+        "mean_realized_recomp_pct": 26.44,
+        "med_tokens": 13653,
+        "med_n_ckpts": 54,
+        "med_gpu_kv_mb": 426.66,
+        "med_cpu_kv_mb": 0.0,
+        "med_cpu_gdn_mb": 1356.75,
+        "gpu_kb_per_tok": 32.0,
+        "cpu_kb_per_tok": 101.76
+      }
+    },
+    "s512_gpu": {
+      "m1m2": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 498.3,
+        "med_t0_ms": 1245.0,
+        "med_router_ms": 12.61,
+        "mean_realized_recomp_pct": 32.18,
+        "med_tokens": 13035,
+        "med_n_ckpts": 26,
+        "med_gpu_kv_mb": 407.34,
+        "med_cpu_kv_mb": 0.0,
+        "med_cpu_gdn_mb": 653.25,
+        "gpu_kb_per_tok": 32.0,
+        "cpu_kb_per_tok": 51.32,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      },
+      "cb_stale": {
+        "n": 41,
+        "em": 92.68,
+        "f1": 92.68,
+        "med_ttft_ms": 520.2,
+        "med_t0_ms": 1267.3,
+        "med_router_ms": 13.58,
+        "mean_realized_recomp_pct": 32.87,
+        "med_tokens": 13653,
+        "med_n_ckpts": 27,
+        "med_gpu_kv_mb": 426.66,
+        "med_cpu_kv_mb": 0.0,
+        "med_cpu_gdn_mb": 678.38,
+        "gpu_kb_per_tok": 32.0,
+        "cpu_kb_per_tok": 50.88
+      }
+    },
+    "s256_cpu": {
+      "m1m2": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 447.6,
+        "med_t0_ms": 1289.5,
+        "med_router_ms": 20.82,
+        "mean_realized_recomp_pct": 25.71,
+        "med_tokens": 13035,
+        "med_n_ckpts": 51,
+        "med_gpu_kv_mb": 0.0,
+        "med_cpu_kv_mb": 407.34,
+        "med_cpu_gdn_mb": 1293.94,
+        "gpu_kb_per_tok": 0.0,
+        "cpu_kb_per_tok": 133.65,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      },
+      "cb_stale": {
+        "n": 41,
+        "em": 92.68,
+        "f1": 92.68,
+        "med_ttft_ms": 482.8,
+        "med_t0_ms": 1294.4,
+        "med_router_ms": 22.24,
+        "mean_realized_recomp_pct": 26.44,
+        "med_tokens": 13653,
+        "med_n_ckpts": 54,
+        "med_gpu_kv_mb": 0.0,
+        "med_cpu_kv_mb": 426.66,
+        "med_cpu_gdn_mb": 1356.75,
+        "gpu_kb_per_tok": 0.0,
+        "cpu_kb_per_tok": 133.76
+      }
+    },
+    "s64_cpu": {
+      "m1m2": {
+        "n": 40,
+        "em": 80.0,
+        "f1": 80.0,
+        "med_ttft_ms": 457.6,
+        "med_t0_ms": 1456.2,
+        "med_router_ms": 21.48,
+        "mean_realized_recomp_pct": 19.92,
+        "med_tokens": 13035,
+        "med_n_ckpts": 204,
+        "med_gpu_kv_mb": 0.0,
+        "med_cpu_kv_mb": 407.34,
+        "med_cpu_gdn_mb": 5125.5,
+        "gpu_kb_per_tok": 0.0,
+        "cpu_kb_per_tok": 434.65,
+        "m1_em": 65.0,
+        "m2_em": 95.0
+      },
+      "cb_stale": {
+        "n": 41,
+        "em": 92.68,
+        "f1": 92.68,
+        "med_ttft_ms": 465.5,
+        "med_t0_ms": 1434.4,
+        "med_router_ms": 22.06,
+        "mean_realized_recomp_pct": 20.92,
+        "med_tokens": 13653,
+        "med_n_ckpts": 214,
+        "med_gpu_kv_mb": 0.0,
+        "med_cpu_kv_mb": 426.66,
+        "med_cpu_gdn_mb": 5376.75,
+        "gpu_kb_per_tok": 0.0,
+        "cpu_kb_per_tok": 435.27
+      }
+    }
+  },
+  "live_stock": {
+    "m1m2": {
+      "n": 40,
+      "em": 80.0,
+      "f1": 80.0,
+      "med_ttft_ms": 1101.7,
+      "med_t0_ms": 1115.7,
+      "m1_em": 65.0,
+      "m2_em": 95.0
+    },
+    "cb_stale": {
+      "n": 41,
+      "em": 90.24,
+      "f1": 90.24,
+      "med_ttft_ms": 1179.9,
+      "med_t0_ms": 1160.7
+    },
+    "lme_ms": {
+      "n": 133,
+      "em": 30.08,
+      "f1": 30.14,
+      "med_ttft_ms": 1336.1,
+      "med_t0_ms": 1069.2
+    }
+  }
+}

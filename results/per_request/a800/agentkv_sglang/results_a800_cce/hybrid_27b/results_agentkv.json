@@ -1,0 +1,4002 @@
+[
+  {
+    "id": "cce_0000",
+    "em": 0.0,
+    "es": 88.61,
+    "generated": "sequence_ids[:, -max_stop_string:])[0]",
+    "gt": "sequence_actual[:, -max_stop_string:])[0]",
+    "repair_tokens": 1033
+  },
+  {
+    "id": "cce_0001",
+    "em": 0.0,
+    "es": 42.55,
+    "generated": "sequence = torch.cat((generator.sequence, batch_token), dim = -1)",
+    "gt": "gen_accept_token(batch_token)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0002",
+    "em": 0.0,
+    "es": 96.63,
+    "generated": "settings.token_repetition_penalty_max = 1.18",
+    "gt": "settings.token_repetition_penalty_max = 1.176",
+    "repair_tokens": 610
+  },
+  {
+    "id": "cce_0003",
+    "em": 0.0,
+    "es": 82.93,
+    "generated": "decode(input_ids)[0]",
+    "gt": "decode(prompt_ids)[0]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0004",
+    "em": 0.0,
+    "es": 68.66,
+    "generated": "gen_begin_reuse(prompt_ids, gen_settings)",
+    "gt": "gen_begin_reuse(input_ids)",
+    "repair_tokens": 624
+  },
+  {
+    "id": "cce_0005",
+    "em": 0.0,
+    "es": 58.43,
+    "generated": "encode(prompts, add_bos = True, device = model.device)",
+    "gt": "encode(prompts, return_mask = True)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0006",
+    "em": 0.0,
+    "es": 94.55,
+    "generated": "decode(generator.sequence)",
+    "gt": "decode(generator.sequence[0])",
+    "repair_tokens": 337
+  },
+  {
+    "id": "cce_0007",
+    "em": 0.0,
+    "es": 24.56,
+    "generated": "theta_value = args.theta",
+    "gt": "calculate_rotary_embedding_base()",
+    "repair_tokens": 768
+  },
+  {
+    "id": "cce_0008",
+    "em": 0.0,
+    "es": 91.76,
+    "generated": "generate(prompts, max_new_tokens = 200)",
+    "gt": "generate_simple(prompts, max_new_tokens = 200)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0009",
+    "em": 0.0,
+    "es": 34.78,
+    "generated": "alpha = args.alpha",
+    "gt": "set_auto_map(args.gpu_split)",
+    "repair_tokens": 581
+  },
+  {
+    "id": "cce_0010",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "forward(generator.sequence, preprocess = False)",
+    "gt": "forward(generator.sequence[:, -1:], cache, input_mask = mask)",
+    "repair_tokens": 634
+  },
+  {
+    "id": "cce_0011",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "enter(\"b\") == ConfigRoute(\"a.b\")",
+    "gt": "enter(\"b\") == ConfigRoute(\"a.b\")",
+    "repair_tokens": 313
+  },
+  {
+    "id": "cce_0012",
+    "em": 0.0,
+    "es": 77.55,
+    "generated": "compile(to_compile)",
+    "gt": "compile(to_compile=to_compile)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0013",
+    "em": 0.0,
+    "es": 39.29,
+    "generated": "register(cls, func):",
+    "gt": "dispatch(cls) is export_model_async:",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0014",
+    "em": 0.0,
+    "es": 12.28,
+    "generated": "model_path = model_path                          # supply path to model weights file",
+    "gt": "set_auto_map('17.615,18.8897')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0015",
+    "em": 0.0,
+    "es": 85.19,
+    "generated": "sample_token(logits_mixed)",
+    "gt": "sample_current(logits_mixed)",
+    "repair_tokens": 465
+  },
+  {
+    "id": "cce_0016",
+    "em": 0.0,
+    "es": 38.71,
+    "generated": "cache, lora = None)",
+    "gt": "sequence[:, -1:], cache, input_mask = mask)",
+    "repair_tokens": 612
+  },
+  {
+    "id": "cce_0017",
+    "em": 0.0,
+    "es": 89.36,
+    "generated": "dump(opt, f, indent=4)",
+    "gt": "dump(opt, f, indent=\"\\t\")",
+    "repair_tokens": 768
+  },
+  {
+    "id": "cce_0018",
+    "em": 0.0,
+    "es": 40.0,
+    "generated": "prompt(ids)",
+    "gt": "gen_begin(ids)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0019",
+    "em": 0.0,
+    "es": 80.0,
+    "generated": "update(config.sources[\"environment\"])",
+    "gt": "update(config.sources[\"default\"])",
+    "repair_tokens": 1460
+  },
+  {
+    "id": "cce_0020",
+    "em": 0.0,
+    "es": 26.42,
+    "generated": "load(f)",
+    "gt": "load(f, object_pairs_hook=OrderedDict)  # noqa",
+    "repair_tokens": 429
+  },
+  {
+    "id": "cce_0021",
+    "em": 0.0,
+    "es": 90.91,
+    "generated": "is_active is False",
+    "gt": "active is False",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0022",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "options.keys())",
+    "gt": "options.keys())",
+    "repair_tokens": 620
+  },
+  {
+    "id": "cce_0023",
+    "em": 0.0,
+    "es": 58.62,
+    "generated": "logger.level == WARNING",
+    "gt": "_logger.getEffectiveLevel() == INFO",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0024",
+    "em": 0.0,
+    "es": 83.33,
+    "generated": "register_parser(subparser)",
+    "gt": "init_parser(subparser)",
+    "repair_tokens": 576
+  },
+  {
+    "id": "cce_0025",
+    "em": 0.0,
+    "es": 58.33,
+    "generated": "active:",
+    "gt": "option(\"active\"):",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0026",
+    "em": 0.0,
+    "es": 73.91,
+    "generated": "gen_begin(in_tokens)",
+    "gt": "gen_feed_tokens(in_tokens)",
+    "repair_tokens": 1493
+  },
+  {
+    "id": "cce_0027",
+    "em": 0.0,
+    "es": 41.38,
+    "generated": "prune_context(extra_prune)",
+    "gt": "gen_prune_to(config.max_seq_len - expect_tokens - extra_prune, tokenizer.newline_token_id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0028",
+    "em": 0.0,
+    "es": 57.14,
+    "generated": "sequence.shape[-1] > max_tokens:",
+    "gt": "gen_num_tokens() >= max_tokens:",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0029",
+    "em": 0.0,
+    "es": 66.04,
+    "generated": "disable_token(tokenizer.eos_token_id)",
+    "gt": "disallow_tokens([tokenizer.newline_token_id, tokenizer.eos_token_id])",
+    "repair_tokens": 824
+  },
+  {
+    "id": "cce_0030",
+    "em": 0.0,
+    "es": 95.5,
+    "generated": "decode(generator.sequence_actual[0, -num_res_tokens:])",
+    "gt": "decode(generator.sequence_actual[:, -num_res_tokens:][0])",
+    "repair_tokens": 1510
+  },
+  {
+    "id": "cce_0031",
+    "em": 0.0,
+    "es": 93.51,
+    "generated": "sequence_actual[0, -num_res_tokens:])",
+    "gt": "sequence_actual[:, -num_res_tokens:][0])",
+    "repair_tokens": 1541
+  },
+  {
+    "id": "cce_0032",
+    "em": 0.0,
+    "es": 18.75,
+    "generated": "get_session_list()",
+    "gt": "api_populate()",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0033",
+    "em": 0.0,
+    "es": 42.5,
+    "generated": "generate(user_input)))",
+    "gt": "respond_multi(user_input)), mimetype = 'application/json')",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0034",
+    "em": 0.0,
+    "es": 85.71,
+    "generated": "is_delivery(data)",
+    "gt": "get_delivery(data)",
+    "repair_tokens": 1361
+  },
+  {
+    "id": "cce_0035",
+    "em": 0.0,
+    "es": 54.05,
+    "generated": "print_stats(model)",
+    "gt": "print_options(args)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0036",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "run()",
+    "gt": "run()",
+    "repair_tokens": 1030
+  },
+  {
+    "id": "cce_0037",
+    "em": 0.0,
+    "es": 30.3,
+    "generated": "load_from_checkpoint(CKPT_PATH, num_video_enc_layers=4, use_video_ig65m=True, use_video_s3d=False, use_image_vit=True, use_image_effnet=False, smooth_cos_labels=False,",
+    "gt": "load_from_checkpoint(CKPT_PATH)",
+    "repair_tokens": 507
+  },
+  {
+    "id": "cce_0038",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "cointerleave(n)",
+    "gt": "cointerleave(n)",
+    "repair_tokens": 767
+  },
+  {
+    "id": "cce_0039",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "interleave(n)",
+    "gt": "interleave(n)",
+    "repair_tokens": 767
+  },
+  {
+    "id": "cce_0040",
+    "em": 0.0,
+    "es": 84.62,
+    "generated": "build_request()",
+    "gt": "build_req()",
+    "repair_tokens": 108
+  },
+  {
+    "id": "cce_0041",
+    "em": 0.0,
+    "es": 83.64,
+    "generated": "get_agg_list(self.detect_data, self.anomaly_duration)",
+    "gt": "agg_diff_fe_calc(self.detect_data, self.anomaly_duration)",
+    "repair_tokens": 200
+  },
+  {
+    "id": "cce_0042",
+    "em": 0.0,
+    "es": 89.91,
+    "generated": "diff_percentile_func(self.detect_data, v, is_down)",
+    "gt": "diff_percentile_func(self.detect_data, int(k), is_down)[-1]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0043",
+    "em": 0.0,
+    "es": 43.14,
+    "generated": "diff(detect_data, Constants.ALGORITHM_TYPE_UP.value)",
+    "gt": "diff_feature_calc(detect_data, self.default_point)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0044",
+    "em": 0.0,
+    "es": 68.63,
+    "generated": "get_down_threshold(detect_data_diff, self.tk_delta)",
+    "gt": "turkey_box_plot(detect_data_diff, self.tk_delta)[3]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0045",
+    "em": 0.0,
+    "es": 25.64,
+    "generated": "longest_continuous(freq, 0)\n        if up_threshold == -1:\n            return -1\n        search_range = range(int(len(envelope) / min_win), int(len(envelope) / min_period_interval))\n",
+    "gt": "turkey_box_plot([freq[k] for k in search_range])[4]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0046",
+    "em": 0.0,
+    "es": 95.16,
+    "generated": "exceptions.TDMRepHeaderNoParam, self.rule.is_allowed, None, None)",
+    "gt": "exceptions.TDMRepNoParam, self.rule.is_allowed, None, None)",
+    "repair_tokens": 683
+  },
+  {
+    "id": "cce_0047",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_header_value(headers, self.HEADER_NAME)\n        elif response:\n            header_value = self.get_header_value(response, self.HEADER_NAME)\n        else:\n            return True\n\n        if not header_value:\n           ",
+    "gt": "get_header_value(headers, self.HEADER_NAME)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0048",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_header_value_from_response(response, self.HEADER_NAME)",
+    "gt": "get_header_value_from_response(response, self.HEADER_NAME)",
+    "repair_tokens": 759
+  },
+  {
+    "id": "cce_0049",
+    "em": 0.0,
+    "es": 92.31,
+    "generated": "DER_NAME), \"noai\")\n            self.assertEqual(self.rule.get_header_value(response.headers, self.rule.HEADER_NAME), \"noai\")\n            self.assertFalse(self.rule.is_allowed(response=response))\n            self.assertFalse(self.rule.is_allowed",
+    "gt": "HEADER_NAME), \"noai\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0050",
+    "em": 0.0,
+    "es": 48.48,
+    "generated": "get_response(url)",
+    "gt": "_handle_url(url)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0051",
+    "em": 0.0,
+    "es": 84.85,
+    "generated": "DER_NAME), \"1\")",
+    "gt": "HEADER_NAME), \"0\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0052",
+    "em": 0.0,
+    "es": 66.14,
+    "generated": "rules.append(XRobotsTagHeader(user_agent=user_agent, respect_noindex=respect_robots))",
+    "gt": "rules.append(XRobotsTagHeader(user_agent))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0053",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_header_value(response.headers, self.rule.HEADER_NAME), \"0\")",
+    "gt": "get_header_value(response.headers, self.rule.HEADER_NAME), \"0\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0054",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_header_value_from_response(response, self.rule.HEADER_NAME), \"noai\")",
+    "gt": "get_header_value_from_response(response, self.rule.HEADER_NAME), \"noai\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0055",
+    "em": 0.0,
+    "es": 39.08,
+    "generated": "HEADER_NAME), \"1\")",
+    "gt": "get_header_value_from_response(response, self.rule.HEADER_NAME), \"0\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0056",
+    "em": 0.0,
+    "es": 96.35,
+    "generated": "get_header_value(response.getheaders(), self.rule.HEADER_NAME), \"noai\")",
+    "gt": "get_header_value(response.headers, self.rule.HEADER_NAME), \"noai\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0057",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "exceptions.XRobotsTagNoParam, self.rule.is_allowed, None, None)",
+    "gt": "exceptions.XRobotsTagNoParam, self.rule.is_allowed, None, None)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0058",
+    "em": 0.0,
+    "es": 69.57,
+    "generated": "prompt}\"",
+    "gt": "load_prompt()}\"",
+    "repair_tokens": 306
+  },
+  {
+    "id": "cce_0059",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "list_indexes():\n            pinecone.create_index(table_name, dimension=dimension, metric=metric, pod_type=pod_type)\n        self.index = pinecone.Index(table_name)\n\n    def add(self, data):\n        \"\"\"",
+    "gt": "list_indexes():",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0060",
+    "em": 0.0,
+    "es": 96.93,
+    "generated": "create_index(name=table_name, dimension=dimension, metric=metric, pod_type=pod_type)\n        self.index = pinecone.Index(table_name)",
+    "gt": "create_index(table_name, dimension=dimension, metric=metric, pod_type=pod_type)",
+    "repair_tokens": 487
+  },
+  {
+    "id": "cce_0061",
+    "em": 0.0,
+    "es": 94.12,
+    "generated": "index(table_name)",
+    "gt": "Index(table_name)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0062",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "count_message_tokens(current_context, model)",
+    "gt": "count_message_tokens(current_context, model)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0063",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "gamma * value_",
+    "gt": "gamma * value_",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0064",
+    "em": 0.0,
+    "es": 49.06,
+    "generated": "memory.get_all_data()",
+    "gt": "memory.sample_buffer(mode='all')",
+    "repair_tokens": 501
+  },
+  {
+    "id": "cce_0065",
+    "em": 0.0,
+    "es": 62.5,
+    "generated": "sample_memory()\n        else:\n            sample_idx, states, actions, rewards, states_, dones =\\\n                    self.sample_memory()\n\n        q_pred = self.q_eval(states)[np.arange(len(states)), actions]\n",
+    "gt": "sample_memory(mode='prioritized')",
+    "repair_tokens": 720
+  },
+  {
+    "id": "cce_0066",
+    "em": 0.0,
+    "es": 35.56,
+    "generated": "update_priority(index, 1.0)",
+    "gt": "store_transition()",
+    "repair_tokens": 277
+  },
+  {
+    "id": "cce_0067",
+    "em": 0.0,
+    "es": 27.54,
+    "generated": "log_alpha = T.tensor(np.log(1.0), requires_grad=True, device=self.device)",
+    "gt": "update_network_parameters(self.value, self.target_value, tau=1.0)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0068",
+    "em": 0.0,
+    "es": 79.07,
+    "generated": "policy.sample((mu, sigma))",
+    "gt": "policy(mu, sigma)",
+    "repair_tokens": 483
+  },
+  {
+    "id": "cce_0069",
+    "em": 0.0,
+    "es": 41.94,
+    "generated": "draw_panel = QListWidget(self)",
+    "gt": "splitter.addWidget(self.sidebar)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0070",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "edge_added.connect(self._add_edge)",
+    "gt": "edge_added.connect(self._add_edge)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0071",
+    "em": 0.0,
+    "es": 48.89,
+    "generated": "edge_double_clicked.connect(self._edge_double_clicked)",
+    "gt": "vertex_added.connect(self._add_vert)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0072",
+    "em": 0.0,
+    "es": 69.7,
+    "generated": "graph_scene.g, selected, self._curr_vty)",
+    "gt": "graph_view, selected, vty)",
+    "repair_tokens": 768
+  },
+  {
+    "id": "cce_0073",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "VERTEX))",
+    "gt": "VERTEX))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0074",
+    "em": 0.0,
+    "es": 54.17,
+    "generated": "set_io(inputs, outputs)",
+    "gt": "set_inputs(tuple(inputs))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0075",
+    "em": 0.0,
+    "es": 68.0,
+    "generated": "MATERIAL, name='', rarity=0, iconPath='', url=''))",
+    "gt": "MATERIAL, url='', iconPath='', rarity=0, name=''))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0076",
+    "em": 0.0,
+    "es": 46.67,
+    "generated": "create_character_card(bg_img, bytes_, cards['levels'], cards['skills'], name)",
+    "gt": "create_image_card(name.title(),bytes_, False ,'Ascension',  0, 0, bg_img)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0077",
+    "em": 0.0,
+    "es": 89.36,
+    "generated": "add_vertex(tp, qu, rw)",
+    "gt": "add_vertex(ty[i], qu, rw)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0078",
+    "em": 0.0,
+    "es": 41.27,
+    "generated": "get_chara(Item.CHARACTERS[0])",
+    "gt": "get_character(target_name=\"march\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0079",
+    "em": 0.0,
+    "es": 40.82,
+    "generated": "MATERIAL))",
+    "gt": "MATERIAL, name='', rarity=4, id=24001))",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0080",
+    "em": 0.0,
+    "es": 33.66,
+    "generated": "create_material_card(card['card_bg'], card['img'], card['txt'], card['title'])",
+    "gt": "create_card_image(card)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0081",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": "resize((1600, img_.size[1] + 100))",
+    "gt": "add_corners(img_,45)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0082",
+    "em": 0.0,
+    "es": 20.51,
+    "generated": "get_icon_path(cls, v):\n        if v != \"\":\n            return IMAGE_ROUTE + v\n        return None",
+    "gt": "format(assetId=v)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0083",
+    "em": 0.0,
+    "es": 57.14,
+    "generated": "edge_double_clicked.connect(self._edge_double_clicked)",
+    "gt": "vertex_dragged.connect(self._vertex_dragged)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0084",
+    "em": 0.0,
+    "es": 92.54,
+    "generated": "add_edges_from(es1, EdgeType.SIMPLE)",
+    "gt": "add_edges(es1, EdgeType.SIMPLE)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0085",
+    "em": 0.0,
+    "es": 20.75,
+    "generated": "proof_model = ProofModel(self.graph_view)",
+    "gt": "graph_view.wand_trace_finished.connect(self._wand_trace_finished)",
+    "repair_tokens": 781
+  },
+  {
+    "id": "cce_0086",
+    "em": 0.0,
+    "es": 63.83,
+    "generated": "edge_dragged.connect(self._edge_dragged)",
+    "gt": "vertex_dropped_onto.connect(self._vertex_dropped_onto)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0087",
+    "em": 0.0,
+    "es": 32.0,
+    "generated": "config)",
+    "gt": "forwarding.openai)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0088",
+    "em": 0.0,
+    "es": 72.0,
+    "generated": "set_selection(new_verts)",
+    "gt": "select_vertices(new_verts)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0089",
+    "em": 0.0,
+    "es": 56.14,
+    "generated": "toolbar.addWidget(widget)",
+    "gt": "layout().insertWidget(1, widget)",
+    "repair_tokens": 824
+  },
+  {
+    "id": "cce_0090",
+    "em": 0.0,
+    "es": 11.43,
+    "generated": "IDENTITY_ACTIONS))",
+    "gt": "rewrites).copy()]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0091",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "parse_file(config_path)",
+    "gt": "parse_file(config_path)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0092",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "fused_add_tanh_sigmoid_multiply(x_in, g_l, n_channels_tensor)",
+    "gt": "fused_add_tanh_sigmoid_multiply(x_in, g_l, n_channels_tensor)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0093",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "run(**kwargs)",
+    "gt": "run(**kwargs)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0094",
+    "em": 0.0,
+    "es": 17.36,
+    "generated": "identity, proof_actions.hadamard, proof_actions.phase, proof_actions.fuse, proof_actions.splice, proof_actions.color_change, proof_actions.bialgebra, proof_actions.copy, proof_actions.delete, proof_actions.extract, proof_actions.supplement",
+    "gt": "ProofActionGroup(*proof_actions.rewrites).copy()]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0095",
+    "em": 0.0,
+    "es": 8.7,
+    "generated": "half",
+    "gt": "precision == \"fp16\"",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0096",
+    "em": 0.0,
+    "es": 67.21,
+    "generated": "strong_comp(self.graph_scene.vertex_map[v], self.graph_scene.vertex_map[w])",
+    "gt": "strong_comp(self.graph, g, w, self.graph_scene)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0097",
+    "em": 0.0,
+    "es": 93.33,
+    "generated": "_side_effect_folder is not None:",
+    "gt": "_side_effect_folder is None:",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0098",
+    "em": 0.0,
+    "es": 90.48,
+    "generated": "sr, data=out_audio)",
+    "gt": "tgt_sr, data=out_audio)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0099",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "output, result.status_code)",
+    "gt": "output, result.status_code)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0100",
+    "em": 0.0,
+    "es": 76.47,
+    "generated": "graph_scene.g, v, w):",
+    "gt": "graph, v, w):",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0101",
+    "em": 0.0,
+    "es": 16.67,
+    "generated": "```python\ninit_toolbar()\n```",
+    "gt": "splitter.addWidget(self.step_view)",
+    "repair_tokens": 682
+  },
+  {
+    "id": "cce_0102",
+    "em": 0.0,
+    "es": 97.06,
+    "generated": "fuse(self.graph_scene.vertex_map[w], self.graph_scene.vertex_map[v])",
+    "gt": "fuse(self.graph_scene.vertex_map[v], self.graph_scene.vertex_map[w])",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0103",
+    "em": 0.0,
+    "es": 31.58,
+    "generated": "v, w)",
+    "gt": "vertex_map[w])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0104",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": "setEasingCurve(ease)",
+    "gt": "setStartValue(start or it.scale())",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0105",
+    "em": 0.0,
+    "es": 76.06,
+    "generated": "remove_id(v, self.graph_scene)",
+    "gt": "remove_id(self.graph_scene.vertex_map[v])",
+    "repair_tokens": 1024
+  },
+  {
+    "id": "cce_0106",
+    "em": 0.0,
+    "es": 84.21,
+    "generated": "graph_scene.update_graph(self.g, select_new)",
+    "gt": "update_graph(self.g, select_new)",
+    "repair_tokens": 249
+  },
+  {
+    "id": "cce_0107",
+    "em": 0.0,
+    "es": 84.44,
+    "generated": "setEndValue(target)",
+    "gt": "setEndValue(float(target))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0108",
+    "em": 0.0,
+    "es": 63.83,
+    "generated": "graph_scene.g = self.old_g\n        self.update_graph_view()\n\n    def redo(self) -> None:\n        self.old_g = copy.deepcopy(self.graph_view.graph_scene.g)\n        self.graph_view.graph_scene.g = self",
+    "gt": "set_graph(self.old_g)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0109",
+    "em": 0.0,
+    "es": 93.02,
+    "generated": "set_duration(duration)",
+    "gt": "setDuration(duration)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0110",
+    "em": 0.0,
+    "es": 52.63,
+    "generated": "finished.connect(state_changed)",
+    "gt": "currentLoopChanged.connect(set_random_params)",
+    "repair_tokens": 218
+  },
+  {
+    "id": "cce_0111",
+    "em": 0.0,
+    "es": 14.46,
+    "generated": "scale, target=target, duration=duration, easing=ease, start=start)",
+    "gt": "Properties.Scale)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0112",
+    "em": 0.0,
+    "es": 42.11,
+    "generated": "insert_identity(self.graph_scene.vertex_map[s], self.graph_scene.vertex_map[t], v, pos)",
+    "gt": "add_id(v, self.graph_scene)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0113",
+    "em": 0.0,
+    "es": 74.34,
+    "generated": "unfuse(self.graph_scene.vertex_map[v], left_vert, self.graph_scene)",
+    "gt": "unfuse(self.graph, new_g, v, self.graph_scene)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0114",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": "setKeyValueAt(0, center)",
+    "gt": "setLoopCount(-1)  # Infinite looping",
+    "repair_tokens": 898
+  },
+  {
+    "id": "cce_0115",
+    "em": 0.0,
+    "es": 72.16,
+    "generated": "clear_anticipation(self.graph_scene.vertex_map[w])",
+    "gt": "back_to_default(self.graph_scene.vertex_map[w])",
+    "repair_tokens": 750
+  },
+  {
+    "id": "cce_0116",
+    "em": 0.0,
+    "es": 94.23,
+    "generated": "remove_identity(panel.graph_scene.vertex_map[verts[0]])",
+    "gt": "remove_id(panel.graph_scene.vertex_map[verts[0]])",
+    "repair_tokens": 252
+  },
+  {
+    "id": "cce_0117",
+    "em": 0.0,
+    "es": 61.43,
+    "generated": "copy(panel.graph_scene.vertex_map[verts[0]], panel.graph_scene.vertex_map[verts[1]])",
+    "gt": "strong_comp(panel.graph, g, verts[0], panel.graph_scene)",
+    "repair_tokens": 252
+  },
+  {
+    "id": "cce_0118",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "from_tikz(d[\"initial_graph\"])",
+    "gt": "from_tikz(d[\"initial_graph\"])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0119",
+    "em": 0.0,
+    "es": 62.25,
+    "generated": "spider(panel.graph_scene, panel.graph_view, panel.step_view, verts)",
+    "gt": "fuse(panel.graph_scene.vertex_map[verts[0]], panel.graph_scene.vertex_map[verts[1]])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0120",
+    "em": 0.0,
+    "es": 22.73,
+    "generated": "save(output_file, y_pred)",
+    "gt": "lark(f\"This run has cost you {round(money, 2)}$: {model_key}.\")",
+    "repair_tokens": 245
+  },
+  {
+    "id": "cce_0121",
+    "em": 0.0,
+    "es": 45.45,
+    "generated": "fromkeys(cw_dict.keys(), 0)",
+    "gt": "SortDict(cw_dict)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0122",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "finalize(threshold=threshold, nwords=nwords, padding_factor=padding_factor)",
+    "gt": "finalize(threshold=threshold, nwords=nwords, padding_factor=padding_factor)",
+    "repair_tokens": 1280
+  },
+  {
+    "id": "cce_0123",
+    "em": 0.0,
+    "es": 42.42,
+    "generated": "decoder_mat(z, z, graph.edata[dgl.ETYPE], neg_graph.edata[dgl.ETYPE] if neg_graph is not None else None)",
+    "gt": "decoder(z, graph, neg_graph)",
+    "repair_tokens": 423
+  },
+  {
+    "id": "cce_0124",
+    "em": 0.0,
+    "es": 72.92,
+    "generated": "add_tokens_to_dict(transcript_list, d)",
+    "gt": "add_transcripts_to_dictionary(transcript_list, d, workers)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0125",
+    "em": 0.0,
+    "es": 60.0,
+    "generated": "add_color(name, rgb)",
+    "gt": "add_item(name, name)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0126",
+    "em": 0.0,
+    "es": 16.13,
+    "generated": "items()[:n])",
+    "gt": "from_index(i % len(Color)) for i in range(int(n)))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0127",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "place_agent(agent, top=room_top, size=room_size)",
+    "gt": "place_agent(agent, top=room_top, size=room_size)",
+    "repair_tokens": 270
+  },
+  {
+    "id": "cce_0128",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "from_string(\"open the red door then the blue door\")",
+    "gt": "from_string(\"open the red door then the blue door\")",
+    "repair_tokens": 808
+  },
+  {
+    "id": "cce_0129",
+    "em": 0.0,
+    "es": 36.78,
+    "generated": "```python\nrandom.randint(room_top[1] + 1, room_top[1] + room_size[1] - 2)\n```",
+    "gt": "_rand_int(1, height - 1)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0130",
+    "em": 0.0,
+    "es": 32.0,
+    "generated": "isinstance(x, torch.Tensor):",
+    "gt": "is_autocast_enabled():",
+    "repair_tokens": 757
+  },
+  {
+    "id": "cce_0131",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "put(self.red_door, x, y)",
+    "gt": "set(x, y, self.red_door)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0132",
+    "em": 0.0,
+    "es": 33.96,
+    "generated": "long_tensor([self.tokenizer(prompt, max_length=max_length, truncation=True).input_ids])",
+    "gt": "full((len(examples[\"prompt\"]), max_length), self.tokenizer.pad_token_id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0133",
+    "em": 0.0,
+    "es": 70.37,
+    "generated": "stack(v=0, tensor=v) for k, v in out.items()}",
+    "gt": "stack(v) if isinstance(v, list) else v for k, v in out.items()}",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0134",
+    "em": 0.0,
+    "es": 52.43,
+    "generated": "matmul(buffer, x, transpose=transpose)",
+    "gt": "matmul(x, buffer) if not transpose else torch.matmul(x, buffer.T)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0135",
+    "em": 0.0,
+    "es": 98.41,
+    "generated": "distance_metric, dim=self._dim)",
+    "gt": "_distance_metric, dim=self._dim)",
+    "repair_tokens": 247
+  },
+  {
+    "id": "cce_0136",
+    "em": 0.0,
+    "es": 64.71,
+    "generated": "search(query, top_k=top_k)",
+    "gt": "query(query, top_k=top_k, modality=\"text\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0137",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "analysis.preprocess(SIMPLE_FUNC)",
+    "gt": "analysis.preprocess(SIMPLE_FUNC)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0138",
+    "em": 0.0,
+    "es": 82.76,
+    "generated": "add(node.id)",
+    "gt": "add_used(node.id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0139",
+    "em": 0.0,
+    "es": 90.91,
+    "generated": "e(dense_matrix)",
+    "gt": "eigh(dense_matrix)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0140",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "analysis.preprocess(SIMP_LOOP_MUT)",
+    "gt": "analysis.preprocess(SIMP_LOOP_MUT)",
+    "repair_tokens": 302
+  },
+  {
+    "id": "cce_0141",
+    "em": 0.0,
+    "es": 25.0,
+    "generated": "T[:, i]",
+    "gt": "asarray([basis[i], basis[i - 1]])",
+    "repair_tokens": 590
+  },
+  {
+    "id": "cce_0142",
+    "em": 0.0,
+    "es": 56.25,
+    "generated": "transform.transpile(tree.body[0].graph, id_gen, tree)",
+    "gt": "transform.init_loop_mutations(tree.body[2])",
+    "repair_tokens": 251
+  },
+  {
+    "id": "cce_0143",
+    "em": 0.0,
+    "es": 55.07,
+    "generated": "analysis.get_common_nodes(graph)",
+    "gt": "misc.get_all_convergence(graph, tree)",
+    "repair_tokens": 65
+  },
+  {
+    "id": "cce_0144",
+    "em": 0.0,
+    "es": 40.0,
+    "generated": "e, vecs = linalg.eigh_tridiagonal(diag, off_diag)",
+    "gt": "diagonal_matrix(diag)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0145",
+    "em": 0.0,
+    "es": 72.0,
+    "generated": "norm(vec)\n    return vec / length, length",
+    "gt": "vector_norm(vec)",
+    "repair_tokens": 88
+  },
+  {
+    "id": "cce_0146",
+    "em": 0.0,
+    "es": 59.57,
+    "generated": "data_manager.get_telemetry_data(packet[\"fromId\"])",
+    "gt": "get_node_data(meshtastic_id=packet[\"fromId\"])",
+    "repair_tokens": 632
+  },
+  {
+    "id": "cce_0147",
+    "em": 0.0,
+    "es": 84.44,
+    "generated": "diagonal_matrix(vals) @ Vt",
+    "gt": "diagonal(vals) @ Vt",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0148",
+    "em": 0.0,
+    "es": 22.58,
+    "generated": "d, e = tridiag",
+    "gt": "decompose_fori_loop(v0, Av, algorithm=algorithm)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0149",
+    "em": 0.0,
+    "es": 74.29,
+    "generated": "inner(vec1, vec2)",
+    "gt": "vecdot(vec1, vec2)",
+    "repair_tokens": 552
+  },
+  {
+    "id": "cce_0150",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "Transformer(self.ctx))",
+    "gt": "Transformer(self.ctx))",
+    "repair_tokens": 491
+  },
+  {
+    "id": "cce_0151",
+    "em": 0.0,
+    "es": 83.33,
+    "generated": "matfun(eigvals)",
+    "gt": "vmap(matfun)(eigvals)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0152",
+    "em": 0.0,
+    "es": 81.08,
+    "generated": "ro.zeros((depth,))",
+    "gt": "zeros((depth + 1,))",
+    "repair_tokens": 582
+  },
+  {
+    "id": "cce_0153",
+    "em": 0.0,
+    "es": 89.36,
+    "generated": "smc_steer(model, 8, 3)):",
+    "gt": "smc_steer(model, 4,4)):",
+    "repair_tokens": 580
+  },
+  {
+    "id": "cce_0154",
+    "em": 0.0,
+    "es": 62.65,
+    "generated": "p(eigvecs[0, :] ** 2 * fx_eigvals)",
+    "gt": "vecdot(eigvecs[0, :], fx_eigvals * eigvecs[0, :])",
+    "repair_tokens": 871
+  },
+  {
+    "id": "cce_0155",
+    "em": 0.0,
+    "es": 96.35,
+    "generated": "set_node_data(meshtastic_id=packet[\"fromId\"], data=telemetry_data)\n            return True\n        return False\n\n    async def handle_room_message(self, room, event, full_message):\n        from matrix",
+    "gt": "set_node_data(meshtastic_id=packet[\"fromId\"], node_data=telemetry_data)",
+    "repair_tokens": 451
+  },
+  {
+    "id": "cce_0156",
+    "em": 0.0,
+    "es": 70.97,
+    "generated": "get_all_node_data():",
+    "gt": "get_data():",
+    "repair_tokens": 693
+  },
+  {
+    "id": "cce_0157",
+    "em": 0.0,
+    "es": 76.92,
+    "generated": "send_message(room, reply)",
+    "gt": "send_matrix_message(room.room_id, reply)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0158",
+    "em": 0.0,
+    "es": 39.02,
+    "generated": "Transformer(self.ctx))",
+    "gt": "Geometric(0.5)) + 1",
+    "repair_tokens": 319
+  },
+  {
+    "id": "cce_0159",
+    "em": 0.0,
+    "es": 82.69,
+    "generated": "fori_loop(lower, upper, body_fun, init_val)",
+    "gt": "fori_loop(lower, upper, body_fun=body_fun, init_val=init_val)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0160",
+    "em": 0.0,
+    "es": 36.05,
+    "generated": "```python\n    vec, coeffs = control_flow.while_loop(lambda x: np.any(x[1] > 0), lambda x: _gram_schmidt_step(x[0], x[1], vectors), (vec,",
+    "gt": "scan(_gram_schmidt_orthogonalise, vec, xs=vectors)",
+    "repair_tokens": 617
+  },
+  {
+    "id": "cce_0161",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "prompt(prompt)",
+    "gt": "prompt(prompt)",
+    "repair_tokens": 522
+  },
+  {
+    "id": "cce_0162",
+    "em": 0.0,
+    "es": 55.81,
+    "generated": "normalize_dict(dict_obj)",
+    "gt": "strip_raw(dict_obj)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0163",
+    "em": 0.0,
+    "es": 72.73,
+    "generated": "_end_time_label]",
+    "gt": "params[self._end_time_label]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0164",
+    "em": 0.0,
+    "es": 17.24,
+    "generated": "default_zoom",
+    "gt": "config[\"zoom\"] if \"zoom\" in self.config else 8",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0165",
+    "em": 0.0,
+    "es": 83.17,
+    "generated": "send_matrix_message(room.room_id, \"pong!\", formatted=False)",
+    "gt": "send_matrix_message(room.room_id, \"pong!\")",
+    "repair_tokens": 554
+  },
+  {
+    "id": "cce_0166",
+    "em": 0.0,
+    "es": 45.45,
+    "generated": "tokenizer_names}",
+    "gt": "tokenizer_by_name(), **Pythia.tokenizer_by_name()}",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0167",
+    "em": 0.0,
+    "es": 85.11,
+    "generated": "RaidCycleReset(**json.loads(_raid_sub_cycle))",
+    "gt": "ClanAddedRaidCycleReset(**json.loads(_sub_cycle))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0168",
+    "em": 0.0,
+    "es": 74.07,
+    "generated": "build_inputs(inputs[\"input_ids\"], pad_to_length=512)",
+    "gt": "build_inputs(inputs['input_ids'], pad_to_length=512, pad_token_id=tok.pad_token_id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0169",
+    "em": 0.0,
+    "es": 87.06,
+    "generated": "RaidSubscribed(**json.loads(_raid_sub_start))",
+    "gt": "RaidStart(**json.loads(_raid_sub_start))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0170",
+    "em": 0.0,
+    "es": 14.04,
+    "generated": "forward(x)",
+    "gt": "kahan_mean(x.to(\"mps\").half(), 4).float().cpu()",
+    "repair_tokens": 779
+  },
+  {
+    "id": "cce_0171",
+    "em": 0.0,
+    "es": 98.63,
+    "generated": "add_rows_one_by_one(self.embeddings)",
+    "gt": "_add_rows_one_by_one(self.embeddings)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0172",
+    "em": 0.0,
+    "es": 64.62,
+    "generated": "add_rows_one_by_one(self.embeddings)",
+    "gt": "add_all(self.embeddings_dict)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0173",
+    "em": 0.0,
+    "es": 18.18,
+    "generated": ")",
+    "gt": "to_dict())",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0174",
+    "em": 0.0,
+    "es": 73.42,
+    "generated": "index_size + embeddings.shape[0]",
+    "gt": "index.get_current_count() + embeddings.shape[0]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0175",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get(\"suffix_forward\")",
+    "gt": "get(\"suffix_forward\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0176",
+    "em": 0.0,
+    "es": 43.64,
+    "generated": "postproc == lambda x: x.upper()",
+    "gt": "postproc(\"abc\") == \"ABC\"",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0177",
+    "em": 0.0,
+    "es": 40.54,
+    "generated": "render(message=\"Foo bar!\")\n    assert rendered == \"Foo bar!\\n\\n\"",
+    "gt": "render(input=\"input test\", prompt=\"prompt test\")",
+    "repair_tokens": 281
+  },
+  {
+    "id": "cce_0178",
+    "em": 0.0,
+    "es": 97.64,
+    "generated": "collection_repo.get_by_name = Mock(return_value=expected_rows[0])",
+    "gt": "collection_repo.get_by_name = Mock(return_value=expected_rows)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0179",
+    "em": 0.0,
+    "es": 24.56,
+    "generated": "__call__(text)",
+    "gt": "model.encode([text], convert_to_numpy=True)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0180",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "entry.config(textvariable=var)",
+    "gt": "entry.config(textvariable=var)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0181",
+    "em": 0.0,
+    "es": 23.26,
+    "generated": "index()",
+    "gt": "nametowidget(self.notebook.select())",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0182",
+    "em": 0.0,
+    "es": 71.29,
+    "generated": "delete(self.fixed_model_menu_items, tk.END)",
+    "gt": "delete(0, present_items - self.fixed_model_menu_items - 1)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0183",
+    "em": 0.0,
+    "es": 60.0,
+    "generated": "index(\"API Key...\") + 1",
+    "gt": "index(tk.END) + 1",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0184",
+    "em": 0.0,
+    "es": 90.32,
+    "generated": "entry.pack(side=LEFT, padx=(5, 0))",
+    "gt": "pack(side=LEFT, padx=(5, 0))",
+    "repair_tokens": 698
+  },
+  {
+    "id": "cce_0185",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add(sheet, text=new_child(parent))",
+    "gt": "add(sheet, text=new_child(parent))",
+    "repair_tokens": 768
+  },
+  {
+    "id": "cce_0186",
+    "em": 0.0,
+    "es": 12.7,
+    "generated": "select(0)",
+    "gt": "bind(\"<<NotebookTabChanged>>\", update_notebook_height)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0187",
+    "em": 0.0,
+    "es": 96.7,
+    "generated": "configure(height=current_tab.winfo_height())",
+    "gt": "configure(height=current_tab.winfo_reqheight())",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0188",
+    "em": 0.0,
+    "es": 48.15,
+    "generated": "RADIO, title=\"Radio\", order=1)",
+    "gt": "RADIO, is_required=True)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0189",
+    "em": 0.0,
+    "es": 88.89,
+    "generated": "id}]\n        assert SubmitSerializer(data=data).is_valid() is True",
+    "gt": "id}]}",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0190",
+    "em": 0.0,
+    "es": 86.32,
+    "generated": "id, component=component_text, text=\"text answer\")",
+    "gt": "id, component=component_text, answer=\"answer\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0191",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add(text_tab1, text=\"Tab 1\")",
+    "gt": "add(text_tab1, text=\"Tab 1\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0192",
+    "em": 0.0,
+    "es": 49.12,
+    "generated": "iloc[0, 2] == \"1.\\n2.\"",
+    "gt": "iloc[0][0] == \"2023-05-01 00:00:00\"",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0193",
+    "em": 0.0,
+    "es": 81.12,
+    "generated": "objects.filter(form=obj.form).order_by(\"order\").values_list(\"id\", flat=True)",
+    "gt": "objects.filter(form_id=obj.form_id).values_list(\"order\", flat=True)",
+    "repair_tokens": 273
+  },
+  {
+    "id": "cce_0194",
+    "em": 0.0,
+    "es": 36.07,
+    "generated": "scrollable = Scrollable(self.root)",
+    "gt": "root.title(\"Forkable Text\")",
+    "repair_tokens": 687
+  },
+  {
+    "id": "cce_0195",
+    "em": 0.0,
+    "es": 27.03,
+    "generated": "shape == (1, 3)",
+    "gt": "columns[2] == \"select\"",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0196",
+    "em": 0.0,
+    "es": 47.62,
+    "generated": "it=}\")",
+    "gt": "focus_get()=}\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0197",
+    "em": 0.0,
+    "es": 88.52,
+    "generated": "pack(fill=\"both\", expand=True)",
+    "gt": "pack(fill=\"both\", expand=False)",
+    "repair_tokens": 348
+  },
+  {
+    "id": "cce_0198",
+    "em": 0.0,
+    "es": 50.75,
+    "generated": "add_command(label=title, command=command)",
+    "gt": "item(title, None, command)",
+    "repair_tokens": 463
+  },
+  {
+    "id": "cce_0199",
+    "em": 0.0,
+    "es": 64.86,
+    "generated": "pack(fill=X)",
+    "gt": "pack(expand=True, fill=X)",
+    "repair_tokens": 676
+  },
+  {
+    "id": "cce_0200",
+    "em": 0.0,
+    "es": 58.82,
+    "generated": "FONT_NAME_MONOSPACE).measure(\"W\")",
+    "gt": "FONT).measure('0')",
+    "repair_tokens": 852
+  },
+  {
+    "id": "cce_0201",
+    "em": 0.0,
+    "es": 87.62,
+    "generated": "item(label, keystroke, command, variable=variable, add=add)",
+    "gt": "item(label, keystroke, command, variable, add)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0202",
+    "em": 0.0,
+    "es": 90.0,
+    "generated": "rglob(\"*\")",
+    "gt": "glob(\"*\"))",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0203",
+    "em": 0.0,
+    "es": 48.65,
+    "generated": "Counter()",
+    "gt": "Counter(b\"\".join(data_list))",
+    "repair_tokens": 906
+  },
+  {
+    "id": "cce_0204",
+    "em": 0.0,
+    "es": 94.12,
+    "generated": "copy(output, relative_extension)",
+    "gt": "copyfile(output, relative_extension)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0205",
+    "em": 0.0,
+    "es": 61.22,
+    "generated": "relative_to(Path.cwd())",
+    "gt": "relative_to(cmd.build_lib)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0206",
+    "em": 0.0,
+    "es": 56.14,
+    "generated": "compress(compressed_out, decompressed)",
+    "gt": "write(decompressed)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0207",
+    "em": 0.0,
+    "es": 70.97,
+    "generated": "relative_to(Path(git_repo.working_dir)).as_posix()",
+    "gt": "resolve().relative_to(git_repo.working_dir)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0208",
+    "em": 0.0,
+    "es": 6.67,
+    "generated": "PADDING",
+    "gt": "WindowPadding.value[1])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0209",
+    "em": 0.0,
+    "es": 76.47,
+    "generated": "PARTIAL_CHECK\n    TEX_CHECK = TextureIds.CHECK\n    TEX_UNCHECK = TextureIds.UNCHECK\n\n    def ok_callback(sender, app_data, user_data):\n        # Collect all checked items\n        selected = []\n",
+    "gt": "ID_PARTIAL_CHECK.UUID",
+    "repair_tokens": 249
+  },
+  {
+    "id": "cce_0210",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "mvCheckbox:",
+    "gt": "Checkbox.value):",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0211",
+    "em": 0.0,
+    "es": 89.47,
+    "generated": "ServiceServicer):",
+    "gt": "GrpcServiceServicer):",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0212",
+    "em": 0.0,
+    "es": 99.1,
+    "generated": "add_GrpcServiceServicer_to_server(TestService(), server)",
+    "gt": "add_GrpcServiceServicer_to_server(TestService(),server)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0213",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "getProfile(v)",
+    "gt": "getProfile(v)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0214",
+    "em": 0.0,
+    "es": 69.5,
+    "generated": "update(out.start_logits, out.end_logits, batch[\"example_id\"], dataset)",
+    "gt": "update(batch[\"example_ids\"], out.start_logits, out.end_logits, dataset)",
+    "repair_tokens": 213
+  },
+  {
+    "id": "cce_0215",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "setup(stage=TrainerFn.TESTING)",
+    "gt": "setup(stage=TrainerFn.TESTING)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0216",
+    "em": 0.0,
+    "es": 78.38,
+    "generated": "trainer.datamodule.train_dataloader.dataset",
+    "gt": "trainer.val_dataloaders.dataset",
+    "repair_tokens": 213
+  },
+  {
+    "id": "cce_0217",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "filter(f'c.username == \"{username}\"')",
+    "gt": "filter(f'c.username == \"{username}\"')",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0218",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "filter(f'c.version == \"{release_version}\"')",
+    "gt": "filter(f'c.version == \"{release_version}\"')",
+    "repair_tokens": 236
+  },
+  {
+    "id": "cce_0219",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "generate_embeddings_ctx(context)",
+    "gt": "generate_embeddings_ctx(context)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0220",
+    "em": 0.0,
+    "es": 88.57,
+    "generated": "tokenize([\"hello\", \"world hi\"])",
+    "gt": "tokenizer_encode([\"hello\", \"world hi\"])",
+    "repair_tokens": 370
+  },
+  {
+    "id": "cce_0221",
+    "em": 0.0,
+    "es": 81.08,
+    "generated": "add(Message(\"human\", input_str))\n        self.memory.add(Message(\"ai\", output_str))\n\n    def load_memory_variables(self, inputs: Dict[str, Any]) -> Dict[str, Any]:\n        self.may_init()",
+    "gt": "add(Message(self.human_prefix, input_str))",
+    "repair_tokens": 500
+  },
+  {
+    "id": "cce_0222",
+    "em": 0.0,
+    "es": 90.91,
+    "generated": "all()",
+    "gt": "all():",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0223",
+    "em": 0.0,
+    "es": 78.79,
+    "generated": "embed_ctx([\"hello world\", \"foo bar\"])",
+    "gt": "embed_ctx([\"hello\", \"world\"])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0224",
+    "em": 0.0,
+    "es": 58.06,
+    "generated": "helper.get_roberta_func()",
+    "gt": "get_roberta_func(tokenizer=tokenizer)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0225",
+    "em": 0.0,
+    "es": 85.19,
+    "generated": "tokenize(\"hello world\")",
+    "gt": "tokenize([\"hello\", \"world hi\"])",
+    "repair_tokens": 370
+  },
+  {
+    "id": "cce_0226",
+    "em": 0.0,
+    "es": 84.62,
+    "generated": "run_swarm()",
+    "gt": "run_swarm(1500)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0227",
+    "em": 0.0,
+    "es": 84.62,
+    "generated": "run_swarm(1500)",
+    "gt": "run_swarm()",
+    "repair_tokens": 207
+  },
+  {
+    "id": "cce_0228",
+    "em": 0.0,
+    "es": 74.77,
+    "generated": "MolBundle.read_from('log', dir_log_file)",
+    "gt": "MolBundle.read_from('g16log', dir_log_file, '*/*.log', num_proc=32)",
+    "repair_tokens": 661
+  },
+  {
+    "id": "cce_0229",
+    "em": 0.0,
+    "es": 57.53,
+    "generated": "data_root, 'test', 'quantum')",
+    "gt": "hp_root, '..', 'test', 'output', 'gaussrun')",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0230",
+    "em": 0.0,
+    "es": 29.27,
+    "generated": "__file__).parent.parent / 'data' / 'test_mol.sdf'",
+    "gt": "hp_root).joinpath('..', 'test', 'inputs', 'struct', 'abnormal_output.log')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0231",
+    "em": 0.0,
+    "es": 71.88,
+    "generated": "Frame.read_from(path_frame, 'cif')",
+    "gt": "Molecule.read_from(path_frame)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0232",
+    "em": 0.0,
+    "es": 71.43,
+    "generated": "Molecule.read_from('CCO', 'smi')",
+    "gt": "Molecule.read_from('c1cc2(O[Fe+3]O2)(N)ccc1', 'smi')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0233",
+    "em": 0.0,
+    "es": 86.36,
+    "generated": "Molecule.read_from(mol_path, 'g16log')",
+    "gt": "Molecule.read_from(mol_path, 'g16log', force=True)",
+    "repair_tokens": 326
+  },
+  {
+    "id": "cce_0234",
+    "em": 0.0,
+    "es": 35.82,
+    "generated": "Mol], None):",
+    "gt": "Molecule], Generator[ci.Molecule, None, None]] = None):",
+    "repair_tokens": 362
+  },
+  {
+    "id": "cce_0235",
+    "em": 0.0,
+    "es": 43.75,
+    "generated": "info(f\"Found {len(contents)} contents to process\")",
+    "gt": "info(contents)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0236",
+    "em": 0.0,
+    "es": 50.62,
+    "generated": "cheminfo.Molecule.from_sdf(opj(dir_solvents, f)) for f in dir_solvents.iterdir() if f.suffix == '.sdf']",
+    "gt": "Molecule.read_from(p) for p in dir_solvents.glob('*.mol2')]",
+    "repair_tokens": 697
+  },
+  {
+    "id": "cce_0237",
+    "em": 0.0,
+    "es": 46.15,
+    "generated": "__file__, 'data', 'solvents.json')",
+    "gt": "data_root).joinpath('solvents')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0238",
+    "em": 0.0,
+    "es": 75.0,
+    "generated": "meters['loss'].update(loss.item(), n=len(sim_matrix))",
+    "gt": "update(loss=(loss.item(), len(sim_matrix)))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0239",
+    "em": 0.0,
+    "es": 94.12,
+    "generated": "item(), n=len(sim_matrix))",
+    "gt": "item(), len(sim_matrix)))",
+    "repair_tokens": 646
+  },
+  {
+    "id": "cce_0240",
+    "em": 0.0,
+    "es": 46.15,
+    "generated": "avg_loss))",
+    "gt": "meters['loss']))",
+    "repair_tokens": 617
+  },
+  {
+    "id": "cce_0241",
+    "em": 0.0,
+    "es": 42.11,
+    "generated": "media == helper.media",
+    "gt": "media is not None",
+    "repair_tokens": 540
+  },
+  {
+    "id": "cce_0242",
+    "em": 0.0,
+    "es": 70.97,
+    "generated": "get_table()",
+    "gt": "get_table(\"foo\", [])",
+    "repair_tokens": 466
+  },
+  {
+    "id": "cce_0243",
+    "em": 0.0,
+    "es": 80.0,
+    "generated": "format_value([1, None, 2]) == [1, 2]",
+    "gt": "format_value(None) == []",
+    "repair_tokens": 499
+  },
+  {
+    "id": "cce_0244",
+    "em": 0.0,
+    "es": 81.9,
+    "generated": "remove_newlines(post.title), \"body\": text_utils.remove_newlines(post.selftext)} for post in hot_subreddit_posts]",
+    "gt": "clean_up(post.title), \"body\": text_utils.clean_up(post.selftext)} for post in hot_subreddit_posts]",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0245",
+    "em": 0.0,
+    "es": 74.55,
+    "generated": "find_swear_word_segments(x_word_segments, swear_word_list)",
+    "gt": "filter_text_by_list(x_word_segments,swear_word_list)",
+    "repair_tokens": 229
+  },
+  {
+    "id": "cce_0246",
+    "em": 0.0,
+    "es": 79.41,
+    "generated": "reshape(-1, num_proposals_per_img, 5)",
+    "gt": "split(num_proposals_per_img, 0)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0247",
+    "em": 0.0,
+    "es": 47.19,
+    "generated": "generate_swear_word_segments(input_data, swear_word_list)",
+    "gt": "transcribe_and_align(input_data)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0248",
+    "em": 0.0,
+    "es": 82.76,
+    "generated": "get_video_dimensions(input_path)",
+    "gt": "get_video_size(input_path)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0249",
+    "em": 0.0,
+    "es": 60.95,
+    "generated": "money_on_the_table} already on the table.\\n\"",
+    "gt": "status.money_on_table} on the table, committed to the bet.\\n\"",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0250",
+    "em": 0.0,
+    "es": 24.39,
+    "generated": "status.betting_round",
+    "gt": "get_game_phase(table)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0251",
+    "em": 0.0,
+    "es": 31.11,
+    "generated": "players[0].hand is not None",
+    "gt": "table.flop == None",
+    "repair_tokens": 355
+  },
+  {
+    "id": "cce_0252",
+    "em": 0.0,
+    "es": 62.63,
+    "generated": "raise_count < self.raise_limit:",
+    "gt": "bankroll > table.bet_amount and self.raise_count < self.raise_limit:",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0253",
+    "em": 0.0,
+    "es": 26.17,
+    "generated": "name} is all in\")",
+    "gt": "name} wants to raise. Current Bet is {table.bet_amount}, {self.name} has {self.bankroll}\")",
+    "repair_tokens": 580
+  },
+  {
+    "id": "cce_0254",
+    "em": 0.0,
+    "es": 92.31,
+    "generated": "bankroll} in the bank and {self.status.money_on_table} on the table\")",
+    "gt": "bankroll} in your bankroll and {self.status.money_on_table} on the table\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0255",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "_raise(table, bet_amount)",
+    "gt": "_raise(table, bet_amount)",
+    "repair_tokens": 168
+  },
+  {
+    "id": "cce_0256",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "call(table)",
+    "gt": "_raise(table)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0257",
+    "em": 0.0,
+    "es": 20.44,
+    "generated": "best_hand}.\\n\"",
+    "gt": "best_hand(game_state['table']).describe()}. This hand includes all available cards from the hole, flop, turn, and river \\n\"",
+    "repair_tokens": 1252
+  },
+  {
+    "id": "cce_0258",
+    "em": 0.0,
+    "es": 95.24,
+    "generated": "hole) == 2",
+    "gt": "_hole) == 2",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0259",
+    "em": 0.0,
+    "es": 25.0,
+    "generated": "deal_card(self.deck.deal_card()))",
+    "gt": "draw())",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0260",
+    "em": 0.0,
+    "es": 13.64,
+    "generated": "expose_flop()",
+    "gt": "draw_card() # burn the top card",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0261",
+    "em": 0.0,
+    "es": 31.82,
+    "generated": "call(Action.CALL, 0)",
+    "gt": "place_small_blind(table)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0262",
+    "em": 0.0,
+    "es": 60.87,
+    "generated": "add_hole_cards([card1, card2])",
+    "gt": "deal_card(card1)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0263",
+    "em": 0.0,
+    "es": 76.19,
+    "generated": "format_user_input(entry)",
+    "gt": "format_text(entry)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0264",
+    "em": 0.0,
+    "es": 56.0,
+    "generated": "command_id}>')",
+    "gt": "summary}>')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0265",
+    "em": 0.0,
+    "es": 97.44,
+    "generated": "model_data['model']",
+    "gt": "_model_data['model']",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0266",
+    "em": 0.0,
+    "es": 63.16,
+    "generated": "save_file(run_spec['save_as'], code_string)",
+    "gt": "register_file(run_spec['save_as'], f'Source code for <{self.summary}>')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0267",
+    "em": 0.0,
+    "es": 40.96,
+    "generated": "raise Exception(\"Multiple scripts in one command is not supported yet\")",
+    "gt": "send_message(info='More than one script passed in Python but only one can be executed for now')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0268",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get(self.config['fix_model'])",
+    "gt": "get(self.config['fix_model'])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0269",
+    "em": 0.0,
+    "es": 28.26,
+    "generated": "content, dict):",
+    "gt": "content, list):  # Need future work to handle multiple scripts in one command",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0270",
+    "em": 0.0,
+    "es": 75.68,
+    "generated": "prompter(instruction, input)",
+    "gt": "prompter(instruction=instruction, input=input)",
+    "repair_tokens": 539
+  },
+  {
+    "id": "cce_0271",
+    "em": 0.0,
+    "es": 63.87,
+    "generated": "(adj_pred, adj_target).item(), batch_size=1)",
+    "gt": "cpu()(pot_edges, batch_pred, target_edges, num_nodes).item(), batch_size=1)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0272",
+    "em": 0.0,
+    "es": 86.49,
+    "generated": "load_state_dict(torch.load(pretrained_model_path, map_location=\"cpu\"), strict=False)",
+    "gt": "load_state_dict(torch.load(pretrained_model_path), strict=False)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0273",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "_add_measure_nodes(measures)",
+    "gt": "_add_measure_nodes(measures)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0274",
+    "em": 0.0,
+    "es": 59.02,
+    "generated": "model.parameters()) == 0",
+    "gt": "parameters() if p.requires_grad) == 0",
+    "repair_tokens": 1136
+  },
+  {
+    "id": "cce_0275",
+    "em": 0.0,
+    "es": 22.73,
+    "generated": "x), hg.x.shape[1])",
+    "gt": "edge_index, len(hg.x), 20)",
+    "repair_tokens": 603
+  },
+  {
+    "id": "cce_0276",
+    "em": 0.0,
+    "es": 40.0,
+    "generated": "freeze_parameters()",
+    "gt": "requires_grad_(False)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0277",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "save(self.save_path)",
+    "gt": "save(self.save_path)",
+    "repair_tokens": 700
+  },
+  {
+    "id": "cce_0278",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "prompter(question, choices)",
+    "gt": "prompter(question, choices)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0279",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_supported_versions():",
+    "gt": "get_supported_versions():",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0280",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "vis_root, ann[\"images\"][0])",
+    "gt": "vis_root, ann[\"images\"][0])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0281",
+    "em": 0.0,
+    "es": 60.0,
+    "generated": "assertGreater(len(df_channels.collect()), 0)",
+    "gt": "assertTrue(df_channels.count() >= self._limit)",
+    "repair_tokens": 535
+  },
+  {
+    "id": "cce_0282",
+    "em": 0.0,
+    "es": 82.26,
+    "generated": "prompter(question, [\"entailment\", \"contradiction\", \"neutral\"])",
+    "gt": "prompter(question, [\"entailment\", \"neutral\", \"contradiction\"])",
+    "repair_tokens": 237
+  },
+  {
+    "id": "cce_0283",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "assertEqual(df_upserted.filter('error is null').count(), 2)",
+    "gt": "assertEqual(df_upserted.filter('error is null').count(), 2)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0284",
+    "em": 0.0,
+    "es": 68.57,
+    "generated": "assertEqual(df_channels.count(), 1)",
+    "gt": "assertIn('id', df_channels.columns)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0285",
+    "em": 0.0,
+    "es": 54.79,
+    "generated": "read_conversations()",
+    "gt": "read_conversations(df_channels=slack.read_channels())",
+    "repair_tokens": 664
+  },
+  {
+    "id": "cce_0286",
+    "em": 0.0,
+    "es": 51.69,
+    "generated": "assert df_result.schema == expected_schema",
+    "gt": "assertEquals(expected_schema, df_result.schema)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0287",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "df_debug(df_upserted)",
+    "gt": "df_debug(df_upserted)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0288",
+    "em": 0.0,
+    "es": 74.13,
+    "generated": "spark.createDataFrame([r(ts, msg, thread_ts) for ts, msg, thread_ts in msgs])",
+    "gt": "spark.createDataFrame([r(msg[0], msg[1], msg[2]) for msg in msgs])",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0289",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "df_debug(df_embedded)",
+    "gt": "df_debug(df_embedded)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0290",
+    "em": 0.0,
+    "es": 82.35,
+    "generated": "assertEqual(df_result.filter('size(matches) = 1').count(), 1)",
+    "gt": "assertEquals(df_result.filter('cast(matches[0].id as int) > 0').count(), 1)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0291",
+    "em": 0.0,
+    "es": 92.65,
+    "generated": "assertEqual(df_embedded.filter(\"openai_error is not null\").count(), 0)",
+    "gt": "assertEqual(df_embedded.filter('openai_error is null').count(), 4)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0292",
+    "em": 0.0,
+    "es": 51.16,
+    "generated": "option_prob\n\n",
+    "gt": "option_prob and len(choices) > 1",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0293",
+    "em": 0.0,
+    "es": 51.47,
+    "generated": "assertEqual(df_results.filter(\"content is not null\").count(), 1)",
+    "gt": "assertTrue(df_results.collect()[0].content.startswith(\"<?xml version=\"))",
+    "repair_tokens": 229
+  },
+  {
+    "id": "cce_0294",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "prompter(question, [\"true\", \"false\"])",
+    "gt": "prompter(question, [\"true\", \"false\"])",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0295",
+    "em": 0.0,
+    "es": 50.0,
+    "generated": "vis_root, image_name)",
+    "gt": "vis_root, ann[\"split\"], \"images\", ann[\"directory\"], image_name)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0296",
+    "em": 0.0,
+    "es": 30.07,
+    "generated": "info(f'Computing {num_nearest_neighbor}-NN histogram with {num_true_public_features} public features')",
+    "gt": "info(f'Number of samples in index: {index.ntotal}')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0297",
+    "em": 0.0,
+    "es": 44.9,
+    "generated": "info('Starting main loop')",
+    "gt": "info(f'config: {args}')",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0298",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "from_command_line_args(api_args)",
+    "gt": "from_command_line_args(api_args)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0299",
+    "em": 0.0,
+    "es": 78.38,
+    "generated": "info(f'loaded {cnt} samples from {data_dir}')",
+    "gt": "info(f'loaded {cnt} samples')",
+    "repair_tokens": 93
+  },
+  {
+    "id": "cce_0300",
+    "em": 0.0,
+    "es": 39.29,
+    "generated": "warning('variation_degree is not supported for DALL-E API')",
+    "gt": "info(f'Ignoring variation degree {variation_degree}')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0301",
+    "em": 0.0,
+    "es": 65.38,
+    "generated": "find_latest_version()",
+    "gt": "get_latest_version(Config.host)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0302",
+    "em": 0.0,
+    "es": 57.5,
+    "generated": "TEXTURE, BundleType.TEXTURE2D, BundleType.CUBEMAP]",
+    "gt": "TEXTURE_2D, BundleType.Sprite]",
+    "repair_tokens": 611
+  },
+  {
+    "id": "cce_0303",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "name)}\"",
+    "gt": "name)}\"",
+    "repair_tokens": 451
+  },
+  {
+    "id": "cce_0304",
+    "em": 0.0,
+    "es": 95.65,
+    "generated": "type_) == ManifestType:",
+    "gt": "_type) == ManifestType:",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0305",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_files(match) + manifests",
+    "gt": "get_files(match) + manifests",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0306",
+    "em": 0.0,
+    "es": 50.53,
+    "generated": "hashlib.md5(self.question.encode()).hexdigest()",
+    "gt": "hash_str(repr([self.question, self.close_date]))",
+    "repair_tokens": 652
+  },
+  {
+    "id": "cce_0307",
+    "em": 0.0,
+    "es": 80.26,
+    "generated": "configure_logger(self._log_verbosity, os.path.join(self._root_folder, LOGGER_FILE_NAME))",
+    "gt": "create_logger(os.path.join(self._root_folder, LOGGER_FILE_NAME))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0308",
+    "em": 0.0,
+    "es": 88.89,
+    "generated": "from_json(json_file)\n        else:\n            self._visit_tokenizer = tokenizer.Tokenizer()\n            self._visit_tokenizer.fit_on_texts(data_generator.get_all_visits())\n            self._visit_tokenizer.to_json(json",
+    "gt": "load_from_json(json_file)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0309",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_grad_norm_(model.parameters())",
+    "gt": "get_grad_norm_(model.parameters())",
+    "repair_tokens": 1551
+  },
+  {
+    "id": "cce_0310",
+    "em": 0.0,
+    "es": 59.26,
+    "generated": "Labels):\n            self._cdm_data.add_label(person_id=person_id, label=prediction_labels)",
+    "gt": "CdmDataWithLabels):",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0311",
+    "em": 0.0,
+    "es": 71.43,
+    "generated": "l2_snapshot(\"BTC\")",
+    "gt": "l2_snapshot(coin=\"DYDX\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0312",
+    "em": 0.0,
+    "es": 46.43,
+    "generated": "user_fills(\"0x5e9ee1089755c3435139848e47e6635505d5a13a\")",
+    "gt": "user_fills(\"0xb7b6f3cea3f66bf525f5d8f965f6dbf6d9b017b2\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0313",
+    "em": 0.0,
+    "es": 61.39,
+    "generated": "post(\"userState\", {\"address\": address})",
+    "gt": "post(\"/info\", {\"type\": \"clearinghouseState\", \"user\": address})",
+    "repair_tokens": 23
+  },
+  {
+    "id": "cce_0314",
+    "em": 0.0,
+    "es": 63.74,
+    "generated": "funding_history(\"BTC\", endTime=endTime)",
+    "gt": "funding_history(coin=\"BTC\", startTime=1681923833000)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0315",
+    "em": 0.0,
+    "es": 58.82,
+    "generated": "candles_snapshot(coin=\"BTC\", interval=\"1h\")",
+    "gt": "candles_snapshot(coin=\"kPEPE\", interval=\"1h\", startTime=1684702007000, endTime=1684784807000)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0316",
+    "em": 0.0,
+    "es": 54.35,
+    "generated": "get_asset_index(\"ETH\")], indent=2))",
+    "gt": "coin_to_asset[\"ETH\"]][\"position\"][\"leverage\"], indent=2))",
+    "repair_tokens": 538
+  },
+  {
+    "id": "cce_0317",
+    "em": 0.0,
+    "es": 54.24,
+    "generated": "add_margin(\"ETH\", True, 1)",
+    "gt": "update_isolated_margin(1, \"ETH\"))",
+    "repair_tokens": 442
+  },
+  {
+    "id": "cce_0318",
+    "em": 0.0,
+    "es": 80.7,
+    "generated": "place_order(coin, sz, px, False, {\"limit\": {\"tif\": \"Gtc\"}}, 0)",
+    "gt": "order(coin, True, sz, px, {\"limit\": {\"tif\": \"Gtc\"}})",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0319",
+    "em": 0.0,
+    "es": 59.65,
+    "generated": "set_leverage(\"ETH\", 21, False)",
+    "gt": "update_leverage(21, \"ETH\"))",
+    "repair_tokens": 436
+  },
+  {
+    "id": "cce_0320",
+    "em": 0.0,
+    "es": 88.31,
+    "generated": "cancel(\"ETH\", status[\"resting\"][\"oid\"])",
+    "gt": "cancel(coin, status[\"resting\"][\"oid\"])",
+    "repair_tokens": 791
+  },
+  {
+    "id": "cce_0321",
+    "em": 0.0,
+    "es": 76.92,
+    "generated": "approve_agent(agent_key)",
+    "gt": "approve_agent()",
+    "repair_tokens": 489
+  },
+  {
+    "id": "cce_0322",
+    "em": 0.0,
+    "es": 93.33,
+    "generated": "set_fast_llm_model(\"gpt-3.5-turbo\")",
+    "gt": "set_fast_llm_model(\"gpt-3.5-turbo-test\")",
+    "repair_tokens": 574
+  },
+  {
+    "id": "cce_0323",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "smart_llm_model, \"gpt-4\")",
+    "gt": "smart_llm_model, \"gpt-4\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0324",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "smart_token_limit, 8000)",
+    "gt": "smart_token_limit, 8000)",
+    "repair_tokens": 436
+  },
+  {
+    "id": "cce_0325",
+    "em": 0.0,
+    "es": 95.45,
+    "generated": "get_relevant(text1, 2)",
+    "gt": "get_relevant(text1, 1)",
+    "repair_tokens": 178
+  },
+  {
+    "id": "cce_0326",
+    "em": 0.0,
+    "es": 42.31,
+    "generated": "ai_name, \"Auto-GPT\")",
+    "gt": "fast_llm_model, \"gpt-3.5-turbo\")",
+    "repair_tokens": 405
+  },
+  {
+    "id": "cce_0327",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "set_smart_token_limit(9000)",
+    "gt": "set_smart_token_limit(9000)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0328",
+    "em": 0.0,
+    "es": 62.07,
+    "generated": "say(title + \": \" + content)",
+    "gt": "say_text(f\"{title}. {content}\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0329",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "set_fast_token_limit(5000)\n        self.assertEqual(config.fast_token_limit, 5000)\n\n    def test_set_smart_token_limit(self):\n        config = Config()\n        config.set_smart_token_limit",
+    "gt": "set_fast_token_limit(5000)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0330",
+    "em": 0.0,
+    "es": 91.23,
+    "generated": "order(\"ETH\", False, 0.01, 1000, {\"limit\": {\"tif\": \"Gtc\"}})",
+    "gt": "order(\"ETH\", True, 0.2, 1000, {\"limit\": {\"tif\": \"Gtc\"}})",
+    "repair_tokens": 516
+  },
+  {
+    "id": "cce_0331",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "fast_token_limit, 4000)",
+    "gt": "fast_token_limit, 4000)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0332",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "run_agent(self.settings.agent_id, self.settings.agent_config, self.event)",
+    "gt": "run_agent(self.settings.agent_id, self.settings.agent_config, self.event)",
+    "repair_tokens": 1156
+  },
+  {
+    "id": "cce_0333",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "encode(prompt_message))",
+    "gt": "encode(prompt_message))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0334",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "ensure_branch_exists()",
+    "gt": "ensure_branch_exists()",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0335",
+    "em": 0.0,
+    "es": 73.08,
+    "generated": "publish_service.add_comment(issue_number, message)",
+    "gt": "publish_service.publish_comment(message, issue_number)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0336",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "encode(content)",
+    "gt": "encode(content)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0337",
+    "em": 0.0,
+    "es": 87.1,
+    "generated": "lambda_handler(event, context=None)",
+    "gt": "lambda_handler(event, None)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0338",
+    "em": 0.0,
+    "es": 52.94,
+    "generated": "raise ValueError(f'Context `issue` is type {type(issue)}, not Issue')",
+    "gt": "log.error(f\"Expected issue to be of type Issue, got {type(issue)}\")",
+    "repair_tokens": 381
+  },
+  {
+    "id": "cce_0339",
+    "em": 0.0,
+    "es": 47.83,
+    "generated": "api_key_name)",
+    "gt": "api_key_header, auto_error=False)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0340",
+    "em": 0.0,
+    "es": 81.82,
+    "generated": "id == user.id).first()",
+    "gt": "id == body.id).first()",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0341",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "rate)).filter(Rating.image_id == image_id).scalar()",
+    "gt": "rate)).filter(Rating.image_id == image_id).scalar()",
+    "repair_tokens": 500
+  },
+  {
+    "id": "cce_0342",
+    "em": 0.0,
+    "es": 48.28,
+    "generated": "router)",
+    "gt": "router, prefix='/api')",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0343",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_images_by_tag(tag_name, limit, offset, db)",
+    "gt": "get_images_by_tag(tag_name, limit, offset, db)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0344",
+    "em": 0.0,
+    "es": 75.0,
+    "generated": "is_blacklisted(email, db)",
+    "gt": "is_blacklisted_token(token, db)",
+    "repair_tokens": 905
+  },
+  {
+    "id": "cce_0345",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "delete_tag(tag_name, db)",
+    "gt": "delete_tag(tag_name, db)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0346",
+    "em": 0.0,
+    "es": 93.02,
+    "generated": "update_avatar(current_user, src_url, db)",
+    "gt": "update_avatar(current_user.email, src_url, db)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0347",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_user_by_email(body.email, db)",
+    "gt": "get_user_by_email(body.email, db)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0348",
+    "em": 0.0,
+    "es": 62.96,
+    "generated": "update_tag(tag_id, body, db)",
+    "gt": "find_tag_by_id(tag_id, db)",
+    "repair_tokens": 1087
+  },
+  {
+    "id": "cce_0349",
+    "em": 0.0,
+    "es": 86.54,
+    "generated": "create_access_token(data={\"sub\": user.email}, scope=\"user\")",
+    "gt": "create_access_token(data={\"sub\": user.email})",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0350",
+    "em": 0.0,
+    "es": 85.71,
+    "generated": "update_user_by_admin(body, user, db)",
+    "gt": "update_user(body, user, db)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0351",
+    "em": 0.0,
+    "es": 71.26,
+    "generated": "update_user_refresh_token(refresh_token, user, db)",
+    "gt": "update_token(user, refresh_token, db)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0352",
+    "em": 0.0,
+    "es": 74.19,
+    "generated": "get_email_from_refresh_token(token)",
+    "gt": "decode_refresh_token(token)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0353",
+    "em": 0.0,
+    "es": 75.86,
+    "generated": "get_user_by_username(login, db)",
+    "gt": "get_user_profile(login, db)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0354",
+    "em": 0.0,
+    "es": 72.97,
+    "generated": "delete_avatar(current_user.avatar)",
+    "gt": "generate_name_avatar(current_user.email)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0355",
+    "em": 0.0,
+    "es": 77.78,
+    "generated": "upload(file.file, public_id, overwrite=True)",
+    "gt": "upload(file.file, public_id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0356",
+    "em": 0.0,
+    "es": 75.47,
+    "generated": "blacklist_token(token, db)",
+    "gt": "add_to_blacklist(token, db)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0357",
+    "em": 0.0,
+    "es": 78.26,
+    "generated": "ToFloat()",
+    "gt": "UInt8ToFloat()",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0358",
+    "em": 0.0,
+    "es": 96.43,
+    "generated": "tag_name == \"test_1\").first()",
+    "gt": "tag_name == \"test\").first()",
+    "repair_tokens": 3179
+  },
+  {
+    "id": "cce_0359",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "DQNModel(model_config, self._env)",
+    "gt": "DQNModel(model_config, self._env)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0360",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "scale_torch_dict(1.0 / self._updates_per_iter, train_info)",
+    "gt": "scale_torch_dict(1.0 / self._updates_per_iter, train_info)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0361",
+    "em": 0.0,
+    "es": 90.57,
+    "generated": "set_seed(args.rand_seed)",
+    "gt": "set_rand_seed(args.rand_seed)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0362",
+    "em": 0.0,
+    "es": 87.5,
+    "generated": "update_tag(tag, body, db)",
+    "gt": "edit_tag(tag, body, db)",
+    "repair_tokens": 1206
+  },
+  {
+    "id": "cce_0363",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "PGModel(model_config, self._env)",
+    "gt": "PGModel(model_config, self._env)",
+    "repair_tokens": 269
+  },
+  {
+    "id": "cce_0364",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "BCModel(model_config, self._env)",
+    "gt": "BCModel(model_config, self._env)",
+    "repair_tokens": 464
+  },
+  {
+    "id": "cce_0365",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "build_agent(expert_config, self._env, self._device)",
+    "gt": "build_agent(expert_config, self._env, self._device)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0366",
+    "em": 0.0,
+    "es": 67.74,
+    "generated": "numpy_dtype_to_torch(obs.dtype)",
+    "gt": "torch_dtype_to_numpy(obs.dtype)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0367",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "CEMModel(model_config, self._env)",
+    "gt": "CEMModel(model_config, self._env)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0368",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "scale_torch_dict(1.0 / num_steps, train_info)",
+    "gt": "scale_torch_dict(1.0 / num_steps, train_info)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0369",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add_torch_dict(critic_info, train_info)",
+    "gt": "add_torch_dict(critic_info, train_info)",
+    "repair_tokens": 33
+  },
+  {
+    "id": "cce_0370",
+    "em": 0.0,
+    "es": 75.81,
+    "generated": "scale_torch_dict(1.0 / (self._critic_update_epoch * num_batches), train_info)",
+    "gt": "scale_torch_dict(1.0 / num_batches, train_info)",
+    "repair_tokens": 545
+  },
+  {
+    "id": "cce_0371",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": "iter():",
+    "gt": "get_tqdm(device, True):",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0372",
+    "em": 0.0,
+    "es": 81.25,
+    "generated": "one\"}), contents)",
+    "gt": "One, contents))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0373",
+    "em": 0.0,
+    "es": 76.04,
+    "generated": "classify(seg_waveform, chunk_time=sc_chunk_time, step_ratio=sc_step_ratio, use_round=use_round)",
+    "gt": "pred_topk_with_label(seg_waveform, chunk_time=sc_chunk_time, step_ratio=sc_step_ratio, topk=topk)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0374",
+    "em": 0.0,
+    "es": 77.97,
+    "generated": "load_state_dict(model_dict)",
+    "gt": "load_state_dict(pretrained_dict)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0375",
+    "em": 0.0,
+    "es": 44.25,
+    "generated": "pred_noresqa_mos(input_test_embs, self.nmr_embs)",
+    "gt": "estimate_score_bw_embs(nmr_embs[:,:,:end-start], input_test_embs)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0376",
+    "em": 0.0,
+    "es": 70.59,
+    "generated": "embedding.create(input=input, engine=self.model)[\"data\"][0][\"embedding\"]",
+    "gt": "Embedding.create(input=input, model=self.model)",
+    "repair_tokens": 289
+  },
+  {
+    "id": "cce_0377",
+    "em": 0.0,
+    "es": 63.16,
+    "generated": "forward(chunk_waveform, chunk_mask)",
+    "gt": "extract_features(chunk_waveform, padding_mask=chunk_mask)[0]",
+    "repair_tokens": 507
+  },
+  {
+    "id": "cce_0378",
+    "em": 0.0,
+    "es": 75.0,
+    "generated": "ClientError as e:",
+    "gt": "CypherSyntaxError as e:",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0379",
+    "em": 0.0,
+    "es": 53.33,
+    "generated": "encoder(nmr_feat)",
+    "gt": "extract_embeddings(nmr_feat)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0380",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "driver(host, auth=(user, password))",
+    "gt": "driver(host, auth=(user, password))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0381",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "ClientError as e:",
+    "gt": "ClientError as e:",
+    "repair_tokens": 556
+  },
+  {
+    "id": "cce_0382",
+    "em": 0.0,
+    "es": 85.71,
+    "generated": "generate_response(user_message=user_message, conversation_id=conversation_id)",
+    "gt": "converse(message=user_message, conversation_id=conversation_id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0383",
+    "em": 0.0,
+    "es": 65.06,
+    "generated": "get_messages(query=\"Hello\", topk=5)",
+    "gt": "get_messages(conversation_id=\"1\", query=\"Hello\")",
+    "repair_tokens": 347
+  },
+  {
+    "id": "cce_0384",
+    "em": 0.0,
+    "es": 83.02,
+    "generated": "add_conversation(Memory(conversation_id=\"test_conversation\"))",
+    "gt": "add_conversation(Memory(conversation_id=\"1\"))",
+    "repair_tokens": 345
+  },
+  {
+    "id": "cce_0385",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "conversations) == 0",
+    "gt": "conversations) == 0",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0386",
+    "em": 0.0,
+    "es": 86.67,
+    "generated": "add_message(conversation_id=\"1\", human=\"Hello\", assistant=\"Hi there!\")",
+    "gt": "add_message(conversation_id=\"1\", human=\"Hello\", assistant=\"Hello. How are you?\")",
+    "repair_tokens": 860
+  },
+  {
+    "id": "cce_0387",
+    "em": 0.0,
+    "es": 89.23,
+    "generated": "add_input_seed(Seed(b\"AZERAZAZERA\"))",
+    "gt": "add_input_seed(Seed(b\"AZER\"))",
+    "repair_tokens": 1315
+  },
+  {
+    "id": "cce_0388",
+    "em": 0.0,
+    "es": 71.7,
+    "generated": "add_input_seed(Seed(CompositeData(files={\"stdin\": b\"1234567890\"})))",
+    "gt": "add_input_seed(Seed(CompositeData(files={\"stdin\": b\"AZERZAER\", \"tmp.covpro\": b\"AZERAEZR\"})))",
+    "repair_tokens": 470
+  },
+  {
+    "id": "cce_0389",
+    "em": 0.0,
+    "es": 73.02,
+    "generated": "add_input_seed(Seed(CompositeData(files={\"stdin\": b\"AZERAZER\"})))",
+    "gt": "add_input_seed(Seed(CompositeData(argv=[b\"./4\", b\"AAAAAA\"])))",
+    "repair_tokens": 717
+  },
+  {
+    "id": "cce_0390",
+    "em": 0.0,
+    "es": 78.38,
+    "generated": "paginate(set_query, size=page_size, **kwargs)",
+    "gt": "paginate(set_query, **kwargs)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0391",
+    "em": 0.0,
+    "es": 71.6,
+    "generated": "add_input_seed(Seed(b\"AZER\"))",
+    "gt": "add_input_seed(Seed(b\"./6\\x00AZERAZER\\x00AZERAZER\"))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0392",
+    "em": 0.0,
+    "es": 73.02,
+    "generated": "add_input_seed(Seed(CompositeData(argv=[b\"./3\", b\"AAAAAA\"])))",
+    "gt": "add_input_seed(Seed(CompositeData(files={\"stdin\": b\"AZERAZER\"})))",
+    "repair_tokens": 585
+  },
+  {
+    "id": "cce_0393",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "error(e)\n            raise HTTPException(status=500, reason=str(e))",
+    "gt": "error(e)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0394",
+    "em": 0.0,
+    "es": 44.44,
+    "generated": "DEBUG) -> None:",
+    "gt": "INFO, name: str = \"\") -> None:",
+    "repair_tokens": 541
+  },
+  {
+    "id": "cce_0395",
+    "em": 0.0,
+    "es": 61.22,
+    "generated": "map(queried, map_lambda)",
+    "gt": "map_(map_lambda, queried)",
+    "repair_tokens": 432
+  },
+  {
+    "id": "cce_0396",
+    "em": 0.0,
+    "es": 87.88,
+    "generated": "Formatter(\"%(asctime)s - %(name)s - %(levelname)s - %(message)s\")",
+    "gt": "Formatter(\"%(asctime)s %(threadName)s [%(levelname)s] %(message)s\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0397",
+    "em": 0.0,
+    "es": 41.82,
+    "generated": "db.query(self.similarity_search_query(vector, namespace, limit, k))",
+    "gt": "find_many(limit=limit, namespace=namespace)",
+    "repair_tokens": 268
+  },
+  {
+    "id": "cce_0398",
+    "em": 0.0,
+    "es": 90.91,
+    "generated": "add_input_seed(Seed(composite_data))",
+    "gt": "add_input_seed(composite_data)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0399",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "dump_to_string(ConditionalData(None))",
+    "gt": "dump_to_string(ConditionalData(None))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0400",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "_indoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)\n        self.assertAlmostEqual(score, expected_score, places=6)",
+    "gt": "_indoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)",
+    "repair_tokens": 348
+  },
+  {
+    "id": "cce_0401",
+    "em": 0.0,
+    "es": 99.49,
+    "generated": "outdoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)",
+    "gt": "_outdoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)",
+    "repair_tokens": 348
+  },
+  {
+    "id": "cce_0402",
+    "em": 0.0,
+    "es": 51.16,
+    "generated": "get_relas(datapoint['question']['clauses'])",
+    "gt": "get_result(datapoint, fact_tps, fact_probs)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0403",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "dump_to_string(res_data)",
+    "gt": "dump_to_string(res_data)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0404",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "raw_value == original_condition",
+    "gt": "raw_value == original_condition",
+    "repair_tokens": 246
+  },
+  {
+    "id": "cce_0405",
+    "em": 0.0,
+    "es": 94.12,
+    "generated": "mkdir(directory)",
+    "gt": "mkdir_p(directory)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0406",
+    "em": 0.0,
+    "es": 15.48,
+    "generated": "get_SLASH_query(query_content, correct_oids_mapped, not_correct_oids_mapped, query.show_filter, self.num_objects)",
+    "gt": "query_manager.transformer.transform(query)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0407",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "find_k_most_probable_SM_under_query_noWC(query, k=1)",
+    "gt": "find_k_most_probable_SM_under_query_noWC(query, k=1)",
+    "repair_tokens": 1280
+  },
+  {
+    "id": "cce_0408",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_model_class(model.arch)",
+    "gt": "get_model_class(model.arch)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0409",
+    "em": 0.0,
+    "es": 49.12,
+    "generated": "get_lr_sched_class(\"lr_sched_cosine\")",
+    "gt": "list_lr_schedulers()",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0410",
+    "em": 0.0,
+    "es": 78.57,
+    "generated": "cache_root, rel_path))",
+    "gt": "get_path(\"cache_root\"), rel_path))",
+    "repair_tokens": 535
+  },
+  {
+    "id": "cce_0411",
+    "em": 0.0,
+    "es": 73.08,
+    "generated": "register_config(self)",
+    "gt": "register(\"configuration\", self)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0412",
+    "em": 0.0,
+    "es": 55.81,
+    "generated": "OUTPUT_DIR, 'visualisation'), exist_ok=True)",
+    "gt": "VISUALIZATION.OUTPUT_PATH), exist_ok=True)",
+    "repair_tokens": 1189
+  },
+  {
+    "id": "cce_0413",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_builder_class(dataset_name)",
+    "gt": "get_builder_class(dataset_name)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0414",
+    "em": 0.0,
+    "es": 94.12,
+    "generated": "delete(order1.id)",
+    "gt": "delete(order2.id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0415",
+    "em": 0.0,
+    "es": 84.85,
+    "generated": "squeeze(2).long()",
+    "gt": "squeeze(2).int()",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0416",
+    "em": 0.0,
+    "es": 84.62,
+    "generated": "get_by_id(1) == order1",
+    "gt": "get_by_id(order1.id) == order1",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0417",
+    "em": 0.0,
+    "es": 97.67,
+    "generated": "metric_name}: results}",
+    "gt": "metric_name: results}",
+    "repair_tokens": 675
+  },
+  {
+    "id": "cce_0418",
+    "em": 0.0,
+    "es": 41.18,
+    "generated": "sizes])",
+    "gt": "prefix_len, dataset.sizes])",
+    "repair_tokens": 768
+  },
+  {
+    "id": "cce_0419",
+    "em": 0.0,
+    "es": 75.34,
+    "generated": "metric_name}\": {\"iou_25\": iou_25_results, \"iou_50\": iou_50_results}}",
+    "gt": "metric_name}@0.25\": iou_25_results, f\"{self.metric_name}@0.5\": iou_50_results}",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0420",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "run(inp))",
+    "gt": "run(inp))",
+    "repair_tokens": 263
+  },
+  {
+    "id": "cce_0421",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "sizes])",
+    "gt": "sizes])",
+    "repair_tokens": 535
+  },
+  {
+    "id": "cce_0422",
+    "em": 0.0,
+    "es": 51.43,
+    "generated": "run(\"How many users are there?\"))",
+    "gt": "run(\"Who is the least recent user?\"))",
+    "repair_tokens": 384
+  },
+  {
+    "id": "cce_0423",
+    "em": 0.0,
+    "es": 51.49,
+    "generated": "from_messages([{\"role\": \"user\", \"content\": example[\"input\"]}])",
+    "gt": "from_dict(json.loads(example[\"input\"]))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0424",
+    "em": 0.0,
+    "es": 52.5,
+    "generated": "debug(f\"Anthropic text completion: {response}\")",
+    "gt": "info(\"Returning text completion\")",
+    "repair_tokens": 1056
+  },
+  {
+    "id": "cce_0425",
+    "em": 0.0,
+    "es": 56.0,
+    "generated": "chat(messages)",
+    "gt": "chat(messages, {\"temperature\": 0.2})",
+    "repair_tokens": 506
+  },
+  {
+    "id": "cce_0426",
+    "em": 0.0,
+    "es": 86.96,
+    "generated": "create_black_line(0.5)",
+    "gt": "create_black_line(10, 2)",
+    "repair_tokens": 1728
+  },
+  {
+    "id": "cce_0427",
+    "em": 0.0,
+    "es": 94.74,
+    "generated": "neg_sum, [2, 1, 5])",
+    "gt": "neg_sum, [2, 0, 5])",
+    "repair_tokens": 732
+  },
+  {
+    "id": "cce_0428",
+    "em": 0.0,
+    "es": 48.48,
+    "generated": "idxs, [0, 1])",
+    "gt": "names, [\"Na\", \"Ca\"])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0429",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "data, [[0, 1], [2, 3]])",
+    "gt": "data, [[0, 1], [2, 3]])",
+    "repair_tokens": 657
+  },
+  {
+    "id": "cce_0430",
+    "em": 0.0,
+    "es": 16.22,
+    "generated": "data == [[0, 1], [2, 3]]",
+    "gt": "image is None",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0431",
+    "em": 0.0,
+    "es": 62.86,
+    "generated": "idxs, [2, 1, 0])",
+    "gt": "pos_sum, [2, 4, 1])",
+    "repair_tokens": 936
+  },
+  {
+    "id": "cce_0432",
+    "em": 0.0,
+    "es": 52.17,
+    "generated": "total_sum, [4, 4, 6])",
+    "gt": "pos_norm.idxs, [0, 1, 2])",
+    "repair_tokens": 748
+  },
+  {
+    "id": "cce_0433",
+    "em": 0.0,
+    "es": 91.3,
+    "generated": "create_cscape_image()\n    assert image.dtype == np.int8",
+    "gt": "create_cscape_image(8, 2)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0434",
+    "em": 0.0,
+    "es": 75.0,
+    "generated": "xticks_for_imshow() == [0, 1]",
+    "gt": "xticks_for_imshow() is None",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0435",
+    "em": 0.0,
+    "es": 16.13,
+    "generated": "name)",
+    "gt": "name) if not local_path else f\"{local_path}/{trial.name}\"",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0436",
+    "em": 0.0,
+    "es": 50.0,
+    "generated": "get_output_path(experiment_name)",
+    "gt": "get_output_path(experiment_name, trial.name) if not local_path else f\"{local_path}/{trial.name}\"",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0437",
+    "em": 0.0,
+    "es": 60.61,
+    "generated": "get_s3_path(experiment_name, trial.name)",
+    "gt": "get_s3_path(experiment_name, trial.name) if not local_path else f\"{local_path}/{trial.name}\"",
+    "repair_tokens": 594
+  },
+  {
+    "id": "cce_0438",
+    "em": 0.0,
+    "es": 48.78,
+    "generated": "currentscape(currents, voltage, ions, config)",
+    "gt": "plot(voltage, currents, config, ions)",
+    "repair_tokens": 678
+  },
+  {
+    "id": "cce_0439",
+    "em": 0.0,
+    "es": 55.24,
+    "generated": "neg_data, ds.neg_idxs) == (np.array([[-1, 0], [0, -3]]), [0, 1]))",
+    "gt": "get_negative_data(), [[-1, 0], [0, -3]])",
+    "repair_tokens": 884
+  },
+  {
+    "id": "cce_0440",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_positive_data(), [[0, 1], [2, 0]])",
+    "gt": "get_positive_data(), [[0, 1], [2, 0]])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0441",
+    "em": 0.0,
+    "es": 38.46,
+    "generated": "x_size, 3)",
+    "gt": "time, [0, 1, 2])",
+    "repair_tokens": 764
+  },
+  {
+    "id": "cce_0442",
+    "em": 0.0,
+    "es": 91.18,
+    "generated": "plot(voltage, currents, config, ions)",
+    "gt": "plot(voltage, currents, config)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0443",
+    "em": 0.0,
+    "es": 91.74,
+    "generated": "add_rand_var('a', domain=[1,2] + list(range(4,8)))",
+    "gt": "add_rand_var('a', domain=[1,2] + list(range(4,8)), order=0)",
+    "repair_tokens": 35
+  },
+  {
+    "id": "cce_0444",
+    "em": 0.0,
+    "es": 65.17,
+    "generated": "add_rand_var('x', domain=range(10))\n        randobj.add_constraint(eq_zero, ('x',))\n        def not_zero(x):\n            return x != 0\n        randobj.add_constraint(not_zero",
+    "gt": "add_rand_var('a', domain=[1,], constraints=[eq_zero,])",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0445",
+    "em": 0.0,
+    "es": 87.67,
+    "generated": "add_rand_var('a', domain=range(10))",
+    "gt": "add_rand_var(\"foo\", domain=range(100))",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0446",
+    "em": 0.0,
+    "es": 98.92,
+    "generated": "add_constraint(lambda a, b: a < b, ('a', 'b'))",
+    "gt": "add_constraint(lambda a, b : a < b, ('a', 'b'))",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0447",
+    "em": 0.0,
+    "es": 78.52,
+    "generated": "add_rand_var('a', domain=range(10), constraint=not_7)",
+    "gt": "add_rand_var('listvar', domain=range(10), constraints=[not_7], length=self.LENGTH)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0448",
+    "em": 0.0,
+    "es": 58.67,
+    "generated": "add_rand_var('a', bits=8)",
+    "gt": "add_rand_var('a', domain=[1,2] + list(range(4,8)))",
+    "repair_tokens": 429
+  },
+  {
+    "id": "cce_0449",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add_constraint(sum_gt_10, ('a', 'b'))",
+    "gt": "add_constraint(sum_gt_10, ('a', 'b'))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0450",
+    "em": 0.0,
+    "es": 80.0,
+    "generated": "add_constraint(abc, ('a', 'b', 'c'))",
+    "gt": "add_constraint(abc, (\"a\",\"b\",\"c\"))",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0451",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add_rand_var('a', bits=8)",
+    "gt": "add_rand_var('a', bits=8)",
+    "repair_tokens": 236
+  },
+  {
+    "id": "cce_0452",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add_constraint(c_lt_d, ('c', 'd'))",
+    "gt": "add_constraint(c_lt_d, ('c', 'd'))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0453",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add_constraint(sum_lt_val, ('listvar',))",
+    "gt": "add_constraint(sum_lt_val, ('listvar',))",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0454",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "add_constraint(wb_dst_src, ('wb', 'dst0', 'src0'))",
+    "gt": "add_constraint(wb_dst_src, ('wb', 'dst0', 'src0'))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0455",
+    "em": 0.0,
+    "es": 45.0,
+    "generated": "imm0 = self.rand_var(0, 0x7ff, name='imm0')",
+    "gt": "add_rand_var('src0', bits=5, order=0)",
+    "repair_tokens": 209
+  },
+  {
+    "id": "cce_0456",
+    "em": 0.0,
+    "es": 38.46,
+    "generated": "model == \"text-bison@001\":",
+    "gt": "model.startswith(\"chat-\"):",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0457",
+    "em": 0.0,
+    "es": 87.18,
+    "generated": "add_item(i, embedding)",
+    "gt": "add(i, embedding)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0458",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "fit(X)",
+    "gt": "fit(X)",
+    "repair_tokens": 763
+  },
+  {
+    "id": "cce_0459",
+    "em": 0.0,
+    "es": 29.27,
+    "generated": "examples_), 3)",
+    "gt": "training_data_[0]), len(X))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0460",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "build()",
+    "gt": "build()",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0461",
+    "em": 0.0,
+    "es": 68.57,
+    "generated": "get_prompt()",
+    "gt": "_get_prompt(\"new_text\")",
+    "repair_tokens": 477
+  },
+  {
+    "id": "cce_0462",
+    "em": 0.0,
+    "es": 88.33,
+    "generated": "assertEqual(response.status_code, status.HTTP_200_OK)",
+    "gt": "assertEqual(response.status_code, status.HTTP_200_OK, 'sunny path')",
+    "repair_tokens": 267
+  },
+  {
+    "id": "cce_0463",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "cpu(), ab_q, atol=1e-4, rtol=1e-4))",
+    "gt": "cpu(), ab_q, atol=1e-4, rtol=1e-4))",
+    "repair_tokens": 450
+  },
+  {
+    "id": "cce_0464",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "DEFAULT_GROUP_SIZE):",
+    "gt": "DEFAULT_GROUP_SIZE):",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0465",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "apply_weights_(q_weight, scale)",
+    "gt": "apply_weights_(q_weight, scale)",
+    "repair_tokens": 156
+  },
+  {
+    "id": "cce_0466",
+    "em": 0.0,
+    "es": 93.94,
+    "generated": "apply_weights_(q_weight, scale)",
+    "gt": "apply_weights_(q_weight.t(), scale)",
+    "repair_tokens": 124
+  },
+  {
+    "id": "cce_0467",
+    "em": 0.0,
+    "es": 40.58,
+    "generated": "DEIR or ModelType.PlainDiscriminator:",
+    "gt": "DEIR and not self.use_model_rnn:",
+    "repair_tokens": 460
+  },
+  {
+    "id": "cce_0468",
+    "em": 0.0,
+    "es": 22.73,
+    "generated": "MiniGrid if 'MiniGrid' in game_name else EnvSrc.Procgen",
+    "gt": "get_enum_env_src(self.env_source)",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0469",
+    "em": 0.0,
+    "es": 30.0,
+    "generated": "MiniGrid:",
+    "gt": "MiniGrid and not game_name.startswith('MiniGrid-'):",
+    "repair_tokens": 442
+  },
+  {
+    "id": "cce_0470",
+    "em": 0.0,
+    "es": 4.35,
+    "generated": "i\n        self.norm_h = NormType.h",
+    "gt": "get_norm_layer_1d(norm_type, hidden_size * 3)",
+    "repair_tokens": 521
+  },
+  {
+    "id": "cce_0471",
+    "em": 0.0,
+    "es": 85.37,
+    "generated": "update(self.intrinsic_rewards.flatten())",
+    "gt": "update(self.intrinsic_rewards.reshape(-1))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0472",
+    "em": 0.0,
+    "es": 99.19,
+    "generated": "convert_pad_shape([[0, 0], [pad_length, pad_length], [0, 0]])\n      )\n    relative_embeddings = relative_embeddings[:, slice_start_position:slice_end_position]\n    return relative_embeddings\n\n ",
+    "gt": "convert_pad_shape([[0, 0], [pad_length, pad_length], [0, 0]]))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0473",
+    "em": 0.0,
+    "es": 41.67,
+    "generated": "sequence_mask(x_mask.squeeze(1)).unsqueeze(2) * commons.sequence_mask(x_mask.squeeze(1)).unsqueeze(-1)",
+    "gt": "subsequent_mask(x_mask.size(2)).to(device=x.device, dtype=x.dtype)",
+    "repair_tokens": 941
+  },
+  {
+    "id": "cce_0474",
+    "em": 0.0,
+    "es": 77.08,
+    "generated": "info(f\"Changing openai key to {openai.api_key}\")",
+    "gt": "info(f\"switched to openaikey: {openai.api_key}\")",
+    "repair_tokens": 512
+  },
+  {
+    "id": "cce_0475",
+    "em": 0.0,
+    "es": 90.91,
+    "generated": "nn.vq.VectorQuant:",
+    "gt": "nn.VectorQuant:",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0476",
+    "em": 0.0,
+    "es": 44.44,
+    "generated": "consume():",
+    "gt": "start():",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0477",
+    "em": 0.0,
+    "es": 48.35,
+    "generated": "create_task(task_id, args, kwargs)",
+    "gt": "update(task_id = task_id, values = {\"status\": \"STARTED\"})",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0478",
+    "em": 0.0,
+    "es": 77.71,
+    "generated": "execute(query, context_value=mock_info_context, variable_values={\"id\": str(mock_pipeline.id)})",
+    "gt": "execute(query, variable_values = {\"id\": str(mock_pipeline.id)})",
+    "repair_tokens": 361
+  },
+  {
+    "id": "cce_0479",
+    "em": 0.0,
+    "es": 49.23,
+    "generated": "subscribe(query, context_value=mock_info_context)",
+    "gt": "subscribe(query)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0480",
+    "em": 0.0,
+    "es": 54.05,
+    "generated": "start(task_id)",
+    "gt": "create(task_id=task_id)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0481",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "from_jsonnet(jsonnet_str=default_jsonnet_config)",
+    "gt": "from_jsonnet(jsonnet_str=default_jsonnet_config)",
+    "repair_tokens": 603
+  },
+  {
+    "id": "cce_0482",
+    "em": 0.0,
+    "es": 72.59,
+    "generated": "warning(\"No training set found, using validation set for few-shot examples\")",
+    "gt": "warning(\"Using validation set as few-shot example source.\")",
+    "repair_tokens": 516
+  },
+  {
+    "id": "cce_0483",
+    "em": 0.0,
+    "es": 87.18,
+    "generated": "embed_text(query)",
+    "gt": "embed_text(text=query)",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0484",
+    "em": 0.0,
+    "es": 41.67,
+    "generated": "TRAIN.value] is None:",
+    "gt": "TRAIN in formatted_dataset:",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0485",
+    "em": 0.0,
+    "es": 41.67,
+    "generated": "from_dir(task_dir)",
+    "gt": "from_jsonnet(jsonnet_path=task_dir / \"config.jsonnet\")",
+    "repair_tokens": 768
+  },
+  {
+    "id": "cce_0486",
+    "em": 0.0,
+    "es": 67.08,
+    "generated": "error(f\"Task `{task_id}` does not have a `TaskDict` subclass.\")",
+    "gt": "info(f\"`{task_id}.__init__.py` does not have a `TaskDict` subclass.\" f\"Using default `TaskDict`.\")",
+    "repair_tokens": 256
+  },
+  {
+    "id": "cce_0487",
+    "em": 0.0,
+    "es": 61.11,
+    "generated": "get(\"subtask_ids\", sorted(config.keys()))",
+    "gt": "get(\"subtasks_order\", sorted([d.name for d in task_dir.iterdir()]))",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0488",
+    "em": 0.0,
+    "es": 65.38,
+    "generated": "gamma * u) - self.Q(self.theta, s, a)",
+    "gt": "gamma*u - self.Q(self.theta, s, a)) * self.grad_Q(self.theta, s, a)",
+    "repair_tokens": 1508
+  },
+  {
+    "id": "cce_0489",
+    "em": 0.0,
+    "es": 86.42,
+    "generated": "iterative_policy_evaluation(policy)",
+    "gt": "iterative_policy_evaluation(policy, k_max=100)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0490",
+    "em": 0.0,
+    "es": 89.19,
+    "generated": "greedy(TestMDP.U2, s=1) == \"east\"",
+    "gt": "greedy(TestMDP.U2, s=1) == (\"east\", 1.23)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0491",
+    "em": 0.0,
+    "es": 65.0,
+    "generated": "get(b, 0) + 1",
+    "gt": "get(b, default_val=0.0) + 1",
+    "repair_tokens": 1250
+  },
+  {
+    "id": "cce_0492",
+    "em": 0.0,
+    "es": 88.89,
+    "generated": "variables) - set(query):",
+    "gt": "variable_names) - set(query)):",
+    "repair_tokens": 545
+  },
+  {
+    "id": "cce_0493",
+    "em": 0.0,
+    "es": 52.38,
+    "generated": "select([bn.variables[k].name for k in range(j)]).items())",
+    "gt": "select(phi.variable_names)]",
+    "repair_tokens": 1265
+  },
+  {
+    "id": "cce_0494",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "randstep(s=1, a=\"east\")\n            if result in possible_results:\n                count += 1\n        assert np.abs(count / n_trials - 0.7) < tol",
+    "gt": "randstep(s=1, a=\"east\")",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0495",
+    "em": 0.0,
+    "es": 47.62,
+    "generated": "lookahead(S[0], policy, self.P) == 1.425",
+    "gt": "lookahead(TestMDP.U1, s=1, a=\"east\") == -0.3",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0496",
+    "em": 0.0,
+    "es": 96.55,
+    "generated": "sample())[name]",
+    "gt": "sample()[name]",
+    "repair_tokens": 1356
+  },
+  {
+    "id": "cce_0497",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "gamma * self.Q[s, a]) - self.Q[s_prev, a_prev])",
+    "gt": "gamma * self.Q[s, a]) - self.Q[s_prev, a_prev])",
+    "repair_tokens": 1003
+  },
+  {
+    "id": "cce_0498",
+    "em": 0.0,
+    "es": 62.22,
+    "generated": "from_factor_table(bn.factors)",
+    "gt": "prod(bn.factors)",
+    "repair_tokens": 0
+  },
+  {
+    "id": "cce_0499",
+    "em": 0.0,
+    "es": 86.11,
+    "generated": "backup(TestMDP.U2, s=1, a=\"east\") == 1.23",
+    "gt": "backup(TestMDP.U2, s=1) == 1.23",
+    "repair_tokens": 0
+  }
+]

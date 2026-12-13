@@ -1,10 +1,10 @@
-import time
-import statistics
 # SPDX-License-Identifier: Apache-2.0
 """SGLang 0.5.17 request hooks for privately owned KV relocation."""
 import functools
 import json
 import os
+import statistics
+import time
 import torch
 from .config import Config
 from .planner import decode_metadata, plan_edit
@@ -131,11 +131,164 @@ def install():
                 req._agentkv_capture = session
         return native(scheduler, req, *args, **kwargs)
 
+    def _route_request(req, pool, loc_slice_fn):
+        req._agentkv_need_route = False
+        source = req._agentkv_source
+        s_new_start = req._agentkv_s_new_start
+        if 'router' not in runtime:
+            import sys as _sys
+            from pathlib import Path as _Path
+            _rdir = os.getenv('AGENTKV_ROUTER_DIR') or str(_Path(__file__).resolve().parents[2] / 'pdrc_plus')
+            if not _Path(_rdir).exists() and _Path('/data/caotianci/agentkv/pdrc_plus').exists():
+                _rdir = '/data/caotianci/agentkv/pdrc_plus'
+            if _rdir not in _sys.path:
+                _sys.path.insert(0, _rdir)
+            from router_model import ZeroProbeDriftRouter, compute_zero_probe_features, select_layer_indices
+            from router_v2 import ScaleFreeDriftRouterV2, zpa_zero_shot_scores
+            if config.router_ckpt == 'ZPA':
+                runtime['router'] = lambda nf, gb: zpa_zero_shot_scores(nf, gb, hop_beta=0.35)
+                runtime['router_meta'] = dict(block_size=256, sel_idx=select_layer_indices(len(runtime['layers']), 8))
+                runtime['router_feat_fn'] = compute_zero_probe_features
+            elif config.router_ckpt.startswith('ZPA:'):
+                from zpa_ablation import compute_zero_probe_features_ab, zpa_ablation_scores, compute_zpa_k_fast
+                _ab_mode = config.router_ckpt.split(':', 1)[1]
+                _sel_idx = select_layer_indices(len(runtime['layers']), 8)
+                runtime['router_meta'] = dict(block_size=256, sel_idx=_sel_idx)
+                if _ab_mode == 'k_fast':
+                    runtime['router_feat_fn'] = lambda *a: (compute_zpa_k_fast(*a), None)
+                    runtime['router'] = lambda nf, gb, _rid='': nf
+                    runtime['router_is_ab'] = True
+                elif _ab_mode == 'k_batch':
+                    from zpa_ablation import compute_zpa_k_batched
+                    runtime['router'] = compute_zpa_k_batched
+                    runtime['router_k_batch'] = compute_zpa_k_batched
+                    runtime['router_is_ab'] = True
+                else:
+                    _use_unrope = (_ab_mode != 'no_unrope')
+                    runtime['router'] = lambda nf, gb, _m=_ab_mode, _nl=len(_sel_idx), _rid='': zpa_ablation_scores(nf, gb, _m, n_layers=_nl, rid=_rid)
+                    runtime['router_feat_fn'] = lambda *a, _u=_use_unrope: compute_zero_probe_features_ab(*a, unrope=_u)
+                    runtime['router_is_ab'] = True
+            else:
+                _ck = torch.load(config.router_ckpt, map_location='cuda', weights_only=False)
+                cls = ScaleFreeDriftRouterV2 if _ck.get('version') == 'v2' else ZeroProbeDriftRouter
+                _r = cls(**_ck['arch']).to('cuda').eval()
+                _r.load_state_dict(_ck['state_dict'])
+                runtime['router'] = _r
+                runtime['router_meta'] = _ck['meta']
+                runtime['router_feat_fn'] = compute_zero_probe_features
+        old_toks = source.tokens
+        new_toks = list(req.origin_input_ids)
+        s_len = max(0, min(int(req._agentkv_meta.get('suffix_length', 0)), len(old_toks), len(new_toks) - s_new_start))
+        s_old_start = len(old_toks) - s_len
+        p_lim = min(s_old_start, s_new_start)
+        p_len = 0
+        while p_len < p_lim and old_toks[p_len] == new_toks[p_len]:
+            p_len += 1
+        left_ctx = max(0, int(req._agentkv_meta.get('left_ctx', 0)))
+        if left_ctx > 0 and (p_len < s_old_start or p_len < s_new_start):
+            p_len = max(0, p_len - left_ctx)
+        e_old_len = s_old_start - p_len
+        e_new_len = s_new_start - p_len
+        no_edit = (e_old_len == 0 and e_new_len == 0)
+        rmeta = runtime['router_meta']
+        bsize = int(rmeta['block_size'])
+        layers = runtime['layers']
+        sel_layers = [layers[int(i)] for i in req._agentkv_meta.get('sel_idx', rmeta['sel_idx'])]
+        dim = runtime['dim']
+        freq = runtime.get('freq')
+        loc_enew = loc_slice_fn(p_len, s_new_start)
+        tfrac = float(req._agentkv_meta.get('top_frac', config.router_top_frac))
+        tr0 = time.perf_counter()
+        msim, mdiff = -1.0, -1.0
+        tp_world = torch.distributed.get_world_size() if (torch.distributed.is_available() and torch.distributed.is_initialized()) else 1
+        if tfrac <= 0.0 or no_edit:
+            scores = [0.0] * (s_len // bsize) if (s_len // bsize) > 0 else None
+            if no_edit:
+                msim, mdiff = 0.0, 0.0
+        elif 'router_k_batch' in runtime:
+            k_old_list, k_enew_list = [], []
+            for lid in sel_layers:
+                key_buf, _ = pool.get_kv_buffer(lid)
+                if freq is None:
+                    freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
+                    runtime['freq'] = freq
+                k_old_list.append(source.kv[lid][0])
+                k_enew_list.append(key_buf[loc_enew])
+            with torch.no_grad():
+                if tp_world > 1:
+                    res_b = runtime['router_k_batch'](k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim, return_channel_sum=True)
+                    if res_b is not None:
+                        z_sum, c_cnt, msim, mdiff = res_b
+                        torch.distributed.all_reduce(z_sum, op=torch.distributed.ReduceOp.SUM)
+                        c_tot_t = torch.tensor([float(c_cnt)], device=z_sum.device, dtype=torch.float32)
+                        torch.distributed.all_reduce(c_tot_t, op=torch.distributed.ReduceOp.SUM)
+                        stats_t = torch.tensor([msim, mdiff], device=z_sum.device, dtype=torch.float32)
+                        torch.distributed.all_reduce(stats_t, op=torch.distributed.ReduceOp.MAX)
+                        msim, mdiff = float(stats_t[0].item()), float(stats_t[1].item())
+                        if z_sum.numel() <= 1 or c_tot_t.item() <= 0:
+                            sc_t = torch.zeros_like(z_sum)
+                        else:
+                            s0 = z_sum / c_tot_t.clamp_min(1.0)
+                            sc_t = (s0 - s0.mean()) / (s0.std(unbiased=False) + 1e-5)
+                        torch.distributed.broadcast(sc_t, src=0)
+                        scores = sc_t.tolist()
+                    else:
+                        scores = None
+                else:
+                    res_b = runtime['router_k_batch'](k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim, return_stats=True)
+                    if res_b is not None:
+                        sc_t, msim, mdiff = res_b
+                        scores = sc_t.tolist()
+                    else:
+                        scores = None
+        else:
+            kv_old_sub, kv_enew_sub = [], []
+            for lid in sel_layers:
+                key_buf, val_buf = pool.get_kv_buffer(lid)
+                if freq is None:
+                    freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
+                    runtime['freq'] = freq
+                ok, ov = source.kv[lid]
+                if ok.device != key_buf.device:
+                    ok, ov = ok.to(key_buf.device), ov.to(val_buf.device)
+                kv_old_sub.append((ok, ov))
+                kv_enew_sub.append((key_buf[loc_enew], val_buf[loc_enew]))
+            nf, gb = runtime['router_feat_fn'](kv_old_sub, kv_enew_sub, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim)
+            if nf is not None:
+                with torch.no_grad():
+                    sc_t = runtime['router'](nf, gb, _rid=req.rid) if runtime.get('router_is_ab') else runtime['router'](nf, gb)
+                    if tp_world > 1:
+                        torch.distributed.all_reduce(sc_t, op=torch.distributed.ReduceOp.SUM)
+                        sc_t = sc_t / float(tp_world)
+                        torch.distributed.broadcast(sc_t, src=0)
+                    scores = sc_t.tolist()
+            else:
+                scores = None
+        if scores is not None:
+            n_blk = len(scores)
+            min_sim = float(req._agentkv_meta.get('min_sim', 0.0))
+            min_diff = float(req._agentkv_meta.get('min_diff', 0.0))
+            gated_zero = no_edit or (min_sim > 0.0 and 0.0 <= msim < min_sim) or (min_diff > 0.0 and 0.0 <= mdiff < min_diff)
+            k = 0 if (tfrac <= 0.0 or gated_zero) else max(1, int(round(n_blk * tfrac)))
+            top_idx = sorted(range(n_blk), key=lambda i: scores[i], reverse=True)[:k] if k > 0 else []
+            rep_spans = [[bi * bsize, min(s_len, (bi + 1) * bsize)] for bi in sorted(top_idx)]
+            new_meta = dict(req._agentkv_meta)
+            new_meta['repair_token_spans'] = rep_spans
+            req._agentkv_plan = plan_edit(source.tokens, new_toks, new_meta, runtime['hybrid'], config, source.message_boundaries, req._agentkv_avail_ckpts)
+            r_ms = 0.0 if (tfrac <= 0.0 or no_edit) else (time.perf_counter() - tr0) * 1000.0
+            emit('router_plan', rid=req.rid, router_ms=round(r_ms, 2), n_blocks=n_blk, n_hot=k, hot_blocks=sorted(top_idx), max_sim=round(msim, 4), max_diff=round(mdiff, 4), e_old_len=e_old_len, e_new_len=e_new_len)
+
     def next_round(native, req, *args, **kwargs):
         result = native(req, *args, **kwargs)
         source = getattr(req, '_agentkv_source', None)
-        if source is None or getattr(req, '_agentkv_need_route', False):
+        if source is None:
             return result
+        if getattr(req, '_agentkv_need_route', False):
+            if len(req.prefix_indices) >= req._agentkv_s_new_start:
+                pool = runtime['scheduler'].token_to_kv_pool_allocator.get_kvcache()
+                _route_request(req, pool, lambda p_l, s_ns: req.prefix_indices[p_l:s_ns].long())
+            else:
+                return result
         for span in req._agentkv_plan.relocations:
             if span.new_start in req._agentkv_done or len(req.prefix_indices) != span.new_start:
                 continue
@@ -154,11 +307,11 @@ def install():
                 old_key, old_value = source.kv[layer_id]
                 saved = old_key[span.old_start:span.old_end]
                 if saved.device != key.device:
-                    saved = saved.to(key.device)
+                    saved = saved.to(key.device, non_blocking=True)
                 rot_k = rerotate_keys(saved, span.shift, freq, dim) if span.shift != 0 else saved
                 val_v = old_value[span.old_start:span.old_end]
                 if val_v.device != value.device:
-                    val_v = val_v.to(value.device)
+                    val_v = val_v.to(value.device, non_blocking=True)
                 if wmap is not None:
                     wshift = wmap.get(layer_id)
                     if wshift is not None:
@@ -218,20 +371,21 @@ def install():
                     for layer_id, history in req._agentkv_source.scalar.items():
                         cache = batch.req_to_token_pool.mamba2_layer_cache(layer_id)
                         slot = int(req.mamba_pool_idx)
+                        entry_st = cache.temporal[slot].clone() if cap_s is not None else None
+                        entry_cv = cache.conv[0][slot].clone() if cap_s is not None else None
                         transport(cache.temporal[slot], cache.conv[0][slot], history,
                                   span.old_start, span.old_end, bool(config.scalar_verify), mode=config.transport_mode)
                         if cap_s is not None:
                             from .state_transport import LayerHistory
+                            h_dim = history.total.shape[-1] if history.total is not None else cache.temporal.shape[1]
                             dhist = cap_s.scalar.setdefault(
-                                layer_id, LayerHistory.create(len(cap_s.tokens), history.total.shape[-1], cache.temporal.device)
+                                layer_id, LayerHistory.create(len(cap_s.tokens), h_dim, cache.temporal.device, mode=config.transport_mode)
                             )
                             dhist.copier = store.copier
-                            for opos, ck_pair in history.checkpoints.items():
-                                if span.old_start <= opos <= span.old_end:
-                                    npos = opos + span.shift
-                                    if 0 <= npos <= len(cap_s.tokens):
-                                        dhist.checkpoints[npos] = ck_pair
-                            dhist.end = max(dhist.end, min(span.new_end, len(cap_s.tokens)))
+                            eff_old_end = min(span.old_end, len(cap_s.tokens) - span.shift)
+                            if eff_old_end > span.old_start:
+                                dhist.migrate_cold_span(history, span.old_start, eff_old_end, span.shift,
+                                                        mode=config.transport_mode, entry_state=entry_st, entry_conv=entry_cv)
                     emit('transport', rid=req.rid, new_start=span.new_start, verified=bool(config.scalar_verify), layers=len(req._agentkv_source.scalar))
                 req._agentkv_pending = None
             emit('prefill', rid=req.rid, tokens=req.extend_range.length)
@@ -247,116 +401,7 @@ def install():
                 end_pos = req.extend_range.end
                 s_new_start = req._agentkv_s_new_start
                 if end_pos >= s_new_start:
-                    req._agentkv_need_route = False
-                    if 'router' not in runtime:
-                        import sys as _sys
-                        if '/data/caotianci/agentkv/pdrc_plus' not in _sys.path:
-                            _sys.path.insert(0, '/data/caotianci/agentkv/pdrc_plus')
-                        from router_model import ZeroProbeDriftRouter, compute_zero_probe_features, select_layer_indices
-                        from router_v2 import ScaleFreeDriftRouterV2, zpa_zero_shot_scores
-                        if config.router_ckpt == 'ZPA':
-                            runtime['router'] = lambda nf, gb: zpa_zero_shot_scores(nf, gb, hop_beta=0.35)
-                            runtime['router_meta'] = dict(block_size=256, sel_idx=select_layer_indices(len(runtime['layers']), 8))
-                            runtime['router_feat_fn'] = compute_zero_probe_features
-                        elif config.router_ckpt.startswith('ZPA:'):
-                            from zpa_ablation import compute_zero_probe_features_ab, zpa_ablation_scores, compute_zpa_k_fast
-                            _ab_mode = config.router_ckpt.split(':', 1)[1]
-                            _sel_idx = select_layer_indices(len(runtime['layers']), 8)
-                            runtime['router_meta'] = dict(block_size=256, sel_idx=_sel_idx)
-                            if _ab_mode == 'k_fast':
-                                runtime['router_feat_fn'] = lambda *a: (compute_zpa_k_fast(*a), None)
-                                runtime['router'] = lambda nf, gb, _rid='': nf
-                                runtime['router_is_ab'] = True
-                            elif _ab_mode == 'k_batch':
-                                from zpa_ablation import compute_zpa_k_batched
-                                runtime['router'] = compute_zpa_k_batched
-                                runtime['router_k_batch'] = compute_zpa_k_batched
-                                runtime['router_is_ab'] = True
-                            else:
-                                _use_unrope = (_ab_mode != 'no_unrope')
-                                runtime['router'] = lambda nf, gb, _m=_ab_mode, _nl=len(_sel_idx), _rid='': zpa_ablation_scores(nf, gb, _m, n_layers=_nl, rid=_rid)
-                                runtime['router_feat_fn'] = lambda *a, _u=_use_unrope: compute_zero_probe_features_ab(*a, unrope=_u)
-                                runtime['router_is_ab'] = True
-                        else:
-                            _ck = torch.load(config.router_ckpt, map_location='cuda', weights_only=False)
-                            cls = ScaleFreeDriftRouterV2 if _ck.get('version') == 'v2' else ZeroProbeDriftRouter
-                            _r = cls(**_ck['arch']).to('cuda').eval()
-                            _r.load_state_dict(_ck['state_dict'])
-                            runtime['router'] = _r
-                            runtime['router_meta'] = _ck['meta']
-                            runtime['router_feat_fn'] = compute_zero_probe_features
-                    old_toks = source.tokens
-                    new_toks = list(req.origin_input_ids)
-                    p_len = 0
-                    m_lim = min(len(old_toks), s_new_start)
-                    while p_len < m_lim and old_toks[p_len] == new_toks[p_len]:
-                        p_len += 1
-                    s_len = int(req._agentkv_meta.get('suffix_length', 0))
-                    s_old_start = len(old_toks) - s_len
-                    e_old_len = max(1, s_old_start - p_len)
-                    e_new_len = max(1, s_new_start - p_len)
-                    rmeta = runtime['router_meta']
-                    bsize = int(rmeta['block_size'])
-                    layers = runtime['layers']
-                    sel_layers = [layers[int(i)] for i in req._agentkv_meta.get('sel_idx', rmeta['sel_idx'])]
-                    dim = runtime['dim']
-                    freq = runtime.get('freq')
-                    loc_enew = batch.req_to_token_pool.req_to_token[req.req_pool_idx, p_len:s_new_start].long()
-                    tfrac = float(req._agentkv_meta.get('top_frac', config.router_top_frac))
-                    tr0 = time.perf_counter()
-                    msim, mdiff = -1.0, -1.0
-                    if tfrac <= 0.0:
-                        scores = [0.0] * (s_len // bsize) if (s_len // bsize) > 0 else None
-                    elif 'router_k_batch' in runtime:
-                        k_old_list, k_enew_list = [], []
-                        for lid in sel_layers:
-                            key_buf, _ = pool.get_kv_buffer(lid)
-                            if freq is None:
-                                freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
-                                runtime['freq'] = freq
-                            k_old_list.append(source.kv[lid][0])
-                            k_enew_list.append(key_buf[loc_enew])
-                        with torch.no_grad():
-                            res_b = runtime['router_k_batch'](k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim, return_stats=True)
-                        if res_b is not None:
-                            sc_t, msim, mdiff = res_b
-                            scores = sc_t.tolist()
-                        else:
-                            scores = None
-                    else:
-                        kv_old_sub, kv_enew_sub = [], []
-                        for lid in sel_layers:
-                            key_buf, val_buf = pool.get_kv_buffer(lid)
-                            if freq is None:
-                                freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
-                                runtime['freq'] = freq
-                            ok, ov = source.kv[lid]
-                            if ok.device != key_buf.device:
-                                ok, ov = ok.to(key_buf.device), ov.to(val_buf.device)
-                            kv_old_sub.append((ok, ov))
-                            kv_enew_sub.append((key_buf[loc_enew], val_buf[loc_enew]))
-                        nf, gb = runtime['router_feat_fn'](kv_old_sub, kv_enew_sub, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim)
-                        if nf is not None:
-                            with torch.no_grad():
-                                if runtime.get('router_is_ab'):
-                                    scores = runtime['router'](nf, gb, _rid=req.rid).tolist()
-                                else:
-                                    scores = runtime['router'](nf, gb).tolist()
-                        else:
-                            scores = None
-                    if scores is not None:
-                        n_blk = len(scores)
-                        min_sim = float(req._agentkv_meta.get('min_sim', 0.0))
-                        min_diff = float(req._agentkv_meta.get('min_diff', 0.0))
-                        gated_zero = (min_sim > 0.0 and 0.0 <= msim < min_sim) or (min_diff > 0.0 and 0.0 <= mdiff < min_diff)
-                        k = 0 if (tfrac <= 0.0 or gated_zero) else max(1, int(round(n_blk * tfrac)))
-                        top_idx = sorted(range(n_blk), key=lambda i: scores[i], reverse=True)[:k] if k > 0 else []
-                        rep_spans = [[bi * bsize, min(s_len, (bi + 1) * bsize)] for bi in sorted(top_idx)]
-                        new_meta = dict(req._agentkv_meta)
-                        new_meta['repair_token_spans'] = rep_spans
-                        req._agentkv_plan = plan_edit(source.tokens, new_toks, new_meta, runtime['hybrid'], config, source.message_boundaries, req._agentkv_avail_ckpts)
-                        r_ms = 0.0 if tfrac <= 0.0 else (time.perf_counter() - tr0) * 1000.0
-                        emit('router_plan', rid=req.rid, router_ms=round(r_ms, 2), n_blocks=n_blk, n_hot=k, hot_blocks=sorted(top_idx), max_sim=round(msim, 4), max_diff=round(mdiff, 4))
+                    _route_request(req, pool, lambda p_l, s_ns, _r=req: batch.req_to_token_pool.req_to_token[_r.req_pool_idx, p_l:s_ns].long())
             if source is not None and config.pdrc_stride > 0:
                 end_pos = req.extend_range.end
                 cand = None
@@ -466,19 +511,29 @@ def install():
                     session.complete = True
             if session.complete:
                 def _dev_bytes(obj, dev_type):
-                    if isinstance(obj, torch.Tensor):
-                        return obj.numel() * obj.element_size() if obj.device.type == dev_type else 0
-                    if isinstance(obj, dict):
-                        return sum(_dev_bytes(v, dev_type) for v in obj.values())
-                    if isinstance(obj, (tuple, list)):
-                        return sum(_dev_bytes(v, dev_type) for v in obj)
-                    if hasattr(obj, '__dataclass_fields__'):
-                        return sum(_dev_bytes(getattr(obj, f), dev_type) for f in obj.__dataclass_fields__)
-                    return 0
+                    seen = set()
+                    def _walk(x):
+                        if isinstance(x, torch.Tensor):
+                            if x.device.type != dev_type or x.numel() == 0:
+                                return 0
+                            ptr = (x.untyped_storage().data_ptr(), x.untyped_storage().nbytes())
+                            if ptr in seen:
+                                return 0
+                            seen.add(ptr)
+                            return ptr[1]
+                        if isinstance(x, dict):
+                            return sum(_walk(v) for v in x.values())
+                        if isinstance(x, (tuple, list)):
+                            return sum(_walk(v) for v in x)
+                        if hasattr(x, '__dataclass_fields__'):
+                            return sum(_walk(getattr(x, f)) for f in x.__dataclass_fields__)
+                        return 0
+                    return _walk(obj)
                 n_ck = len(next(iter(session.scalar.values())).checkpoints) if session.scalar else 0
                 emit('session_saved', rid=req.rid, tokens=len(session.tokens),
                      gpu_kv_bytes=_dev_bytes(session.kv, 'cuda'), cpu_kv_bytes=_dev_bytes(session.kv, 'cpu'),
                      gpu_gdn_bytes=_dev_bytes(session.scalar, 'cuda'), cpu_gdn_bytes=_dev_bytes(session.scalar, 'cpu'),
+                     store_cpu_bytes=store.bytes('cpu'), store_gpu_bytes=store.bytes('cuda'),
                      n_ckpts=n_ck)
         return native(processor, batch, result)
 

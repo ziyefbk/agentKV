@@ -50,7 +50,7 @@ class EditPlan:
 def plan_edit(old, new, metadata, hybrid=False, config=None, message_boundaries=None, available_checkpoints=None):
     c = config or Config()
     if available_checkpoints is not None:
-        checkpoints = sorted(set(available_checkpoints) | set(message_boundaries or []))
+        checkpoints = sorted(set(available_checkpoints))
     else:
         checkpoints = sorted(set(range(0, len(old)+1, c.stride)) | set(message_boundaries or []))
     stop = metadata.get('suffix_start', 0) + metadata.get('suffix_length', len(new))
@@ -79,7 +79,14 @@ def plan_edit(old, new, metadata, hybrid=False, config=None, message_boundaries=
         seg_stride = c.pdrc_stride
         probe_len = c.pdrc_probe
         for tag, a, b, x, y in ops:
-            if tag != 'equal' or x == 0:
+            if tag != 'equal':
+                continue
+            if y <= offset:
+                continue
+            if x < offset:
+                a += offset - x
+                x = offset
+            if x == 0:
                 continue
             pieces = [(x, y)]
             for left, right in repairs:
@@ -110,11 +117,13 @@ def plan_edit(old, new, metadata, hybrid=False, config=None, message_boundaries=
         repairs = merge_intervals(repairs, c.gap_merge)
         keep = []
         for tag, a, b, x, y in ops:
-            if tag != 'equal' or x == 0: continue
+            if tag != 'equal': continue
             if y <= offset: continue
             if x < offset:
                 a += offset - x
                 x = offset
+            if x == 0:
+                continue
             pieces = [(x, y)]
             for left, right in repairs:
                 pieces = [(u, v) for s, e in pieces for u, v in

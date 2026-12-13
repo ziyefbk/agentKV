@@ -1,0 +1,3502 @@
+[
+  {
+    "id": "cce_0000",
+    "em": 0.0,
+    "es": 63.53,
+    "generated": "    generator.sequence_ids[:, -max_stop_tokens:]",
+    "gt": "sequence_actual[:, -max_stop_string:])[0]"
+  },
+  {
+    "id": "cce_0001",
+    "em": 0.0,
+    "es": 40.38,
+    "generated": "generator.sequence = torch.cat((generator.sequence, batch_token), dim = -1)",
+    "gt": "gen_accept_token(batch_token)"
+  },
+  {
+    "id": "cce_0002",
+    "em": 0.0,
+    "es": 43.84,
+    "generated": "generator.settings.top_k = 0",
+    "gt": "settings.token_repetition_penalty_max = 1.176"
+  },
+  {
+    "id": "cce_0003",
+    "em": 0.0,
+    "es": 57.14,
+    "generated": "utilized_prompt = tokenizer.decode(prompt_ids[0])",
+    "gt": "decode(prompt_ids)[0]"
+  },
+  {
+    "id": "cce_0004",
+    "em": 0.0,
+    "es": 59.74,
+    "generated": "generator.gen_begin_reuse(prompt_ids, gen_settings)",
+    "gt": "gen_begin_reuse(input_ids)"
+  },
+  {
+    "id": "cce_0005",
+    "em": 0.0,
+    "es": 50.0,
+    "generated": "ids, mask = tokenizer.encode(prompts[0], bos = True, eos = False)",
+    "gt": "encode(prompts, return_mask = True)"
+  },
+  {
+    "id": "cce_0006",
+    "em": 0.0,
+    "es": 70.27,
+    "generated": "output = tokenizer.decode(generator.sequence)",
+    "gt": "decode(generator.sequence[0])"
+  },
+  {
+    "id": "cce_0007",
+    "em": 0.0,
+    "es": 24.14,
+    "generated": "config.theta = args.theta",
+    "gt": "calculate_rotary_embedding_base()"
+  },
+  {
+    "id": "cce_0008",
+    "em": 0.0,
+    "es": 82.88,
+    "generated": "output = generator.generate_simple(prompts, max_new_tokens = 200)",
+    "gt": "generate_simple(prompts, max_new_tokens = 200)"
+  },
+  {
+    "id": "cce_0009",
+    "em": 0.0,
+    "es": 33.96,
+    "generated": "    config.alpha = args.alpha\n    config.theta = args.theta\n    config.gpu_split = args.gpu_split\n    config.gpu_peer_fix = args.gpu_peer_fix\n    config.flash_attn = args.flash_attn\n    config.matmul",
+    "gt": "set_auto_map(args.gpu_split)"
+  },
+  {
+    "id": "cce_0010",
+    "em": 0.0,
+    "es": 56.67,
+    "generated": "logits = model.forward(generator.sequence, generator.cache)",
+    "gt": "forward(generator.sequence[:, -1:], cache, input_mask = mask)"
+  },
+  {
+    "id": "cce_0011",
+    "em": 0.0,
+    "es": 52.78,
+    "generated": "assert ConfigRoute(\"a\").enter() == [\"a\"]",
+    "gt": "enter(\"b\") == ConfigRoute(\"a.b\")"
+  },
+  {
+    "id": "cce_0012",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "compile.compile(to_compile)",
+    "gt": "compile(to_compile=to_compile)"
+  },
+  {
+    "id": "cce_0013",
+    "em": 0.0,
+    "es": 48.65,
+    "generated": "export_model_async.register(cls, func)",
+    "gt": "dispatch(cls) is export_model_async:"
+  },
+  {
+    "id": "cce_0014",
+    "em": 0.0,
+    "es": 6.67,
+    "generated": "config.model_path = model_path",
+    "gt": "set_auto_map('17.615,18.8897')"
+  },
+  {
+    "id": "cce_0015",
+    "em": 0.0,
+    "es": 62.34,
+    "generated": "sampled_token, _ = generator.sample(logits_mixed)",
+    "gt": "sample_current(logits_mixed)"
+  },
+  {
+    "id": "cce_0016",
+    "em": 0.0,
+    "es": 40.0,
+    "generated": "logits = model.forward(generator.sequence, cache = cache)",
+    "gt": "sequence[:, -1:], cache, input_mask = mask)"
+  },
+  {
+    "id": "cce_0017",
+    "em": 0.0,
+    "es": 58.33,
+    "generated": "json.dump(opt, f, ensure_ascii=False, indent=4)",
+    "gt": "dump(opt, f, indent=\"\\t\")"
+  },
+  {
+    "id": "cce_0018",
+    "em": 0.0,
+    "es": 46.15,
+    "generated": "generator.set_prompt(ids)",
+    "gt": "gen_begin(ids)"
+  },
+  {
+    "id": "cce_0019",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "final_options.update(config.sources[\"environment\"])",
+    "gt": "update(config.sources[\"default\"])"
+  },
+  {
+    "id": "cce_0020",
+    "em": 0.0,
+    "es": 24.14,
+    "generated": "json.load(f)",
+    "gt": "load(f, object_pairs_hook=OrderedDict)  # noqa"
+  },
+  {
+    "id": "cce_0021",
+    "em": 0.0,
+    "es": 36.07,
+    "generated": "assert agent._config.options[\"active\"] is True",
+    "gt": "active is False"
+  },
+  {
+    "id": "cce_0022",
+    "em": 0.0,
+    "es": 35.48,
+    "generated": "assert config.option(\"app_path\") == os.getcwd()",
+    "gt": "options.keys())"
+  },
+  {
+    "id": "cce_0023",
+    "em": 0.0,
+    "es": 55.07,
+    "generated": "assert client.logger.level == INFO",
+    "gt": "_logger.getEffectiveLevel() == INFO"
+  },
+  {
+    "id": "cce_0024",
+    "em": 0.0,
+    "es": 33.9,
+    "generated": "        subparser.set_defaults(cmd=cmd_class)",
+    "gt": "init_parser(subparser)"
+  },
+  {
+    "id": "cce_0025",
+    "em": 0.0,
+    "es": 62.96,
+    "generated": "if not self._config.option(\"active\"):",
+    "gt": "option(\"active\"):"
+  },
+  {
+    "id": "cce_0026",
+    "em": 0.0,
+    "es": 59.26,
+    "generated": "generator.gen_add(in_tokens)",
+    "gt": "gen_feed_tokens(in_tokens)"
+  },
+  {
+    "id": "cce_0027",
+    "em": 0.0,
+    "es": 16.82,
+    "generated": "generator.ample()",
+    "gt": "gen_prune_to(config.max_seq_len - expect_tokens - extra_prune, tokenizer.newline_token_id)"
+  },
+  {
+    "id": "cce_0028",
+    "em": 0.0,
+    "es": 71.43,
+    "generated": "if generator.ample_tokens > max_tokens:",
+    "gt": "gen_num_tokens() >= max_tokens:"
+  },
+  {
+    "id": "cce_0029",
+    "em": 0.0,
+    "es": 23.26,
+    "generated": "generator.ample()",
+    "gt": "disallow_tokens([tokenizer.newline_token_id, tokenizer.eos_token_id])"
+  },
+  {
+    "id": "cce_0030",
+    "em": 0.0,
+    "es": 82.81,
+    "generated": "        text = tokenizer.decode(generator.sequence_actual[0, -num_res_tokens:])",
+    "gt": "decode(generator.sequence_actual[:, -num_res_tokens:][0])"
+  },
+  {
+    "id": "cce_0031",
+    "em": 0.0,
+    "es": 64.86,
+    "generated": "        text = tokenizer.decode(generator.sequence_actual[0, -num_res_tokens:])",
+    "gt": "sequence_actual[:, -num_res_tokens:][0])"
+  },
+  {
+    "id": "cce_0032",
+    "em": 0.0,
+    "es": 84.85,
+    "generated": "def api_populate():\n    global session\n    return session.get_sessions()",
+    "gt": "api_populate()"
+  },
+  {
+    "id": "cce_0033",
+    "em": 0.0,
+    "es": 42.86,
+    "generated": "    session.achat(user_input))",
+    "gt": "respond_multi(user_input)), mimetype = 'application/json')"
+  },
+  {
+    "id": "cce_0034",
+    "em": 0.0,
+    "es": 26.09,
+    "generated": "else:\n    logging.info(f\"{mobile} sent {message_type} \")\n    logging.info(data)",
+    "gt": "get_delivery(data)"
+  },
+  {
+    "id": "cce_0035",
+    "em": 0.0,
+    "es": 20.83,
+    "generated": "model = ExLlama(model_config)",
+    "gt": "print_options(args)"
+  },
+  {
+    "id": "cce_0036",
+    "em": 0.0,
+    "es": 35.29,
+    "generated": "hook.start()",
+    "gt": "run()"
+  },
+  {
+    "id": "cce_0037",
+    "em": 0.0,
+    "es": 48.28,
+    "generated": "model = MultimodalTransformer.from_pretrained(CKPT_PATH)",
+    "gt": "load_from_checkpoint(CKPT_PATH)"
+  },
+  {
+    "id": "cce_0038",
+    "em": 0.0,
+    "es": 50.98,
+    "generated": "def test_interleave_inverse(n: int):\n    a = FiniteFunction.interleave(n)\n    b = FiniteFunction.interleave(n)",
+    "gt": "cointerleave(n)"
+  },
+  {
+    "id": "cce_0039",
+    "em": 0.0,
+    "es": 63.41,
+    "generated": "FiniteFunction.interleave(n)",
+    "gt": "interleave(n)"
+  },
+  {
+    "id": "cce_0040",
+    "em": 0.0,
+    "es": 31.11,
+    "generated": "req = RequestBuilder(body).build()",
+    "gt": "build_req()"
+  },
+  {
+    "id": "cce_0041",
+    "em": 0.0,
+    "es": 83.93,
+    "generated": "Utils.agg_data(self.detect_data, self.anomaly_duration)",
+    "gt": "agg_diff_fe_calc(self.detect_data, self.anomaly_duration)"
+  },
+  {
+    "id": "cce_0042",
+    "em": 0.0,
+    "es": 58.62,
+    "generated": "cur_fe = Utils.diff_percentile_func(v, duration, is_down)",
+    "gt": "diff_percentile_func(self.detect_data, int(k), is_down)[-1]"
+  },
+  {
+    "id": "cce_0043",
+    "em": 0.0,
+    "es": 44.19,
+    "generated": "diff = Utils().get_diff(detect_data)",
+    "gt": "diff_feature_calc(detect_data, self.default_point)"
+  },
+  {
+    "id": "cce_0044",
+    "em": 0.0,
+    "es": 35.59,
+    "generated": "down_threshold = Utils().calculate_down_threshold(detect_data_diff)",
+    "gt": "turkey_box_plot(detect_data_diff, self.tk_delta)[3]"
+  },
+  {
+    "id": "cce_0045",
+    "em": 0.0,
+    "es": 38.26,
+    "generated": "        up_threshold = Utils.calculate_fft_threshold(freq, search_range)",
+    "gt": "turkey_box_plot([freq[k] for k in search_range])[4]"
+  },
+  {
+    "id": "cce_0046",
+    "em": 0.0,
+    "es": 86.4,
+    "generated": "dd.exceptions.XRobotsTagNoParam, self.rule.is_allowed, None, None)",
+    "gt": "exceptions.TDMRepNoParam, self.rule.is_allowed, None, None)"
+  },
+  {
+    "id": "cce_0047",
+    "em": 0.0,
+    "es": 81.13,
+    "generated": "        header_value = self.get_header_value(headers, self.HEADER_NAME)",
+    "gt": "get_header_value(headers, self.HEADER_NAME)"
+  },
+  {
+    "id": "cce_0048",
+    "em": 0.0,
+    "es": 72.13,
+    "generated": "        header_value = self.get_header_value(response, self.HEADER_NAME)",
+    "gt": "get_header_value_from_response(response, self.HEADER_NAME)"
+  },
+  {
+    "id": "cce_0049",
+    "em": 0.0,
+    "es": 85.0,
+    "generated": ".HEADER_NAME), \"0\")",
+    "gt": "HEADER_NAME), \"noai\")"
+  },
+  {
+    "id": "cce_0050",
+    "em": 0.0,
+    "es": 20.0,
+    "generated": "self.httpsession.get(url, headers=headers, timeout=10)",
+    "gt": "_handle_url(url)"
+  },
+  {
+    "id": "cce_0051",
+    "em": 0.0,
+    "es": 28.57,
+    "generated": "self.assertEqual(self.rule.get_header_value_from_response(response, self.rule.HEADER_NAME), \"tdmrep\")",
+    "gt": "HEADER_NAME), \"0\")"
+  },
+  {
+    "id": "cce_0052",
+    "em": 0.0,
+    "es": 63.64,
+    "generated": "        self.rules.append(XRobotsTagHeader(user_agent=user_agent, respect_noindex=respect_robots))",
+    "gt": "rules.append(XRobotsTagHeader(user_agent))"
+  },
+  {
+    "id": "cce_0053",
+    "em": 0.0,
+    "es": 82.35,
+    "generated": "self.assertEqual(self.rule.get_header_value(response.headers, self.rule.HEADER_NAME), \"0\")",
+    "gt": "get_header_value(response.headers, self.rule.HEADER_NAME), \"0\")"
+  },
+  {
+    "id": "cce_0054",
+    "em": 0.0,
+    "es": 84.21,
+    "generated": "self.assertEqual(self.rule.get_header_value_from_response(response, self.rule.HEADER_NAME), \"noai\")",
+    "gt": "get_header_value_from_response(response, self.rule.HEADER_NAME), \"noai\")"
+  },
+  {
+    "id": "cce_0055",
+    "em": 0.0,
+    "es": 80.0,
+    "generated": "self.assertEqual(self.rule.get_header_value_from_response(response, self.rule.HEADER_NAME), \"tdmrep\")",
+    "gt": "get_header_value_from_response(response, self.rule.HEADER_NAME), \"0\")"
+  },
+  {
+    "id": "cce_0056",
+    "em": 0.0,
+    "es": 98.51,
+    "generated": ". get_header_value(response.headers, self.rule.HEADER_NAME), \"noai\")",
+    "gt": "get_header_value(response.headers, self.rule.HEADER_NAME), \"noai\")"
+  },
+  {
+    "id": "cce_0057",
+    "em": 0.0,
+    "es": 75.52,
+    "generated": "self.assertRaises(dd.exceptions.TDMRepNoParam, self.rule.is_allowed, None, None)",
+    "gt": "exceptions.XRobotsTagNoParam, self.rule.is_allowed, None, None)"
+  },
+  {
+    "id": "cce_0058",
+    "em": 0.0,
+    "es": 48.48,
+    "generated": "        return full_prompt",
+    "gt": "load_prompt()}\""
+  },
+  {
+    "id": "cce_0059",
+    "em": 0.0,
+    "es": 32.65,
+    "generated": "index = pinecone.Index(table_name)",
+    "gt": "list_indexes():"
+  },
+  {
+    "id": "cce_0060",
+    "em": 0.0,
+    "es": 93.49,
+    "generated": "create_index(index_name=table_name, dimension=dimension, metric=metric, pod_type=pod_type)",
+    "gt": "create_index(table_name, dimension=dimension, metric=metric, pod_type=pod_type)"
+  },
+  {
+    "id": "cce_0061",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "index = pinecone.Index(table_name)",
+    "gt": "Index(table_name)"
+  },
+  {
+    "id": "cce_0062",
+    "em": 0.0,
+    "es": 55.05,
+    "generated": "current_tokens_used = token_counter.count_tokens(current_context)",
+    "gt": "count_message_tokens(current_context, model)"
+  },
+  {
+    "id": "cce_0063",
+    "em": 0.0,
+    "es": 84.85,
+    "generated": "self.gamma * value_",
+    "gt": "gamma * value_"
+  },
+  {
+    "id": "cce_0064",
+    "em": 0.0,
+    "es": 41.79,
+    "generated": "self.memory = self.memory[-self.T:]",
+    "gt": "memory.sample_buffer(mode='all')"
+  },
+  {
+    "id": "cce_0065",
+    "em": 0.0,
+    "es": 43.64,
+    "generated": ", self.memory.sample()",
+    "gt": "sample_memory(mode='prioritized')"
+  },
+  {
+    "id": "cce_0066",
+    "em": 0.0,
+    "es": 32.79,
+    "generated": "update_priority(self.sum_tree[index].value)",
+    "gt": "store_transition()"
+  },
+  {
+    "id": "cce_0067",
+    "em": 0.0,
+    "es": 84.44,
+    "generated": "self.update_network_parameters(self.actor, self.target_actor, tau=1.0)",
+    "gt": "update_network_parameters(self.value, self.target_value, tau=1.0)"
+  },
+  {
+    "id": "cce_0068",
+    "em": 0.0,
+    "es": 69.39,
+    "generated": ", self.policy.sample(mu, sigma))",
+    "gt": "policy(mu, sigma)"
+  },
+  {
+    "id": "cce_0069",
+    "em": 0.0,
+    "es": 59.15,
+    "generated": "self.sidebar.addWidget(self.graph_view)",
+    "gt": "splitter.addWidget(self.sidebar)"
+  },
+  {
+    "id": "cce_0070",
+    "em": 0.0,
+    "es": 80.0,
+    "generated": "        self.graph_scene.edge_added.connect(self._add_edge)",
+    "gt": "edge_added.connect(self._add_edge)"
+  },
+  {
+    "id": "cce_0071",
+    "em": 0.0,
+    "es": 44.86,
+    "generated": "    self.graph_scene.edge_double_clicked.connect(self._edge_double_clicked)",
+    "gt": "vertex_added.connect(self._add_vert)"
+  },
+  {
+    "id": "cce_0072",
+    "em": 0.0,
+    "es": 63.64,
+    "generated": "self.graph_scene.set_type(selected, vty)",
+    "gt": "graph_view, selected, vty)"
+  },
+  {
+    "id": "cce_0073",
+    "em": 0.0,
+    "es": 10.53,
+    "generated": "        self.edge.clicked.connect(lambda: self._tool_clicked(ToolType.EDGE))",
+    "gt": "VERTEX))"
+  },
+  {
+    "id": "cce_0074",
+    "em": 0.0,
+    "es": 73.91,
+    "generated": "    g.set_inputs(outputs)",
+    "gt": "set_inputs(tuple(inputs))"
+  },
+  {
+    "id": "cce_0075",
+    "em": 0.0,
+    "es": 23.08,
+    "generated": "type=MaterialTypes.MATERIAL)",
+    "gt": "MATERIAL, url='', iconPath='', rarity=0, name=''))"
+  },
+  {
+    "id": "cce_0076",
+    "em": 0.0,
+    "es": 7.27,
+    "generated": "img_ = img.resize(img_, (1200, 1600))",
+    "gt": "create_image_card(name.title(),bytes_, False ,'Ascension',  0, 0, bg_img)"
+  },
+  {
+    "id": "cce_0077",
+    "em": 0.0,
+    "es": 80.77,
+    "generated": "    g.add_vertex(i, qu, tp, rw)",
+    "gt": "add_vertex(ty[i], qu, rw)"
+  },
+  {
+    "id": "cce_0078",
+    "em": 0.0,
+    "es": 44.74,
+    "generated": "        chara = srs.get_character_by_id(\"1002999\")",
+    "gt": "get_character(target_name=\"march\")"
+  },
+  {
+    "id": "cce_0079",
+    "em": 0.0,
+    "es": 27.5,
+    "generated": "self.assertEqual(chara.name, \"March 7th\")",
+    "gt": "MATERIAL, name='', rarity=4, id=24001))"
+  },
+  {
+    "id": "cce_0080",
+    "em": 0.0,
+    "es": 20.86,
+    "generated": "img.create_image_card(name.title(), card['img'], False, 'Ascension', start_x + (112 * (count_fix - 1)), start_y + (112 * (rows - 1)), bg_img",
+    "gt": "create_card_image(card)"
+  },
+  {
+    "id": "cce_0081",
+    "em": 0.0,
+    "es": 13.33,
+    "generated": "img_.save(f\"{getcwd()}/ascension/{name}-ascension.png\")",
+    "gt": "add_corners(img_,45)"
+  },
+  {
+    "id": "cce_0082",
+    "em": 0.0,
+    "es": 23.26,
+    "generated": "def get_icon_path(cls, v):",
+    "gt": "format(assetId=v)"
+  },
+  {
+    "id": "cce_0083",
+    "em": 0.0,
+    "es": 51.43,
+    "generated": "self.graph_scene.etype_selected.connect(self._etype_selected)",
+    "gt": "vertex_dragged.connect(self._vertex_dragged)"
+  },
+  {
+    "id": "cce_0084",
+    "em": 0.0,
+    "es": 86.96,
+    "generated": "    g.add_edges_from(es2, EdgeType.SIMPLE)",
+    "gt": "add_edges(es1, EdgeType.SIMPLE)"
+  },
+  {
+    "id": "cce_0085",
+    "em": 0.0,
+    "es": 27.45,
+    "generated": "        self.splitter.addWidget(self.sidebar)",
+    "gt": "graph_view.wand_trace_finished.connect(self._wand_trace_finished)"
+  },
+  {
+    "id": "cce_0086",
+    "em": 0.0,
+    "es": 55.86,
+    "generated": "self.graph_scene.edge_dragged.connect(self._edge_dragged)",
+    "gt": "vertex_dropped_onto.connect(self._vertex_dropped_onto)"
+  },
+  {
+    "id": "cce_0087",
+    "em": 0.0,
+    "es": 47.83,
+    "generated": "import openai_forward.config",
+    "gt": "forwarding.openai)"
+  },
+  {
+    "id": "cce_0088",
+    "em": 0.0,
+    "es": 38.46,
+    "generated": "        self.graph_scene.g = new_g",
+    "gt": "select_vertices(new_verts)"
+  },
+  {
+    "id": "cce_0089",
+    "em": 0.0,
+    "es": 53.97,
+    "generated": "self. toolbar.addWidget(widget)",
+    "gt": "layout().insertWidget(1, widget)"
+  },
+  {
+    "id": "cce_0090",
+    "em": 0.0,
+    "es": 14.12,
+    "generated": "        self.action_groups = [proof_actions.ProofActionGroup(*proof_actions.",
+    "gt": "rewrites).copy()]"
+  },
+  {
+    "id": "cce_0091",
+    "em": 0.0,
+    "es": 39.58,
+    "generated": ". load_config_file(config_path, version, sample_rate, emb_channels, fp16)",
+    "gt": "parse_file(config_path)"
+  },
+  {
+    "id": "cce_0092",
+    "em": 0.0,
+    "es": 48.33,
+    "generated": "commons.stochastic_round(x_in, n_channels_tensor, g_l, 0.5)",
+    "gt": "fused_add_tanh_sigmoid_multiply(x_in, g_l, n_channels_tensor)"
+  },
+  {
+    "id": "cce_0093",
+    "em": 0.0,
+    "es": 86.67,
+    "generated": "app.run(**kwargs)",
+    "gt": "run(**kwargs)"
+  },
+  {
+    "id": "cce_0094",
+    "em": 0.0,
+    "es": 52.63,
+    "generated": "        self.action_groups = [proof_actions.ActionGroup(\"proof_actions\")]",
+    "gt": "ProofActionGroup(*proof_actions.rewrites).copy()]"
+  },
+  {
+    "id": "cce_0095",
+    "em": 0.0,
+    "es": 27.27,
+    "generated": "is_half = opts.using_half",
+    "gt": "precision == \"fp16\""
+  },
+  {
+    "id": "cce_0096",
+    "em": 0.0,
+    "es": 44.44,
+    "generated": "        cmd = AddRewriteStep(self.graph_view, g, self.step_view, \"strong comp spiders\")",
+    "gt": "strong_comp(self.graph, g, w, self.graph_scene)"
+  },
+  {
+    "id": "cce_0097",
+    "em": 0.0,
+    "es": 58.97,
+    "generated": "self._side_effect_folder = f'{folder}/side_effect'",
+    "gt": "_side_effect_folder is None:"
+  },
+  {
+    "id": "cce_0098",
+    "em": 0.0,
+    "es": 64.71,
+    "generated": "output_buffer, rate=model.sr, data=out_audio)",
+    "gt": "tgt_sr, data=out_audio)"
+  },
+  {
+    "id": "cce_0099",
+    "em": 0.0,
+    "es": 43.9,
+    "generated": "result.output)",
+    "gt": "output, result.status_code)"
+  },
+  {
+    "id": "cce_0100",
+    "em": 0.0,
+    "es": 24.14,
+    "generated": "        self.graph_view.tool = GraphTool.DraggingOnto",
+    "gt": "graph, v, w):"
+  },
+  {
+    "id": "cce_0101",
+    "em": 0.0,
+    "es": 57.47,
+    "generated": "        self.tab_widget.addTab(self.step_view, \"Proof Steps\")",
+    "gt": "splitter.addWidget(self.step_view)"
+  },
+  {
+    "id": "cce_0102",
+    "em": 0.0,
+    "es": 88.59,
+    "generated": "        anim = anims.fuse(self.graph_scene.vertex_map[w], self.graph_scene.vertex_map[v])",
+    "gt": "fuse(self.graph_scene.vertex_map[v], self.graph_scene.vertex_map[w])"
+  },
+  {
+    "id": "cce_0103",
+    "em": 0.0,
+    "es": 26.67,
+    "generated": "self.graph_scene.add_edge(v, w)",
+    "gt": "vertex_map[w])"
+  },
+  {
+    "id": "cce_0104",
+    "em": 0.0,
+    "es": 30.51,
+    "generated": "anim.setEasingCurve(ease)",
+    "gt": "setStartValue(start or it.scale())"
+  },
+  {
+    "id": "cce_0105",
+    "em": 0.0,
+    "es": 61.54,
+    "generated": "        anim = anims.remove_id(new_g, self.graph_scene, v)",
+    "gt": "remove_id(self.graph_scene.vertex_map[v])"
+  },
+  {
+    "id": "cce_0106",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "update_graph_view(self, select_new: bool = False) -> None:",
+    "gt": "update_graph(self.g, select_new)"
+  },
+  {
+    "id": "cce_0107",
+    "em": 0.0,
+    "es": 76.0,
+    "generated": "    anim.setEndValue(target)",
+    "gt": "setEndValue(float(target))"
+  },
+  {
+    "id": "cce_0108",
+    "em": 0.0,
+    "es": 36.36,
+    "generated": "    def redo(self) -> None:\n        self.graph_view.update_graph(self.new_g, select_new=True)",
+    "gt": "set_graph(self.old_g)"
+  },
+  {
+    "id": "cce_0109",
+    "em": 0.0,
+    "es": 29.17,
+    "generated": "anim.setTargetValue(target)",
+    "gt": "setDuration(duration)"
+  },
+  {
+    "id": "cce_0110",
+    "em": 0.0,
+    "es": 56.47,
+    "generated": "anim.valueChanged.connect(state_changed)",
+    "gt": "currentLoopChanged.connect(set_random_params)"
+  },
+  {
+    "id": "cce_0111",
+    "em": 0.0,
+    "es": 25.81,
+    "generated": "VItem.Opacity, target, duration, ease, start)",
+    "gt": "Properties.Scale)"
+  },
+  {
+    "id": "cce_0112",
+    "em": 0.0,
+    "es": 36.89,
+    "generated": "        cmd = AddRewriteStep(self.graph_view, new_g, self.step_view, \"add identity\")",
+    "gt": "add_id(v, self.graph_scene)"
+  },
+  {
+    "id": "cce_0113",
+    "em": 0.0,
+    "es": 44.19,
+    "generated": "        anim = anims.ante_fuse(self.graph_scene.vertex_map[v], self.graph_scene.vertex_map[left_vert], self.graph_scene.vertex_map[v])",
+    "gt": "unfuse(self.graph, new_g, v, self.graph_scene)"
+  },
+  {
+    "id": "cce_0114",
+    "em": 0.0,
+    "es": 27.37,
+    "generated": "def shake(it: VItem, amount: float, duration: int) -> None:\n    center = it.pos()\n    anim = VItemAnimation(it, VItem.Properties.Position, refresh=False)\n    anim.setDuration(duration)\n    anim",
+    "gt": "setLoopCount(-1)  # Infinite looping"
+  },
+  {
+    "id": "cce_0115",
+    "em": 0.0,
+    "es": 68.0,
+    "generated": "anims.anticipate_move(self.graph_scene.vertex_map[v])",
+    "gt": "back_to_default(self.graph_scene.vertex_map[w])"
+  },
+  {
+    "id": "cce_0116",
+    "em": 0.0,
+    "es": 30.77,
+    "generated": "anims.ender_user",
+    "gt": "remove_id(panel.graph_scene.vertex_map[verts[0]])"
+  },
+  {
+    "id": "cce_0117",
+    "em": 0.0,
+    "es": 57.14,
+    "generated": "anims.ghost(panel.graph_scene.vertex_map[verts[0]], panel.graph_scene.vertex_map[verts[1]])",
+    "gt": "strong_comp(panel.graph, g, verts[0], panel.graph_scene)"
+  },
+  {
+    "id": "cce_0118",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "from_tikz(d[\"initial_graph\"])",
+    "gt": "from_tikz(d[\"initial_graph\"])"
+  },
+  {
+    "id": "cce_0119",
+    "em": 0.0,
+    "es": 34.11,
+    "generated": "        anims.apply_animation(panel.graph_view, anim)",
+    "gt": "fuse(panel.graph_scene.vertex_map[verts[0]], panel.graph_scene.vertex_map[verts[1]])"
+  },
+  {
+    "id": "cce_0120",
+    "em": 0.0,
+    "es": 28.95,
+    "generated": "cjj.log_cost(money, model_name=model_name, task='boolqg', k_ex=k_ex, generally=generally)",
+    "gt": "lark(f\"This run has cost you {round(money, 2)}$: {model_key}.\")"
+  },
+  {
+    "id": "cce_0121",
+    "em": 0.0,
+    "es": 38.36,
+    "generated": "cjj.ordered_dict(cw_dict, top_percentage=top_percentage)",
+    "gt": "SortDict(cw_dict)"
+  },
+  {
+    "id": "cce_0122",
+    "em": 0.0,
+    "es": 23.64,
+    "generated": "        d.pad_index = d.add_symbol(\"<pad>\")\n        d.eos_index = d.add_symbol(\"<eos>\")\n        d.bos_index = d.add_symbol(\"<bos>\")\n        d.unk_index = d.add_symbol(\"<unk>\")",
+    "gt": "finalize(threshold=threshold, nwords=nwords, padding_factor=padding_factor)"
+  },
+  {
+    "id": "cce_0123",
+    "em": 0.0,
+    "es": 67.47,
+    "generated": "return self.decoder_module.decoder(z, graph, neg_graph)",
+    "gt": "decoder(z, graph, neg_graph)"
+  },
+  {
+    "id": "cce_0124",
+    "em": 0.0,
+    "es": 47.62,
+    "generated": "        Dictionary.build_from_corpus(transcript_list, workers, threshold, nwords, padding_factor)",
+    "gt": "add_transcripts_to_dictionary(transcript_list, d, workers)"
+  },
+  {
+    "id": "cce_0125",
+    "em": 0.0,
+    "es": 43.14,
+    "generated": "    cls.extend_enum(cls, name, rgb)",
+    "gt": "add_item(name, name)"
+  },
+  {
+    "id": "cce_0126",
+    "em": 0.0,
+    "es": 12.9,
+    "generated": "    @classmethod\n    def from_index(cls, index: int | ArrayLike[int]) -> enum.Enum | ndarray:",
+    "gt": "from_index(i % len(Color)) for i in range(int(n)))"
+  },
+  {
+    "id": "cce_0127",
+    "em": 0.0,
+    "es": 50.7,
+    "generated": "        self.place_agent(agent)",
+    "gt": "place_agent(agent, top=room_top, size=room_size)"
+  },
+  {
+    "id": "cce_0128",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "from_string(\"open the red door then the blue door\")",
+    "gt": "from_string(\"open the red door then the blue door\")"
+  },
+  {
+    "id": "cce_0129",
+    "em": 0.0,
+    "es": 50.0,
+    "generated": "        y = self.np_random.integers(1, room_size[1] - 1)",
+    "gt": "_rand_int(1, height - 1)"
+  },
+  {
+    "id": "cce_0130",
+    "em": 0.0,
+    "es": 38.46,
+    "generated": "        if not torch.is_grad_enabled() or self.disable_adapters:",
+    "gt": "is_autocast_enabled():"
+  },
+  {
+    "id": "cce_0131",
+    "em": 0.0,
+    "es": 62.07,
+    "generated": "        self.grid.put(self.red_door, x, y)",
+    "gt": "set(x, y, self.red_door)"
+  },
+  {
+    "id": "cce_0132",
+    "em": 0.0,
+    "es": 46.28,
+    "generated": "torch.tensor(examples[\"input\"], dtype=torch.long)",
+    "gt": "full((len(examples[\"prompt\"]), max_length), self.tokenizer.pad_token_id)"
+  },
+  {
+    "id": "cce_0133",
+    "em": 0.0,
+    "es": 36.11,
+    "generated": ". to(torch.device(\"cuda\")) if torch.cuda.is_available() else torch.device(\"cpu\"))",
+    "gt": "stack(v) if isinstance(v, list) else v for k, v in out.items()}"
+  },
+  {
+    "id": "cce_0134",
+    "em": 0.0,
+    "es": 43.37,
+    "generated": ".matmul(x, buffer)",
+    "gt": "matmul(x, buffer) if not transpose else torch.matmul(x, buffer.T)"
+  },
+  {
+    "id": "cce_0135",
+    "em": 0.0,
+    "es": 54.84,
+    "generated": ", space=self._distance_metric)",
+    "gt": "_distance_metric, dim=self._dim)"
+  },
+  {
+    "id": "cce_0136",
+    "em": 0.0,
+    "es": 15.58,
+    "generated": "    def create_conversation_with_query(\n        self, query: str, top_k: int = 3, stream: bool = False\n    ) -> Iterator[tuple[str, str]]:\n        conversation_id = self._create_unique_con",
+    "gt": "query(query, top_k=top_k, modality=\"text\")"
+  },
+  {
+    "id": "cce_0137",
+    "em": 0.0,
+    "es": 16.39,
+    "generated": "def test_simple_linear(self):\n        tree, id_gen = singleline.analysis.preprocess(SIMPLE_FUNC)",
+    "gt": "analysis.preprocess(SIMPLE_FUNC)"
+  },
+  {
+    "id": "cce_0138",
+    "em": 0.0,
+    "es": 58.54,
+    "generated": "    self.id_gen.add(node.id)",
+    "gt": "add_used(node.id)"
+  },
+  {
+    "id": "cce_0139",
+    "em": 0.0,
+    "es": 58.06,
+    "generated": "eigvals, eigvecs = linalg.eigh(dense_matrix)",
+    "gt": "eigh(dense_matrix)"
+  },
+  {
+    "id": "cce_0140",
+    "em": 0.0,
+    "es": 19.67,
+    "generated": "    def test_simple_loop(self):\n        tree, id_gen = singleline.analysis.preprocess(SIMP_LOOP_MUT)",
+    "gt": "analysis.preprocess(SIMP_LOOP_MUT)"
+  },
+  {
+    "id": "cce_0141",
+    "em": 0.0,
+    "es": 29.79,
+    "generated": "        basis_vectors_previous = np.take(basis, np.arange(i), axis=0)",
+    "gt": "asarray([basis[i], basis[i - 1]])"
+  },
+  {
+    "id": "cce_0142",
+    "em": 0.0,
+    "es": 38.46,
+    "generated": "transpile(tree.graph, id_gen, tree)",
+    "gt": "transform.init_loop_mutations(tree.body[2])"
+  },
+  {
+    "id": "cce_0143",
+    "em": 0.0,
+    "es": 43.24,
+    "generated": "        self.assertEqual(len(graph.nodes), 6)",
+    "gt": "misc.get_all_convergence(graph, tree)"
+  },
+  {
+    "id": "cce_0144",
+    "em": 0.0,
+    "es": 39.34,
+    "generated": "        eigvals = linalg.eigh(diag, off_diag)[0]\n        return matfun(eigvals).dot(v0)",
+    "gt": "diagonal_matrix(diag)"
+  },
+  {
+    "id": "cce_0145",
+    "em": 0.0,
+    "es": 56.41,
+    "generated": "    norm = linalg.norm(vec)\n    return vec / norm, norm",
+    "gt": "vector_norm(vec)"
+  },
+  {
+    "id": "cce_0146",
+    "em": 0.0,
+    "es": 24.56,
+    "generated": "            data = self.",
+    "gt": "get_node_data(meshtastic_id=packet[\"fromId\"])"
+  },
+  {
+    "id": "cce_0147",
+    "em": 0.0,
+    "es": 30.59,
+    "generated": "def asymmetric_matrix_from_singular_values(vals, /, nrows, ncols):",
+    "gt": "diagonal(vals) @ Vt"
+  },
+  {
+    "id": "cce_0148",
+    "em": 0.0,
+    "es": 32.35,
+    "generated": "def quadform(v0, /):\n        algorithm = lanczos.tridiagonal_full_reortho(order)\n        _, tridiag = decomp.",
+    "gt": "decompose_fori_loop(v0, Av, algorithm=algorithm)"
+  },
+  {
+    "id": "cce_0149",
+    "em": 0.0,
+    "es": 65.22,
+    "generated": "    dot = linalg.dot(vec1, vec2)\n    return vec1 - dot * vec2, dot",
+    "gt": "vecdot(vec1, vec2)"
+  },
+  {
+    "id": "cce_0150",
+    "em": 0.0,
+    "es": 20.83,
+    "generated": "self.s += self.sample(llp.",
+    "gt": "Transformer(self.ctx))"
+  },
+  {
+    "id": "cce_0151",
+    "em": 0.0,
+    "es": 69.39,
+    "generated": "fx_eigvals = matfun(eigvals)",
+    "gt": "vmap(matfun)(eigvals)"
+  },
+  {
+    "id": "cce_0152",
+    "em": 0.0,
+    "es": 41.18,
+    "generated": "np.zeros(ncols)",
+    "gt": "zeros((depth + 1,))"
+  },
+  {
+    "id": "cce_0153",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": "model.start()",
+    "gt": "smc_steer(model, 4,4)):"
+  },
+  {
+    "id": "cce_0154",
+    "em": 0.0,
+    "es": 58.82,
+    "generated": "        np.sum(fx_eigvals * eigvecs[0] ** 2)",
+    "gt": "vecdot(eigvecs[0, :], fx_eigvals * eigvecs[0, :])"
+  },
+  {
+    "id": "cce_0155",
+    "em": 0.0,
+    "es": 92.96,
+    "generated": "self.set_node_data(meshtastic_id=packet[\"fromId\"], data=telemetry_data)",
+    "gt": "set_node_data(meshtastic_id=packet[\"fromId\"], node_data=telemetry_data)"
+  },
+  {
+    "id": "cce_0156",
+    "em": 0.0,
+    "es": 37.93,
+    "generated": "for node_data_json in self.get_all_node_data():",
+    "gt": "get_data():"
+  },
+  {
+    "id": "cce_0157",
+    "em": 0.0,
+    "es": 68.09,
+    "generated": "response = await self.send_matrix_message(room, reply)",
+    "gt": "send_matrix_message(room.room_id, reply)"
+  },
+  {
+    "id": "cce_0158",
+    "em": 0.0,
+    "es": 17.48,
+    "generated": "n = self.sample(llp.Transformer(self.ctx), proposal=self.locally_optimal_proposal())",
+    "gt": "Geometric(0.5)) + 1"
+  },
+  {
+    "id": "cce_0159",
+    "em": 0.0,
+    "es": 73.5,
+    "generated": "control_flow.fori_loop(lower, upper, body_fun, init_val)",
+    "gt": "fori_loop(lower, upper, body_fun=body_fun, init_val=init_val)"
+  },
+  {
+    "id": "cce_0160",
+    "em": 0.0,
+    "es": 16.3,
+    "generated": "vec, coeffs = control_flow.while_loop(lambda i, x: i < len(vectors), lambda i, x: (i + 1, x - np.dot(vectors[i], vectors[i]) * x), (0,",
+    "gt": "scan(_gram_schmidt_orthogonalise, vec, xs=vectors)"
+  },
+  {
+    "id": "cce_0161",
+    "em": 0.0,
+    "es": 87.5,
+    "generated": "ctx.prompt(prompt)",
+    "gt": "prompt(prompt)"
+  },
+  {
+    "id": "cce_0162",
+    "em": 0.0,
+    "es": 48.98,
+    "generated": "def normalize(self, dict_obj):",
+    "gt": "strip_raw(dict_obj)"
+  },
+  {
+    "id": "cce_0163",
+    "em": 0.0,
+    "es": 45.16,
+    "generated": "self._end_time = self._get_end_time(signal, self._end_time_label)",
+    "gt": "params[self._end_time_label]"
+  },
+  {
+    "id": "cce_0164",
+    "em": 0.0,
+    "es": 37.14,
+    "generated": "        zoom = self.default_zoom",
+    "gt": "config[\"zoom\"] if \"zoom\" in self.config else 8"
+  },
+  {
+    "id": "cce_0165",
+    "em": 0.0,
+    "es": 64.52,
+    "generated": "send_matrix_message(\n        room.room_id, self.generate_response(), formatted=False\n    )",
+    "gt": "send_matrix_message(room.room_id, \"pong!\")"
+  },
+  {
+    "id": "cce_0166",
+    "em": 0.0,
+    "es": 13.89,
+    "generated": "if args.use_mlpackage:\n    mlmodel = ct.models.MLModel(args.model_path, compute_units=compute_unit)\nelse:\n    mlmodel = MLModelProxy(args.model_path, compute_unit)",
+    "gt": "tokenizer_by_name(), **Pythia.tokenizer_by_name()}"
+  },
+  {
+    "id": "cce_0167",
+    "em": 0.0,
+    "es": 74.75,
+    "generated": "models.RaidSubCycle(**json.loads(_raid_sub_cycle))",
+    "gt": "ClanAddedRaidCycleReset(**json.loads(_sub_cycle))"
+  },
+  {
+    "id": "cce_0168",
+    "em": 0.0,
+    "es": 83.42,
+    "generated": ".ane_inputs = AneGPT.build_inputs(inputs[\"input_ids\"], pad_to_length=512, pad_token_id=tok.eos_token_id)",
+    "gt": "build_inputs(inputs['input_ids'], pad_to_length=512, pad_token_id=tok.pad_token_id)"
+  },
+  {
+    "id": "cce_0169",
+    "em": 0.0,
+    "es": 54.29,
+    "generated": "def test_raid_sub_start(self):\n        models.RaidSubStart(**json.loads(_raid_sub_start))",
+    "gt": "RaidStart(**json.loads(_raid_sub_start))"
+  },
+  {
+    "id": "cce_0170",
+    "em": 0.0,
+    "es": 14.04,
+    "generated": "forward(x)",
+    "gt": "kahan_mean(x.to(\"mps\").half(), 4).float().cpu()"
+  },
+  {
+    "id": "cce_0171",
+    "em": 0.0,
+    "es": 76.47,
+    "generated": "test_add_rows_one_by_one(self):\n        self.assertEqual(len(self.session.query(EmbeddingModel).all()), 0)\n        self.repository.add_rows(self.embeddings)\n        self.assertEqual(len(self.session.query(EmbeddingModel).all()),",
+    "gt": "_add_rows_one_by_one(self.embeddings)"
+  },
+  {
+    "id": "cce_0172",
+    "em": 0.0,
+    "es": 30.43,
+    "generated": "self.assertEqual(\n            self.session.query(EmbeddingModel).filter_by(id=\"id2\").first().text,\n            \"some other text\",\n        )",
+    "gt": "add_all(self.embeddings_dict)"
+  },
+  {
+    "id": "cce_0173",
+    "em": 0.0,
+    "es": 21.74,
+    "generated": "self.assertEqual(result, collection)",
+    "gt": "to_dict())"
+  },
+  {
+    "id": "cce_0174",
+    "em": 0.0,
+    "es": 48.1,
+    "generated": "self.index.add_items(embeddings)",
+    "gt": "index.get_current_count() + embeddings.shape[0]"
+  },
+  {
+    "id": "cce_0175",
+    "em": 0.0,
+    "es": 22.22,
+    "generated": "def test_template_get_template():\n    suffix_forward = Templates.get_template(\"suffix_forward\")",
+    "gt": "get(\"suffix_forward\")"
+  },
+  {
+    "id": "cce_0176",
+    "em": 0.0,
+    "es": 29.85,
+    "generated": "def test_zero_one_loss_postproc_property():\n    zero_one_loss = ZeroOneLoss(lambda x: x.upper())\n    assert zero_one_loss.postprocess == lambda x: x.upper()",
+    "gt": "postproc(\"abc\") == \"ABC\""
+  },
+  {
+    "id": "cce_0177",
+    "em": 0.0,
+    "es": 32.88,
+    "generated": "def test_load_template():  \n    template = load_template(\"suffix_forward\")  \n    rendered = template.render(input=\"Test input\", prompt=\"Test prompt\")  \n    assert rendered == \"Test input\\n\\nTest prompt\"",
+    "gt": "render(input=\"input test\", prompt=\"prompt test\")"
+  },
+  {
+    "id": "cce_0178",
+    "em": 0.0,
+    "es": 80.92,
+    "generated": "self.service.collection_repo.get_by_name.return_value = expected_rows",
+    "gt": "collection_repo.get_by_name = Mock(return_value=expected_rows)"
+  },
+  {
+    "id": "cce_0179",
+    "em": 0.0,
+    "es": 22.03,
+    "generated": "expected_output = [0.1, 0.2, 0.3]  # Placeholder for actual expected output",
+    "gt": "model.encode([text], convert_to_numpy=True)"
+  },
+  {
+    "id": "cce_0180",
+    "em": 0.0,
+    "es": 33.96,
+    "generated": ".set_max_token_var(var)",
+    "gt": "entry.config(textvariable=var)"
+  },
+  {
+    "id": "cce_0181",
+    "em": 0.0,
+    "es": 52.87,
+    "generated": "self.notebook.select(len(self.notebook.tabs()) - 1)",
+    "gt": "nametowidget(self.notebook.select())"
+  },
+  {
+    "id": "cce_0182",
+    "em": 0.0,
+    "es": 67.92,
+    "generated": "self.delete(self.fixed_model_menu_items, tk.END)",
+    "gt": "delete(0, present_items - self.fixed_model_menu_items - 1)"
+  },
+  {
+    "id": "cce_0183",
+    "em": 0.0,
+    "es": 10.77,
+    "generated": "self.fixed_model_menu_items = self.add_checkbutton(label=\"Model 1\", command=lambda: self.ui.set_model(\"Model 1\"))",
+    "gt": "index(tk.END) + 1"
+  },
+  {
+    "id": "cce_0184",
+    "em": 0.0,
+    "es": 13.59,
+    "generated": "self.max_token_label.entry.config(validatecommand=self.validate_max_tokens)",
+    "gt": "pack(side=LEFT, padx=(5, 0))"
+  },
+  {
+    "id": "cce_0185",
+    "em": 0.0,
+    "es": 47.06,
+    "generated": "add(notebook, text=\"New Notebook\")",
+    "gt": "add(sheet, text=new_child(parent))"
+  },
+  {
+    "id": "cce_0186",
+    "em": 0.0,
+    "es": 22.86,
+    "generated": "self.notebook.select(len(self.notebook.tabs()) - 1)",
+    "gt": "bind(\"<<NotebookTabChanged>>\", update_notebook_height)"
+  },
+  {
+    "id": "cce_0187",
+    "em": 0.0,
+    "es": 80.39,
+    "generated": "self.notebook.config(height=current_tab.winfo_height())",
+    "gt": "configure(height=current_tab.winfo_reqheight())"
+  },
+  {
+    "id": "cce_0188",
+    "em": 0.0,
+    "es": 26.8,
+    "generated": "ComponentFactory(form=form, type=Component.RADIO, title=\"radio\", order=1)",
+    "gt": "RADIO, is_required=True)"
+  },
+  {
+    "id": "cce_0189",
+    "em": 0.0,
+    "es": 58.82,
+    "generated": "choice.id}]}",
+    "gt": "id}]}"
+  },
+  {
+    "id": "cce_0190",
+    "em": 0.0,
+    "es": 63.16,
+    "generated": "AnswerFactory(submit=submit, component=component_text, value=\"test\")",
+    "gt": "id, component=component_text, answer=\"answer\")"
+  },
+  {
+    "id": "cce_0191",
+    "em": 0.0,
+    "es": 80.0,
+    "generated": "self.notebook.add(text_tab1, text=\"Tab 1\")",
+    "gt": "add(text_tab1, text=\"Tab 1\")"
+  },
+  {
+    "id": "cce_0192",
+    "em": 0.0,
+    "es": 43.24,
+    "generated": "    assert df.iloc[0][\"select\"] == \"1.\\n2.\"",
+    "gt": "iloc[0][0] == \"2023-05-01 00:00:00\""
+  },
+  {
+    "id": "cce_0193",
+    "em": 0.0,
+    "es": 59.85,
+    "generated": "order_list = Component.objects.filter(form=obj.form).order_by(\"order\")",
+    "gt": "objects.filter(form_id=obj.form_id).values_list(\"order\", flat=True)"
+  },
+  {
+    "id": "cce_0194",
+    "em": 0.0,
+    "es": 32.79,
+    "generated": "self.reate = Scrollable(self.root)",
+    "gt": "root.title(\"Forkable Text\")"
+  },
+  {
+    "id": "cce_0195",
+    "em": 0.0,
+    "es": 31.11,
+    "generated": "assert df.shape[0] == 1",
+    "gt": "columns[2] == \"select\""
+  },
+  {
+    "id": "cce_0196",
+    "em": 0.0,
+    "es": 23.81,
+    "generated": "        def debug_info(event=None):\n            print(f\"{self.it=}\")",
+    "gt": "focus_get()=}\")"
+  },
+  {
+    "id": "cce_0197",
+    "em": 0.0,
+    "es": 53.85,
+    "generated": "self.forkable_text.pack(fill=BOTH, expand=True)",
+    "gt": "pack(fill=\"both\", expand=False)"
+  },
+  {
+    "id": "cce_0198",
+    "em": 0.0,
+    "es": 50.0,
+    "generated": "self.add_command(label=title, command=command)",
+    "gt": "item(title, None, command)"
+  },
+  {
+    "id": "cce_0199",
+    "em": 0.0,
+    "es": 53.12,
+    "generated": "self.sheet.pack(fill=BOTH, expand=True)",
+    "gt": "pack(expand=True, fill=X)"
+  },
+  {
+    "id": "cce_0200",
+    "em": 0.0,
+    "es": 19.23,
+    "generated": "font=Sheet.FONT_NAME_PROPORTIONAL)",
+    "gt": "FONT).measure('0')"
+  },
+  {
+    "id": "cce_0201",
+    "em": 0.0,
+    "es": 39.13,
+    "generated": "        self.menu.insert_command(0, label=label, underline=0, accelerator=keystroke, command=command, state=tk.NORMAL if command else tk.DISABLED)",
+    "gt": "item(label, keystroke, command, variable, add)"
+  },
+  {
+    "id": "cce_0202",
+    "em": 0.0,
+    "es": 21.74,
+    "generated": "input_folder = Path(\"build/silesia\")",
+    "gt": "glob(\"*\"))"
+  },
+  {
+    "id": "cce_0203",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": "counter = collections.defaultdict(int)",
+    "gt": "Counter(b\"\".join(data_list))"
+  },
+  {
+    "id": "cce_0204",
+    "em": 0.0,
+    "es": 68.13,
+    "generated": "shutil.move(output, output.parent / relative_extension)",
+    "gt": "copyfile(output, relative_extension)"
+  },
+  {
+    "id": "cce_0205",
+    "em": 0.0,
+    "es": 35.96,
+    "generated": "output = Path(output).relative_to(Path(__file__).parent.parent)",
+    "gt": "relative_to(cmd.build_lib)"
+  },
+  {
+    "id": "cce_0206",
+    "em": 0.0,
+    "es": 61.54,
+    "generated": "compressor.compress(decompressed)",
+    "gt": "write(decompressed)"
+  },
+  {
+    "id": "cce_0207",
+    "em": 0.0,
+    "es": 25.71,
+    "generated": "file = Path(file).resolve()",
+    "gt": "resolve().relative_to(git_repo.working_dir)"
+  },
+  {
+    "id": "cce_0208",
+    "em": 0.0,
+    "es": 15.09,
+    "generated": "        - 4*MvStyleVar.HEADER_PADDING)",
+    "gt": "WindowPadding.value[1])"
+  },
+  {
+    "id": "cce_0209",
+    "em": 0.0,
+    "es": 31.58,
+    "generated": "    dpg.add_texture_tag(texture_id=TEX_PARTIAL_CHECK, tag=\"TEX_PARTIAL_CHECK\")",
+    "gt": "ID_PARTIAL_CHECK.UUID"
+  },
+  {
+    "id": "cce_0210",
+    "em": 0.0,
+    "es": 23.73,
+    "generated": "dpg.set_value(ID_MCB_CHECKBOX, set_checked)",
+    "gt": "Checkbox.value):"
+  },
+  {
+    "id": "cce_0211",
+    "em": 0.0,
+    "es": 49.38,
+    "generated": "class TestService(distributed_pb2_grpc.TestServiceServicer):",
+    "gt": "GrpcServiceServicer):"
+  },
+  {
+    "id": "cce_0212",
+    "em": 0.0,
+    "es": 83.33,
+    "generated": "distributed_pb2_grpc.add_GrpcServiceServicer_to_server(TestService(), server)",
+    "gt": "add_GrpcServiceServicer_to_server(TestService(),server)"
+  },
+  {
+    "id": "cce_0213",
+    "em": 0.0,
+    "es": 60.47,
+    "generated": "cc.getProfile(k, v, lines_str)",
+    "gt": "getProfile(v)"
+  },
+  {
+    "id": "cce_0214",
+    "em": 0.0,
+    "es": 63.83,
+    "generated": "self.metric.update(out.start_logits, out.end_logits, batch[\"example\"])",
+    "gt": "update(batch[\"example_ids\"], out.start_logits, out.end_logits, dataset)"
+  },
+  {
+    "id": "cce_0215",
+    "em": 0.0,
+    "es": 78.87,
+    "generated": "    datamodule.setup(stage=TrainerFn.FITTING)",
+    "gt": "setup(stage=TrainerFn.TESTING)"
+  },
+  {
+    "id": "cce_0216",
+    "em": 0.0,
+    "es": 46.67,
+    "generated": "self.adata = batch[\"dataset\"]",
+    "gt": "trainer.val_dataloaders.dataset"
+  },
+  {
+    "id": "cce_0217",
+    "em": 0.0,
+    "es": 98.67,
+    "generated": "    .filter(f'c.username == \"{username}\"')",
+    "gt": "filter(f'c.username == \"{username}\"')"
+  },
+  {
+    "id": "cce_0218",
+    "em": 0.0,
+    "es": 52.38,
+    "generated": "def get_last_experiment(release_version):\n    experiments = Experiment.filter(f'c.version == \"{release_version}\"')",
+    "gt": "filter(f'c.version == \"{release_version}\"')"
+  },
+  {
+    "id": "cce_0219",
+    "em": 0.0,
+    "es": 73.56,
+    "generated": "embeddings = self._dpr.generate_embeddings_ctx(context)",
+    "gt": "generate_embeddings_ctx(context)"
+  },
+  {
+    "id": "cce_0220",
+    "em": 0.0,
+    "es": 88.57,
+    "generated": "tokenize([\"hello\", \"world hi\"])",
+    "gt": "tokenizer_encode([\"hello\", \"world hi\"])"
+  },
+  {
+    "id": "cce_0221",
+    "em": 0.0,
+    "es": 65.12,
+    "generated": "add_message(Message(self.human_prefix, input_str), Message(self.ai_prefix, output_str))",
+    "gt": "add(Message(self.human_prefix, input_str))"
+  },
+  {
+    "id": "cce_0222",
+    "em": 0.0,
+    "es": 14.04,
+    "generated": "all_messages += f\"{message.role}: {message.text}\\n\"",
+    "gt": "all():"
+  },
+  {
+    "id": "cce_0223",
+    "em": 0.0,
+    "es": 73.24,
+    "generated": "embeddings = st.embed_ctx([\"hello world\"])",
+    "gt": "embed_ctx([\"hello\", \"world\"])"
+  },
+  {
+    "id": "cce_0224",
+    "em": 0.0,
+    "es": 47.37,
+    "generated": "model = helper.get_roberta_model_func()",
+    "gt": "get_roberta_func(tokenizer=tokenizer)"
+  },
+  {
+    "id": "cce_0225",
+    "em": 0.0,
+    "es": 94.92,
+    "generated": "tokenize([\"hello\", \"world\"])",
+    "gt": "tokenize([\"hello\", \"world hi\"])"
+  },
+  {
+    "id": "cce_0226",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "swarm1.run_swarm()",
+    "gt": "run_swarm(1500)"
+  },
+  {
+    "id": "cce_0227",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "swarm1.run_swarm(1500)",
+    "gt": "run_swarm()"
+  },
+  {
+    "id": "cce_0228",
+    "em": 0.0,
+    "es": 63.08,
+    "generated": "hp.MolBundle.read_from('cif', dir_log_file, ranges=range(1000))",
+    "gt": "MolBundle.read_from('g16log', dir_log_file, '*/*.log', num_proc=32)"
+  },
+  {
+    "id": "cce_0229",
+    "em": 0.0,
+    "es": 27.96,
+    "generated": "        hp.ample_dir = os.path.join(hp.ample_dir, 'test')",
+    "gt": "hp_root, '..', 'test', 'output', 'gaussrun')"
+  },
+  {
+    "id": "cce_0230",
+    "em": 0.0,
+    "es": 24.49,
+    "generated": "from pathlib import Path",
+    "gt": "hp_root).joinpath('..', 'test', 'inputs', 'struct', 'abnormal_output.log')"
+  },
+  {
+    "id": "cce_0231",
+    "em": 0.0,
+    "es": 64.0,
+    "generated": "frame = hp.Frame.read_from(path_frame, 'cif')",
+    "gt": "Molecule.read_from(path_frame)"
+  },
+  {
+    "id": "cce_0232",
+    "em": 0.0,
+    "es": 55.91,
+    "generated": "mol = hp.Molecule.read_from(\"CCO\", \"smi\")",
+    "gt": "Molecule.read_from('c1cc2(O[Fe+3]O2)(N)ccc1', 'smi')"
+  },
+  {
+    "id": "cce_0233",
+    "em": 0.0,
+    "es": 79.55,
+    "generated": "hp.Molecule.read_from(mol_path, 'log')",
+    "gt": "Molecule.read_from(mol_path, 'g16log', force=True)"
+  },
+  {
+    "id": "cce_0234",
+    "em": 0.0,
+    "es": 44.87,
+    "generated": "    def __init__(self, mols: Union[Sequence[ci.Molecule], ci.Molecule], path: Optional[PathLike] = None):",
+    "gt": "Molecule], Generator[ci.Molecule, None, None]] = None):"
+  },
+  {
+    "id": "cce_0235",
+    "em": 0.0,
+    "es": 29.73,
+    "generated": "        selected_content = self.content_selection_strategy(contents)",
+    "gt": "info(contents)"
+  },
+  {
+    "id": "cce_0236",
+    "em": 0.0,
+    "es": 24.1,
+    "generated": "from pathlib import Path",
+    "gt": "Molecule.read_from(p) for p in dir_solvents.glob('*.mol2')]"
+  },
+  {
+    "id": "cce_0237",
+    "em": 0.0,
+    "es": 36.0,
+    "generated": "    def __init__(self):\n        dir_solvents = Path(hp.",
+    "gt": "data_root).joinpath('solvents')"
+  },
+  {
+    "id": "cce_0238",
+    "em": 0.0,
+    "es": 69.23,
+    "generated": "metrics.meters['loss'].update(loss.item(), n=len(sim_matrix))",
+    "gt": "update(loss=(loss.item(), len(sim_matrix)))"
+  },
+  {
+    "id": "cce_0239",
+    "em": 0.0,
+    "es": 90.57,
+    "generated": ".item()), n=len(sim_matrix))",
+    "gt": "item(), len(sim_matrix)))"
+  },
+  {
+    "id": "cce_0240",
+    "em": 0.0,
+    "es": 28.07,
+    "generated": "logger.info(\"loss: \" + str(metrics.loss))",
+    "gt": "meters['loss']))"
+  },
+  {
+    "id": "cce_0241",
+    "em": 0.0,
+    "es": 27.12,
+    "generated": "assert helper.layout.media == helper.media",
+    "gt": "media is not None"
+  },
+  {
+    "id": "cce_0242",
+    "em": 0.0,
+    "es": 47.83,
+    "generated": "table = helper.get_table()",
+    "gt": "get_table(\"foo\", [])"
+  },
+  {
+    "id": "cce_0243",
+    "em": 0.0,
+    "es": 77.42,
+    "generated": "assert layout.format_value(None) == []",
+    "gt": "format_value(None) == []"
+  },
+  {
+    "id": "cce_0244",
+    "em": 0.0,
+    "es": 23.26,
+    "generated": "def fetch_reddit_posts(subreddit_name:str, top_posts_limit:int=3) -> dict:\n    # Get the data from a selected subreddit\n    reddit_subreddit = get_subreddit(subreddit_name)\n\n    # Query the top posts",
+    "gt": "clean_up(post.title), \"body\": text_utils.clean_up(post.selftext)} for post in hot_subreddit_posts]"
+  },
+  {
+    "id": "cce_0245",
+    "em": 0.0,
+    "es": 69.03,
+    "generated": "text_utils.find_swear_words(x_word_segments, swear_word_list)",
+    "gt": "filter_text_by_list(x_word_segments,swear_word_list)"
+  },
+  {
+    "id": "cce_0246",
+    "em": 0.0,
+    "es": 78.26,
+    "generated": ".reshape(-1, num_proposals_per_img, 5)",
+    "gt": "split(num_proposals_per_img, 0)"
+  },
+  {
+    "id": "cce_0247",
+    "em": 0.0,
+    "es": 35.42,
+    "generated": "x = generate_subtitles(input_data, swear_word_list, output_data)",
+    "gt": "transcribe_and_align(input_data)"
+  },
+  {
+    "id": "cce_0248",
+    "em": 0.0,
+    "es": 52.17,
+    "generated": "    movie_width, movie_height = utils.get_video_dimensions(input_path)",
+    "gt": "get_video_size(input_path)"
+  },
+  {
+    "id": "cce_0249",
+    "em": 0.0,
+    "es": 56.25,
+    "generated": "        prompt += f\"You already have {self.money_on_table} on the table.\\n\"",
+    "gt": "status.money_on_table} on the table, committed to the bet.\\n\""
+  },
+  {
+    "id": "cce_0250",
+    "em": 0.0,
+    "es": 23.4,
+    "generated": "    def play(self, table, player_status, is_called=False, round_number=None):\n        logging.debug(f\"{self.name} sees the bet is at: {table.bet_amount}\")\n        # print(f\"{self.name} has {",
+    "gt": "get_game_phase(table)"
+  },
+  {
+    "id": "cce_0251",
+    "em": 0.0,
+    "es": 20.0,
+    "generated": "round.deal()",
+    "gt": "table.flop == None"
+  },
+  {
+    "id": "cce_0252",
+    "em": 0.0,
+    "es": 69.72,
+    "generated": "elif self.raise_count < self.raise_limit:",
+    "gt": "bankroll > table.bet_amount and self.raise_count < self.raise_limit:"
+  },
+  {
+    "id": "cce_0253",
+    "em": 0.0,
+    "es": 46.36,
+    "generated": "action = Action(\"RAISE\", min(table.bet_amount, self.max_bet))",
+    "gt": "name} wants to raise. Current Bet is {table.bet_amount}, {self.name} has {self.bankroll}\")"
+  },
+  {
+    "id": "cce_0254",
+    "em": 0.0,
+    "es": 70.0,
+    "generated": "        print(f\"Your current bankroll is {self.bankroll} and you have {self.status.money_on_table} on the table.\")",
+    "gt": "bankroll} in your bankroll and {self.status.money_on_table} on the table\")"
+  },
+  {
+    "id": "cce_0255",
+    "em": 0.0,
+    "es": 90.91,
+    "generated": "self._raise(table, bet_amount)",
+    "gt": "_raise(table, bet_amount)"
+  },
+  {
+    "id": "cce_0256",
+    "em": 0.0,
+    "es": 19.35,
+    "generated": "return Action.FOLD",
+    "gt": "_raise(table)"
+  },
+  {
+    "id": "cce_0257",
+    "em": 0.0,
+    "es": 33.91,
+    "generated": "        prompt += f\"Your best hand with the cards revealed so far is {self.get_best_hand(game_state['hole'], game_state['flop'], game_state['turn'], game_state['river'])}.\\n\"",
+    "gt": "best_hand(game_state['table']).describe()}. This hand includes all available cards from the hole, flop, turn, and river \\n\""
+  },
+  {
+    "id": "cce_0258",
+    "em": 0.0,
+    "es": 51.28,
+    "generated": "assert len(player.hole) == 2",
+    "gt": "_hole) == 2"
+  },
+  {
+    "id": "cce_0259",
+    "em": 0.0,
+    "es": 6.67,
+    "generated": "        player.deal_card(self.deck.cards[cards_dealt])  # Deal the first card to the player\n        cards_dealt += 1",
+    "gt": "draw())"
+  },
+  {
+    "id": "cce_0260",
+    "em": 0.0,
+    "es": 25.0,
+    "generated": "self.deck.draw(3)",
+    "gt": "draw_card() # burn the top card"
+  },
+  {
+    "id": "cce_0261",
+    "em": 0.0,
+    "es": 40.0,
+    "generated": "player.ante = 10",
+    "gt": "place_small_blind(table)"
+  },
+  {
+    "id": "cce_0262",
+    "em": 0.0,
+    "es": 44.0,
+    "generated": "player.hole_cards = [card1, card2]",
+    "gt": "deal_card(card1)"
+  },
+  {
+    "id": "cce_0263",
+    "em": 0.0,
+    "es": 27.27,
+    "generated": "self.escaped_content = entry.replace('\\n', '\\\\n').replace('\\r', '\\\\r')",
+    "gt": "format_text(entry)"
+  },
+  {
+    "id": "cce_0264",
+    "em": 0.0,
+    "es": 29.63,
+    "generated": "self.apsed_user>",
+    "gt": "summary}>')"
+  },
+  {
+    "id": "cce_0265",
+    "em": 0.0,
+    "es": 75.47,
+    "generated": "model = self._model_data['model']",
+    "gt": "_model_data['model']"
+  },
+  {
+    "id": "cce_0266",
+    "em": 0.0,
+    "es": 55.46,
+    "generated": "        self.save_code(run_spec['save_as'], code_string)",
+    "gt": "register_file(run_spec['save_as'], f'Source code for <{self.summary}>')"
+  },
+  {
+    "id": "cce_0267",
+    "em": 0.0,
+    "es": 26.14,
+    "generated": "        if not self.content or not isinstance(self.content, dict):\n            raise InvalidFormat(\"Invalid Python command format. Expected a dictionary with 'code' key.\")",
+    "gt": "send_message(info='More than one script passed in Python but only one can be executed for now')"
+  },
+  {
+    "id": "cce_0268",
+    "em": 0.0,
+    "es": 65.91,
+    "generated": "                model = CompletionModel.get_model(self.config['fix_model'])",
+    "gt": "get(self.config['fix_model'])"
+  },
+  {
+    "id": "cce_0269",
+    "em": 0.0,
+    "es": 10.99,
+    "generated": "    def run(self):\n        \"\"\"Execute the Python code and return the results\"\"\"\n        code = self.args.get('code')\n        save_as = self.args.get('save_as')\n        return_variables = self.args.get('return_variables', [])\n",
+    "gt": "content, list):  # Need future work to handle multiple scripts in one command"
+  },
+  {
+    "id": "cce_0270",
+    "em": 0.0,
+    "es": 10.17,
+    "generated": "self.</think>\n\nself.prompter(instruction + \" \" + input)",
+    "gt": "prompter(instruction=instruction, input=input)"
+  },
+  {
+    "id": "cce_0271",
+    "em": 0.0,
+    "es": 41.67,
+    "generated": "        self.log(\"val_la_score\", self.val_linear_assignment(cpu)(adj_pred, adj_target), batch_size=1)",
+    "gt": "cpu()(pot_edges, batch_pred, target_edges, num_nodes).item(), batch_size=1)"
+  },
+  {
+    "id": "cce_0272",
+    "em": 0.0,
+    "es": 99.22,
+    "generated": ".load_state_dict(torch.load(pretrained_model_path), strict=False)",
+    "gt": "load_state_dict(torch.load(pretrained_model_path), strict=False)"
+  },
+  {
+    "id": "cce_0273",
+    "em": 0.0,
+    "es": 85.19,
+    "generated": "            hg._add_measures(measures)",
+    "gt": "_add_measure_nodes(measures)"
+  },
+  {
+    "id": "cce_0274",
+    "em": 0.0,
+    "es": 67.27,
+    "generated": "    assert sum(p.numel() for p in model.parameters() if p.requires_grad) == 0",
+    "gt": "parameters() if p.requires_grad) == 0"
+  },
+  {
+    "id": "cce_0275",
+    "em": 0.0,
+    "es": 25.29,
+    "generated": "pos_enc = positional_encoding(hg.nodes, hg.edges, num_hops=2)",
+    "gt": "edge_index, len(hg.x), 20)"
+  },
+  {
+    "id": "cce_0276",
+    "em": 0.0,
+    "es": 28.57,
+    "generated": "    model.freeze()",
+    "gt": "requires_grad_(False)"
+  },
+  {
+    "id": "cce_0277",
+    "em": 0.0,
+    "es": 93.02,
+    "generated": "            hg.save(self.save_path)",
+    "gt": "save(self.save_path)"
+  },
+  {
+    "id": "cce_0278",
+    "em": 0.0,
+    "es": 91.53,
+    "generated": "self.prompter(question, choices)",
+    "gt": "prompter(question, choices)"
+  },
+  {
+    "id": "cce_0279",
+    "em": 0.0,
+    "es": 96.0,
+    "generated": ".get_supported_versions()",
+    "gt": "get_supported_versions():"
+  },
+  {
+    "id": "cce_0280",
+    "em": 0.0,
+    "es": 18.92,
+    "generated": "        image = Image.open(image_0_path).convert(\"RGB\")\n        image_1_path = os.path.join(self.vis_root, ann[\"images\"][1])\n        image = Image.open(image_1_path).convert(\"RGB\")",
+    "gt": "vis_root, ann[\"images\"][0])"
+  },
+  {
+    "id": "cce_0281",
+    "em": 0.0,
+    "es": 66.67,
+    "generated": "self.assertEqual(df_channels.count(), 10)",
+    "gt": "assertTrue(df_channels.count() >= self._limit)"
+  },
+  {
+    "id": "cce_0282",
+    "em": 0.0,
+    "es": 54.21,
+    "generated": "self.prompter(instruction, [\"true\", \"false\"])",
+    "gt": "prompter(question, [\"entailment\", \"neutral\", \"contradiction\"])"
+  },
+  {
+    "id": "cce_0283",
+    "em": 0.0,
+    "es": 94.31,
+    "generated": "self.assertEqual(df_upserted.filter('error is null').count(), 6)",
+    "gt": "assertEqual(df_upserted.filter('error is null').count(), 2)"
+  },
+  {
+    "id": "cce_0284",
+    "em": 0.0,
+    "es": 40.62,
+    "generated": "def test_read_channels(self):\n        slack = self._init_slack()\n        df_channels = slack.read_channels()",
+    "gt": "assertIn('id', df_channels.columns)"
+  },
+  {
+    "id": "cce_0285",
+    "em": 0.0,
+    "es": 50.57,
+    "generated": "def test_read_conversations(self):\n        slack = self._init_slack()\n\n        df_conversations = slack.read_conversations()",
+    "gt": "read_conversations(df_channels=slack.read_channels())"
+  },
+  {
+    "id": "cce_0286",
+    "em": 0.0,
+    "es": 36.36,
+    "generated": "df_result.show(truncate=False)",
+    "gt": "assertEquals(expected_schema, df_result.schema)"
+  },
+  {
+    "id": "cce_0287",
+    "em": 0.0,
+    "es": 35.29,
+    "generated": "self.assertEqual(df_upserted.filter('error is null').count(), 6)",
+    "gt": "df_debug(df_upserted)"
+  },
+  {
+    "id": "cce_0288",
+    "em": 0.0,
+    "es": 67.09,
+    "generated": "df_msgs = self.spark.createDataFrame([r(ts, msg, thread_ts) for ts, msg, thread_ts in msgs])",
+    "gt": "spark.createDataFrame([r(msg[0], msg[1], msg[2]) for msg in msgs])"
+  },
+  {
+    "id": "cce_0289",
+    "em": 0.0,
+    "es": 89.36,
+    "generated": "self.df_debug(df_embedded)",
+    "gt": "df_debug(df_embedded)"
+  },
+  {
+    "id": "cce_0290",
+    "em": 0.0,
+    "es": 83.1,
+    "generated": "self.assertEqual(df_result.filter('matches.size() > 0').count(), 1)",
+    "gt": "assertEquals(df_result.filter('cast(matches[0].id as int) > 0').count(), 1)"
+  },
+  {
+    "id": "cce_0291",
+    "em": 0.0,
+    "es": 80.28,
+    "generated": "self.assertEquals(df_embedded.filter(\"openai_error IS NOT NULL\").count(), 0)",
+    "gt": "assertEqual(df_embedded.filter('openai_error is null').count(), 4)"
+  },
+  {
+    "id": "cce_0292",
+    "em": 0.0,
+    "es": 41.79,
+    "generated": "        is_option = random.random() < self.",
+    "gt": "option_prob and len(choices) > 1"
+  },
+  {
+    "id": "cce_0293",
+    "em": 0.0,
+    "es": 31.46,
+    "generated": "df_results.show()",
+    "gt": "assertTrue(df_results.collect()[0].content.startswith(\"<?xml version=\"))"
+  },
+  {
+    "id": "cce_0294",
+    "em": 0.0,
+    "es": 48.65,
+    "generated": "instruction = self.prompter(question)",
+    "gt": "prompter(question, [\"true\", \"false\"])"
+  },
+  {
+    "id": "cce_0295",
+    "em": 0.0,
+    "es": 36.52,
+    "generated": "image_path = os.path.join(self.vis_root, image_name)",
+    "gt": "vis_root, ann[\"split\"], \"images\", ann[\"directory\"], image_name)"
+  },
+  {
+    "id": "cce_0296",
+    "em": 0.0,
+    "es": 15.53,
+    "generated": "index.search(private_features, num_nearest_neighbor)",
+    "gt": "info(f'Number of samples in index: {index.ntotal}')"
+  },
+  {
+    "id": "cce_0297",
+    "em": 0.0,
+    "es": 35.71,
+    "generated": "    logging.info('Starting the process with arguments: %s', args)",
+    "gt": "info(f'config: {args}')"
+  },
+  {
+    "id": "cce_0298",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "from_command_line_args(api_args)",
+    "gt": "from_command_line_args(api_args)"
+  },
+  {
+    "id": "cce_0299",
+    "em": 0.0,
+    "es": 83.58,
+    "generated": "        logging.info(f'Loaded {cnt} samples.')",
+    "gt": "info(f'loaded {cnt} samples')"
+  },
+  {
+    "id": "cce_0300",
+    "em": 0.0,
+    "es": 42.74,
+    "generated": "        warnings.warn('variation_degree is not supported for DALLE API')",
+    "gt": "info(f'Ignoring variation degree {variation_degree}')"
+  },
+  {
+    "id": "cce_0301",
+    "em": 0.0,
+    "es": 34.29,
+    "generated": "version = version_finder.find_version()",
+    "gt": "get_latest_version(Config.host)"
+  },
+  {
+    "id": "cce_0302",
+    "em": 0.0,
+    "es": 15.38,
+    "generated": "    @property\n    def is_image(self) -> bool:\n        return self.type in [BundleType.IMAGE]",
+    "gt": "TEXTURE_2D, BundleType.Sprite]"
+  },
+  {
+    "id": "cce_0303",
+    "em": 0.0,
+    "es": 36.36,
+    "generated": "self._version,self._name}\"",
+    "gt": "name)}\""
+  },
+  {
+    "id": "cce_0304",
+    "em": 0.0,
+    "es": 55.0,
+    "generated": "        if type(self).type_.value == ManifestType.MANIFEST.value:\n            endpoint = f\"{ManifestType.MANIFEST.value}/{self._hash[:2]}/{self._hash}\"\n        else:\n            endpoint = f\"{type",
+    "gt": "_type) == ManifestType:"
+  },
+  {
+    "id": "cce_0305",
+    "em": 0.0,
+    "es": 71.11,
+    "generated": ".get_files(match)",
+    "gt": "get_files(match) + manifests"
+  },
+  {
+    "id": "cce_0306",
+    "em": 0.0,
+    "es": 26.67,
+    "generated": "processing_utils.hash_user(processing_utils.escaped_user)",
+    "gt": "hash_str(repr([self.question, self.close_date]))"
+  },
+  {
+    "id": "cce_0307",
+    "em": 0.0,
+    "es": 32.61,
+    "generated": "    def _configure_logger(self):\n        logger.configure_logger(self._root_folder, LOGGER_FILE_NAME, self._log_verbosity)",
+    "gt": "create_logger(os.path.join(self._root_folder, LOGGER_FILE_NAME))"
+  },
+  {
+    "id": "cce_0308",
+    "em": 0.0,
+    "es": 60.0,
+    "generated": "tokenizer.load_tokenizer(json_file)",
+    "gt": "load_from_json(json_file)"
+  },
+  {
+    "id": "cce_0309",
+    "em": 0.0,
+    "es": 79.07,
+    "generated": "grad_norm = utils.get_grad_norm_(model.parameters())",
+    "gt": "get_grad_norm_(model.parameters())"
+  },
+  {
+    "id": "cce_0310",
+    "em": 0.0,
+    "es": 10.58,
+    "generated": "        self._cdm_data.add_person(person_id=person_id, year_of_birth=year_of_birth, month_of_birth=month_of_birth, day_of_birth=day_of_birth, gender_concept_id=gender_concept_id)",
+    "gt": "CdmDataWithLabels):"
+  },
+  {
+    "id": "cce_0311",
+    "em": 0.0,
+    "es": 63.49,
+    "generated": "response = info.l2_snapshot(coin=\"BTC\")",
+    "gt": "l2_snapshot(coin=\"DYDX\")"
+  },
+  {
+    "id": "cce_0312",
+    "em": 0.0,
+    "es": 29.27,
+    "generated": "def test_get_user_fills():\n    info = Info(skip_ws=True)\n    response = info.user_fills(\"0x5e9ee1089755c3435139848e",
+    "gt": "user_fills(\"0xb7b6f3cea3f66bf525f5d8f965f6dbf6d9b017b2\")"
+  },
+  {
+    "id": "cce_0313",
+    "em": 0.0,
+    "es": 28.85,
+    "generated": "def user_state(self, address: str) -> Any:\n        \"\"\"Retrieve trading details about a user.\n\n        POST /info\n\n        Args:\n            address (str): Onchain address in 42-character hexadecimal format;\n                            e.g",
+    "gt": "post(\"/info\", {\"type\": \"clearinghouseState\", \"user\": address})"
+  },
+  {
+    "id": "cce_0314",
+    "em": 0.0,
+    "es": 14.29,
+    "generated": "@pytest.mark.vcr()\n@pytest.mark.parametrize(\"endTime\", [None, 1684811870000])\ndef test_get_funding_history(endTime):\n    info = Info(skip_ws=True)\n    if",
+    "gt": "funding_history(coin=\"BTC\", startTime=1681923833000)"
+  },
+  {
+    "id": "cce_0315",
+    "em": 0.0,
+    "es": 14.41,
+    "generated": "@pytest.mark.vcr()",
+    "gt": "candles_snapshot(coin=\"kPEPE\", interval=\"1h\", startTime=1684702007000, endTime=1684784807000)"
+  },
+  {
+    "id": "cce_0316",
+    "em": 0.0,
+    "es": 25.97,
+    "generated": "    \"ETH\": exchange.ETH)",
+    "gt": "coin_to_asset[\"ETH\"]][\"position\"][\"leverage\"], indent=2))"
+  },
+  {
+    "id": "cce_0317",
+    "em": 0.0,
+    "es": 58.06,
+    "generated": "exchange.add_margin(\"ETH\", 1)",
+    "gt": "update_isolated_margin(1, \"ETH\"))"
+  },
+  {
+    "id": "cce_0318",
+    "em": 0.0,
+    "es": 35.4,
+    "generated": "order_result = exchange.place_order(COIN, sz, px, side=\"buy\")",
+    "gt": "order(coin, True, sz, px, {\"limit\": {\"tif\": \"Gtc\"}})"
+  },
+  {
+    "id": "cce_0319",
+    "em": 0.0,
+    "es": 56.67,
+    "generated": ".set_leverage(\"ETH\", 21, \"cross\")",
+    "gt": "update_leverage(21, \"ETH\"))"
+  },
+  {
+    "id": "cce_0320",
+    "em": 0.0,
+    "es": 67.33,
+    "generated": "cancel_result = exchange.cancel(\"OP\", status[\"resting\"][\"oid\"])",
+    "gt": "cancel(coin, status[\"resting\"][\"oid\"])"
+  },
+  {
+    "id": "cce_0321",
+    "em": 0.0,
+    "es": 49.18,
+    "generated": "approve_result, agent_key = exchange.approve()",
+    "gt": "approve_agent()"
+  },
+  {
+    "id": "cce_0322",
+    "em": 0.0,
+    "es": 85.37,
+    "generated": "config.set_fast_llm_model(\"gpt-3.5-turbo\")",
+    "gt": "set_fast_llm_model(\"gpt-3.5-turbo-test\")"
+  },
+  {
+    "id": "cce_0323",
+    "em": 0.0,
+    "es": 67.57,
+    "generated": "self.assertEqual(config.smart_llm_model, \"gpt-4\")",
+    "gt": "smart_llm_model, \"gpt-4\")"
+  },
+  {
+    "id": "cce_0324",
+    "em": 0.0,
+    "es": 56.34,
+    "generated": "self.assertEqual(config.slow_token_limit, 2048)",
+    "gt": "smart_token_limit, 8000)"
+  },
+  {
+    "id": "cce_0325",
+    "em": 0.0,
+    "es": 65.22,
+    "generated": "test_get_relevant(self):\n        query = \"Sample query\"\n        relevant_texts = self.cache.get_relevant(query, k=2)\n        self.assertEqual(len(relevant_texts), 2)",
+    "gt": "get_relevant(text1, 1)"
+  },
+  {
+    "id": "cce_0326",
+    "em": 0.0,
+    "es": 72.73,
+    "generated": "self.assertEqual(config.fast_llm_model, \"gpt-3.5-turbo\")",
+    "gt": "fast_llm_model, \"gpt-3.5-turbo\")"
+  },
+  {
+    "id": "cce_0327",
+    "em": 0.0,
+    "es": 64.0,
+    "generated": "self.assertEqual(config.smart_token_limit, 5000)",
+    "gt": "set_smart_token_limit(9000)"
+  },
+  {
+    "id": "cce_0328",
+    "em": 0.0,
+    "es": 43.14,
+    "generated": "speak.speak(content)",
+    "gt": "say_text(f\"{title}. {content}\")"
+  },
+  {
+    "id": "cce_0329",
+    "em": 0.0,
+    "es": 84.75,
+    "generated": "config.set_fast_token_limit(4000)",
+    "gt": "set_fast_token_limit(5000)"
+  },
+  {
+    "id": "cce_0330",
+    "em": 0.0,
+    "es": 52.63,
+    "generated": "order_result = exchange.order(\"ETH\", \"USDC\", 1, 10000, \"limit\", \"buy\", \"ioc\")",
+    "gt": "order(\"ETH\", True, 0.2, 1000, {\"limit\": {\"tif\": \"Gtc\"}})"
+  },
+  {
+    "id": "cce_0331",
+    "em": 0.0,
+    "es": 65.71,
+    "generated": "self.assertEqual(config.fast_token_limit, 4000)",
+    "gt": "fast_token_limit, 4000)"
+  },
+  {
+    "id": "cce_0332",
+    "em": 0.0,
+    "es": 23.81,
+    "generated": ".run_agent(\n            agent_id=self.settings.agent_id,\n            agent_config=self.settings.agent_config,\n            event=self.event,\n        )",
+    "gt": "run_agent(self.settings.agent_id, self.settings.agent_config, self.event)"
+  },
+  {
+    "id": "cce_0333",
+    "em": 0.0,
+    "es": 97.87,
+    "generated": ".encode(prompt_message))",
+    "gt": "encode(prompt_message))"
+  },
+  {
+    "id": "cce_0334",
+    "em": 0.0,
+    "es": 97.78,
+    "generated": ".ensure_branch_exists()",
+    "gt": "ensure_branch_exists()"
+  },
+  {
+    "id": "cce_0335",
+    "em": 0.0,
+    "es": 52.43,
+    "generated": "self.issues.create_comment(issue_number, message)",
+    "gt": "publish_service.publish_comment(message, issue_number)"
+  },
+  {
+    "id": "cce_0336",
+    "em": 0.0,
+    "es": 61.22,
+    "generated": "tokens = tokenizer.encode(content)",
+    "gt": "encode(content)"
+  },
+  {
+    "id": "cce_0337",
+    "em": 0.0,
+    "es": 65.06,
+    "generated": "response = image_api.lambda_handler(event, context=None)",
+    "gt": "lambda_handler(event, None)"
+  },
+  {
+    "id": "cce_0338",
+    "em": 0.0,
+    "es": 42.67,
+    "generated": "self.logger.info(f\"Requesting more information from the user: {arguments.message}\")",
+    "gt": "log.error(f\"Expected issue to be of type Issue, got {type(issue)}\")"
+  },
+  {
+    "id": "cce_0339",
+    "em": 0.0,
+    "es": 29.27,
+    "generated": "from fastapi.security.api_key import APIKeyHeader",
+    "gt": "api_key_header, auto_error=False)"
+  },
+  {
+    "id": "cce_0340",
+    "em": 0.0,
+    "es": 45.83,
+    "generated": "user.update(**body.dict())",
+    "gt": "id == body.id).first()"
+  },
+  {
+    "id": "cce_0341",
+    "em": 0.0,
+    "es": 98.04,
+    "generated": "    .rate).filter(Rating.image_id == image_id).scalar()",
+    "gt": "rate)).filter(Rating.image_id == image_id).scalar()"
+  },
+  {
+    "id": "cce_0342",
+    "em": 0.0,
+    "es": 57.97,
+    "generated": "app.include_router(users.router, prefix=\"/api\")",
+    "gt": "router, prefix='/api')"
+  },
+  {
+    "id": "cce_0343",
+    "em": 100.0,
+    "es": 100.0,
+    "generated": "get_images_by_tag(tag_name, limit, offset, db)",
+    "gt": "get_images_by_tag(tag_name, limit, offset, db)"
+  },
+  {
+    "id": "cce_0344",
+    "em": 0.0,
+    "es": 55.24,
+    "generated": "token_blacklisted = await repository_users.is_token_blacklisted(token, db)",
+    "gt": "is_blacklisted_token(token, db)"
+  },
+  {
+    "id": "cce_0345",
+    "em": 0.0,
+    "es": 54.79,
+    "generated": "tag = await repository_tag.find_tag(tag_name, db)",
+    "gt": "delete_tag(tag_name, db)"
+  },
+  {
+    "id": "cce_0346",
+    "em": 0.0,
+    "es": 68.97,
+    "generated": "user = await repository_users.update_avatar(current_user, src_url, db)",
+    "gt": "update_avatar(current_user.email, src_url, db)"
+  },
+  {
+    "id": "cce_0347",
+    "em": 0.0,
+    "es": 64.71,
+    "generated": "exist_user = await repository_users.get_user_by_email(body.email, db)",
+    "gt": "get_user_by_email(body.email, db)"
+  },
+  {
+    "id": "cce_0348",
+    "em": 0.0,
+    "es": 62.96,
+    "generated": "update_tag(tag_id, body, db)",
+    "gt": "find_tag_by_id(tag_id, db)"
+  },
+  {
+    "id": "cce_0349",
+    "em": 0.0,
+    "es": 54.42,
+    "generated": "access_token = await auth_service.create_email_token(data={\"sub\": user.email, \"scope\": \"email_token\"})",
+    "gt": "create_access_token(data={\"sub\": user.email})"
+  },
+  {
+    "id": "cce_0350",
+    "em": 0.0,
+    "es": 70.13,
+    "generated": "await repository_users.update_user(body, user, db)",
+    "gt": "update_user(body, user, db)"
+  },
+  {
+    "id": "cce_0351",
+    "em": 0.0,
+    "es": 63.79,
+    "generated": "await repository_users.update_user_token(user, access_token, refresh_token, db)",
+    "gt": "update_token(user, refresh_token, db)"
+  },
+  {
+    "id": "cce_0352",
+    "em": 0.0,
+    "es": 40.0,
+    "generated": "get_current_user_email(token, db)",
+    "gt": "decode_refresh_token(token)"
+  },
+  {
+    "id": "cce_0353",
+    "em": 0.0,
+    "es": 29.24,
+    "generated": "async def read_user_profile_by_username(login: str, db: Session = Depends(get_db), current_user: User = Depends(auth_service.get_current_user)):",
+    "gt": "get_user_profile(login, db)"
+  },
+  {
+    "id": "cce_0354",
+    "em": 0.0,
+    "es": 40.48,
+    "generated": "public_id = CloudImage.generate_name_image()",
+    "gt": "generate_name_avatar(current_user.email)"
+  },
+  {
+    "id": "cce_0355",
+    "em": 0.0,
+    "es": 64.37,
+    "generated": "r = CloudImage.upload(file.file, public_id, overwrite=True)",
+    "gt": "upload(file.file, public_id)"
+  },
+  {
+    "id": "cce_0356",
+    "em": 0.0,
+    "es": 58.54,
+    "generated": "await repository_users.add_blacklisted_token(token, db)",
+    "gt": "add_to_blacklist(token, db)"
+  },
+  {
+    "id": "cce_0357",
+    "em": 0.0,
+    "es": 21.43,
+    "generated": "to_float_layer = torch_util.to_float_layer",
+    "gt": "UInt8ToFloat()"
+  },
+  {
+    "id": "cce_0358",
+    "em": 0.0,
+    "es": 76.6,
+    "generated": "    tag_name == \"test_1\"",
+    "gt": "tag_name == \"test\").first()"
+  },
+  {
+    "id": "cce_0359",
+    "em": 0.0,
+    "es": 73.33,
+    "generated": "self._model = dqn_model.DQNModel(model_config, self._env)",
+    "gt": "DQNModel(model_config, self._env)"
+  },
+  {
+    "id": "cce_0360",
+    "em": 0.0,
+    "es": 91.34,
+    "generated": "torch_util.scale_torch_dict(1.0 / self._updates_per_iter, train_info)",
+    "gt": "scale_torch_dict(1.0 / self._updates_per_iter, train_info)"
+  },
+  {
+    "id": "cce_0361",
+    "em": 0.0,
+    "es": 89.23,
+    "generated": "util.set_random_seed(args.rand_seed)",
+    "gt": "set_rand_seed(args.rand_seed)"
+  },
+  {
+    "id": "cce_0362",
+    "em": 0.0,
+    "es": 82.35,
+    "generated": "update_tag(tag_id, body, db)",
+    "gt": "edit_tag(tag, body, db)"
+  },
+  {
+    "id": "cce_0363",
+    "em": 0.0,
+    "es": 87.67,
+    "generated": "pg_model.PGModel(model_config, self._env)",
+    "gt": "PGModel(model_config, self._env)"
+  },
+  {
+    "id": "cce_0364",
+    "em": 0.0,
+    "es": 87.67,
+    "generated": "bc_model.BCModel(model_config, self._env)",
+    "gt": "BCModel(model_config, self._env)"
+  },
+  {
+    "id": "cce_0365",
+    "em": 0.0,
+    "es": 87.93,
+    "generated": "agent_builder.build_agent(expert_config, self._env, self._device)",
+    "gt": "build_agent(expert_config, self._env, self._device)"
+  },
+  {
+    "id": "cce_0366",
+    "em": 0.0,
+    "es": 41.86,
+    "generated": "obs_dtype = torch_util.numpy_dtype_to_torch(np.float32)",
+    "gt": "torch_dtype_to_numpy(obs.dtype)"
+  },
+  {
+    "id": "cce_0367",
+    "em": 0.0,
+    "es": 73.33,
+    "generated": "self._model = cem_model.CEMModel(model_config, self._env)",
+    "gt": "CEMModel(model_config, self._env)"
+  },
+  {
+    "id": "cce_0368",
+    "em": 0.0,
+    "es": 89.11,
+    "generated": "torch_util.scale_torch_dict(1.0 / num_steps, train_info)",
+    "gt": "scale_torch_dict(1.0 / num_steps, train_info)"
+  },
+  {
+    "id": "cce_0369",
+    "em": 0.0,
+    "es": 87.64,
+    "generated": "                torch_util.add_torch_dict(critic_info, train_info)\n        torch_util.scale_torch_dict(1.0 / num_batches, train_info)\n        return train_info",
+    "gt": "add_torch_dict(critic_info, train_info)"
+  },
+  {
+    "id": "cce_0370",
+    "em": 0.0,
+    "es": 89.52,
+    "generated": "torch_util.scale_torch_dict(1.0 / num_batches, train_info)",
+    "gt": "scale_torch_dict(1.0 / num_batches, train_info)"
+  },
+  {
+    "id": "cce_0371",
+    "em": 0.0,
+    "es": 30.43,
+    "generated": "train_dataset.iterate()",
+    "gt": "get_tqdm(device, True):"
+  },
+  {
+    "id": "cce_0372",
+    "em": 0.0,
+    "es": 28.57,
+    "generated": "actual.sort()\nexpected = list(filter(lambda c: c.item.enum_field == CountEnum.one, contents))\nassert actual == expected",
+    "gt": "One, contents))"
+  },
+  {
+    "id": "cce_0373",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": ". predict(seg_waveform)",
+    "gt": "pred_topk_with_label(seg_waveform, chunk_time=sc_chunk_time, step_ratio=sc_step_ratio, topk=topk)"
+  },
+  {
+    "id": "cce_0374",
+    "em": 0.0,
+    "es": 62.16,
+    "generated": "        self.sqa_model.load_state_dict(model_dict)",
+    "gt": "load_state_dict(pretrained_dict)"
+  },
+  {
+    "id": "cce_0375",
+    "em": 0.0,
+    "es": 42.2,
+    "generated": ".estimate_score(self, waveform, max_time=60)",
+    "gt": "estimate_score_bw_embs(nmr_embs[:,:,:end-start], input_test_embs)"
+  },
+  {
+    "id": "cce_0376",
+    "em": 0.0,
+    "es": 83.19,
+    "generated": "embedding = openai.Embedding.create(input=input, model=self.model)",
+    "gt": "Embedding.create(input=input, model=self.model)"
+  },
+  {
+    "id": "cce_0377",
+    "em": 0.0,
+    "es": 59.05,
+    "generated": "pred = self.model(chunk_waveform, chunk_mask)",
+    "gt": "extract_features(chunk_waveform, padding_mask=chunk_mask)[0]"
+  },
+  {
+    "id": "cce_0378",
+    "em": 0.0,
+    "es": 71.88,
+    "generated": "except exceptions.CypherSyntaxError as e:\n    raise ValueError(f\"Invalid Cypher query: {e}\") from e",
+    "gt": "CypherSyntaxError as e:"
+  },
+  {
+    "id": "cce_0379",
+    "em": 0.0,
+    "es": 48.48,
+    "generated": "        nmr_emb = self.sqa_model.emb(nmr_feat)",
+    "gt": "extract_embeddings(nmr_feat)"
+  },
+  {
+    "id": "cce_0380",
+    "em": 0.0,
+    "es": 24.14,
+    "generated": "@neo4j.DatabaseDriver()",
+    "gt": "driver(host, auth=(user, password))"
+  },
+  {
+    "id": "cce_0381",
+    "em": 0.0,
+    "es": 44.07,
+    "generated": "except exceptions.AuthorizationError as e:",
+    "gt": "ClientError as e:"
+  },
+  {
+    "id": "cce_0382",
+    "em": 0.0,
+    "es": 73.76,
+    "generated": "response = chat_gpt_client.chat(user_message, conversation_id=conversation_id)",
+    "gt": "converse(message=user_message, conversation_id=conversation_id)"
+  },
+  {
+    "id": "cce_0383",
+    "em": 0.0,
+    "es": 65.06,
+    "generated": "get_messages(query=\"Hello\", topk=1)",
+    "gt": "get_messages(conversation_id=\"1\", query=\"Hello\")"
+  },
+  {
+    "id": "cce_0384",
+    "em": 0.0,
+    "es": 80.73,
+    "generated": "add_conversation(Memory(conversation_id=\"test_conversation_id\"))",
+    "gt": "add_conversation(Memory(conversation_id=\"1\"))"
+  },
+  {
+    "id": "cce_0385",
+    "em": 0.0,
+    "es": 59.38,
+    "generated": "assert len(memory_manager.conversations) == 0",
+    "gt": "conversations) == 0"
+  },
+  {
+    "id": "cce_0386",
+    "em": 0.0,
+    "es": 78.79,
+    "generated": "memory_manager.add_message(conversation_id=\"1\", human=\"Hello\", assistant=\"Hi there!\")",
+    "gt": "add_message(conversation_id=\"1\", human=\"Hello\", assistant=\"Hello. How are you?\")"
+  },
+  {
+    "id": "cce_0387",
+    "em": 0.0,
+    "es": 68.24,
+    "generated": "dse.add_input_seed(Seed(b\"./6\\x00AZERAZER\\x00AZERAZER\"))",
+    "gt": "add_input_seed(Seed(b\"AZER\"))"
+  },
+  {
+    "id": "cce_0388",
+    "em": 0.0,
+    "es": 62.98,
+    "generated": "dse.add_input_seed(Seed(CompositeData(argv=[b\"./1\", b\"XXXX\"], files={\"stdin\": b\"YYYY\"})))",
+    "gt": "add_input_seed(Seed(CompositeData(files={\"stdin\": b\"AZERZAER\", \"tmp.covpro\": b\"AZERAEZR\"})))"
+  },
+  {
+    "id": "cce_0389",
+    "em": 0.0,
+    "es": 14.17,
+    "generated": "dse.callback_manager.register_pre_instruction_callback(trace_inst)",
+    "gt": "add_input_seed(Seed(CompositeData(argv=[b\"./4\", b\"AAAAAA\"])))"
+  },
+  {
+    "id": "cce_0390",
+    "em": 0.0,
+    "es": 69.84,
+    "generated": "query.ordered(set_query, **kwargs)",
+    "gt": "paginate(set_query, **kwargs)"
+  },
+  {
+    "id": "cce_0391",
+    "em": 0.0,
+    "es": 61.73,
+    "generated": "dse.add_input_seed(Seed(b\"\"))",
+    "gt": "add_input_seed(Seed(b\"./6\\x00AZERAZER\\x00AZERAZER\"))"
+  },
+  {
+    "id": "cce_0392",
+    "em": 0.0,
+    "es": 70.77,
+    "generated": "dse.add_input_seed(Seed(CompositeData(argv=[b\"./3\", b\"AAAAAA\"])))",
+    "gt": "add_input_seed(Seed(CompositeData(files={\"stdin\": b\"AZERAZER\"})))"
+  },
+  {
+    "id": "cce_0393",
+    "em": 0.0,
+    "es": 12.9,
+    "generated": "except EXCEPTIONS as e:\n            logger.error(f\"Template error: {e}\")\n            return Response(status=500, text=\"An error occurred while rendering the template.\")",
+    "gt": "error(e)"
+  },
+  {
+    "id": "cce_0394",
+    "em": 0.0,
+    "es": 23.26,
+    "generated": "logging.INFO)",
+    "gt": "INFO, name: str = \"\") -> None:"
+  },
+  {
+    "id": "cce_0395",
+    "em": 0.0,
+    "es": 54.05,
+    "generated": "query.map(queried, map_lambda, mapper, page_size)",
+    "gt": "map_(map_lambda, queried)"
+  },
+  {
+    "id": "cce_0396",
+    "em": 0.0,
+    "es": 15.69,
+    "generated": "    handler = logging.FileHandler(file)",
+    "gt": "Formatter(\"%(asctime)s %(threadName)s [%(levelname)s] %(message)s\")"
+  },
+  {
+    "id": "cce_0397",
+    "em": 0.0,
+    "es": 33.58,
+    "generated": "        results = await self.querier.query(self._similarity_search_query(vector, namespace, limit, k))",
+    "gt": "find_many(limit=limit, namespace=namespace)"
+  },
+  {
+    "id": "cce_0398",
+    "em": 0.0,
+    "es": 85.71,
+    "generated": "dse.add_input_seed(Seed(composite_data))",
+    "gt": "add_input_seed(composite_data)"
+  },
+  {
+    "id": "cce_0399",
+    "em": 0.0,
+    "es": 73.97,
+    "generated": "yamx.dump(ConditionalData(None), fp)",
+    "gt": "dump_to_string(ConditionalData(None))"
+  },
+  {
+    "id": "cce_0400",
+    "em": 0.0,
+    "es": 92.02,
+    "generated": "score = self.poi._indoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)",
+    "gt": "_indoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)"
+  },
+  {
+    "id": "cce_0401",
+    "em": 0.0,
+    "es": 91.59,
+    "generated": "score = self.poi.outdoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)",
+    "gt": "_outdoor_score(temperature, wind_speed, humidity, precipitation, clouds, sunrise, sunset, cur_time)"
+  },
+  {
+    "id": "cce_0402",
+    "em": 0.0,
+    "es": 34.0,
+    "generated": "result, timeout = self.query_manager.run_query(datapoint)",
+    "gt": "get_result(datapoint, fact_tps, fact_probs)"
+  },
+  {
+    "id": "cce_0403",
+    "em": 0.0,
+    "es": 81.36,
+    "generated": "res = yamx.dump_to_string(res_data)",
+    "gt": "dump_to_string(res_data)"
+  },
+  {
+    "id": "cce_0404",
+    "em": 0.0,
+    "es": 69.57,
+    "generated": "    assert condition == original_condition",
+    "gt": "raw_value == original_condition"
+  },
+  {
+    "id": "cce_0405",
+    "em": 0.0,
+    "es": 58.18,
+    "generated": "os.makedirs(directory, exist_ok=True)",
+    "gt": "mkdir_p(directory)"
+  },
+  {
+    "id": "cce_0406",
+    "em": 0.0,
+    "es": 37.33,
+    "generated": "query_content = query.get_query()",
+    "gt": "query_manager.transformer.transform(query)"
+  },
+  {
+    "id": "cce_0407",
+    "em": 0.0,
+    "es": 61.05,
+    "generated": "        return dmvpp.find_all_SM_under_query(query)",
+    "gt": "find_k_most_probable_SM_under_query_noWC(query, k=1)"
+  },
+  {
+    "id": "cce_0408",
+    "em": 0.0,
+    "es": 50.91,
+    "generated": "registry.get(\"model\", model)",
+    "gt": "get_model_class(model.arch)"
+  },
+  {
+    "id": "cce_0409",
+    "em": 0.0,
+    "es": 51.95,
+    "generated": "    lr_scheds_choices = registry.get_all_lr_scheduler_names()",
+    "gt": "list_lr_schedulers()"
+  },
+  {
+    "id": "cce_0410",
+    "em": 0.0,
+    "es": 75.56,
+    "generated": "os.path.join(registry.get_path(\"cache_root\"), rel_path))",
+    "gt": "get_path(\"cache_root\"), rel_path))"
+  },
+  {
+    "id": "cce_0411",
+    "em": 0.0,
+    "es": 75.0,
+    "generated": "registry.register(\"config\", self)",
+    "gt": "register(\"configuration\", self)"
+  },
+  {
+    "id": "cce_0412",
+    "em": 0.0,
+    "es": 43.1,
+    "generated": "os.makedirs(os.path.join(cfg.OUTPUT_DIR, 'visualizations'), exist_ok=True)",
+    "gt": "VISUALIZATION.OUTPUT_PATH), exist_ok=True)"
+  },
+  {
+    "id": "cce_0413",
+    "em": 0.0,
+    "es": 68.49,
+    "generated": "registry.get_dataset_builder(dataset_name)",
+    "gt": "get_builder_class(dataset_name)"
+  },
+  {
+    "id": "cce_0414",
+    "em": 0.0,
+    "es": 82.05,
+    "generated": "repo.delete(order1.id)",
+    "gt": "delete(order2.id)"
+  },
+  {
+    "id": "cce_0415",
+    "em": 0.0,
+    "es": 77.78,
+    "generated": ".unsqueeze(2).long()",
+    "gt": "squeeze(2).int()"
+  },
+  {
+    "id": "cce_0416",
+    "em": 0.0,
+    "es": 68.75,
+    "generated": "assert repo.get_by_id(1) == order1",
+    "gt": "get_by_id(order1.id) == order1"
+  },
+  {
+    "id": "cce_0417",
+    "em": 0.0,
+    "es": 76.36,
+    "generated": "return {self.metric_name: results}",
+    "gt": "metric_name: results}"
+  },
+  {
+    "id": "cce_0418",
+    "em": 0.0,
+    "es": 47.06,
+    "generated": "dataset.ordered_indices)",
+    "gt": "prefix_len, dataset.sizes])"
+  },
+  {
+    "id": "cce_0419",
+    "em": 0.0,
+    "es": 57.66,
+    "generated": "        self.metric_name: iou_25_results}",
+    "gt": "metric_name}@0.25\": iou_25_results, f\"{self.metric_name}@0.5\": iou_50_results}"
+  },
+  {
+    "id": "cce_0420",
+    "em": 0.0,
+    "es": 60.0,
+    "generated": "print(chain.run(inp))",
+    "gt": "run(inp))"
+  },
+  {
+    "id": "cce_0421",
+    "em": 0.0,
+    "es": 32.26,
+    "generated": "dataset.ordered_indices)",
+    "gt": "sizes])"
+  },
+  {
+    "id": "cce_0422",
+    "em": 0.0,
+    "es": 33.64,
+    "generated": "print(agent_executor.run(\"How many users are there in the database?\"))",
+    "gt": "run(\"Who is the least recent user?\"))"
+  },
+  {
+    "id": "cce_0423",
+    "em": 0.0,
+    "es": 43.56,
+    "generated": "            messages.append({\"role\": \"user\", \"content\": example[\"input\"]})",
+    "gt": "from_dict(json.loads(example[\"input\"]))"
+  },
+  {
+    "id": "cce_0424",
+    "em": 0.0,
+    "es": 50.0,
+    "generated": "        logging.info(f\"Completion: {text}\")",
+    "gt": "info(\"Returning text completion\")"
+  },
+  {
+    "id": "cce_0425",
+    "em": 0.0,
+    "es": 41.79,
+    "generated": "completion = llm.chat(messages)",
+    "gt": "chat(messages, {\"temperature\": 0.2})"
+  },
+  {
+    "id": "cce_0426",
+    "em": 0.0,
+    "es": 77.55,
+    "generated": "currs.create_black_line()",
+    "gt": "create_black_line(10, 2)"
+  },
+  {
+    "id": "cce_0427",
+    "em": 0.0,
+    "es": 49.28,
+    "generated": "assert np.array_equal(currs.neg_sum, [-2, -1, -4])",
+    "gt": "neg_sum, [2, 0, 5])"
+  },
+  {
+    "id": "cce_0428",
+    "em": 0.0,
+    "es": 13.33,
+    "generated": "def test_currents_init():\n    \"\"\"Test Currents constructor.\"\"\"\n    config = {\n        \"current\": {\"reorder\": False, \"black_line_thickness\": 2, \"names\": [\"Na\", \"Ca\"]},\n        \"current",
+    "gt": "names, [\"Na\", \"Ca\"])"
+  },
+  {
+    "id": "cce_0429",
+    "em": 0.0,
+    "es": 55.38,
+    "generated": "currs = Currents([[0, 1], [2, 3]], config)",
+    "gt": "data, [[0, 1], [2, 3]])"
+  },
+  {
+    "id": "cce_0430",
+    "em": 0.0,
+    "es": 11.11,
+    "generated": "assert np.array_equal(currs.idxs, [0, 1])",
+    "gt": "image is None"
+  },
+  {
+    "id": "cce_0431",
+    "em": 0.0,
+    "es": 28.57,
+    "generated": "currs.data == [[-1, 1, -1], [-1, 0, 1], [2, 3, -4]]",
+    "gt": "pos_sum, [2, 4, 1])"
+  },
+  {
+    "id": "cce_0432",
+    "em": 0.0,
+    "es": 25.0,
+    "generated": "currs = Currents([[-1, 1, -1], [-1, 0, 1], [2, 3, -4]], config)",
+    "gt": "pos_norm.idxs, [0, 1, 2])"
+  },
+  {
+    "id": "cce_0433",
+    "em": 0.0,
+    "es": 80.77,
+    "generated": "currs.create_cscape_image()",
+    "gt": "create_cscape_image(8, 2)"
+  },
+  {
+    "id": "cce_0434",
+    "em": 0.0,
+    "es": 67.86,
+    "generated": "def test_xticks_for_imshow():\n    \"\"\"Test xticks_for_imshow method.\"\"\"\n    ds = DataSet(data=None, time=[0, 1], xticks=[0, 1])\n    assert np.array_equal(ds.xticks_for",
+    "gt": "xticks_for_imshow() is None"
+  },
+  {
+    "id": "cce_0435",
+    "em": 0.0,
+    "es": 16.13,
+    "generated": "name)",
+    "gt": "name) if not local_path else f\"{local_path}/{trial.name}\""
+  },
+  {
+    "id": "cce_0436",
+    "em": 0.0,
+    "es": 62.79,
+    "generated": "fig_dir = Path(s3_path) if not local_path else Path(local_path) / trial.name",
+    "gt": "get_output_path(experiment_name, trial.name) if not local_path else f\"{local_path}/{trial.name}\""
+  },
+  {
+    "id": "cce_0437",
+    "em": 0.0,
+    "es": 60.61,
+    "generated": "get_s3_path(experiment_name, trial.name)",
+    "gt": "get_s3_path(experiment_name, trial.name) if not local_path else f\"{local_path}/{trial.name}\""
+  },
+  {
+    "id": "cce_0438",
+    "em": 0.0,
+    "es": 71.26,
+    "generated": "currentscape.plot(voltage, currents, ions, config)",
+    "gt": "plot(voltage, currents, config, ions)"
+  },
+  {
+    "id": "cce_0439",
+    "em": 0.0,
+    "es": 55.07,
+    "generated": "def test_get_negative_data():\n    \"\"\"Test get_negative_data method.\"\"\"\n    ds = DataSet(data=[[-1, 1], [2, -3]])\n    assert np.array_equal(ds.get_negative_data(), [[-1, 0",
+    "gt": "get_negative_data(), [[-1, 0], [0, -3]])"
+  },
+  {
+    "id": "cce_0440",
+    "em": 0.0,
+    "es": 56.72,
+    "generated": "def test_get_positive_data():\n    \"\"\"Test get_positive_data method.\"\"\"\n    ds = DataSet(data=[[-1, 1], [2, -3]])\n    assert np.array_equal(ds.get_positive_data(), [[0, 1],",
+    "gt": "get_positive_data(), [[0, 1], [2, 0]])"
+  },
+  {
+    "id": "cce_0441",
+    "em": 0.0,
+    "es": 15.0,
+    "generated": "def test_dataset_init():\n    \"\"\"Test Dataset constructor.\"\"\"\n    ds = DataSet(data=None)\n    assert ds.data is None\n    assert ds.N is None\n    assert ds.idxs is None\n    assert ds.x_size is None\n\n",
+    "gt": "time, [0, 1, 2])"
+  },
+  {
+    "id": "cce_0442",
+    "em": 0.0,
+    "es": 76.54,
+    "generated": "currentscape.plot(voltage, currents, config, ions)",
+    "gt": "plot(voltage, currents, config)"
+  },
+  {
+    "id": "cce_0443",
+    "em": 0.0,
+    "es": 59.18,
+    "generated": "self.add_rand_var('b', bits=8, order=1)",
+    "gt": "add_rand_var('a', domain=[1,2] + list(range(4,8)), order=0)"
+  },
+  {
+    "id": "cce_0444",
+    "em": 0.0,
+    "es": 53.76,
+    "generated": "randobj.add_constraint(eq_zero, ('x',))",
+    "gt": "add_rand_var('a', domain=[1,], constraints=[eq_zero,])"
+  },
+  {
+    "id": "cce_0445",
+    "em": 0.0,
+    "es": 62.34,
+    "generated": "r.add_rand_var('a', domain=self.MyEnum)",
+    "gt": "add_rand_var(\"foo\", domain=range(100))"
+  },
+  {
+    "id": "cce_0446",
+    "em": 0.0,
+    "es": 32.26,
+    "generated": "@vsc.constraint\n    def ab_c(self):\n        self.a < self.b",
+    "gt": "add_constraint(lambda a, b : a < b, ('a', 'b'))"
+  },
+  {
+    "id": "cce_0447",
+    "em": 0.0,
+    "es": 80.0,
+    "generated": "r.add_rand_var('a', domain=range(10), constraints=[not_7])",
+    "gt": "add_rand_var('listvar', domain=range(10), constraints=[not_7], length=self.LENGTH)"
+  },
+  {
+    "id": "cce_0448",
+    "em": 0.0,
+    "es": 28.95,
+    "generated": "self.a = vsc.rand_bit_t(8)",
+    "gt": "add_rand_var('a', domain=[1,2] + list(range(4,8)))"
+  },
+  {
+    "id": "cce_0449",
+    "em": 0.0,
+    "es": 90.24,
+    "generated": "randobj.add_constraint(sum_gt_10, ('a', 'b'))",
+    "gt": "add_constraint(sum_gt_10, ('a', 'b'))"
+  },
+  {
+    "id": "cce_0450",
+    "em": 0.0,
+    "es": 77.78,
+    "generated": "r.add_constraint(abc, ('a', 'b', 'c'))",
+    "gt": "add_constraint(abc, (\"a\",\"b\",\"c\"))"
+  },
+  {
+    "id": "cce_0451",
+    "em": 0.0,
+    "es": 90.91,
+    "generated": "self.add_rand_var('a', bits=8)",
+    "gt": "add_rand_var('a', bits=8)"
+  },
+  {
+    "id": "cce_0452",
+    "em": 0.0,
+    "es": 93.15,
+    "generated": "        self.add_constraint(c_lt_d, ('c', 'd'))",
+    "gt": "add_constraint(c_lt_d, ('c', 'd'))"
+  },
+  {
+    "id": "cce_0453",
+    "em": 0.0,
+    "es": 97.56,
+    "generated": "r.add_constraint(sum_lt_val, ('listvar',))",
+    "gt": "add_constraint(sum_lt_val, ('listvar',))"
+  },
+  {
+    "id": "cce_0454",
+    "em": 0.0,
+    "es": 95.24,
+    "generated": "self.add_constraint(wb_dst_src, ('wb', 'dst0', 'src0'))",
+    "gt": "add_constraint(wb_dst_src, ('wb', 'dst0', 'src0'))"
+  },
+  {
+    "id": "cce_0455",
+    "em": 0.0,
+    "es": 39.18,
+    "generated": "    self.add_field('imm0', 11, constraints=[self.sum_src0_imm0])",
+    "gt": "add_rand_var('src0', bits=5, order=0)"
+  },
+  {
+    "id": "cce_0456",
+    "em": 0.0,
+    "es": 18.18,
+    "generated": "        response = get_completion(input_, model=self.model)",
+    "gt": "model.startswith(\"chat-\"):"
+  },
+  {
+    "id": "cce_0457",
+    "em": 0.0,
+    "es": 75.56,
+    "generated": "index.add_item(i, embedding)",
+    "gt": "add(i, embedding)"
+  },
+  {
+    "id": "cce_0458",
+    "em": 0.0,
+    "es": 75.0,
+    "generated": ".fit(X, y)",
+    "gt": "fit(X)"
+  },
+  {
+    "id": "cce_0459",
+    "em": 0.0,
+    "es": 17.72,
+    "generated": "self.assertEqual(clf.probabilities_, [2 / 3, 1 / 3])",
+    "gt": "training_data_[0]), len(X))"
+  },
+  {
+    "id": "cce_0460",
+    "em": 0.0,
+    "es": 87.5,
+    "generated": "build(-1)",
+    "gt": "build()"
+  },
+  {
+    "id": "cce_0461",
+    "em": 0.0,
+    "es": 48.15,
+    "generated": "prompt = clf._generate_prompt()",
+    "gt": "_get_prompt(\"new_text\")"
+  },
+  {
+    "id": "cce_0462",
+    "em": 0.0,
+    "es": 58.72,
+    "generated": "        self.assertTrue(torch.allclose(result, ab_q.cuda(), atol=1e-4, rtol=1e-4))",
+    "gt": "cpu(), ab_q, atol=1e-4, rtol=1e-4))"
+  },
+  {
+    "id": "cce_0463",
+    "em": 0.0,
+    "es": 80.85,
+    "generated": "qlinear.DEFAULT_GROUP_SIZE)",
+    "gt": "DEFAULT_GROUP_SIZE):"
+  },
+  {
+    "id": "cce_0464",
+    "em": 0.0,
+    "es": 80.52,
+    "generated": "qembedding.apply_weights_(q_weight.t(), scale)",
+    "gt": "apply_weights_(q_weight, scale)"
+  },
+  {
+    "id": "cce_0465",
+    "em": 0.0,
+    "es": 80.52,
+    "generated": "qembedding.apply_weights_(q_weight, scale)",
+    "gt": "apply_weights_(q_weight.t(), scale)"
+  },
+  {
+    "id": "cce_0466",
+    "em": 0.0,
+    "es": 38.71,
+    "generated": "self.int_rew_model = ICMModel(",
+    "gt": "DEIR and not self.use_model_rnn:"
+  },
+  {
+    "id": "cce_0467",
+    "em": 0.0,
+    "es": 17.86,
+    "generated": "class TrainingConfig():\n    def __init__(self):\n        self.dtype = th.float32\n        self.device = th.device('cuda' if th.cuda.is_available() else 'cpu')\n\n    def init_meta_info(self):\n        self",
+    "gt": "get_enum_env_src(self.env_source)"
+  },
+  {
+    "id": "cce_0468",
+    "em": 0.0,
+    "es": 13.64,
+    "generated": "        if self.env_source == EnvSrc.PROCGEN:",
+    "gt": "MiniGrid and not game_name.startswith('MiniGrid-'):"
+  },
+  {
+    "id": "cce_0469",
+    "em": 0.0,
+    "es": 32.43,
+    "generated": "self.norm_i = NormType.NoNorm",
+    "gt": "get_norm_layer_1d(norm_type, hidden_size * 3)"
+  },
+  {
+    "id": "cce_0470",
+    "em": 0.0,
+    "es": 74.47,
+    "generated": ". update(self.intrinsic_rewards, self.int_rew_stats)",
+    "gt": "update(self.intrinsic_rewards.reshape(-1))"
+  },
+  {
+    "id": "cce_0471",
+    "em": 0.0,
+    "es": 27.03,
+    "generated": "    relative_embeddings = padded_relative_embeddings[\n        slice_start_position:slice_end_position\n    ]\n    return relative_embeddings\n\n  def _relative_position_to_absolute_position(self, x):\n    \"\"\"Transform relative positions to absolute positions.\"\"\"\n    batch,",
+    "gt": "convert_pad_shape([[0, 0], [pad_length, pad_length], [0, 0]]))"
+  },
+  {
+    "id": "cce_0472",
+    "em": 0.0,
+    "es": 36.36,
+    "generated": "commons.attn_mask(x_mask, x_mask)",
+    "gt": "subsequent_mask(x_mask.size(2)).to(device=x.device, dtype=x.dtype)"
+  },
+  {
+    "id": "cce_0473",
+    "em": 0.0,
+    "es": 31.79,
+    "generated": "logger.warning(\"A timeout occurred. Changing API key and sleeping for %d seconds.\", sleep_time_per_key)",
+    "gt": "info(f\"switched to openaikey: {openai.api_key}\")"
+  },
+  {
+    "id": "cce_0474",
+    "em": 0.0,
+    "es": 12.0,
+    "generated": "self.data_initialized.data.fill_(1)",
+    "gt": "nn.VectorQuant:"
+  },
+  {
+    "id": "cce_0475",
+    "em": 0.0,
+    "es": 12.35,
+    "generated": "        assert set(e.keys()) == set([\"task_id\", \"message_id\", \"message\", \"time\"])",
+    "gt": "start():"
+  },
+  {
+    "id": "cce_0476",
+    "em": 0.0,
+    "es": 36.0,
+    "generated": "self.db.before_start(task_id, args, kwargs)",
+    "gt": "update(task_id = task_id, values = {\"status\": \"STARTED\"})"
+  },
+  {
+    "id": "cce_0477",
+    "em": 0.0,
+    "es": 27.03,
+    "generated": "query = \"\"\"\n        query TestQuery($id: String!) {\n          pipeline(id: $id){\n            id\n          }\n        }\n        \"\"\"",
+    "gt": "execute(query, variable_values = {\"id\": str(mock_pipeline.id)})"
+  },
+  {
+    "id": "cce_0478",
+    "em": 0.0,
+    "es": 25.4,
+    "generated": "execute_query(query, context=mock_info_context)",
+    "gt": "subscribe(query)"
+  },
+  {
+    "id": "cce_0479",
+    "em": 0.0,
+    "es": 37.14,
+    "generated": "async for log in subscriber.subscribe(task_id):",
+    "gt": "create(task_id=task_id)"
+  },
+  {
+    "id": "cce_0480",
+    "em": 0.0,
+    "es": 85.71,
+    "generated": "from_jsonnet(default_jsonnet_config)",
+    "gt": "from_jsonnet(jsonnet_str=default_jsonnet_config)"
+  },
+  {
+    "id": "cce_0481",
+    "em": 0.0,
+    "es": 92.68,
+    "generated": "    logger.warning(\"Using validation set as fewshot example source\")",
+    "gt": "warning(\"Using validation set as few-shot example source.\")"
+  },
+  {
+    "id": "cce_0482",
+    "em": 0.0,
+    "es": 31.37,
+    "generated": ". generate_embeddings_async()",
+    "gt": "embed_text(text=query)"
+  },
+  {
+    "id": "cce_0483",
+    "em": 0.0,
+    "es": 31.11,
+    "generated": "    if num_shots == 0:",
+    "gt": "TRAIN in formatted_dataset:"
+  },
+  {
+    "id": "cce_0484",
+    "em": 0.0,
+    "es": 33.33,
+    "generated": "return TaskConfig.from_dir(task_dir)",
+    "gt": "from_jsonnet(jsonnet_path=task_dir / \"config.jsonnet\")"
+  },
+  {
+    "id": "cce_0485",
+    "em": 0.0,
+    "es": 36.36,
+    "generated": "logger.warning(f\"TaskDict class not found in module {task_dict_module_name}.\")",
+    "gt": "info(f\"`{task_id}.__init__.py` does not have a `TaskDict` subclass.\" f\"Using default `TaskDict`.\")"
+  },
+  {
+    "id": "cce_0486",
+    "em": 0.0,
+    "es": 47.14,
+    "generated": "    subtask_ids: List[str] = config.get(\"subtask_ids\", sorted(config.keys()))",
+    "gt": "get(\"subtasks_order\", sorted([d.name for d in task_dir.iterdir()]))"
+  },
+  {
+    "id": "cce_0487",
+    "em": 0.0,
+    "es": 68.7,
+    "generated": "    self.theta += self.alpha * delta * self.grad_Q(self.theta, s, a)",
+    "gt": "gamma*u - self.Q(self.theta, s, a)) * self.grad_Q(self.theta, s, a)"
+  },
+  {
+    "id": "cce_0488",
+    "em": 0.0,
+    "es": 68.69,
+    "generated": "def test_iterative_policy_evaluation(self, tol=1e-3):\n        utility = self.P.iterative_policy_evaluation(policy)\n        assert np.all(np.abs(self.correct_policy_utility - utility) < tol)",
+    "gt": "iterative_policy_evaluation(policy, k_max=100)"
+  },
+  {
+    "id": "cce_0489",
+    "em": 0.0,
+    "es": 43.24,
+    "generated": "assert self.P.greedy(self.P.utility, policy, s=1, a=\"east\") == \"north\"",
+    "gt": "greedy(TestMDP.U2, s=1) == (\"east\", 1.23)"
+  },
+  {
+    "id": "cce_0490",
+    "em": 0.0,
+    "es": 35.0,
+    "generated": "table[b] += 1",
+    "gt": "get(b, default_val=0.0) + 1"
+  },
+  {
+    "id": "cce_0491",
+    "em": 0.0,
+    "es": 36.7,
+    "generated": "        phi = marginalize(phi, [var for var in phi.variables if var.name not in query])",
+    "gt": "variable_names) - set(query)):"
+  },
+  {
+    "id": "cce_0492",
+    "em": 0.0,
+    "es": 15.0,
+    "generated": "        a[name] = (condition_multiple(phi, a).sample())[name]",
+    "gt": "select(phi.variable_names)]"
+  },
+  {
+    "id": "cce_0493",
+    "em": 0.0,
+    "es": 76.67,
+    "generated": "self.P.randstep(s=1, a=\"east\") == 0.0",
+    "gt": "randstep(s=1, a=\"east\")"
+  },
+  {
+    "id": "cce_0494",
+    "em": 0.0,
+    "es": 37.68,
+    "generated": "def test_lookahead(self):\n        assert np.allclose(self.P.lookahead(self.U1, policy), self.U1_vec)",
+    "gt": "lookahead(TestMDP.U1, s=1, a=\"east\") == -0.3"
+  },
+  {
+    "id": "cce_0495",
+    "em": 0.0,
+    "es": 41.79,
+    "generated": "a[name] = (condition_multiple(phi, a).sample())[name]",
+    "gt": "sample()[name]"
+  },
+  {
+    "id": "cce_0496",
+    "em": 0.0,
+    "es": 88.46,
+    "generated": "    self.gamma * self.Q[s_prime, a] - self.Q[s_prev, a_prev])",
+    "gt": "gamma * self.Q[s, a]) - self.Q[s_prev, a_prev])"
+  },
+  {
+    "id": "cce_0497",
+    "em": 0.0,
+    "es": 17.48,
+    "generated": "    def infer(self, bn: BayesianNetwork, query: list[str], evidence: Assignment) -> Factor:\n        phi = Factor(bn.variables, bn.cardinalities)\n        for var in bn.variables:\n            if var.name in evidence",
+    "gt": "prod(bn.factors)"
+  },
+  {
+    "id": "cce_0498",
+    "em": 0.0,
+    "es": 72.09,
+    "generated": "assert self.P.backup(TestMDP.U2, s=1) == (\"east\", 1.23)",
+    "gt": "backup(TestMDP.U2, s=1) == 1.23"
+  },
+  {
+    "id": "cce_0499",
+    "em": 0.0,
+    "es": 73.28,
+    "generated": "self.gamma * self.lookahead(s_prime, np.argmax(self.Q[s_prime, :])) - self.Q[s, a])",
+    "gt": "gamma * np.max(self.Q[s_prime])) - self.Q[s, a])"
+  }
+]

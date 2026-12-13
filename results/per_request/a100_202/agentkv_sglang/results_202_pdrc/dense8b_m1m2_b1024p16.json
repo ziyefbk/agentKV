@@ -1,0 +1,1983 @@
+{
+  "tag": "m1m2",
+  "summary": {
+    "stock": {
+      "n": 40,
+      "em": 80.0,
+      "f1": 80.0
+    },
+    "scr": {
+      "n": 40,
+      "em": 22.5,
+      "f1": 22.5
+    },
+    "rule_agentkv": {
+      "n": 40,
+      "em": 80.0,
+      "f1": 80.0
+    },
+    "cacheblend_l0_15": {
+      "n": 40,
+      "em": 40.0,
+      "f1": 40.0
+    },
+    "agentkvshift_raw": {
+      "n": 40,
+      "em": 22.5,
+      "f1": 22.5
+    },
+    "wiener_shift": {
+      "n": 40,
+      "em": 22.5,
+      "f1": 22.5
+    },
+    "probe_sparse_15": {
+      "n": 40,
+      "em": 65.0,
+      "f1": 65.0
+    },
+    "agentkv_pdrc": {
+      "n": 40,
+      "em": 67.5,
+      "f1": 67.5
+    }
+  },
+  "results": {
+    "stock": [
+      {
+        "id": "M1_00",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_01",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_01",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_02",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_03",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_04",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_05",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_10",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_11",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_15",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_16",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      }
+    ],
+    "scr": [
+      {
+        "id": "M1_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_06",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_07",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_08",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_12",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_17",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_18",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_19",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      }
+    ],
+    "rule_agentkv": [
+      {
+        "id": "M1_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_01",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_01",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_02",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_03",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_04",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_05",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_10",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_15",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_16",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      }
+    ],
+    "cacheblend_l0_15": [
+      {
+        "id": "M1_00",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_03",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_04",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_06",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_12",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_15",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_18",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_19",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      }
+    ],
+    "agentkvshift_raw": [
+      {
+        "id": "M1_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_06",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_07",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_08",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_12",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_17",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_18",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_19",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      }
+    ],
+    "wiener_shift": [
+      {
+        "id": "M1_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_06",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_07",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_08",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_09",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_11",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_12",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_17",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_18",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_19",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      }
+    ],
+    "probe_sparse_15": [
+      {
+        "id": "M1_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_01",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_02",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_03",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_04",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_05",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_06",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_10",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_11",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_15",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_16",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      }
+    ],
+    "agentkv_pdrc": [
+      {
+        "id": "M1_00",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_01",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_02",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_03",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_04",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_05",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_06",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_10",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_11",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_13",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-bypass"
+      },
+      {
+        "id": "M1_15",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_16",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M1_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-audit"
+      },
+      {
+        "id": "M1_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-strict"
+      },
+      {
+        "id": "M1_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "policy-relaxed"
+      },
+      {
+        "id": "M2_00",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_01",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_02",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_03",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_04",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_05",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_06",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_07",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_08",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_09",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_10",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_11",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_12",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_13",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_14",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "window-29"
+      },
+      {
+        "id": "M2_15",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-61"
+      },
+      {
+        "id": "M2_16",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_17",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      },
+      {
+        "id": "M2_18",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-43"
+      },
+      {
+        "id": "M2_19",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "window-17"
+      }
+    ]
+  }
+}

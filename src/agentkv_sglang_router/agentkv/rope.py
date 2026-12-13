@@ -8,8 +8,8 @@ def rerotate_keys(keys, shift, inv_freq, rotary_dim):
     result = keys.clone()
     if shift == 0:
         return result
-    phase = inv_freq.to(device=keys.device, dtype=torch.float32) * shift
-    cos, sin = phase.cos(), phase.sin()
+    phase = inv_freq.to(device=keys.device, dtype=torch.float64) * float(shift)
+    cos, sin = phase.cos().to(torch.float32), phase.sin().to(torch.float32)
     half = rotary_dim // 2
     left = keys[..., :half].float()
     right = keys[..., half:rotary_dim].float()

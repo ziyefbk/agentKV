@@ -17,10 +17,12 @@ def zpa_zero_shot_scores(node_feats: torch.Tensor, graph_bias: torch.Tensor, hop
     node_feats: [B, F_in] (last 6 dims are geom, ignored), graph_bias: [B, B, 4].
     """
     aff = node_feats[:, :-6]  # [B, L*H*16]
-    # Per-sequence z-score per feature channel so every head/layer contributes on equal footing
-    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, keepdim=True) + 1e-5)
+    if aff.shape[0] <= 1:
+        return torch.zeros((aff.shape[0],), device=aff.device, dtype=torch.float32)
+    # Per-sequence z-score per feature channel (population std avoids B=1 NaN)
+    z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, unbiased=False, keepdim=True) + 1e-5)
     s0 = z.mean(dim=-1)  # [B]
-    s0 = (s0 - s0.mean()) / (s0.std() + 1e-5)
+    s0 = (s0 - s0.mean()) / (s0.std(unbiased=False) + 1e-5)
     if hop_beta <= 0.0 or s0.numel() < 2:
         return s0
     # 2-hop causal propagation via max-token K/V block graph (channels 0=K_max, 2=V_max)
@@ -76,14 +78,16 @@ class ScaleFreeDriftRouterV2(nn.Module):
 
     def forward(self, node_feats: torch.Tensor, graph_bias: torch.Tensor) -> torch.Tensor:
         aff = node_feats[:, :-6]
+        if aff.shape[0] <= 1:
+            return torch.zeros((aff.shape[0],), device=aff.device, dtype=torch.float32)
         # Per-sequence Z-score normalization -> 100% invariant to length & domain!
-        z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, keepdim=True) + 1e-5)
+        z = (aff - aff.mean(dim=0, keepdim=True)) / (aff.std(dim=0, unbiased=False, keepdim=True) + 1e-5)
         base = self.lin_head(z).squeeze(-1)  # [N]
-        base = (base - base.mean()) / (base.std() + 1e-5)
+        base = (base - base.mean()) / (base.std(unbiased=False) + 1e-5)
 
         N = z.shape[0]
         # Normalize graph_bias per sequence too!
-        gb = (graph_bias - graph_bias.mean(dim=(0, 1), keepdim=True)) / (graph_bias.std(dim=(0, 1), keepdim=True) + 1e-5)
+        gb = (graph_bias - graph_bias.mean(dim=(0, 1), keepdim=True)) / (graph_bias.std(dim=(0, 1), unbiased=False, keepdim=True) + 1e-5)
 
         x = self.in_proj(z).unsqueeze(0)  # [1, N, D]
         causal = torch.triu(torch.ones((N, N), device=z.device, dtype=torch.bool), diagonal=1)

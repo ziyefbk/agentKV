@@ -1,0 +1,4863 @@
+{
+  "tag": "mab_sh6k",
+  "summary": {
+    "stock": {
+      "n": 100,
+      "em": 75.0,
+      "f1": 75.0
+    },
+    "scr": {
+      "n": 100,
+      "em": 73.0,
+      "f1": 73.0
+    },
+    "rule_agentkv": {
+      "n": 100,
+      "em": 74.0,
+      "f1": 74.0
+    },
+    "cacheblend_l0_15": {
+      "n": 100,
+      "em": 74.0,
+      "f1": 74.0
+    },
+    "agentkvshift_raw": {
+      "n": 100,
+      "em": 74.0,
+      "f1": 74.0
+    },
+    "wiener_shift": {
+      "n": 100,
+      "em": 72.0,
+      "f1": 72.0
+    },
+    "probe_sparse_15": {
+      "n": 100,
+      "em": 74.0,
+      "f1": 74.0
+    },
+    "agentkv_pdrc": {
+      "n": 100,
+      "em": 74.0,
+      "f1": 74.0
+    }
+  },
+  "results": {
+    "stock": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Steve Jobs"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cricket"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Bernard Arnault"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Alan Jay Lerner"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "goaltender"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ],
+    "scr": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Steve Jobs"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Bernard Arnault"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Joan Didion"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "goaltender"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ],
+    "rule_agentkv": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Steve Jobs"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Wolverhampton"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Bernard Arnault"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Alan Jay Lerner"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "goaltender"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ],
+    "cacheblend_l0_15": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Steve Jobs"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cricket"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Bernard Arnault"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Joan Didion"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "goaltender"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ],
+    "agentkvshift_raw": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Steve Jobs"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Guangzhou"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cricket"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jack Dorsey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Alan Jay Lerner"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "wide receiver"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ],
+    "wiener_shift": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Satya Nadella"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Wolverhampton"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cricket"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jack Dorsey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Alan Jay Lerner"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "wide receiver"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ],
+    "probe_sparse_15": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Satya Nadella"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Wolverhampton"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cricket"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Bernard Arnault"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Alan Jay Lerner"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "goaltender"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ],
+    "agentkv_pdrc": [
+      {
+        "id": "factconsolidation_sh_6k_000",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Ice hockey"
+      },
+      {
+        "id": "factconsolidation_sh_6k_001",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Wheel of Time"
+      },
+      {
+        "id": "factconsolidation_sh_6k_002",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_003",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shahnameh"
+      },
+      {
+        "id": "factconsolidation_sh_6k_004",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "University of California, Berkeley"
+      },
+      {
+        "id": "factconsolidation_sh_6k_005",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Thomas Kyd"
+      },
+      {
+        "id": "factconsolidation_sh_6k_006",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "basketball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_007",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_008",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Japanese"
+      },
+      {
+        "id": "factconsolidation_sh_6k_009",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Jonathan Rothschild"
+      },
+      {
+        "id": "factconsolidation_sh_6k_010",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Giuseppe Conte"
+      },
+      {
+        "id": "factconsolidation_sh_6k_011",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ellen Pompeo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_012",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "quarterback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_013",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Malaysia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_014",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Samuel Beckett"
+      },
+      {
+        "id": "factconsolidation_sh_6k_015",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Europe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_016",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Zoroastrianism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_017",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_018",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Microsoft"
+      },
+      {
+        "id": "factconsolidation_sh_6k_019",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Satya Nadella"
+      },
+      {
+        "id": "factconsolidation_sh_6k_020",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Peter Diamandis"
+      },
+      {
+        "id": "factconsolidation_sh_6k_021",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Knox"
+      },
+      {
+        "id": "factconsolidation_sh_6k_022",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_023",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ernst Heinkel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_024",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_025",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Beaumont"
+      },
+      {
+        "id": "factconsolidation_sh_6k_026",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Narendra Modi"
+      },
+      {
+        "id": "factconsolidation_sh_6k_027",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_028",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "post-punk"
+      },
+      {
+        "id": "factconsolidation_sh_6k_029",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_030",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_031",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tang Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_032",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Philadelphia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_033",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Russian Empire"
+      },
+      {
+        "id": "factconsolidation_sh_6k_034",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Jerusalem"
+      },
+      {
+        "id": "factconsolidation_sh_6k_035",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_036",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_037",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tokyo"
+      },
+      {
+        "id": "factconsolidation_sh_6k_038",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Paris"
+      },
+      {
+        "id": "factconsolidation_sh_6k_039",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "ABB Group"
+      },
+      {
+        "id": "factconsolidation_sh_6k_040",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Ankara"
+      },
+      {
+        "id": "factconsolidation_sh_6k_041",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "American football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_042",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_043",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Canberra"
+      },
+      {
+        "id": "factconsolidation_sh_6k_044",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_045",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Pius XII"
+      },
+      {
+        "id": "factconsolidation_sh_6k_046",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "The Beatles"
+      },
+      {
+        "id": "factconsolidation_sh_6k_047",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Darwin"
+      },
+      {
+        "id": "factconsolidation_sh_6k_048",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_049",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "United States of America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_050",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_051",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "cricket"
+      },
+      {
+        "id": "factconsolidation_sh_6k_052",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Donald Trump"
+      },
+      {
+        "id": "factconsolidation_sh_6k_053",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "atheism"
+      },
+      {
+        "id": "factconsolidation_sh_6k_054",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Australian hip hop"
+      },
+      {
+        "id": "factconsolidation_sh_6k_055",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Czech Republic"
+      },
+      {
+        "id": "factconsolidation_sh_6k_056",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Italy"
+      },
+      {
+        "id": "factconsolidation_sh_6k_057",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles the Bold"
+      },
+      {
+        "id": "factconsolidation_sh_6k_058",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Kylie Minogue"
+      },
+      {
+        "id": "factconsolidation_sh_6k_059",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_060",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rap rock"
+      },
+      {
+        "id": "factconsolidation_sh_6k_061",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "cornerback"
+      },
+      {
+        "id": "factconsolidation_sh_6k_062",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Bernard Arnault"
+      },
+      {
+        "id": "factconsolidation_sh_6k_063",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "English"
+      },
+      {
+        "id": "factconsolidation_sh_6k_064",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "baseball"
+      },
+      {
+        "id": "factconsolidation_sh_6k_065",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby"
+      },
+      {
+        "id": "factconsolidation_sh_6k_066",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "journalist"
+      },
+      {
+        "id": "factconsolidation_sh_6k_067",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "British Broadcasting Corporation"
+      },
+      {
+        "id": "factconsolidation_sh_6k_068",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "North America"
+      },
+      {
+        "id": "factconsolidation_sh_6k_069",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Tucson"
+      },
+      {
+        "id": "factconsolidation_sh_6k_070",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canadair"
+      },
+      {
+        "id": "factconsolidation_sh_6k_071",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Japan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_072",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "placekicker"
+      },
+      {
+        "id": "factconsolidation_sh_6k_073",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Alan Jay Lerner"
+      },
+      {
+        "id": "factconsolidation_sh_6k_074",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "John Keats"
+      },
+      {
+        "id": "factconsolidation_sh_6k_075",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Oscar Wilde"
+      },
+      {
+        "id": "factconsolidation_sh_6k_076",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Shinz\u014d Abe"
+      },
+      {
+        "id": "factconsolidation_sh_6k_077",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Stephen McNeil"
+      },
+      {
+        "id": "factconsolidation_sh_6k_078",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "rugby union"
+      },
+      {
+        "id": "factconsolidation_sh_6k_079",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Prague"
+      },
+      {
+        "id": "factconsolidation_sh_6k_080",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "goaltender"
+      },
+      {
+        "id": "factconsolidation_sh_6k_081",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Elizabeth II"
+      },
+      {
+        "id": "factconsolidation_sh_6k_082",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Canada"
+      },
+      {
+        "id": "factconsolidation_sh_6k_083",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Church of Scotland"
+      },
+      {
+        "id": "factconsolidation_sh_6k_084",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Nobuhiro Watsuki"
+      },
+      {
+        "id": "factconsolidation_sh_6k_085",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Bucharest"
+      },
+      {
+        "id": "factconsolidation_sh_6k_086",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Asia"
+      },
+      {
+        "id": "factconsolidation_sh_6k_087",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Rodez"
+      },
+      {
+        "id": "factconsolidation_sh_6k_088",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Walter Chrysler"
+      },
+      {
+        "id": "factconsolidation_sh_6k_089",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Washington, D.C."
+      },
+      {
+        "id": "factconsolidation_sh_6k_090",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "association football"
+      },
+      {
+        "id": "factconsolidation_sh_6k_091",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "India"
+      },
+      {
+        "id": "factconsolidation_sh_6k_092",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "David Beckham"
+      },
+      {
+        "id": "factconsolidation_sh_6k_093",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Iran"
+      },
+      {
+        "id": "factconsolidation_sh_6k_094",
+        "em": 0.0,
+        "f1": 0.0,
+        "pred": "Robert Jordan"
+      },
+      {
+        "id": "factconsolidation_sh_6k_095",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "point guard"
+      },
+      {
+        "id": "factconsolidation_sh_6k_096",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Israel"
+      },
+      {
+        "id": "factconsolidation_sh_6k_097",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Charles Frederick, Duke of Holstein-Gottorp"
+      },
+      {
+        "id": "factconsolidation_sh_6k_098",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "Amala Paul"
+      },
+      {
+        "id": "factconsolidation_sh_6k_099",
+        "em": 100.0,
+        "f1": 100.0,
+        "pred": "wide receiver"
+      }
+    ]
+  }
+}

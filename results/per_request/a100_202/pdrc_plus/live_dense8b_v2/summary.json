@@ -1,0 +1,56 @@
+{
+  "m1m2": {
+    "live_zpa_0probe_15": {
+      "n": 40,
+      "em": 80.0,
+      "f1": 80.0,
+      "med_ttft_ms": 377.9,
+      "med_e2e_ms": 502.0,
+      "speedup_vs_stock": 3.74
+    },
+    "live_pdrc_plus_v2_15": {
+      "n": 40,
+      "em": 77.5,
+      "f1": 77.5,
+      "med_ttft_ms": 361.7,
+      "med_e2e_ms": 473.6,
+      "speedup_vs_stock": 3.9
+    }
+  },
+  "cb_stale": {
+    "live_zpa_0probe_15": {
+      "n": 41,
+      "em": 70.73,
+      "f1": 70.73,
+      "med_ttft_ms": 433.7,
+      "med_e2e_ms": 567.6,
+      "speedup_vs_stock": 3.48
+    },
+    "live_pdrc_plus_v2_15": {
+      "n": 41,
+      "em": 68.29,
+      "f1": 68.29,
+      "med_ttft_ms": 385.9,
+      "med_e2e_ms": 524.2,
+      "speedup_vs_stock": 3.92
+    }
+  },
+  "lme_ms": {
+    "live_zpa_0probe_15": {
+      "n": 133,
+      "em": 24.06,
+      "f1": 14.51,
+      "med_ttft_ms": 951.6,
+      "med_e2e_ms": 1694.9,
+      "speedup_vs_stock": 1.77
+    },
+    "live_pdrc_plus_v2_15": {
+      "n": 133,
+      "em": 18.8,
+      "f1": 14.77,
+      "med_ttft_ms": 939.1,
+      "med_e2e_ms": 1717.1,
+      "speedup_vs_stock": 1.8
+    }
+  }
+}

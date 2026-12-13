@@ -1,172 +1,106 @@
-# AgentKV 完整方案说明书
+# AgentKV 完整方案说明书（v6 审计定稿版）
 
 ---
 
 ## 一、问题定义与 30 秒全流程速览
 
-在智能体实时代码工作区、长轨迹中段压缩与动态记忆更新中，上下文发生**中段原地改写**：
+在智能体实时代码工作区、长轨迹中段压缩与动态核心记忆更新中，上下文发生**中段原地改写**：
 $$X_{\text{old}} = P \oplus E_{\text{old}} \oplus S \;\longrightarrow\; X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q, \qquad \Delta = |E_{\text{new}}| - |E_{\text{old}}| \in \mathbb{Z}$$
-- **公共前缀 $P$**：字节未变，直接 100% 原生复用；
+记旧/新后缀起点为 $s_{\text{old}} = |X_{\text{old}}| - |S|$ 与 $s_{\text{new}}$；公共前缀长度严格受限于 $|P| \le \min(s_{\text{old}}, s_{\text{new}})$（保证纯插入 $|E_{\text{old}}|=0$ 或纯删除 $|E_{\text{new}}|=0$ 绝不越界吞入旧后缀 $S$）：
+- **公共前缀 $P$**：字节未变，原生复用；
 - **新编辑区 $E_{\text{new}}$**：走 SGLang 正常预填充真算；
-- **未改动长后缀 $S$（占比 80%–95%）**：位置整体平移了 $\Delta$，但其中既有大量与本次编辑无关的**冷块（~85%）**，也有少量直接或间接引用了被改写内容的 **1-hop / 2-hop 热点块（~15%）**。
+- **未改动长后缀 $S$**：位置整体平移 $\Delta$，按名义预算 $\rho = 15\%$ 划分为与本次编辑无关的**冷段（`RelocateSpan`，至多 4 段）**与直接/间接依赖编辑内容的 **1-hop / 2-hop 热段（`PrefillSpan`）**。
 
 ### AgentKV 的完整三步闭环
 
-| 阶段 | 做什么（极简动作） | 额外开销 |
+| 阶段 | 做什么（极简动作） | 实测开销 |
 |---|---|---|
-| **Stage 0：Turn 0 顺手留快照** | 正常预填充旧序列时，异步备份 Full 层的 $(K^{\text{old}}, V^{\text{old}})$，以及 Hybrid GDN 层每 64/256 tok 原生已算出的检查点快照 $(S_c^{\text{old}}, \mathrm{Conv}_c^{\text{old}})$。 | 首轮仅 `+3.7%–9.3%` |
-| **Step 1：Turn 1 零探针选热块（`ZPA-K`）** | 刚算完 $E_{\text{new}}$ 时，读取 8 个采样 Full 层的旧键与新编辑键 $\to$ **去 RoPE 逆旋转** $\to$ **逐 token 最大跨编辑余弦亲和** $\to$ **逐序列 Z-Score 选 Top-15%** 并合并相邻短缝（`gap_merge = 256`）。 | `0` 次探针前向（`58–74 ms`） |
-| **Step 2：Turn 1 双架构对称修复** | • **热段（~15%）**：直接走 SGLang 原生前向真算（48 层超深 Hybrid 热段末尾顺延 `end += H_decay`）；<br>• **冷段（~85%）**：完全不跑模型！**Full 层**拷回 $(V^{\text{old}}, R(\Delta)K^{\text{old}})$；**Linear 层**在冷段出口直接拷回旧快照 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$！ | 预填充加速 **`1.9×–17.3×`** |
+| **Stage 0：Turn 0 异步留快照** | 预填充旧序列时，在独立 CUDA 拷贝流异步卸载 Full 层 $(K^{\text{old}}, V^{\text{old}})$ 与 Hybrid GDN 层块内检查点 $(S_c^{\text{old}}, \mathrm{Conv}_c^{\text{old}})$ 至主机锁页内存（`side_device=pinned_cpu`）。 | 常驻 GPU 侧存 **`0.0 MB`**（首轮 `+5.1%–11.5%`，1 次编辑即回本） |
+| **Step 1：Turn 1 零探针选热块（`ZPA-K`）** | 算完 $E_{\text{new}}$ 时读取 $L_s=8$ 个采样 Full 层旧键与新编辑键 $\to$ **fp64 相位去 RoPE** $\to$ **2D 切块逐 token 最大跨编辑余弦亲和（工作块 $\le 128\text{ MiB}$）** $\to$ **总体标准差 Z-Score 选 $k=\max(1,\mathrm{round}(\rho B))$ 块**并合并 $\le 256$ 短缝。 | `0` 探针 / `0` 学习权重（~12K 耗时 `5.7–24.5 ms`；24K–30K DMA `94–116 ms`） |
+| **Step 2：Turn 1 双架构对称修复** | • **热段（名义 $\rho=15\%$）**：走 SGLang 原生 FlashInfer/Triton 真算（48 层 Hybrid 可选顺延 $H_{\text{decay}}=1536$）；<br>• **冷段**：`0` 次层前向！**Full 层**拷回 $(V^{\text{old}}, R(\Delta)K^{\text{old}})$；**GDN 层**直接恢复双快照 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$（`gdn_none`），`save_as` 迁移新坐标系历史。 | 单次编辑 Turn-1 加速 **`1.24×–3.90×`**（$\rho=10\%$ 达 `4.97×`） |
 
 ---
 
-## 二、Stage 0：Turn 0 零额外内核异步快照捕获
+## 二、Stage 0：Turn 0 零额外内核异步锁页内存捕获
 
 ![原理图 2：Full-Attention 旧 KV vs 新 KV 与冷热段拼装](diagrams/fig_p2_full_attn_kv_reuse.png)
 
-在 Turn 0 预填充旧请求 $X_{\text{old}} = P \oplus E_{\text{old}} \oplus S$ 时，AgentKV 在独立 CUDA 拷贝流上配合 `record_stream` 异步保存两类快照，**不编写任何新 CUDA 内核、不增加任何模型 FLOPs**：
-1. **Full-Attention 层**：备份序列的 $(K^{\text{old}}, V^{\text{old}})$。
+在 Turn 0 预填充旧请求 $X_{\text{old}}$ 时，AgentKV 在独立 CUDA 拷贝流配合 `record_stream` 异步保存两类快照，**零自定义 CUDA 内核、零额外模型 FLOPs**：
+1. **Full-Attention 层**：备份序列 $(K^{\text{old}}, V^{\text{old}})$ 至主机锁页内存（`0.0 KiB/tok` 常驻 GPU 侧存副本）。
 2. **Hybrid Linear-Attention（GDN）层**：
-   - SGLang 默认以 `chunked-prefill-size = 1024` 调用原生 Triton 核 `chunk_gated_delta_rule`，该算子**内部天然每 64 个 token 物化一次中间循环矩阵状态 `h`**；
-   - 我们直接在块内切出对齐位置 $c \in \{64, 128, \dots\}$（或 256 步长）的两小块马尔可夫边界初值：
-     - **$S_c^{\text{old}} \in \mathbb{R}^{H_v \times 128 \times 128}$**：读到位置 $c$ 时的 GDN 循环记忆黑板矩阵；
-     - **$\mathrm{Conv}_c^{\text{old}} \in \mathbb{R}^{D_{qkv} \times 3}$**：位置 $[c-2, c-1, c]$ 的卷积前投影特征 `mixed_qkv`（供下一步 4-token `Conv1d` 使用，与分段前向比特级一致 $\text{rtol}=0, \text{atol}=0$）。
+   - SGLang 默认以 `chunked-prefill-size = 1024` 调用原生 Triton 核 `chunk_gated_delta_rule`，其内部每 64 个 token 物化一次中间状态 `h`；
+   - 直接在对齐网格 $c \in \{64, 128, \dots\}$（默认 `stride = 256`）切片两项马尔可夫边界初值（在 `none`/`frozen` 模式下 `LayerHistory` 分配 `0` 个 GPU 张量）：
+     - **$S_c^{\text{old}} \in \mathbb{R}^{H_v \times d_v \times d_k}$**（`bfloat16`）：位置 $c$ 的 GDN 循环状态矩阵；
+     - **$\mathrm{Conv}_c^{\text{old}} \in \mathbb{R}^{D_{qkv} \times 3}$**：位置 $[c-2, c-1, c]$ 的卷积前投影特征 `mixed_qkv`。
 
 ---
 
-## 三、Step 1：零探针跨编辑键空间路由（`AgentKV-ZPA-K`）
+## 三、Step 1：二维切块零探针跨编辑键空间路由（`AgentKV-ZPA-K`）
 
 ![原理图 1：零探针 AgentKV-ZPA-K 热点块定位](diagrams/fig_p1_zpak_routing.png)
 
-当 Turn 1 刚用 SGLang 预填充完新编辑区 $E_{\text{new}}$（到达新后缀起点 $s_{\text{new}} = |P| + |E_{\text{new}}|$）、**后缀 $S$ 尚未计算任何 1 个 token 时**，显存里已同时具备旧键 $K^{\text{old}}(E_{\text{old}}), K^{\text{old}}(S)$ 与新编辑键 $K^{\text{new}}(E_{\text{new}})$。
+均匀采样 $L_s = 8$ 个 Full-Attention 层，在 $B = \lfloor |S|/256 \rfloor$ 个完整块上批量执行 3 步运算（余数尾段不参与打分，末尾 `tail_tokens=16` 固定预填充保护）：
 
-均匀采样 $L_s = 8$ 个 Full-Attention 层（对 Hybrid `Qwen3.5-9B` 即全部 8 个 Full-Attention 层），执行 **3 步纯张量运算（仅约 15 行 PyTorch 代码）**：
-
-### 3.1 去 RoPE 位置逆旋转与 $L_2$ 归一化
-消除旧后缀位置 $t$ 与编辑区位置 $e$ 之间隔着数千 token 造成的 RoPE 旋转相位衰减，还原纯内容寻址键向量：
-$$\tilde{k}_{l,h,p} = R(-p)\,k_{l,h,p}, \qquad \hat{k}_{l,h,p} = \frac{\tilde{k}_{l,h,p}}{\|\tilde{k}_{l,h,p}\|_2 + \epsilon}$$
-*(对 Partial-RoPE 架构如 Qwen3.5-9B，仅对前 25% 旋转维施加 $R(-p)$，后 75% NoPE 维原样保留。)*
-
-### 3.2 逐 token 跨编辑最大余弦亲和（针孔保真池化）
-对后缀中**每一个 token** $t \in S$，计算它与旧编辑区 $E_{\text{old}}$、新编辑区 $E_{\text{new}}$ 中最相似 token 的余弦相似度及差幅：
-$$a_{l,h}^{\text{old}}(t) = \max_{e \in E_{\text{old}}} \langle \hat{k}_{l,h,t},\ \hat{k}_{l,h,e}\rangle, \qquad a_{l,h}^{\text{new}}(t) = \max_{e \in E_{\text{new}}} \langle \hat{k}_{l,h,t},\ \hat{k}_{l,h,e}\rangle, \qquad \delta_{l,h}(t) = \left|a_{l,h}^{\text{new}}(t) - a_{l,h}^{\text{old}}(t)\right|$$
-将后缀按 `block_size = 256` 切为 $B$ 个块，在每块 $b$ 内提取 **8 维针孔统计量**（防止 256 词块内仅 1 行调用代码被均值淹没）：
-$$f_{b,l,h}^{(K)} = \Big[\max(a^{\text{old}}),\ \mathrm{top4}(a^{\text{old}}),\ \mathrm{mean}(a^{\text{old}}),\ \max(a^{\text{new}}),\ \mathrm{top4}(a^{\text{new}}),\ \mathrm{mean}(a^{\text{new}}),\ \max(\delta),\ \mathrm{top4}(\delta)\Big]$$
-跨采样层与 KV 头拼接得 $F_b \in \mathbb{R}^{C}$（$C = 8 L_s H_{kv}$）。
-
-### 3.3 逐序列跨块 Z-Score 融合与区间规划
-对每个特征通道在当前请求的 $B$ 个块上独立标准化后等权求均：
-$$Z_{b,c} = \frac{F_{b,c} - \mu_c}{\sigma_c + \epsilon}, \qquad \bar{Z}_b = \frac{1}{C}\sum_{c=1}^{C} Z_{b,c}, \qquad s_b = \frac{\bar{Z}_b - \mu_{\bar{Z}}}{\sigma_{\bar{Z}} + \epsilon}$$
-- **全局选块与短缝合并**：取 Top-$\lceil 0.15 B \rceil$ 热点块；若两个热点区间间距 $< g_{\text{merge}}$（默认 `256` tok），直接合并为连续热段（向内对齐至 GDN 检查点网格，最多保留 $K_{\max}=4$ 段拼接），把整条后缀划分为 1–3 段连续 **热段（`PrefillSpan`）** 与 **冷段（`RelocateSpan`）**。
-
-> **核心机理（由 12 组单变量消融实证）**：
-> 1. **为什么只用 $K$、不用 $V$？** $K$ 天生被训练为精确内容寻址索引，而 $V$ 承载混合上下文载荷，在代码与精确事实多跳中会引入假阳性噪声。剔除 $V$ 后路由访存减半、耗时降低 **37%–42%**，同时双架构精度与真实 Hop 块召回率反升 **+10 ~ +18 pp**。*(注：若面向纯意译闲聊对话，可选混入轻量 $0.2V$ 变体以微增非字面话题召回。)*
-> 2. **为什么无需显式 2-hop 图超参也能抓到 2-hop 块？** 中高层（如第 12–35 层）的 $K^{\text{old}}(S)$ 在 Turn 0 预填充时**已经通过多层自注意力聚合了上游 1-hop 块的上下文语义**，隐式多跳链路已内嵌在深层去 RoPE 键向量中，实测单独即可命中 **60%–65% 的 2-hop 调用方函数块**！
+1. **fp64 相位去 RoPE 逆旋转与 $L_2$ 归一化**（消除 32K+ 长位置 float32 相位舍入损失，支持 Full-RoPE、25% Partial-RoPE 与 Llama-3 分段频率缩放）：
+   $$\tilde{k}_{m,p} = R_{\text{fp64}}(-p)\,k_{m,p}, \qquad \hat{k}_{m,p} = \frac{\tilde{k}_{m,p}}{\|\tilde{k}_{m,p}\|_2 + \epsilon}$$
+2. **二维切块（$c_s=2048, c_e=256$）逐 token 最大跨编辑余弦亲和**（单块 FP32 相似度内存恒 $\le 128\text{ MiB}$，纯插入置 $a^{\text{old}}\equiv 0$，纯删除置 $a^{\text{new}}\equiv 0$）：
+   $$a_{m}^{\text{old}}(t) = \max_{e \in E_{\text{old}}} \langle \hat{k}_{m,t},\ \hat{k}_{m,e}\rangle, \qquad a_{m}^{\text{new}}(t) = \max_{e \in E_{\text{new}}} \langle \hat{k}_{m,t},\ \hat{k}_{m,e}\rangle, \qquad \delta_{m}(t) = \left|a_{m}^{\text{new}}(t) - a_{m}^{\text{old}}(t)\right|$$
+   每块提取 8 维针孔统计量（$\mathrm{top4}$ 为块内前 4 大值均值）：
+   $$f_{b,m}^{(K)} = \Big[\max(a^{\text{old}}),\ \mathrm{top4}(a^{\text{old}}),\ \mathrm{mean}(a^{\text{old}}),\ \max(a^{\text{new}}),\ \mathrm{top4}(a^{\text{new}}),\ \mathrm{mean}(a^{\text{new}}),\ \max(\delta),\ \mathrm{top4}(\delta)\Big]$$
+3. **总体标准差 Z-Score 融合与跨卡归约**（$B=1$ 或零编辑直接置 $0$，彻底消除单块 `NaN`；$B\ge 2$ 用总体标准差 $\sigma_c$，$\epsilon=10^{-5}$）：
+   $$Z_{b,c} = \frac{F_{b,c} - \mu_c}{\sigma_c + \epsilon}, \qquad \bar{Z}_b = \frac{1}{8M}\sum_{c=1}^{8M} Z_{b,c}, \qquad s_b = \frac{\bar{Z}_b - \mu_{\bar{Z}}}{\sigma_{\bar{Z}} + \epsilon}$$
+   选取 $k = \max(1, \mathrm{round}(\rho B))$ 个热块，合并 $\le 256$ 短缝，冷段向内对齐至各层实存检查点交集 $\mathcal{C}$、剔除 $\le 256$ 短冷岛并保留至多 $K_{\max}=4$ 个最长冷段 `RelocateSpan`。
 
 ---
 
-## 四、Step 2：双架构对称冷/热段状态一致修复
+## 四、Step 2：双架构对称冷/热段修复与条件收缩界
 
 ![原理图 3：Hybrid Linear-Attention (GDN) 冷热交替接力](diagrams/fig_p3_linear_gdn_relay.png)
 
-规划器生成连续的冷段/热段交替计划后，SGLang 从左到右按序执行，**Full-Attention 层与 Linear-Attention 层遵守完全对称的冷热法则**：
-
-| 区间类型 | **Full-Attention 层** | **Hybrid Linear-Attention（GDN）层** |
-|---|---|---|
-| **热段（~15%）**<br>`PrefillSpan` | 调用 SGLang 原生 **FlashInfer 分块预填充**：看着前面已就位的全部 KV 池，真算出崭新 $(K^{\text{new}}, V^{\text{new}})$ 写入当前 KV 池。 | 从前一段交接过来的最新状态槽 $(S_u, \mathrm{Conv}_u)$ 出发，调用 SGLang 原生 Triton `chunk_gated_delta_rule` 正常递推，在热段出口自然产出最新状态。 |
-| **冷段（~85%）**<br>`RelocateSpan` $[u+1, v]$ | **0 次层前向（纯显存重定位）**：<br>① $V^{\text{new}}_{[u+1,v]} \leftarrow V^{\text{old}}_{[u+1,v]}$（原样拷贝）；<br>② $K^{\text{new}}_{[u+1,v]} \leftarrow R(\Delta)\,K^{\text{old}}_{[u+1,v]}$（原地 RoPE 相位平移 $\Delta$）。 | **0 次层前向（纯快照拷贝 `gdn_none`，`< 0.05 ms`）**：<br>① `state_slot.copy_(S_v^old)`；<br>② `conv_slot.copy_(Conv_v^old)`。 |
-| **超深 Hybrid 附加规则**<br>（$\ge 32$ 层 GDN，如 27B） | 热段右边界顺延 `end = min(|S|, end + H_decay)`（$H_{\text{decay}} = 1536\text{--}3072$），与 GDN 层同步重算过渡带，冲刷慢衰减头渗入 Full-Attn KV 的陈旧涂抹（9B 模型 $H_{\text{decay}} = 0$）。 | 同左（仅在规划器里把热段末尾加长 $H_{\text{decay}}$，无需任何特殊算子）。 |
-
----
-
-### 4.1 深度拆解：$(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ 在 GDN 公式里到底填在哪？
-
 ![原理图 4：(S_v^old, Conv_v^old) 的物理含义与公式填空位置](diagrams/fig_p4_gdn_snapshot_math.png)
 
-单层 GDN 对第 $t$ 个词的完整计算由 **3 行公式**组成（记卷积前投影 $z_t = W_{qkv} x_t$）：
-1. **4 词因果一维卷积（`Conv1d`）**：
-   $$[q_t,\ k_t,\ v_t] = \mathrm{SiLU}\!\Big(w_0 z_t + w_1 z_{t-1} + w_2 z_{t-2} + w_3 z_{t-3}\Big)$$
-2. **矩阵黑板线性递推**（其中 $g_t = -\exp(A_{\log})\,\mathrm{softplus}(a_t + b_{\Delta t}) < 0$，$\alpha_t = e^{g_t} \in (0,1)$，$\beta_t \in (0,1)$）：
-   $$S_t = \alpha_t \, S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top$$
-3. **当前层输出**：$o_t = S_t q_t$。
-
-当跳过冷段 $[u+1 \dots v]$、直接从**第 $v+1$ 个词**（下一段热段或末尾 Query $Q$ 的首词）恢复真算时，把 $t = v+1$ 代入前两行公式，恰好需要两个历史边界初值：
-- **填入第 1 行卷积公式左边界** $\longleftarrow \mathbf{\mathrm{Conv}_v^{\text{old}}} = [z_{v-2}^{\text{old}},\ z_{v-1}^{\text{old}},\ z_v^{\text{old}}]$：
-  $$[q_{v+1},\ k_{v+1},\ v_{v+1}] = \mathrm{SiLU}\!\Big(w_0 z_{v+1}^{\text{new}} + \underbrace{w_1 z_v^{\text{old}} + w_2 z_{v-1}^{\text{old}} + w_3 z_{v-2}^{\text{old}}}_{\text{由 }\mathrm{Conv}_v^{\text{old}}\text{ 提供（冷段词未改，比特级精确）}}\Big)$$
-- **填入第 2 行矩阵递推初值** $\longleftarrow \mathbf{S_v^{\text{old}}}$：
-  $$S_{v+1}^{\text{new}} = \alpha_{v+1} \cdot \underbrace{\mathbf{S_v^{\text{old}}}}_{\text{由 }S_v^{\text{old}}\text{ 提供（保留整段冷段近期记忆）}} \cdot \left(I - \beta_{v+1} k_{v+1} k_{v+1}^\top\right) + \beta_{v+1} v_{v+1} k_{v+1}^\top$$
+### 命题 1：GDN 冷段微扰收缩界（区分衰减上界 $\bar{\alpha} < 1$ 与预算 $\rho$）
+记单步转移 $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$（$\alpha_t = e^{g_t} \le \bar{\alpha} < 1$）、写入 $B_t = \beta_t v_t k_t^\top$、右乘跨度算子 $\Phi_{u\to v}^{\text{old}} = A_{u+1}^{\text{old}}\cdots A_v^{\text{old}}$。在局部微扰 $\|\delta A_t\|_2 \le C_A\varepsilon, \|\delta B_t\|_F \le C_B\varepsilon$ 与有界前态 $\|S_t^{\text{new}}\|_F \le M_S$ 下：
+$$S_v^{\text{new}} = S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi_{u\to v}^{\text{old}}}_{\le \|\Delta S_u\|_F \cdot \bar{\alpha}^{v-u}} + \underbrace{\mathcal{E}_{u\to v}}_{\le \frac{M_S C_A + C_B}{1-\bar{\alpha}}\varepsilon}$$
+- **默认零公式快照恢复 `gdn_none`**：在冷段出口 $v$ 直接恢复 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$，完整保留冷段近期记忆；即使对比一阶迹衰减 `meanfield` $\widehat{\Phi}^{\text{mf}}_{u\to v} = \exp(\sum_{t=u+1}^v [g_t - \beta_t/d_k])I$，实测在 Hybrid-9B 六项基准上 6/6 不劣于或更优（Turn-1 TTFT 降低 `0.8%–13.2%`），并在 48 层 `Qwen3.6-27B` 上领先 `+2.50 pp`。
+- **可选视野 $H_{\text{decay}}$**：针对 48 层 `Qwen3.6-27B` 慢衰减头（偏置级 $\tau_{95}(h) = \ln 20 / [\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$），设置 `post_repair_horizon = 1536` 可在多跳问答上进一步提升 `2WikiMQA` (`+1.89 F1`) 与 `MuSiQue` (`+1.67 F1`) 并双双超越 Stock。
 
 ---
 
-## 五、理论保证：为什么这套极简方案在数学上严丝合缝？
+## 五、核心验证结论汇总（全部可由 `results/provenance_master.json` 直接复算）
 
-### 5.1 命题 1：GDN 冷段微扰收缩界与“零公式快照复用”的导出
-记单步转移 $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$、写入 $B_t = \beta_t v_t k_t^\top$、跨度连乘算子 $\Phi_{u\to v}^{\text{old}} = \prod_{t=u+1}^{v} A_t^{\text{old}}$。因为 $\|k_t\|_2=1, \beta_t \in (0,1)$，对称擦除矩阵 $I-\beta_t k_t k_t^\top$ 的特征值仅为 $1$ 与 $1-\beta_t \in (0,1)$，谱范数恒为 $1$，故每步**严格收缩** $\|A_t^{\text{old}}\|_2 \le e^{g_t} \le \rho < 1$。
+### 5.1 三类中间可变智能体工作流基准（`pinned_cpu, stride=256`，`0.0 MB` 常驻 GPU 侧存）
 
-当冷段隐状态微扰满足 $\|\delta x_t^{(l)}\|_2 \le \varepsilon$ 时，由 GDN 无位置编码的平移不变性与局部 Lipschitz 连续性，冷段出口真实状态展开为：
-$$S_v^{\text{new}} = S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi_{u\to v}^{\text{old}}}_{\text{入口差衰减项 }\le \|\Delta S_u\|_F \cdot \rho^{v-u}} + \underbrace{\mathcal{E}_{u\to v}}_{\text{微扰累积项 }\le \frac{M_S C_A + C_B}{1-\rho}\varepsilon}$$
-
-这条定理直接推导出我们整套系统的 **3 条核心设计准则**：
-1. **为什么长冷段可以直接用零公式 `gdn_none`（$S_v^{\text{new}} \leftarrow S_v^{\text{old}}$）？**
-   短间距（$v - u < 256$）已被 `gap_merge` 并入热段真算；留下的长冷段满足 $\rho^{v-u} \to 0$，入口差衰减项自然归零，且不强行注入残余 $\Delta S_u$ 避免了与冷段未重算 Full-Attn KV 之间的跨层子空间失配（**线性传输悖论的终极形态**）。*(若针对极短冷段，可选一行迹匹配 `meanfield` 衰减 $\Delta S_u \exp(\sum [g_t + \ln(1-\beta_t/K)])$ 作为微调。)*
-2. **为什么误差绝不随上下文变长而发散？**
-   等比级数 $\sum \rho^{v-t} \le (1-\rho)^{-1}$ 给出与冷段长度 $|v-u|$ 无关的常数上界。
-3. **为什么 48 层 27B 需要热段末尾延展 $H_{\text{decay}}$？**
-   对慢衰减头（$\rho \to 1$），放大因子 $(1-\rho)^{-1} \approx \tau_{95} / \ln 20$（其中 $\tau_{95}(h) = \ln 20 / [\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$）。27B 拥有 339 个 $\tau_{95} > 3072$ 的超慢头（$p_{75}(\tau_{95}) = 1{,}185$），将热段向后顺延 $H_{\text{decay}} \in [1536, 3072]$ 先把微扰最大的过渡带真算完，即可同时压低 $\varepsilon$ 并洗净渗入交替 Full-Attn 层的旧状态涂抹。
-
-### 5.2 Full-Attention 冷块稳定性
-对未被选入热段的冷块 token $t$，Full-Attention 的 Softmax 是非扩张凸组合（$\sum_j \alpha_{t,j}=1, \alpha_{t,j}\ge 0$），不会放大前序小微扰；其语义偏差正比于冷块分配给编辑区与上游热段的注意力质量 $W_E(t) + W_H(t)$，而高 $(W_E + W_H)$ 块已被 `AgentKV-ZPA-K` 提前抽入热段精确重算。
-
----
-
-## 六、关键结论性实验验证总览（6 模型、10,000+ 次真实在线 SGLang 0.5.17 评测）
-
-### 6.1 三大真实开源中间可变智能体生产系统（`0.0 MB` 额外 GPU 显存，全程 `save_as` 零全量刷新）
-
-| 生产系统负载（链式评测规模） | 模型 | `Stock` (100%) | `Append+Radix` | `SCR` (0%) | `AgentKVShift` | **★ `AgentKV` (`ZPA-K + gdn_none`)** |
+| 工作流基准（链式评测规模） | 模型 | `Stock` (100%) | `Append+Radix` | `SCR` (0%) | `AgentKVShift` | **★ `AgentKV` (`ZPA-K + gdn_none`)** |
 |---|---|---:|---:|---:|---:|---:|
-| **Letta-8Turn** (`<core_memory>` 连续 8 轮原地覆写) | `Qwen3-8B` (320 轮) | 80.00% (`1.00×`) | 59.06% (**`-20.9 pp` 污染**) | 50.31% (`2.86×`) | 50.31% (`0.56×`) | **79.38% (`T8=80%`, `2.02×`)** |
-| **Letta-8Turn** (`<core_memory>` 连续 8 轮原地覆写) | `Llama-3.1-8B` (320 轮) | 81.25% (`1.00×`) | 50.31% (**`-30.9 pp` 污染**) | 50.00% (`4.51×`) | 49.69% (`0.97×`) | **77.50% (`+27.2 pp`, `2.69×`)** |
-| **Letta-8Turn** (`<core_memory>` 连续 8 轮原地覆写) | `Qwen3.5-9B` (320 轮) | 90.00% (`1.00×`) | 69.06% (**`-20.9 pp` 污染**) | 56.25% (`3.07×`) | 55.62% (`0.73×`) | **87.19% (`T8=100%`, `1.70×`)** |
-| **Letta-8Turn** (`<core_memory>` 连续 8 轮原地覆写) | `Qwen3.6-27B` (160 轮) | 96.25% (`1.00×`) | — | 51.25% (`8.06×`) | — | **96.88% (`>Stock!`, `2.56×`)** |
-| **Letta-LoCoMo** (ACL'24 官方长对话，EM / F1) | `8B / Llama / 9B` (357 题) | 42.5 / 40.8 / 36.6 F1 | `+1,083~1,111` 膨胀 tok/次 | 41.7 / 41.0 / 34.9 F1 | 41.9 / 38.8 / 36.7 F1 | **42.4 / 39.6 / 34.9 F1 (`+0 tok`, `1.86×–2.49×`)** |
-| **Aider-TDD** (20 个 `unittest` 代码仓，最终 / 首轮通过) | `Qwen3-8B` / `Qwen3.5-9B` | 75/75% \| 85/50% | — | 65/60% \| 80/**10%** | 65/60% \| 85/**10%** | **75/75% (`1.90×`) \| 85/45% (`+35 pp T1`, `1.52×`)** |
-| **OpenHands-6S** (`ObservationMaskingCondenser` 144 步, `Δ≈-1050`) | `Qwen3-8B` / `Qwen3.5-9B` | 79.86% \| 90.28% | 不适用（滑动压缩） | 48.61% \| 51.39% | 22.92% \| 58.33% | **70.14% (`1.92×`) \| 77.78% (`S6=100%`, `1.50×`)** |
+| **Letta-8Turn** (`<core_memory>` 8 轮交替覆写) | `Qwen3-8B` (320 轮) | 80.00% (`1.00×`) | 59.06% (`-20.9 pp`) | 50.31% (`T7=22.5%`, `2.86×`) | 50.31% (`0.56×`) | **79.38% (`T7=80%`, `+20.3 vs Append`, `2.02×`)** |
+| **Letta-8Turn** (`<core_memory>` 8 轮交替覆写) | `Llama-3.1-8B` (320 轮) | 81.25% (`1.00×`) | 50.31% (`-30.9 pp`) | 50.00% (`T7=10.0%`, `4.51×`) | 49.69% (`0.97×`) | **77.50% (`T7=65%`, `+27.2 vs Append`, `2.69×`)** |
+| **Letta-8Turn** (`<core_memory>` 8 轮交替覆写) | `Qwen3.5-9B` (320 轮) | 90.00% (`1.00×`) | 69.06% (`-20.9 pp`) | 56.25% (`T7=12.5%`, `3.07×`) | 55.62% (`0.73×`) | **87.19% (`T7=72.5%`, `+18.1 vs Append`, `1.70×`)** |
+| **Letta-8Turn** (`<core_memory>` 8 轮交替覆写) | `Qwen3.6-27B` (160 轮) | 96.25% (`1.00×`) | — | 51.25% (`T7=5.0%`, `8.06×`) | — | **96.88% (`>Stock`, `+45.6 vs SCR`; `H=0: 2.56×`, `H=1536: 2.32×`)** |
+| **Letta-LoCoMo** (ACL'24 多会话 QA, EM / F1) | `8B / Llama / 9B` (357 题) | 42.52 / 40.81 / 36.56 F1 | `+1,083~1,111` 膨胀 tok | 41.69 / 41.00 / 34.91 F1 | 41.88 / 38.80 / 36.66 F1 | **42.41 / 39.60 / 34.88 F1 (`0` 膨胀, `1.86×–2.49×`)** |
+| **Aider-TDD** (20 个 `unittest` 仓，最终 / 首轮通过) | `Qwen3-8B` / `Qwen3.5-9B` | 75/75% \| 85/50% | — | 65/60% \| 80/10% | 65/60% \| 85/10% | **75/75% (`1.90×`, 总耗时 `-23.9%`) \| 85/45% (`1.52×`, 总耗时 `-11.3%`)** |
+| **Aider-SWE** (16 会话 79 轮整文件改写, EM) | `Qwen3-8B` / `Qwen3.5-9B` | 15.19% \| 16.46% | — | 13.92% \| 15.19% | 10.13% \| 15.19% | **13.92% (`0.87×`) \| 16.46% (`=Stock`, `1.17×`)** |
+| **OpenHands-6S** (144 步滑动压缩, `Δ≈-1050`) | `Qwen3-8B` / `Qwen3.5-9B` | 79.86% \| 90.28% | 不适用（压缩） | 48.61% \| 51.39% | 22.92% \| 58.33% | **70.14% (`+47.2 vs Shift`, `1.92×`) \| 77.78% (`+26.4 vs SCR`, `1.50×`)** |
 
-### 6.2 Hybrid `Qwen3.5-9B` 与 48 层 `Qwen3.6-27B` 验证：零公式 `gdn_none` 全面胜出 + `0.0 MB` 额外 GPU 显存
+### 5.2 Hybrid `Qwen3.5-9B` 六基准 GDN 冷段算子对照（合计 492 题，`stride=64`）与 48 层 `Qwen3.6-27B`
 
-| 基准（题数） | `Stock` (100%) | `SCR` (0%) | `gdn_frozen`（不拷 $S_v^{\text{old}}$） | **★ `gdn_none`（纯拷双快照，0 公式）** | `gdn_meanfield`（差分公式） |
-|---|---:|---:|---:|---:|---:|
-| **`M1+M2` 9B (40)** | 80.00% (`65/95`) | 42.50% (`0/85`) | 80.00% (`368.4ms`) | **80.00% (`=Stock`, `417.2ms`)** | 80.00% (`480.6ms`) |
-| **`CompactBench stale` 9B (41)** | 90.24% | 87.80% | **95.12%** (`398.0ms`) | **92.68% (`>Stock`, `447.5ms`)** | 92.68% (`496.5ms`) |
-| **`CrossCodeEval` 末尾补全 9B (100)** | 8.80% / **58.08 ES** | 9.00% / 58.19 ES | 7.00% / **51.43 ES (-6.6 崩!)** | **8.00% / 58.02 ES (`=Stock`, `150.0ms`)** | 8.00% / 57.42 ES (`158.6ms`) |
-| **`MAB Conflict mh_6k` 9B (100)** | 39.00% / 39.33 F1 | 29.00% / 29.67 F1 | 32.00% / 33.00 F1 | **34.00% / 34.33 F1 (`+5.0 >SCR`, `273.5ms`)** | 33.00% / 33.33 F1 (`304.6ms`) |
-| **`LongMemEval MS` 9B (133)** | 30.08% / 30.16 F1 | 20.30% / 24.38 F1 | **27.82% / 30.13 F1** | **24.81% / 29.61 F1 (`884.6ms`)** | 24.06% / 29.08 F1 (`891.8ms`) |
-| **`LongMemEval KU` 9B (78)** | 66.67% / 58.44 F1 | 66.67% / 59.81 F1 | 66.67% / 59.77 F1 | **66.67% (`=Stock`) / 58.29 F1 (`777.5ms`)** | 66.67% / 57.85 F1 (`817.8ms`) |
-| **48 层 `Qwen3.6-27B` `M1+M2` ($H=1536$)** | 95.00% (`3314.8ms`) | 42.50% (`310.3ms`) | — | **90.00% (`+47.5 pp`, `1327.6ms`, `2.50×`)** | 87.50% (`1418.9ms`, `2.34×`) |
+| 基准（题数） | `gdn_frozen`（仅恢复 $\mathrm{Conv}_v^{\text{old}}$） | **★ `gdn_none`（双快照恢复，0 公式）** | `gdn_meanfield`（一阶迹衰减） | `none` 相对 `meanfield` TTFT 降幅 |
+|---|---:|---:|---:|---:|
+| **`M1+M2` 9B (40)** | 80.00% (`368.4ms`) | **80.00% (`417.2ms`)** | 80.00% (`480.6ms`) | `-13.19%` |
+| **`CompAct-Bench stale` 9B (41)** | 95.12% (`398.0ms`) | **92.68% (`447.5ms`)** | 92.68% (`496.5ms`) | `-9.87%` |
+| **`CrossCodeEval Python` 9B (100)** | 7.00% / **51.43 ES (`-6.59` 下降)** | **8.00% / 58.02 ES (`150.0ms`)** | 8.00% / 57.42 ES (`158.6ms`) | `-5.42%` |
+| **`MAB Conflict mh_6k` 9B (100)** | 32.00% / 33.00 F1 | **34.00% / 34.33 F1 (`273.5ms`)** | 33.00% / 33.33 F1 (`304.6ms`) | `-10.21%` |
+| **`LongMemEval MS` 9B (133)** | 27.82% / 30.13 F1 | **24.81% / 29.61 F1 (`884.6ms`)** | 24.06% / 29.08 F1 (`891.8ms`) | `-0.81%` |
+| **`LongMemEval KU` 9B (78)** | 66.67% / 59.77 F1 | **66.67% / 58.29 F1 (`777.5ms`)** | 66.67% / 57.85 F1 (`817.8ms`) | `-4.93%` |
+| **48 层 `Qwen3.6-27B` `M1+M2` ($H=1536$, 40)** | — (`SCR`: 42.50%, `310.3ms`) | **90.00% (`1327.6ms`, `2.50×`; $H=0$: 90.00%, `2.72×`)** | 87.50% (`1418.9ms`, `2.34×`) | `-6.43%` |
 
-### 6.3 跨家族、在线并发 QPS 吞吐、采样层数敏感性 $L_s$ 与大规模基准
-- **跨家族 `Meta Llama-3.1-8B-Instruct`**：`ZPA-K` 在 `M1+M2` 提升 **`+50.0 pp`**（`12.5% -> 62.5%`，`M2=100%` @ `3.18×`）、`CompactBench` 提升 **`+7.32 pp`**（`78.05%` @ `3.20×`）、**`LongMemEval MS` 双超 100% Stock**（`21.05% EM / 18.57 F1` @ `1.81×`）。
-- **48 层 `Qwen3.6-27B` 统一 `LongBench`（`0.0 MB` 额外 GPU 显存）**：`ZPA-K + gdn_none` ($H=1536$) 在 **`2WikiMQA`（`71.40 > Stock 70.57` F1）与 `MuSiQue`（`60.45 > Stock 59.61` F1）双双反超 100% Stock**，`CompactBench` 达 `87.80% == Stock` (`2.56×`)。
-- **在线并发 QPS 饱和吞吐（`0.0 MB` 额外 GPU 显存）**：Dense `8B` 饱和吞吐由 `0.66 -> 1.76 req/s`（**`2.67×` 容量提升**，`QPS=1.0` 时 P99 TTFT 由 `11965 -> 781 ms` **降低 `15.3×`**）；Hybrid `9B` 由 `0.73 -> 1.66 req/s`（**`2.27×` 容量提升**，P99 TTFT **降低 `10.9×`**）。
-- **批量路由器耗时与采样层数敏感性 $L_s$**：分块批量 `ZPA-K` 在 A800 上仅需 **`11.8–12.6 ms`**（提速 `~5×`）；Hybrid `9B` 仅采样 **单个中层（$L_s=1_{\text{mid}}$）** 即在 **`5.73 ms`** 达 **`80.0% == Stock`**，$L_s \in [4, 8]$ 稳定收敛；`stride=256, pinned_cpu` 实现 **`0.0 KB/tok` 额外 GPU 显存**（主机锁页内存仅 `133.7 KB/tok`，`stride=512` GDN 仅 `51.1 KB/tok`）。
-- **五模型扩展与大规模统计显著性**：5 模型（8B–32B, TP=1–4）32K 加速最高达 **`17.28×`**（吞吐 `16.15×`，首轮开销 `+3.7%`）；12 组单变量 GT 审计实现 **`100% Hit≥1`** 与 **`61.6%/71.6%` 精确块召回**；`LongBench` 750 题胜过 SCR `+1.44` ($p=0.0042$) 并 6/6 横扫 `CacheBlend-L1`；3,729 题新基准与官方 `SWE-bench Verified`（`40.0%` 通过率，`2.09×–2.43×` TTFT）全面验证。
+### 5.3 跨家族统一协议（$\rho=15\%$）、统一 GT 召回与 3,729 次配对公开显著性
+- **统一 $\rho=15\%$ 单次编辑总表**：`Qwen3-8B` (A100) 三任务宏平均 EM **`58.01% > Stock 57.53%`** (`+0.48 pp`, 六任务加速 `1.60×–3.90×`; $\rho=10\%$ 时 `M1+M2` 达 `82.50% / 4.97×`)；`Qwen3.5-9B` (A100 `pinned_cpu`) 三任务宏平均 EM **`66.33%`** (挽回 `97.3%`, 加速 `1.24×–2.05×`, `SCR` `1.88×–6.47×`)；`Llama-3.1-8B` (A800 `pinned_cpu`) `M1+M2` `+50.0 pp` (`3.18×`)、`LME-MS` 双超 Stock (`21.05% / 18.57`, `1.81×`)。
+- **统一 GT Hop 块审计与层数扫描 $L_s$**：在同一 `gt_hop_annotations.json` 口径下，`ZPA-K` 在 `8B / 9B` 上取得 **`100% M1 Hit≥1`** 与 **`58.6% / 64.4%` 全块召回**；`9B` 单中层 $L_s=1_{\text{mid}}$ 仅需 **`5.73 ms`** 即达 `80.0% = Stock`；完整报告 `Llama-3.1` $L_s=2$ (`35.0% M1 / 75.61% CB`) 与 $L_s=8$ (`25.0% M1 / 78.05% CB`) 的跨任务权衡。
+- **3,729 次配对公开基准评测（`1,200 MAB + 1,029 LME [399 MS + 234 KU + 396 TR] + 1,500 CCE`，10,000 次蒙特卡洛符号翻转置换检验）**：`MAB` `54.08% > SCR 52.83%` (**`p=0.0001`**, 较 Append `27.33%` `+26.75 pp`)；`LME` 全集 `31.97% > 31.10%` (**`p=0.0235`**)、多会话 `24.56% > 22.06%` (**`p=0.0034`**)；`CCE` `9.93% EM / 60.23 ES` (EditSim **`p=0.0145`** vs. SCR)。
 
----
-
-## 七、导出原理图文件索引（均位于 `paper/diagrams/`）
-
-所有原理图已同时导出为 **300-DPI 高清 `.png`、矢量 `.pdf`、独立无依赖 `.svg`** 以及 **浏览器可直接打开的交互式 `.html`**：
-
-1. **原理图 1（零探针 `AgentKV-ZPA-K` 热点块定位）**：
-   - 静态高清/矢量：`diagrams/fig_p1_zpak_routing.png` | `diagrams/fig_p1_zpak_routing.pdf` | `diagrams/fig_p1_zpak_routing.svg`
-   - 交互式网页版：`diagrams/diagram1_hop_locator.html`
-2. **原理图 2（Full-Attention 旧 KV vs. 新 KV 与冷热段拼装）**：
-   - 静态高清/矢量：`diagrams/fig_p2_full_attn_kv_reuse.png` | `diagrams/fig_p2_full_attn_kv_reuse.pdf` | `diagrams/fig_p2_full_attn_kv_reuse.svg`
-   - 交互式网页版：`diagrams/diagram2_full_kv_old_vs_new.html`
-3. **原理图 3（Hybrid Linear-Attention / GDN 检查点捕获与冷段跳过接力）**：
-   - 静态高清/矢量：`diagrams/fig_p3_linear_gdn_relay.png` | `diagrams/fig_p3_linear_gdn_relay.pdf` | `diagrams/fig_p3_linear_gdn_relay.svg`
-   - 交互式网页版：`diagrams/diagram3_linear_gdn_relay.html`
-4. **原理图 4（$(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ 公式填空位置与 `gdn_none` vs. `gdn_frozen` 铁证）**：
-   - 静态高清/矢量：`diagrams/fig_p4_gdn_snapshot_math.png` | `diagrams/fig_p4_gdn_snapshot_math.pdf` | `diagrams/fig_p4_gdn_snapshot_math.svg`
-   - 交互式网页版：`diagrams/diagram4_gdn_snapshot_restore.html`
+### 5.4 第二阶段对抗性审计闭环补充实验（`results/stage2_audit_202/` 与 `results/stage2_audit_a800/`）
+- **同目标提示词 `Stock+RadixCache` 强基线与 8 轮全链总墙钟（`T0 + sum(T1..T8)`）**：在轮间不清空缓存的真实 `Stock+RadixCache` 下，`RadixCache` 在 `Qwen3-8B` / `Llama-3.1-8B` / `Qwen3.5-9B` 上仅命中 `0.33%~1.38%` / `0.58%~1.10%` / `0.00%` 前缀；`AgentKV`（`256/pinned_cpu`）在 `Letta-8Turn`（`20×8=160` 轮）严格计入首轮捕获与全部 `save_as` 写盘的全链总耗时上实现 **`1.53×`（8B A100：`8.99s` vs `13.76s`，`82.50% = Stock+Radix`）**、**`1.38×`（9B A100：`9.64s` vs `13.29s`，`90.00%`）** 与 **`2.75×`（9B A800 异步 DMA：`6.88s` vs `18.93s`，`90.00%`）** 净加速。
+- **配对无冲突编辑 `cb_clean`（$n=72$）与 `left_ctx=16` 受控干预**：`cb_clean` 上默认 $\rho=15\%$ 取得 `90.28% (=Stock, 2.48×)`（8B）与 `95.83% (>Stock 94.44%, 1.95×)`（9B），显式零预算 $\rho=0\%$ 达 **`4.57×`（`276.6ms`）** 与 **`5.50×`（`210.7ms`）**（因长后缀共享语法标点的全局极值 $\max\delta \in [0.15, 0.28] > 0.035$，不宣称标量阈值自动门控）；`left_ctx=16` 在 `Qwen3-8B` 上将 `M1` 2-hop 调用方召回由 `55.0% -> 60.0%`、`M1+M2` EM 由 **`80.00% -> 82.50% (=100% Stock @ 2.64×)`**。
+- **统一生产协议（`stride=256, pinned_cpu, ZPA:k_batch`）GDN 四算子与 8 轮链式差分 `save_as`（A800-80GB 同机）**：`gdn_frozen` 在 A100 与 A800 上均跌至 **`75.00%`（`-5.00 pp`）**；`gdn_scalar` 为 `80.00% / 90.24%`（`479.5 / 505.9ms`）；`gdn_meanfield` 为 `80.00% / 92.68%`（`476.2 / 508.8ms`）；**`gdn_none`** 取得 **`80.00% / 92.68%` 且延迟更低（`451.0 / 465.5ms`，快 `5.3%–8.5%`）**。连续 8 轮链式差分 `meanfield`（`LayerHistory.migrate_cold_span`，160 轮）零报错达 `90.62%`（`1,720.5ms`，全链 `1.24×`），而 **`gdn_none`** 达 `90.00%`（`T8=100%`），**单轮快 `2.94×`（`584.4ms`）、全链快 `2.21×`（`2.75×` vs `1.24×`）**。
+- **16 会话开环泊松计划到达并发 QPS（每速率 `N=60 × 5 = 300` 请求/模式，含派发前客户端排队）**：Hybrid `Qwen3.5-9B`（`0.41 GiB/会话` KV）开环饱和吞吐由 `0.74` 升至 **`1.56 req/s`（A100 `2.11×`；A800 异步 DMA 达 `2.32 req/s`）**，$\lambda=0.5$ 下 $\le 2\text{s}$ SLO 由 **`48.3% -> 100.0%`**，$\lambda=1.0$ 下 P50 降低 **`10.6×`**（`13,822 -> 1,304ms`）、SLO 达 `68.3%`（A800 达 `100.0%`）；Dense `Qwen3-8B`（36 层 `1.82 GiB/会话` PCIe KV）在 $\lambda=0.5$ 下 SLO 由 **`36.7% -> 65.0%`**（8 会话回放吞吐提升 `2.67×`），常驻 GPU 侧存严格验证为 `gpu_kv_bytes=0, gpu_gdn_bytes=0`。
