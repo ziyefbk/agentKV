@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Export all 4 AgentKV visual principle diagrams into /root/antigravity-projects/agentkv/paper/diagrams/
-in standalone SVG, 300-DPI PNG, vector PDF, and standalone interactive HTML formats.
+"""Export all 4 AgentKV visual principle diagrams into paper/diagrams/
+in standalone SVG, 300-DPI PNG, and vector PDF formats.
 """
-import re
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -10,96 +9,35 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-font_manager.fontManager.addfont("/root/.local/share/fonts/win/Deng.ttf")
-_fp = font_manager.FontProperties(fname="/root/.local/share/fonts/win/Deng.ttf")
+def _pick_cjk_sans_family() -> list[str]:
+    preferred = [
+        "DengXian",
+        "Noto Sans CJK SC",
+        "Source Han Sans SC",
+        "Microsoft YaHei",
+        "WenQuanYi Micro Hei",
+        "SimHei",
+        "PingFang SC",
+    ]
+    ttf_names = {
+        f.name
+        for f in font_manager.fontManager.ttflist
+        if str(getattr(f, "fname", "")).lower().endswith((".ttf", ".otf"))
+    }
+    chosen = [name for name in preferred if name in ttf_names]
+    if not chosen:
+        all_names = {f.name for f in font_manager.fontManager.ttflist}
+        chosen = [name for name in preferred if name in all_names]
+    return chosen + ["DejaVu Sans"]
+
 plt.rcParams["font.family"] = "sans-serif"
-plt.rcParams["font.sans-serif"] = [_fp.get_name(), "DejaVu Sans"]
+plt.rcParams["font.sans-serif"] = _pick_cjk_sans_family()
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["pdf.fonttype"] = 42
 plt.rcParams["ps.fonttype"] = 42
 
-OUT = Path("/root/antigravity-projects/agentkv/paper/diagrams")
+OUT = Path(__file__).resolve().parent / "diagrams"
 OUT.mkdir(parents=True, exist_ok=True)
-
-VAR_MAP = {
-    "var(--background)": "#FFFFFF",
-    "var(--content)": "#FFFFFF",
-    "var(--card)": "#F8FAFC",
-    "var(--secondary)": "#EFF6FF",
-    "var(--card-border)": "#CBD5E1",
-    "var(--border)": "#CBD5E1",
-    "var(--foreground)": "#0F172A",
-    "var(--muted-foreground)": "#475569",
-    "var(--primary)": "#2563EB",
-    "var(--primary-foreground)": "#FFFFFF",
-    "var(--success)": "#16A34A",
-    "var(--warning)": "#D97706",
-    "var(--error)": "#DC2626",
-    "var(--chart-1)": "#2563EB",
-    "var(--chart-2)": "#EA580C",
-    "var(--chart-3)": "#16A34A",
-    "var(--chart-4)": "#7C3AED",
-}
-
-STANDALONE_STYLE = """
-  <style>
-    :root {
-      --background: #ffffff;
-      --content: #ffffff;
-      --card: #f8fafc;
-      --secondary: #eff6ff;
-      --card-border: #cbd5e1;
-      --border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #2563eb;
-      --chart-2: #ea580c;
-      --chart-3: #16a34a;
-      --chart-4: #7c3aed;
-    }
-    body {
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
-      background: #ffffff !important;
-      color: #0f172a;
-      max-width: 960px;
-      margin: 24px auto !important;
-      padding: 16px 20px !important;
-    }
-  </style>
-"""
-
-
-def export_html_and_svg():
-    sources = [
-        ("diagram1_hop_locator", Path("/root/.gemini/antigravity/brain/0e3194b0-015a-4d4d-a7cd-eb1872754b30/hop1_hop2_locator_diagram.html")),
-        ("diagram2_full_kv_old_vs_new", Path("/root/.gemini/antigravity/brain/0e3194b0-015a-4d4d-a7cd-eb1872754b30/kv_old_vs_new_diagram.html")),
-        ("diagram3_linear_gdn_relay", Path("/root/.gemini/antigravity/brain/0e3194b0-015a-4d4d-a7cd-eb1872754b30/linear_attn_relay_diagram.html")),
-        ("diagram4_gdn_snapshot_restore", Path("/root/.gemini/antigravity/brain/8d23b689-2eb5-424c-a371-a814c20d7cb7/gdn_snapshot_diagram.html")),
-    ]
-    for name, src_path in sources:
-        html = src_path.read_text(encoding="utf-8")
-        html_standalone = html.replace("</head>", STANDALONE_STYLE + "\n</head>", 1)
-        (OUT / f"{name}.html").write_text(html_standalone, encoding="utf-8")
-
-        m = re.search(r"(<svg\b[^>]*>.*?</svg>)", html, flags=re.DOTALL)
-        if m and "</g>" in m.group(1):
-            svg_raw = m.group(1)
-            for k, v in VAR_MAP.items():
-                svg_raw = svg_raw.replace(k, v)
-            if 'xmlns=' not in svg_raw:
-                svg_raw = svg_raw.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
-            vb = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg_raw)
-            w, h = (vb.group(1), vb.group(2)) if vb else ("840", "380")
-            bg_rect = f'<rect x="0" y="0" width="{w}" height="{h}" fill="#FFFFFF"/>'
-            if "</defs>" in svg_raw:
-                svg_raw = svg_raw.replace("</defs>", "</defs>\n  " + bg_rect, 1)
-            svg_raw = svg_raw.replace("<svg ", '<svg style="font-family: \'Noto Sans CJK SC\', \'Microsoft YaHei\', sans-serif;" ', 1)
-            (OUT / f"{name}.svg").write_text(svg_raw, encoding="utf-8")
 
 
 def box(ax, x, y, w, h, title, sub="", fc="#F8FAFC", ec="#CBD5E1", lw=1.6, tc="#0F172A", sc="#475569", ls="-", ts=9.5, ss=8.2, align="center"):
@@ -262,8 +200,8 @@ def draw_diagram3_linear_relay():
         arrow(ax, tx, 2.47, tx, 2.30, color="#2563EB", lw=1.8)
 
     box(ax, 0.15, 0.22, 9.70, 1.02,
-        "为什么冷段无需复杂差分传输（6 大基准 492 题 6/6 打平或反超 meanfield）？",
-        "① 短间距（<256 tok）已并入热段真算；② 长冷段上入口差 ΔS_u 按 ρ^(v-u)→0 自然衰减殆尽，且不注入 ΔS_u 避免了与冷段旧 KV 的跨层失配；\n③ 对 48 层超深模型（Qwen3.8-27B，339 个超慢衰减头），仅把热段右边界顺延 end += H_decay（1536–3072 tok），即达 40/40 零差异追平 Stock！",
+        "为什么冷段无需复杂差分传输（6 大基准 492 题 6/6 不劣于或更优 meanfield）？",
+        "① 短间距（≤256 tok）已并入热段真算；② 长冷段上入口差 ΔS_u 按 $\\bar{\\alpha}^{v-u}$ 收缩衰减，且不注入 ΔS_u 避免了与冷段旧 KV 的跨层失配；\n③ 对 48 层混合模型（Qwen3.6-27B），可选热段顺延 end += H_decay=1536 在 M1+M2 达 90.0%（2.50×，领先 meanfield +2.5 pp）并在多跳 QA 超越 Stock！",
         fc="#F8FAFC", ec="#CBD5E1", ts=9.1, ss=7.9)
 
     save_all(fig, "fig_p3_linear_gdn_relay")
@@ -311,7 +249,7 @@ def draw_diagram4_gdn_snapshot_math():
         "实验铁证：为什么 S_v^old 必不可少？（CrossCodeEval 100 题）",
         "• gdn_frozen（只拷 Conv_v^old，不拷 S_v^old）：丢失末尾冷段当前文件的\n"
         "  全部 GDN 局部变量与语法记忆 → 代码编辑相似度暴跌至 51.43 ES (-6.59)！\n"
-        "• ★ gdn_none（双快照齐拷，0 差分公式）：58.02 ES（= Stock 58.08）！",
+        "• gdn_none（双快照齐拷，0 差分公式）：58.02 ES（较 frozen 挽回 +6.59 ES，优于 meanfield 57.42）！",
         fc="#FFF1F2", ec="#E11D48", lw=1.8, tc="#BE123C", ss=7.8, align="left")
 
     # Bottom unified symmetry summary bar
@@ -325,9 +263,8 @@ def draw_diagram4_gdn_snapshot_math():
 
 
 if __name__ == "__main__":
-    export_html_and_svg()
     draw_diagram1_zpak_routing()
     draw_diagram2_full_kv()
     draw_diagram3_linear_relay()
     draw_diagram4_gdn_snapshot_math()
-    print("ALL_PRINCIPLE_DIAGRAMS_EXPORTED_V2")
+    print("ALL_PRINCIPLE_DIAGRAMS_EXPORTED_V6")

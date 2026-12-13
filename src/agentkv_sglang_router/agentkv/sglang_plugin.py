@@ -38,12 +38,17 @@ def _build_model_inv_freq(model, dim, theta, device):
 
 def emit(runtime, event, **values):
     # Installation runs during import, before the worker's TP rank is known.
-    if runtime.get('tp_rank') != 0:
+    rank = runtime.get('tp_rank')
+    log_all = os.getenv('AGENTKV_LOG_ALL_RANKS') == '1'
+    if rank != 0 and not (log_all and rank is not None):
         return
     path = os.getenv('AGENTKV_METRICS_PATH')
     if path:
+        if log_all and rank != 0:
+            base, ext = os.path.splitext(path)
+            path = f"{base}.rank{rank}{ext}"
         with open(path, 'a') as output:
-            output.write(json.dumps(dict(event=event, tp_rank=0, **values)) + '\n')
+            output.write(json.dumps(dict(event=event, tp_rank=int(rank), **values)) + '\n')
 
 
 def install():
@@ -139,8 +144,6 @@ def install():
             import sys as _sys
             from pathlib import Path as _Path
             _rdir = os.getenv('AGENTKV_ROUTER_DIR') or str(_Path(__file__).resolve().parents[2] / 'pdrc_plus')
-            if not _Path(_rdir).exists() and _Path('/data/caotianci/agentkv/pdrc_plus').exists():
-                _rdir = '/data/caotianci/agentkv/pdrc_plus'
             if _rdir not in _sys.path:
                 _sys.path.insert(0, _rdir)
             from router_model import ZeroProbeDriftRouter, compute_zero_probe_features, select_layer_indices
@@ -200,7 +203,47 @@ def install():
         tfrac = float(req._agentkv_meta.get('top_frac', config.router_top_frac))
         tr0 = time.perf_counter()
         msim, mdiff = -1.0, -1.0
-        tp_world = torch.distributed.get_world_size() if (torch.distributed.is_available() and torch.distributed.is_initialized()) else 1
+        sched_obj = runtime.get('scheduler')
+        tp_grp_obj = getattr(sched_obj, 'tp_group', None) if sched_obj is not None else None
+        tp_dev_grp = getattr(tp_grp_obj, 'device_group', None) if tp_grp_obj is not None else None
+        tp_cpu_grp = getattr(sched_obj, 'tp_cpu_group', None) if sched_obj is not None else None
+        if sched_obj is not None and hasattr(sched_obj, 'tp_size'):
+            tp_world = int(sched_obj.tp_size)
+        elif torch.distributed.is_available() and torch.distributed.is_initialized():
+            tp_world = int(torch.distributed.get_world_size())
+        else:
+            tp_world = 1
+
+        def _tp_all_reduce(t, op):
+            if tp_dev_grp is not None and t.is_cuda:
+                torch.distributed.all_reduce(t, op=op, group=tp_dev_grp)
+                return t
+            if tp_cpu_grp is not None:
+                tc = t.detach().cpu()
+                torch.distributed.all_reduce(tc, op=op, group=tp_cpu_grp)
+                return tc.to(t.device)
+            if torch.distributed.get_backend() == 'gloo' and t.is_cuda:
+                tc = t.detach().cpu()
+                torch.distributed.all_reduce(tc, op=op)
+                return tc.to(t.device)
+            torch.distributed.all_reduce(t, op=op)
+            return t
+
+        def _tp_bcast0(t):
+            if tp_dev_grp is not None and t.is_cuda:
+                torch.distributed.broadcast(t, src=0, group=tp_dev_grp)
+                return t
+            if tp_cpu_grp is not None:
+                tc = t.detach().cpu()
+                torch.distributed.broadcast(tc, src=0, group=tp_cpu_grp)
+                return tc.to(t.device)
+            if torch.distributed.get_backend() == 'gloo' and t.is_cuda:
+                tc = t.detach().cpu()
+                torch.distributed.broadcast(tc, src=0)
+                return tc.to(t.device)
+            torch.distributed.broadcast(t, src=0)
+            return t
+
         if tfrac <= 0.0 or no_edit:
             scores = [0.0] * (s_len // bsize) if (s_len // bsize) > 0 else None
             if no_edit:
@@ -219,18 +262,16 @@ def install():
                     res_b = runtime['router_k_batch'](k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim, return_channel_sum=True)
                     if res_b is not None:
                         z_sum, c_cnt, msim, mdiff = res_b
-                        torch.distributed.all_reduce(z_sum, op=torch.distributed.ReduceOp.SUM)
-                        c_tot_t = torch.tensor([float(c_cnt)], device=z_sum.device, dtype=torch.float32)
-                        torch.distributed.all_reduce(c_tot_t, op=torch.distributed.ReduceOp.SUM)
-                        stats_t = torch.tensor([msim, mdiff], device=z_sum.device, dtype=torch.float32)
-                        torch.distributed.all_reduce(stats_t, op=torch.distributed.ReduceOp.MAX)
+                        z_sum = _tp_all_reduce(z_sum, torch.distributed.ReduceOp.SUM)
+                        c_tot_t = _tp_all_reduce(torch.tensor([float(c_cnt)], device=z_sum.device, dtype=torch.float32), torch.distributed.ReduceOp.SUM)
+                        stats_t = _tp_all_reduce(torch.tensor([msim, mdiff], device=z_sum.device, dtype=torch.float32), torch.distributed.ReduceOp.MAX)
                         msim, mdiff = float(stats_t[0].item()), float(stats_t[1].item())
                         if z_sum.numel() <= 1 or c_tot_t.item() <= 0:
                             sc_t = torch.zeros_like(z_sum)
                         else:
                             s0 = z_sum / c_tot_t.clamp_min(1.0)
                             sc_t = (s0 - s0.mean()) / (s0.std(unbiased=False) + 1e-5)
-                        torch.distributed.broadcast(sc_t, src=0)
+                        sc_t = _tp_bcast0(sc_t)
                         scores = sc_t.tolist()
                     else:
                         scores = None
@@ -258,9 +299,8 @@ def install():
                 with torch.no_grad():
                     sc_t = runtime['router'](nf, gb, _rid=req.rid) if runtime.get('router_is_ab') else runtime['router'](nf, gb)
                     if tp_world > 1:
-                        torch.distributed.all_reduce(sc_t, op=torch.distributed.ReduceOp.SUM)
-                        sc_t = sc_t / float(tp_world)
-                        torch.distributed.broadcast(sc_t, src=0)
+                        sc_t = _tp_all_reduce(sc_t, torch.distributed.ReduceOp.SUM) / float(tp_world)
+                        sc_t = _tp_bcast0(sc_t)
                     scores = sc_t.tolist()
             else:
                 scores = None

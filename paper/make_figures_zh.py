@@ -13,24 +13,25 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def _resolve_zh_font() -> str:
-    for c in (
-        "/root/.local/share/fonts/win/Deng.ttf",
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-        "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
-    ):
-        if Path(c).exists():
-            font_manager.fontManager.addfont(c)
-            return font_manager.FontProperties(fname=c).get_name()
-    return "DejaVu Sans"
+def _resolve_zh_font() -> tuple[str, int]:
+    ttf_fams = {f.name for f in font_manager.fontManager.ttflist if f.fname.lower().endswith((".ttf", ".otf"))}
+    for fam in ("DengXian", "Noto Sans CJK SC", "Microsoft YaHei", "SimHei", "WenQuanYi Zen Hei", "AR PL KaitiM GB", "AR PL SungtiL GB"):
+        if fam in ttf_fams:
+            return fam, 42
+    all_fams = {f.name for f in font_manager.fontManager.ttflist}
+    for fam in ("Noto Sans CJK SC", "WenQuanYi Micro Hei"):
+        if fam in all_fams:
+            return fam, 3
+    return "DejaVu Sans", 42
 
 
+_ZH_FAM, _ZH_FTYPE = _resolve_zh_font()
 plt.rcParams["font.family"] = "sans-serif"
-plt.rcParams["font.sans-serif"] = [_resolve_zh_font(), "DejaVu Sans"]
+plt.rcParams["font.sans-serif"] = [_ZH_FAM, "DejaVu Sans"]
 plt.rcParams["mathtext.fontset"] = "dejavusans"
 plt.rcParams["axes.unicode_minus"] = False
-plt.rcParams["pdf.fonttype"] = 42
-plt.rcParams["ps.fonttype"] = 42
+plt.rcParams["pdf.fonttype"] = _ZH_FTYPE
+plt.rcParams["ps.fonttype"] = _ZH_FTYPE
 plt.rcParams["axes.spines.top"] = False
 plt.rcParams["axes.spines.right"] = False
 

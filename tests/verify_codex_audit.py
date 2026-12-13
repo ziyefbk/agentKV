@@ -42,6 +42,7 @@ class CodexAuditVerificationTests(unittest.TestCase):
             "0.0037",
             "339 ultra-slow",
             "339 个",
+            "0.0145",
         ]
         for doc_name, txt in [
             ("main.tex", self.en),
@@ -51,6 +52,8 @@ class CodexAuditVerificationTests(unittest.TestCase):
         ]:
             for bad in forbidden:
                 self.assertNotIn(bad, txt, f"Unbacked legacy string {bad!r} still present in {doc_name}")
+        # Verify zero missing U+2605 star glyphs in Chinese XeLaTeX manuscript
+        self.assertNotIn("\u2605", self.zh, "Literal U+2605 star glyph must use $\\star$ in main_zh.tex")
 
     def test_all_15_table_discrepancies_resolved_in_both_manuscripts(self):
         t2 = self.master["table2_unified"]
@@ -105,12 +108,28 @@ class CodexAuditVerificationTests(unittest.TestCase):
             self.assertEqual(missing_in_bib, set(), f"Undefined citation keys in {doc_name}: {missing_in_bib}")
             self.assertEqual(unused_in_doc, set(), f"Unused BibTeX keys in {doc_name}: {unused_in_doc}")
 
-    def test_figure_scripts_zero_private_paths_and_all_20_pdfs_exist(self):
-        for script_name in ("make_icml_v5_figures.py", "make_figures_en.py", "make_figures_zh.py"):
-            src = (PAPER / script_name).read_text(encoding="utf-8")
-            self.assertNotIn("/root/.gemini", src, f"Private scratch path in {script_name}")
-            self.assertNotIn("/data/caotianci", src, f"Private server path in {script_name}")
-            self.assertNotIn("/root/antigravity-projects", src, f"Hardcoded workspace root in {script_name}")
+    def test_figure_and_plugin_scripts_zero_private_paths_and_all_20_pdfs_exist(self):
+        bad_path_prefixes = (
+            "/root",
+            "/home",
+            "/data",
+            "/mnt",
+            "/usr/share/fonts",
+            "/usr/local/share/fonts",
+            "Deng.ttf",
+        )
+        py_targets = list(PAPER.glob("*.py")) + list((ROOT / "src" / "agentkv_sglang_router" / "agentkv").glob("*.py"))
+        self.assertGreaterEqual(len(py_targets), 8)
+        for py_file in py_targets:
+            src = py_file.read_text(encoding="utf-8")
+            for bad_prefix in bad_path_prefixes:
+                self.assertNotIn(bad_prefix, src, f"Private/system path {bad_prefix!r} found in {py_file.name}")
+
+        # Verify aborted 4-line A100 meanfield log was cleaned
+        self.assertFalse(
+            (RES / "stage2_audit_202" / "g6_hybrid9b" / "s2_gdn_meanfield.requests.jsonl").exists(),
+            "Aborted 4-line s2_gdn_meanfield.requests.jsonl must not remain in stage2_audit_202",
+        )
 
         pdfs = list((PAPER / "figures").glob("*.pdf"))
         self.assertEqual(len(pdfs), 20, f"Expected 20 figure PDFs, found {len(pdfs)}")
@@ -171,15 +190,67 @@ class CodexAuditVerificationTests(unittest.TestCase):
         self.assertEqual(ug["meanfield"]["letta_8turn_20x8"]["overall_em"], 90.62)
         self.assertEqual(ug["none"]["letta_8turn_20x8"]["overall_em"], 90.0)
 
-        # 4. Open-loop Poisson QPS (N=60/rate) on Hybrid 9B
+        # 4. Open-loop Poisson QPS (N=60/rate) on A100 & Stage-2B per-request mutable A800 closure
         self.assertEqual(a100_9b["openloop_qps_agentkv"]["0.5"]["slo_2s_pass_pct"], 100.0)
         self.assertEqual(a100_9b["openloop_qps_agentkv"]["6.0"]["achieved_rps"], 1.56)
-        self.assertEqual(a800_9b["openloop_qps_agentkv"]["6.0"]["achieved_rps"], 2.32)
 
-        stage2_tokens = ["1.53$\\times$", "1.38$\\times$", "2.75$\\times$", "2.11$\\times$", "75.00\\%", "90.62\\%", "2.32"]
+        s2b = s2["a800_stage2b_closure"]
+        for model_tag in ("qps_qwen35_9b", "llama31_8b"):
+            for mode_key in ("openloop_mutable_stock_radix", "openloop_mutable_agentkv"):
+                for rate in ("0.5", "1.0", "2.0", "4.0", "6.0"):
+                    cell = s2b[model_tag][mode_key][rate]
+                    self.assertEqual(cell["n_reqs"], 60)
+                    self.assertEqual(cell["n_succeeded_16tok"], 60)
+                    self.assertEqual(cell["n_sub_100ms"], 0, f"Sub-100ms anomaly in {model_tag}/{mode_key}@{rate}")
+                    self.assertGreater(cell["min_total_ttft_ms"], 200.0)
+            self.assertEqual(s2b[model_tag]["side_cache_telemetry"]["mean_gpu_kv_bytes"], 0.0)
+            self.assertEqual(s2b[model_tag]["side_cache_telemetry"]["mean_gpu_gdn_bytes"], 0.0)
+
+        self.assertEqual(s2b["qps_qwen35_9b"]["openloop_mutable_agentkv"]["6.0"]["achieved_rps"], 1.95)
+        self.assertEqual(s2b["llama31_8b"]["openloop_mutable_agentkv"]["6.0"]["achieved_rps"], 2.75)
+        self.assertEqual(s2b["llama31_8b"]["left_ctx_layer_grid"]["m1m2_L2_0_31_lc32"]["em"], 72.5)
+        self.assertEqual(s2b["llama31_8b"]["left_ctx_layer_grid"]["m1m2_L2_0_31_lc32"]["m1_caller_recall_pct"], 40.0)
+
+        # 5. Raw 1Hz nvidia-smi time-series CSVs & live 2-GPU TP=2 cross-rank consensus logs
+        for sub in ("qps_qwen35_9b", "llama31_8b", "tp2_verify"):
+            csv_p = RES / "stage2b_closure_a800" / sub / "nvidia_smi_timeseries.csv"
+            self.assertTrue(csv_p.exists(), f"Missing nvidia-smi CSV: {csv_p}")
+            self.assertGreater(len(csv_p.read_text(encoding="utf-8").splitlines()), 100)
+
+        tp2_models = s2b["tp2_verify"]["models"]
+        for mname in ("Llama-3.1-8B-Instruct", "Qwen3.5-9B"):
+            cons = tp2_models[mname]["cross_rank_consensus"]
+            self.assertEqual(cons["n_routed_requests"], 86)
+            self.assertEqual(cons["plan_consensus_pct"], 100.0)
+            self.assertEqual(cons["splice_consensus_pct"], 100.0)
+        rank1_logs = list((RES / "stage2b_closure_a800" / "tp2_verify").glob("*.rank1.requests.jsonl"))
+        self.assertGreaterEqual(len(rank1_logs), 2)
+
+        # 6. Clustered statistical significance verification
+        sig = self.master["public_3729_significance"]
+        self.assertEqual(sig["total_unique_item_clusters"], 1243)
+        self.assertEqual(sig["mab_1200"]["item_clustered_perm_p_10k"], 0.0002)
+        self.assertEqual(sig["lme_ms_399"]["item_clustered_perm_p_10k"], 0.0237)
+        self.assertEqual(sig["cce_1500"]["mc_perm_p_es_10k"], 0.081)
+        self.assertEqual(sig["cce_1500"]["item_clustered_perm_p_es_10k"], 0.0677)
+
+        stage2_tokens = [
+            "1.53$\\times$",
+            "1.38$\\times$",
+            "2.75$\\times$",
+            "2.11$\\times$",
+            "2.32$\\times$",
+            "3.09$\\times$",
+            "75.00\\%",
+            "90.62\\%",
+            "72.50\\%",
+            "0.0002",
+            "0.0237",
+            "172/172",
+        ]
         for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh)]:
             for tok in stage2_tokens:
-                self.assertIn(tok, txt, f"Stage-2 verified token {tok!r} missing from {doc_name}")
+                self.assertIn(tok, txt, f"Stage-2/2B verified token {tok!r} missing from {doc_name}")
 
 
 if __name__ == "__main__":

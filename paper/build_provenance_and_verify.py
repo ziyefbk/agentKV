@@ -469,28 +469,41 @@ def build_table5_appendix_pareto() -> dict:
 
 
 def build_public_3729_significance() -> dict:
-    # 1. MAB (400 x 3 = 1,200)
+    # 1. MAB (400 unique items x 3 models = 1,200)
     mab_dirs = [
         ("Qwen3-8B", "per_request/a100_202/agentkv_sglang/results_202_mab/dense_8b"),
         ("Qwen3.5-9B", "per_request/a800/agentkv_sglang/results_a800_mab/hybrid_9b"),
         ("Qwen3.6-27B", "per_request/a800/agentkv_sglang/results_a800_mab/hybrid_27b"),
     ]
     m_app, m_scr, m_akv, m_stk = [], [], [], []
-    for _, rel in mab_dirs:
+    mab_by_item = {}
+    mab_by_model = {}
+    for mname, rel in mab_dirs:
         app = {r["id"]: r["em"] for r in load_json(f"{rel}/results_append_only.json")}
         scr = {r["id"]: r["em"] for r in load_json(f"{rel}/results_live_scr.json")}
         akv = {r["id"]: r["em"] for r in load_json(f"{rel}/results_live_agentkv.json")}
         stk = {r["id"]: r["em"] for r in load_json(f"{rel}/results_live_stock.json")}
+        mdiffs = []
         for k in sorted(akv):
             m_app.append(app[k]); m_scr.append(scr[k]); m_akv.append(akv[k]); m_stk.append(stk[k])
+            d = akv[k] - scr[k]
+            mdiffs.append(d)
+            mab_by_item.setdefault(k, []).append(d)
+        mab_by_model[mname] = {
+            "n": len(mdiffs),
+            "delta_vs_scr_pp": round(statistics.mean(mdiffs), 2),
+            "mc_perm_p_10k": round(mc_paired_sign_flip_p(mdiffs), 4),
+        }
+    mab_cluster_diffs = [statistics.mean(mab_by_item[k]) for k in sorted(mab_by_item)]
 
-    # 2. LME (343 x 3 = 1,029 = 399 MS + 234 KU + 396 TR)
+    # 2. LME (343 unique items x 3 models = 1,029 = 399 MS + 234 KU + 396 TR)
     lme_dirs = [
         ("Qwen3-8B", "per_request/a100_202/agentkv_sglang/results_202_lme/dense_8b"),
         ("Qwen3.5-9B", "per_request/a800/agentkv_sglang/results_a800_lme/hybrid_9b"),
         ("Qwen3.6-27B", "per_request/a800/agentkv_sglang/results_a800_lme/hybrid_27b"),
     ]
     l_scr, l_akv, l_stk = [], [], []
+    lme_by_item, lme_ms_by_item = {}, {}
     by_qtype = {"multi-session": ([], [], []), "knowledge-update": ([], [], []), "temporal-reasoning": ([], [], [])}
     for _, rel in lme_dirs:
         scr = {r["id"]: r for r in load_json(f"{rel}/results_live_scr.json")}
@@ -498,18 +511,25 @@ def build_public_3729_significance() -> dict:
         stk = {r["id"]: r for r in load_json(f"{rel}/results_live_stock.json")}
         for k in sorted(akv):
             l_scr.append(scr[k]["em"]); l_akv.append(akv[k]["em"]); l_stk.append(stk[k]["em"])
+            d = akv[k]["em"] - scr[k]["em"]
+            lme_by_item.setdefault(k, []).append(d)
             qt = akv[k]["qtype"]
             by_qtype[qt][0].append(scr[k]["em"])
             by_qtype[qt][1].append(akv[k]["em"])
             by_qtype[qt][2].append(stk[k]["em"])
+            if qt == "multi-session":
+                lme_ms_by_item.setdefault(k, []).append(d)
+    lme_cluster_diffs = [statistics.mean(lme_by_item[k]) for k in sorted(lme_by_item)]
+    lme_ms_cluster_diffs = [statistics.mean(lme_ms_by_item[k]) for k in sorted(lme_ms_by_item)]
 
-    # 3. CCE (500 x 3 = 1,500)
+    # 3. CCE (500 unique items x 3 models = 1,500)
     cce_dirs = [
         ("Qwen3-8B", "per_request/a100_202/agentkv_sglang/results_202_cce/dense_8b"),
         ("Qwen3.5-9B", "per_request/a800/agentkv_sglang/results_a800_cce/hybrid_9b"),
         ("Qwen3.6-27B", "per_request/a800/agentkv_sglang/results_a800_cce/hybrid_27b"),
     ]
     c_scr, c_akv, c_stk, es_scr, es_akv, es_stk = [], [], [], [], [], []
+    cce_es_by_item = {}
     for _, rel in cce_dirs:
         scr = {r["id"]: r for r in load_json(f"{rel}/results_scr.json")}
         akv = {r["id"]: r for r in load_json(f"{rel}/results_agentkv.json")}
@@ -517,23 +537,50 @@ def build_public_3729_significance() -> dict:
         for k in sorted(akv):
             c_scr.append(scr[k]["em"]); c_akv.append(akv[k]["em"]); c_stk.append(stk[k]["em"])
             es_scr.append(scr[k]["es"]); es_akv.append(akv[k]["es"]); es_stk.append(stk[k]["es"])
+            cce_es_by_item.setdefault(k, []).append(akv[k]["es"] - scr[k]["es"])
+    cce_es_cluster_diffs = [statistics.mean(cce_es_by_item[k]) for k in sorted(cce_es_by_item)]
 
     ms_scr, ms_akv, ms_stk = by_qtype["multi-session"]
     assert len(m_akv) == 1200 and len(l_akv) == 1029 and len(c_akv) == 1500
+    assert len(mab_cluster_diffs) == 400 and len(lme_cluster_diffs) == 343 and len(lme_ms_cluster_diffs) == 133 and len(cce_es_cluster_diffs) == 500
     assert len(m_akv) + len(l_akv) + len(c_akv) == 3729
 
-    # Also compute paired significance on Three-Systems Letta-8Turn (320 turns/model on 8B & 9B)
-    sys_diffs_8b, sys_diffs_9b = [], []
-    for m_sub, target in [("sys1_dense8b_g4", sys_diffs_8b), ("sys1_hybrid9b_g5", sys_diffs_9b)]:
-        r_scr = load_json(f"per_request/a100_202/pdrc_plus/three_systems_202/{m_sub}/rows_c8_live_scr.json")
-        r_zpa = load_json(f"per_request/a100_202/pdrc_plus/three_systems_202/{m_sub}/rows_c8_agentkv_zpak.json")
-        m_s = {(x["id"], x["turn"]): x["em"] for x in r_scr}
-        m_z = {(x["id"], x["turn"]): x["em"] for x in r_zpa}
-        for k in sorted(m_z):
-            target.append(m_z[k] - m_s[k])
+    # Session-clustered & turn-level paired significance on Three-Systems Letta-8Turn (40 sessions x 8 turns = 320 turns/model)
+    r8_zpa = load_json("per_request/a100_202/pdrc_plus/three_systems_202/sys1_dense8b_g4/rows_c8_agentkv_zpak.json")
+    r8_app = load_json("per_request/a100_202/pdrc_plus/three_systems_202/sys1_dense8b_g4/rows_c8_append_radix.json")
+    r8_shf = load_json("per_request/a100_202/pdrc_plus/three_systems_202/sys1_dense8b_g4/rows_c8_shift.json")
+    m8_z = {(x["id"], x["turn"]): x["em"] for x in r8_zpa}
+    m8_a = {(x["id"], x["turn"]): x["em"] for x in r8_app}
+    m8_s = {(x["id"], x["turn"]): x["em"] for x in r8_shf}
+    diffs_8b_vs_app, diffs_8b_vs_shf = [], []
+    by_s8_app, by_s8_shf = {}, {}
+    for k in sorted(m8_z):
+        da, ds = m8_z[k] - m8_a[k], m8_z[k] - m8_s[k]
+        diffs_8b_vs_app.append(da); diffs_8b_vs_shf.append(ds)
+        by_s8_app.setdefault(k[0], []).append(da)
+        by_s8_shf.setdefault(k[0], []).append(ds)
+    sess_8b_app = [statistics.mean(by_s8_app[s]) for s in sorted(by_s8_app)]
+    sess_8b_shf = [statistics.mean(by_s8_shf[s]) for s in sorted(by_s8_shf)]
+
+    r9_scr = load_json("per_request/a100_202/pdrc_plus/three_systems_202/sys1_hybrid9b_g5/rows_c8_live_scr.json")
+    r9_app = load_json("per_request/a100_202/pdrc_plus/three_systems_202/sys1_hybrid9b_g5/rows_c8_append_radix.json")
+    r9_zpa = load_json("per_request/a100_202/pdrc_plus/three_systems_202/sys1_hybrid9b_g5/rows_c8_agentkv_zpak.json")
+    m9_s = {(x["id"], x["turn"]): x["em"] for x in r9_scr}
+    m9_a = {(x["id"], x["turn"]): x["em"] for x in r9_app}
+    m9_z = {(x["id"], x["turn"]): x["em"] for x in r9_zpa}
+    sys_diffs_9b, diffs_9b_vs_app = [], []
+    by_s9_scr, by_s9_app = {}, {}
+    for k in sorted(m9_z):
+        ds, da = m9_z[k] - m9_s[k], m9_z[k] - m9_a[k]
+        sys_diffs_9b.append(ds); diffs_9b_vs_app.append(da)
+        by_s9_scr.setdefault(k[0], []).append(ds)
+        by_s9_app.setdefault(k[0], []).append(da)
+    sys_sess_9b = [statistics.mean(by_s9_scr[s]) for s in sorted(by_s9_scr)]
+    sess_9b_app = [statistics.mean(by_s9_app[s]) for s in sorted(by_s9_app)]
 
     return {
         "total_paired_evaluations": 3729,
+        "total_unique_item_clusters": 400 + 343 + 500,
         "count_breakdown": {
             "MemoryAgentBench_Conflict_3models": len(m_akv),
             "LongMemEval_All_3models": len(l_akv),
@@ -544,6 +591,7 @@ def build_public_3729_significance() -> dict:
         },
         "mab_1200": {
             "n": len(m_akv),
+            "n_item_clusters": len(mab_cluster_diffs),
             "append_em": round(statistics.mean(m_app), 2),
             "scr_em": round(statistics.mean(m_scr), 2),
             "agentkv_em": round(statistics.mean(m_akv), 2),
@@ -551,27 +599,37 @@ def build_public_3729_significance() -> dict:
             "delta_vs_scr_pp": round(statistics.mean(a - b for a, b in zip(m_akv, m_scr)), 2),
             "mc_perm_p_10k": round(mc_paired_sign_flip_p([a - b for a, b in zip(m_akv, m_scr)]), 4),
             "ci95_delta_pp": list(bootstrap_ci95([a - b for a, b in zip(m_akv, m_scr)])),
+            "item_clustered_perm_p_10k": round(mc_paired_sign_flip_p(mab_cluster_diffs), 4),
+            "item_clustered_ci95_delta_pp": list(bootstrap_ci95(mab_cluster_diffs)),
+            "per_model": mab_by_model,
         },
         "lme_all_1029": {
             "n": len(l_akv),
+            "n_item_clusters": len(lme_cluster_diffs),
             "scr_em": round(statistics.mean(l_scr), 2),
             "agentkv_em": round(statistics.mean(l_akv), 2),
             "stock_em": round(statistics.mean(l_stk), 2),
             "delta_vs_scr_pp": round(statistics.mean(a - b for a, b in zip(l_akv, l_scr)), 2),
             "mc_perm_p_10k": round(mc_paired_sign_flip_p([a - b for a, b in zip(l_akv, l_scr)]), 4),
             "ci95_delta_pp": list(bootstrap_ci95([a - b for a, b in zip(l_akv, l_scr)])),
+            "item_clustered_perm_p_10k": round(mc_paired_sign_flip_p(lme_cluster_diffs), 4),
+            "item_clustered_ci95_delta_pp": list(bootstrap_ci95(lme_cluster_diffs)),
         },
         "lme_ms_399": {
             "n": len(ms_akv),
+            "n_item_clusters": len(lme_ms_cluster_diffs),
             "scr_em": round(statistics.mean(ms_scr), 2),
             "agentkv_em": round(statistics.mean(ms_akv), 2),
             "stock_em": round(statistics.mean(ms_stk), 2),
             "delta_vs_scr_pp": round(statistics.mean(a - b for a, b in zip(ms_akv, ms_scr)), 2),
             "mc_perm_p_10k": round(mc_paired_sign_flip_p([a - b for a, b in zip(ms_akv, ms_scr)]), 4),
             "ci95_delta_pp": list(bootstrap_ci95([a - b for a, b in zip(ms_akv, ms_scr)])),
+            "item_clustered_perm_p_10k": round(mc_paired_sign_flip_p(lme_ms_cluster_diffs), 4),
+            "item_clustered_ci95_delta_pp": list(bootstrap_ci95(lme_ms_cluster_diffs)),
         },
         "cce_1500": {
             "n": len(c_akv),
+            "n_item_clusters": len(cce_es_cluster_diffs),
             "scr_em": round(statistics.mean(c_scr), 2),
             "agentkv_em": round(statistics.mean(c_akv), 2),
             "stock_em": round(statistics.mean(c_stk), 2),
@@ -579,17 +637,38 @@ def build_public_3729_significance() -> dict:
             "agentkv_es": round(statistics.mean(es_akv), 2),
             "stock_es": round(statistics.mean(es_stk), 2),
             "mc_perm_p_es_10k": round(mc_paired_sign_flip_p([a - b for a, b in zip(es_akv, es_scr)]), 4),
+            "item_clustered_perm_p_es_10k": round(mc_paired_sign_flip_p(cce_es_cluster_diffs), 4),
+            "item_clustered_ci95_es": list(bootstrap_ci95(cce_es_cluster_diffs)),
         },
         "letta_8turn_paired": {
-            "Qwen3-8B_320turns": {
-                "delta_vs_scr_pp": round(statistics.mean(sys_diffs_8b), 2),
-                "mc_perm_p_10k": round(mc_paired_sign_flip_p(sys_diffs_8b), 4),
-                "ci95_delta_pp": list(bootstrap_ci95(sys_diffs_8b)),
+            "Qwen3-8B_320turns_vs_append": {
+                "n_session_clusters": len(sess_8b_app),
+                "delta_pp": round(statistics.mean(diffs_8b_vs_app), 2),
+                "mc_perm_p_10k": round(mc_paired_sign_flip_p(diffs_8b_vs_app), 4),
+                "session_clustered_perm_p_10k": round(mc_paired_sign_flip_p(sess_8b_app), 4),
+                "session_clustered_ci95_delta_pp": list(bootstrap_ci95(sess_8b_app)),
             },
-            "Qwen3.5-9B_320turns": {
+            "Qwen3-8B_320turns_vs_shift": {
+                "n_session_clusters": len(sess_8b_shf),
+                "delta_pp": round(statistics.mean(diffs_8b_vs_shf), 2),
+                "mc_perm_p_10k": round(mc_paired_sign_flip_p(diffs_8b_vs_shf), 4),
+                "session_clustered_perm_p_10k": round(mc_paired_sign_flip_p(sess_8b_shf), 4),
+                "session_clustered_ci95_delta_pp": list(bootstrap_ci95(sess_8b_shf)),
+            },
+            "Qwen3.5-9B_320turns_vs_scr": {
+                "n_session_clusters": len(sys_sess_9b),
                 "delta_vs_scr_pp": round(statistics.mean(sys_diffs_9b), 2),
                 "mc_perm_p_10k": round(mc_paired_sign_flip_p(sys_diffs_9b), 4),
                 "ci95_delta_pp": list(bootstrap_ci95(sys_diffs_9b)),
+                "session_clustered_perm_p_10k": round(mc_paired_sign_flip_p(sys_sess_9b), 4),
+                "session_clustered_ci95_delta_pp": list(bootstrap_ci95(sys_sess_9b)),
+            },
+            "Qwen3.5-9B_320turns_vs_append": {
+                "n_session_clusters": len(sess_9b_app),
+                "delta_pp": round(statistics.mean(diffs_9b_vs_app), 2),
+                "mc_perm_p_10k": round(mc_paired_sign_flip_p(diffs_9b_vs_app), 4),
+                "session_clustered_perm_p_10k": round(mc_paired_sign_flip_p(sess_9b_app), 4),
+                "session_clustered_ci95_delta_pp": list(bootstrap_ci95(sess_9b_app)),
             },
         },
     }
@@ -631,6 +710,19 @@ def main():
                 da8[sub] = json.loads(sp_json.read_text(encoding="utf-8"))
         if da8:
             s2_all["a800"] = da8
+    s2b_a800 = RES / "stage2b_closure_a800"
+    if s2b_a800.exists():
+        db8 = {}
+        for sub, fn in [
+            ("qps_qwen35_9b", "summary_stage2b_a800.json"),
+            ("llama31_8b", "summary_stage2b_a800.json"),
+            ("tp2_verify", "summary_tp2_verify.json"),
+        ]:
+            sp_json = s2b_a800 / sub / fn
+            if sp_json.exists():
+                db8[sub] = json.loads(sp_json.read_text(encoding="utf-8"))
+        if db8:
+            s2_all["a800_stage2b_closure"] = db8
     if s2_all:
         master["stage2_audit_supplement"] = s2_all
 

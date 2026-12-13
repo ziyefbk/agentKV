@@ -1,0 +1,174 @@
+{
+  "tp_size": 2,
+  "gpus": "6,7",
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "stock_radix_tp2": {
+        "m1m2": {
+          "n": 40,
+          "em": 77.5,
+          "med_ttft_ms": 645.4,
+          "mean_cached_tokens": 126.0,
+          "gpu_hbm_per_rank_mib": [
+            59696,
+            59696
+          ]
+        },
+        "cb_stale": {
+          "n": 41,
+          "em": 80.49,
+          "med_ttft_ms": 634.1,
+          "mean_cached_tokens": 63.1,
+          "gpu_hbm_per_rank_mib": [
+            59698,
+            59696
+          ]
+        }
+      },
+      "agentkv_zpak_tp2": {
+        "m1m2": {
+          "n": 40,
+          "em": 62.5,
+          "med_ttft_ms": 284.1,
+          "ttft_speedup_vs_tp2_stock_radix": 2.27,
+          "gpu_hbm_per_rank_mib": [
+            60816,
+            60816
+          ]
+        },
+        "cb_stale": {
+          "n": 41,
+          "em": 80.49,
+          "med_ttft_ms": 269.6,
+          "ttft_speedup_vs_tp2_stock_radix": 2.35,
+          "gpu_hbm_per_rank_mib": [
+            60818,
+            60818
+          ]
+        }
+      },
+      "chained_4turn_variable_shift_tp2": [
+        {
+          "turn": 1,
+          "edit_type": "turn1_insert_plus48",
+          "em": 0.0,
+          "ttft_ms": 722.1,
+          "completion_tokens": 7
+        },
+        {
+          "turn": 2,
+          "edit_type": "turn2_delete_minus32",
+          "em": 0.0,
+          "ttft_ms": 721.8,
+          "completion_tokens": 7
+        },
+        {
+          "turn": 3,
+          "edit_type": "turn3_exact_new",
+          "em": 0.0,
+          "ttft_ms": 743.4,
+          "completion_tokens": 7
+        },
+        {
+          "turn": 4,
+          "edit_type": "turn4_insert_plus16",
+          "em": 0.0,
+          "ttft_ms": 270.3,
+          "completion_tokens": 7
+        }
+      ],
+      "cross_rank_consensus": {
+        "n_routed_requests": 86,
+        "plan_exact_match_count": 86,
+        "plan_consensus_pct": 100.0,
+        "n_spliced_requests": 86,
+        "splice_exact_match_count": 86,
+        "splice_consensus_pct": 100.0
+      }
+    },
+    "Qwen3.5-9B": {
+      "stock_radix_tp2": {
+        "m1m2": {
+          "n": 40,
+          "em": 80.0,
+          "med_ttft_ms": 727.4,
+          "mean_cached_tokens": 0,
+          "gpu_hbm_per_rank_mib": [
+            60378,
+            59744
+          ]
+        },
+        "cb_stale": {
+          "n": 41,
+          "em": 90.24,
+          "med_ttft_ms": 783.2,
+          "mean_cached_tokens": 0,
+          "gpu_hbm_per_rank_mib": [
+            60374,
+            59742
+          ]
+        }
+      },
+      "agentkv_zpak_tp2": {
+        "m1m2": {
+          "n": 40,
+          "em": 77.5,
+          "med_ttft_ms": 430.9,
+          "ttft_speedup_vs_tp2_stock_radix": 1.69,
+          "gpu_hbm_per_rank_mib": [
+            61288,
+            60756
+          ]
+        },
+        "cb_stale": {
+          "n": 41,
+          "em": 92.68,
+          "med_ttft_ms": 440.9,
+          "ttft_speedup_vs_tp2_stock_radix": 1.78,
+          "gpu_hbm_per_rank_mib": [
+            61288,
+            60766
+          ]
+        }
+      },
+      "chained_4turn_variable_shift_tp2": [
+        {
+          "turn": 1,
+          "edit_type": "turn1_insert_plus48",
+          "em": 100.0,
+          "ttft_ms": 1275.4,
+          "completion_tokens": 5
+        },
+        {
+          "turn": 2,
+          "edit_type": "turn2_delete_minus32",
+          "em": 100.0,
+          "ttft_ms": 738.6,
+          "completion_tokens": 5
+        },
+        {
+          "turn": 3,
+          "edit_type": "turn3_exact_new",
+          "em": 100.0,
+          "ttft_ms": 771.5,
+          "completion_tokens": 5
+        },
+        {
+          "turn": 4,
+          "edit_type": "turn4_insert_plus16",
+          "em": 100.0,
+          "ttft_ms": 507.5,
+          "completion_tokens": 5
+        }
+      ],
+      "cross_rank_consensus": {
+        "n_routed_requests": 86,
+        "plan_exact_match_count": 86,
+        "plan_consensus_pct": 100.0,
+        "n_spliced_requests": 86,
+        "splice_exact_match_count": 86,
+        "splice_consensus_pct": 100.0
+      }
+    }
+  }
+}

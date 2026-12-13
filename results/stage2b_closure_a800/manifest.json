@@ -1,0 +1,174 @@
+{
+  "qps_qwen35_9b/nvidia_smi_timeseries.csv": {
+    "type": "csv_verbatim",
+    "bytes": 56212,
+    "sha256_16": "242f3064a8450090"
+  },
+  "qps_qwen35_9b/rows_openloop_mutable_agentkv_zpak.json": {
+    "type": "json_verbatim",
+    "bytes": 141468,
+    "sha256_16": "23e12278aae33c4f"
+  },
+  "qps_qwen35_9b/rows_openloop_mutable_live_stock_radix.json": {
+    "type": "json_verbatim",
+    "bytes": 141524,
+    "sha256_16": "60994f9a3b7c853a"
+  },
+  "qps_qwen35_9b/s2b_zpak_none.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "qps_qwen35_9b/s2b_zpak_none.jsonl",
+    "events": 4731,
+    "requests": 320,
+    "raw_sha256_16": "953bd24071ee6259"
+  },
+  "qps_qwen35_9b/summary_stage2b_a800.json": {
+    "type": "json_verbatim",
+    "bytes": 8631,
+    "sha256_16": "c2d41e6984752881"
+  },
+  "llama31_8b/nvidia_smi_timeseries.csv": {
+    "type": "csv_verbatim",
+    "bytes": 91097,
+    "sha256_16": "aa15ce58a84c2124"
+  },
+  "llama31_8b/rows_openloop_mutable_agentkv_zpak.json": {
+    "type": "json_verbatim",
+    "bytes": 140734,
+    "sha256_16": "b0cf3fa86d71d4be"
+  },
+  "llama31_8b/rows_openloop_mutable_live_stock_radix.json": {
+    "type": "json_verbatim",
+    "bytes": 141047,
+    "sha256_16": "a5ce20389a6aecd3"
+  },
+  "llama31_8b/rows_stock_radix_cb_stale.json": {
+    "type": "json_verbatim",
+    "bytes": 8904,
+    "sha256_16": "4426d2555b3d4127"
+  },
+  "llama31_8b/rows_stock_radix_m1m2.json": {
+    "type": "json_verbatim",
+    "bytes": 8752,
+    "sha256_16": "e6d182059c8ed800"
+  },
+  "llama31_8b/rows_zpak_m1m2_L2_0_31_lc0.json": {
+    "type": "json_verbatim",
+    "bytes": 28477,
+    "sha256_16": "80c20b94b6355eaf"
+  },
+  "llama31_8b/rows_zpak_m1m2_L2_0_31_lc16.json": {
+    "type": "json_verbatim",
+    "bytes": 29368,
+    "sha256_16": "df0ba199a90dc95e"
+  },
+  "llama31_8b/rows_zpak_m1m2_L2_0_31_lc32.json": {
+    "type": "json_verbatim",
+    "bytes": 29360,
+    "sha256_16": "91643b966a9c7147"
+  },
+  "llama31_8b/rows_zpak_m1m2_L8_default_lc0.json": {
+    "type": "json_verbatim",
+    "bytes": 29441,
+    "sha256_16": "e26a8ecf5ece5199"
+  },
+  "llama31_8b/rows_zpak_m1m2_L8_default_lc16.json": {
+    "type": "json_verbatim",
+    "bytes": 30304,
+    "sha256_16": "8b20f0a7de8ac042"
+  },
+  "llama31_8b/rows_zpak_m1m2_L8_default_lc32.json": {
+    "type": "json_verbatim",
+    "bytes": 30297,
+    "sha256_16": "2d23dbe6b476700a"
+  },
+  "llama31_8b/s2b_zpak_none.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "llama31_8b/s2b_zpak_none.jsonl",
+    "events": 8867,
+    "requests": 800,
+    "raw_sha256_16": "497c7fac2f7e6124"
+  },
+  "llama31_8b/summary_stage2b_a800.json": {
+    "type": "json_verbatim",
+    "bytes": 11293,
+    "sha256_16": "d9d94fda4561a2ce"
+  },
+  "tp2_verify/nvidia_smi_timeseries.csv": {
+    "type": "csv_verbatim",
+    "bytes": 107423,
+    "sha256_16": "2937a48541d432b6"
+  },
+  "tp2_verify/rows_tp2_stock_Llama-3.1-8B-Instruct_cb_stale.json": {
+    "type": "json_verbatim",
+    "bytes": 6701,
+    "sha256_16": "80e315779a5dd966"
+  },
+  "tp2_verify/rows_tp2_stock_Llama-3.1-8B-Instruct_m1m2.json": {
+    "type": "json_verbatim",
+    "bytes": 6606,
+    "sha256_16": "561f95cfa3de33e6"
+  },
+  "tp2_verify/rows_tp2_stock_Qwen3.5-9B_cb_stale.json": {
+    "type": "json_verbatim",
+    "bytes": 6670,
+    "sha256_16": "3bca97301ca3baf9"
+  },
+  "tp2_verify/rows_tp2_stock_Qwen3.5-9B_m1m2.json": {
+    "type": "json_verbatim",
+    "bytes": 6532,
+    "sha256_16": "9a43e3476e2e86b4"
+  },
+  "tp2_verify/rows_tp2_zpak_Llama-3.1-8B-Instruct_cb_stale.json": {
+    "type": "json_verbatim",
+    "bytes": 12864,
+    "sha256_16": "8ee851476a2161e7"
+  },
+  "tp2_verify/rows_tp2_zpak_Llama-3.1-8B-Instruct_m1m2.json": {
+    "type": "json_verbatim",
+    "bytes": 12472,
+    "sha256_16": "83551b1352748e59"
+  },
+  "tp2_verify/rows_tp2_zpak_Qwen3.5-9B_cb_stale.json": {
+    "type": "json_verbatim",
+    "bytes": 12454,
+    "sha256_16": "37f39a37ac37c925"
+  },
+  "tp2_verify/rows_tp2_zpak_Qwen3.5-9B_m1m2.json": {
+    "type": "json_verbatim",
+    "bytes": 12074,
+    "sha256_16": "72fe0b5a5a0b52ee"
+  },
+  "tp2_verify/summary_tp2_verify.json": {
+    "type": "json_verbatim",
+    "bytes": 4114,
+    "sha256_16": "95848f3eff3549df"
+  },
+  "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.jsonl",
+    "events": 1920,
+    "requests": 171,
+    "raw_sha256_16": "9bf210892dbb2cb4"
+  },
+  "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.rank1.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.rank1.jsonl",
+    "events": 1920,
+    "requests": 171,
+    "raw_sha256_16": "f46a8358a2a0a7d8"
+  },
+  "tp2_verify/tp2_Qwen3.5-9B_zpak.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_verify/tp2_Qwen3.5-9B_zpak.jsonl",
+    "events": 2414,
+    "requests": 171,
+    "raw_sha256_16": "a1da799e43dab97c"
+  },
+  "tp2_verify/tp2_Qwen3.5-9B_zpak.rank1.requests.jsonl": {
+    "type": "requests_jsonl",
+    "source_jsonl": "tp2_verify/tp2_Qwen3.5-9B_zpak.rank1.jsonl",
+    "events": 2414,
+    "requests": 171,
+    "raw_sha256_16": "404eb54950246036"
+  }
+}

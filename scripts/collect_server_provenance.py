@@ -95,13 +95,13 @@ def collect(base_root: Path, rel_dirs: list[str], out_root: Path):
             if not p.is_file():
                 continue
             rel_p = p.relative_to(base_root)
-            if p.suffix == ".json" and p.name != "synth_400.json":
+            if (p.suffix == ".json" and p.name != "synth_400.json") or p.suffix == ".csv":
                 dst = out_root / rel_p
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 data = p.read_bytes()
                 dst.write_bytes(data)
                 manifest[str(rel_p)] = {
-                    "type": "json_verbatim",
+                    "type": "csv_verbatim" if p.suffix == ".csv" else "json_verbatim",
                     "bytes": len(data),
                     "sha256_16": hashlib.sha256(data).hexdigest()[:16],
                 }

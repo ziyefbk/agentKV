@@ -24,32 +24,33 @@ if PREV is not None:
     PREV.mkdir(parents=True, exist_ok=True)
 
 
-def _resolve_zh_font() -> str:
-    candidates = [
-        "/root/.local/share/fonts/win/Deng.ttf",
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-        "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
-    ]
-    for c in candidates:
-        if Path(c).exists():
-            font_manager.fontManager.addfont(c)
-            return font_manager.FontProperties(fname=c).get_name()
-    return "DejaVu Sans"
+def _resolve_zh_font() -> tuple[str, int]:
+    ttf_fams = {f.name for f in font_manager.fontManager.ttflist if f.fname.lower().endswith((".ttf", ".otf"))}
+    for fam in ("DengXian", "Noto Sans CJK SC", "Microsoft YaHei", "SimHei", "WenQuanYi Zen Hei", "AR PL KaitiM GB", "AR PL SungtiL GB"):
+        if fam in ttf_fams:
+            return fam, 42
+    all_fams = {f.name for f in font_manager.fontManager.ttflist}
+    for fam in ("Noto Sans CJK SC", "WenQuanYi Micro Hei"):
+        if fam in all_fams:
+            return fam, 3
+    return "DejaVu Sans", 42
 
 
-ZH_NAME = _resolve_zh_font()
+ZH_NAME, ZH_FTYPE = _resolve_zh_font()
 
 
 def set_style(lang="en"):
     plt.rcParams["font.family"] = "sans-serif"
     if lang == "zh":
         plt.rcParams["font.sans-serif"] = [ZH_NAME, "DejaVu Sans"]
+        plt.rcParams["pdf.fonttype"] = ZH_FTYPE
+        plt.rcParams["ps.fonttype"] = ZH_FTYPE
     else:
         plt.rcParams["font.sans-serif"] = ["DejaVu Sans", "Arial"]
+        plt.rcParams["pdf.fonttype"] = 42
+        plt.rcParams["ps.fonttype"] = 42
     plt.rcParams["mathtext.fontset"] = "dejavusans"
     plt.rcParams["axes.unicode_minus"] = False
-    plt.rcParams["pdf.fonttype"] = 42
-    plt.rcParams["ps.fonttype"] = 42
     plt.rcParams["axes.spines.top"] = False
     plt.rcParams["axes.spines.right"] = False
 
@@ -311,77 +312,75 @@ def fig8_qps_throughput(lang="en"):
     zh = (lang == "zh")
     s2_d = RES / "stage2_audit_202/g4_dense8b/summary_stage2.json"
     s2_h = RES / "stage2_audit_202/g6_hybrid9b/summary_stage2.json"
-    s2_a8 = RES / "stage2_audit_a800/g6_hybrid9b/summary_stage2_a800.json"
+    s2b_q9 = RES / "stage2b_closure_a800/qps_qwen35_9b/summary_stage2b_a800.json"
+    s2b_l3 = RES / "stage2b_closure_a800/llama31_8b/summary_stage2b_a800.json"
     qs = ["0.5", "1.0", "2.0", "4.0", "6.0"]
     qx = [float(q) for q in qs]
 
     jd = json.loads(s2_d.read_text())
     jh = json.loads(s2_h.read_text())
-    ja8 = json.loads(s2_a8.read_text()) if s2_a8.exists() else None
+    jq9 = json.loads(s2b_q9.read_text())
+    jl3 = json.loads(s2b_l3.read_text())
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.1, 3.3))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.35))
 
-    # Panel (a): Open-Loop Poisson Scheduled-Arrival TTFT (incl. pre-dispatch client queue, N=60/pt) on Hybrid 9B
-    d_stk = jh["openloop_qps_stock_radix"]
-    d_akv = jh["openloop_qps_agentkv"]
-    stk_p50 = [d_stk[q]["p50_total_ttft_ms"] / 1000.0 for q in qs]
-    stk_p99 = [d_stk[q]["p99_total_ttft_ms"] / 1000.0 for q in qs]
-    akv_p50 = [d_akv[q]["p50_total_ttft_ms"] / 1000.0 for q in qs]
-    akv_p99 = [d_akv[q]["p99_total_ttft_ms"] / 1000.0 for q in qs]
-    stk_cap = max(d_stk[q]["achieved_rps"] for q in qs)
-    akv_cap = max(d_akv[q]["achieved_rps"] for q in qs)
+    # Panel (a): Audited Per-Request Mutable-Middle Open-Loop Poisson TTFT (N=60/pt, sub100ms=0, incl. client queue)
+    q9_stk = jq9["openloop_mutable_stock_radix"]
+    q9_akv = jq9["openloop_mutable_agentkv"]
+    l3_stk = jl3["openloop_mutable_stock_radix"]
+    l3_akv = jl3["openloop_mutable_agentkv"]
 
-    ax1.plot(qx, stk_p50, marker="s", lw=2.0, color="#DC2626", label=f"Stock+Radix A100 P50 ({stk_cap:.2f} req/s)")
-    ax1.plot(qx, stk_p99, marker="s", lw=1.4, linestyle="--", color="#FCA5A5", label="Stock+Radix A100 P99 (incl. queue)")
-    ax1.plot(qx, akv_p50, marker="*", markersize=8.5, lw=2.3, color="#16A34A",
-             label=f"AgentKV A100 P50 ({akv_cap:.2f} req/s, {akv_cap/stk_cap:.2f}×)")
-    ax1.plot(qx, akv_p99, marker="o", lw=1.5, linestyle="--", color="#4ADE80", label="AgentKV A100 P99 (incl. queue)")
-    if ja8 and "openloop_qps_agentkv" in ja8:
-        d_a8 = ja8["openloop_qps_agentkv"]
-        a8_p50 = [d_a8[q]["p50_total_ttft_ms"] / 1000.0 for q in qs]
-        a8_cap = max(d_a8[q]["achieved_rps"] for q in qs)
-        ax1.plot(qx, a8_p50, marker="D", markersize=5.0, lw=1.9, color="#0284C7",
-                 label=f"AgentKV A800 Async-DMA P50 ({a8_cap:.2f} req/s)")
+    q9_stk_cap = max(q9_stk[q]["achieved_rps"] for q in qs)
+    q9_akv_cap = max(q9_akv[q]["achieved_rps"] for q in qs)
+    l3_stk_cap = max(l3_stk[q]["achieved_rps"] for q in qs)
+    l3_akv_cap = max(l3_akv[q]["achieved_rps"] for q in qs)
 
-    p50_ratio = d_stk["1.0"]["p50_total_ttft_ms"] / d_akv["1.0"]["p50_total_ttft_ms"]
-    p99_ratio = d_stk["1.0"]["p99_total_ttft_ms"] / d_akv["1.0"]["p99_total_ttft_ms"]
-    ax1.annotate(f"λ=1.0 req/s:\nP50 {p50_ratio:.1f}× / P99 {p99_ratio:.1f}× lower",
-                 xy=(1.0, akv_p50[1]), xytext=(1.65, 16.5),
+    ax1.plot(qx, [q9_stk[q]["p50_total_ttft_ms"] / 1000.0 for q in qs], marker="s", lw=1.8, linestyle="--", color="#DC2626",
+             label=f"9B Stock+Radix P50 ({q9_stk_cap:.2f} req/s)")
+    ax1.plot(qx, [q9_akv[q]["p50_total_ttft_ms"] / 1000.0 for q in qs], marker="*", markersize=8.5, lw=2.3, color="#16A34A",
+             label=f"9B AgentKV P50 ({q9_akv_cap:.2f} req/s, {q9_akv_cap/q9_stk_cap:.2f}×)")
+    ax1.plot(qx, [l3_stk[q]["p50_total_ttft_ms"] / 1000.0 for q in qs], marker="^", lw=1.6, linestyle=":", color="#F97316",
+             label=f"Llama-3.1 Stock+Radix P50 ({l3_stk_cap:.2f} req/s)")
+    ax1.plot(qx, [l3_akv[q]["p50_total_ttft_ms"] / 1000.0 for q in qs], marker="D", markersize=5.2, lw=2.1, color="#0284C7",
+             label=f"Llama-3.1 AgentKV P50 ({l3_akv_cap:.2f} req/s, {l3_akv_cap/l3_stk_cap:.2f}×)")
+
+    r9 = q9_stk["1.0"]["p50_total_ttft_ms"] / q9_akv["1.0"]["p50_total_ttft_ms"]
+    rl = l3_stk["1.0"]["p50_total_ttft_ms"] / l3_akv["1.0"]["p50_total_ttft_ms"]
+    ax1.annotate(f"λ=1.0 P50 lower:\n9B: {r9:.1f}× | Llama: {rl:.1f}×",
+                 xy=(1.0, q9_akv["1.0"]["p50_total_ttft_ms"] / 1000.0), xytext=(1.7, 13.5),
                  arrowprops=dict(arrowstyle="->", color="#15803D", lw=1.2),
-                 fontsize=7.0, fontweight="bold", color="#15803D",
-                 bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#16A34A", alpha=0.92))
-    ax1.set_xlabel("开环泊松计划到达率 λ (req/s)" if zh else "Open-Loop Poisson Arrival Rate λ (req/s)", fontsize=8.4)
-    ax1.set_ylabel("计划到达至首非空字总延迟 (s)" if zh else "Scheduled-Arrival-to-First-Token (s)", fontsize=8.3)
-    ax1.set_title("(a) Hybrid 9B 开环泊松并发延迟 (N=60/点)" if zh else "(a) Hybrid 9B Open-Loop Poisson TTFT (N=60/pt)", fontsize=8.7, fontweight="bold")
-    ax1.set_ylim(0, 72)
-    ax1.grid(True, linestyle="--", alpha=0.32)
-    ax1.legend(frameon=False, fontsize=6.5, loc="upper left")
-
-    # Panel (b): <2.0s End-to-End TTFT SLO Pass Rate (%) across Dense 8B (36L) and Hybrid 9B (8 FA L)
-    slo_d_stk = [jd["openloop_qps_stock_radix"][q]["slo_2s_pass_pct"] for q in qs]
-    slo_d_akv = [jd["openloop_qps_agentkv"][q]["slo_2s_pass_pct"] for q in qs]
-    slo_h_stk = [d_stk[q]["slo_2s_pass_pct"] for q in qs]
-    slo_h_akv = [d_akv[q]["slo_2s_pass_pct"] for q in qs]
-
-    ax2.plot(qx, slo_h_stk, marker="s", lw=1.8, linestyle="--", color="#DC2626", label="Hybrid 9B Stock+Radix (A100)")
-    ax2.plot(qx, slo_h_akv, marker="*", markersize=8.5, lw=2.3, color="#16A34A", label="Hybrid 9B AgentKV (A100, 0.41 GiB/req)")
-    if ja8 and "openloop_qps_agentkv" in ja8:
-        slo_a8 = [ja8["openloop_qps_agentkv"][q]["slo_2s_pass_pct"] for q in qs]
-        ax2.plot(qx, slo_a8, marker="D", markersize=5.0, lw=1.9, color="#0284C7", label="Hybrid 9B AgentKV (A800 Async-DMA)")
-    ax2.plot(qx, slo_d_stk, marker="^", lw=1.5, linestyle=":", color="#94A3B8", label="Dense 8B Stock+Radix (A100)")
-    ax2.plot(qx, slo_d_akv, marker="o", lw=1.8, color="#EA580C", label="Dense 8B AgentKV (A100, 1.82 GiB/req PCIe)")
-
-    ax2.annotate("λ=0.5: 100% vs 48.3% (9B)\n65.0% vs 36.7% (8B)",
-                 xy=(0.5, 100.0), xytext=(1.55, 76.0),
-                 arrowprops=dict(arrowstyle="->", color="#15803D", lw=1.1),
                  fontsize=6.9, fontweight="bold", color="#15803D",
                  bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#16A34A", alpha=0.92))
+    ax1.set_xlabel("开环泊松计划到达率 λ (req/s)" if zh else "Open-Loop Poisson Arrival Rate λ (req/s)", fontsize=8.4)
+    ax1.set_ylabel("计划到达至首非空字中位延迟 (s)" if zh else "Scheduled-Arrival-to-First-Token P50 (s)", fontsize=8.3)
+    ax1.set_title("(a) 逐请求中段改写开环泊松延迟 (A800, N=60/点)" if zh else "(a) Per-Req Mutable Open-Loop TTFT (A800, N=60/pt)", fontsize=8.6, fontweight="bold")
+    ax1.set_ylim(0, 31)
+    ax1.grid(True, linestyle="--", alpha=0.32)
+    ax1.legend(frameon=False, fontsize=6.4, loc="upper left")
+
+    # Panel (b): <=2.0s End-to-End TTFT SLO Pass Rate (%) across A800 (async DMA) and A100
+    ax2.plot(qx, [l3_akv[q]["slo_2s_pass_pct"] for q in qs], marker="D", markersize=5.2, lw=2.1, color="#0284C7",
+             label="Llama-3.1 AgentKV (A800 Async-DMA)")
+    ax2.plot(qx, [q9_akv[q]["slo_2s_pass_pct"] for q in qs], marker="*", markersize=8.5, lw=2.3, color="#16A34A",
+             label="Hybrid 9B AgentKV (A800 Async-DMA)")
+    ax2.plot(qx, [jh["openloop_qps_agentkv"][q]["slo_2s_pass_pct"] for q in qs], marker="o", lw=1.8, color="#10B981",
+             label="Hybrid 9B AgentKV (A100, 2.11× cap)")
+    ax2.plot(qx, [q9_stk[q]["slo_2s_pass_pct"] for q in qs], marker="s", lw=1.6, linestyle="--", color="#DC2626",
+             label="Hybrid 9B Stock+Radix (A800)")
+    ax2.plot(qx, [jd["openloop_qps_agentkv"][q]["slo_2s_pass_pct"] for q in qs], marker="^", lw=1.5, linestyle=":", color="#EA580C",
+             label="Dense 8B AgentKV (A100 Sync-PCIe)")
+
+    ax2.annotate("λ=1.0–2.0: 100% SLO (Llama)\n100% / 83.3% SLO (9B A800)",
+                 xy=(2.0, 100.0), xytext=(2.45, 76.0),
+                 arrowprops=dict(arrowstyle="->", color="#0284C7", lw=1.1),
+                 fontsize=6.8, fontweight="bold", color="#0369A1",
+                 bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#0284C7", alpha=0.92))
     ax2.set_xlabel("开环泊松计划到达率 λ (req/s)" if zh else "Open-Loop Poisson Arrival Rate λ (req/s)", fontsize=8.4)
     ax2.set_ylabel("总 TTFT ≤ 2.0s SLO 达标率 (%)" if zh else "Total TTFT ≤ 2.0s SLO Pass Rate (%)", fontsize=8.3)
-    ax2.set_title("(b) 16会话开环泊松 <2s SLO 达标率 (N=60/点)" if zh else "(b) 16-Session Open-Loop <2s SLO Pass Rate (N=60/pt)", fontsize=8.7, fontweight="bold")
+    ax2.set_title("(b) 16会话开环泊松 ≤2s SLO 达标率 (N=60/点)" if zh else "(b) 16-Session Open-Loop ≤2s SLO Pass Rate (N=60/pt)", fontsize=8.6, fontweight="bold")
     ax2.set_ylim(-3, 108)
     ax2.grid(True, linestyle="--", alpha=0.32)
-    ax2.legend(frameon=False, fontsize=6.4, loc="upper right")
+    ax2.legend(frameon=False, fontsize=6.3, loc="upper right")
 
     fig.tight_layout()
     save_both(fig, "fig8_qps_throughput", lang)
