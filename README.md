@@ -35,7 +35,11 @@ python3 paper/make_icml_v5_figures.py
 python3 paper/make_figures_en.py
 python3 paper/make_figures_zh.py
 
-# 3. Run automated manuscript-to-JSON consistency audit
+# 3. Compile official ICML 2026 double-blind submission PDF (<=8-page main body + Impact Statement + References + Appendices)
+(cd paper && pdflatex -interaction=nonstopmode -halt-on-error main.tex && bibtex main && pdflatex -interaction=nonstopmode -halt-on-error main.tex && pdflatex -interaction=nonstopmode -halt-on-error main.tex)
+(cd paper && xelatex -interaction=nonstopmode -halt-on-error main_zh.tex && bibtex main_zh && xelatex -interaction=nonstopmode -halt-on-error main_zh.tex && xelatex -interaction=nonstopmode -halt-on-error main_zh.tex)
+
+# 4. Run automated manuscript-to-JSON & ICML 2026 compliance audit
 python3 tests/verify_codex_audit.py
 ```
 

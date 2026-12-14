@@ -1,5 +1,5 @@
 % SPDX-License-Identifier: Apache-2.0
-\documentclass[10pt,twocolumn,a4paper]{article}
+\documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage[UTF8,fontset=none]{ctex}
 \usepackage{fontspec}
@@ -11,7 +11,9 @@
 \setCJKmonofont[Scale=0.84]{Noto Sans Mono CJK SC}
 \xeCJKsetup{CJKglue={\hskip 0pt plus 0.22\baselineskip},CJKecglue={\hskip 0.16em plus 0.16em minus 0.06em}}
 
-\usepackage[top=1.95cm,bottom=2.05cm,left=1.72cm,right=1.72cm,columnsep=0.62cm]{geometry}
+% Exact ICML 2026 physical page geometry (8.5in x 11in US Letter, 6.75in x 9.0in text block, 0.25in columnsep):
+\usepackage[letterpaper,textwidth=6.75in,textheight=9.0in,columnsep=0.25in,top=1.0in,headheight=12pt,headsep=10pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb,amsthm}
@@ -22,22 +24,33 @@
 \usepackage{caption}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[numbers,sort&compress]{natbib}
+\usepackage[authoryear,round]{natbib}
+\setcitestyle{authoryear,round,citesep={;},aysep={,},yysep={;}}
 \usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\definecolor{mydarkblue}{rgb}{0,0.08,0.45}
+\usepackage[hyperfootnotes=false,colorlinks=true,linkcolor=mydarkblue,citecolor=mydarkblue,urlcolor=mydarkblue,pdfauthor={Anonymous Authors}]{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
 \let\origunderscore\_
 \renewcommand{\_}{\origunderscore\allowbreak}
 
-\captionsetup{font=small,labelfont=bf}
-\titleformat{\section}{\large\bfseries\sffamily}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\sffamily}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{1.05ex plus 0.25ex}{0.45ex}
-\titlespacing*{\subsection}{0pt}{0.75ex plus 0.2ex}{0.25ex}
-\setlist{nosep,leftmargin=1.35em}
-\setlength{\parskip}{0.22em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\bfseries AgentKV：零探针键空间路由与对称状态一致稀疏后缀修复}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{1pt}
+
+\captionsetup{skip=0.08in,font=small,labelfont=bf,labelsep=period}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.3ex}{0.4ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.2ex}{0.25ex}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.25em}
 \setlength{\emergencystretch}{3em}
 \raggedbottom
-\linespread{1.05}
+\linespread{1.02}
 
 \newtheorem{proposition}{命题}
 \newtheorem{observation}{观察}
@@ -49,75 +62,83 @@
 \floatname{algorithm}{算法}
 
 \begin{document}
+\thispagestyle{plain}
 
 \twocolumn[{
 \begin{center}
-  \rule{\linewidth}{1.6pt}\vspace{5pt}
-  {\LARGE\bfseries\sffamily AgentKV：面向稠密与混合线性注意力大模型的\\[3pt]
-  零探针键空间路由与对称状态一致稀疏后缀修复}\\[7pt]
-  {\normalsize 匿名作者（ICML 2026 投稿审稿中文编译版 v6）}\\[3pt]
-  {\small\color{black!65} 关键词：大模型推理服务，中间可变 KV 复用，混合线性注意力，GatedDeltaNet，零探针路由，有状态智能体}
-  \vspace{4pt}\rule{\linewidth}{0.8pt}
+  \rule{\linewidth}{1pt}\vspace{0.18in}
+  {\Large\bfseries AgentKV：面向稠密与混合线性注意力大模型的\\[3pt]
+  零探针键空间路由与对称状态一致稀疏后缀修复}\\[0.16in]
+  \rule{\linewidth}{1pt}\vspace{0.18in}
+  {\normalsize\bfseries Anonymous Authors\textsuperscript{1}}
 \end{center}
-\vspace{3pt}
-\begin{quote}\small
-\noindent\textbf{摘要：}以 RadixAttention 为代表的前缀缓存引擎在严格追加（append-only）负载上具备高命中率，但只要有状态智能体原地修改提示词的\textbf{中间区域}——核心记忆块原地改写（Letta/MemGPT）、实时可编辑代码缓冲区（Aider/SWE-agent）或滑动窗口轨迹中段压缩（OpenHands）（$P \oplus E_{\text{old}} \oplus S \to P \oplus E_{\text{new}} \oplus S \oplus Q$）——未变后缀的缓存命中率即失效。若将原地状态更新强行改写为末尾追加日志，虽可在单次增量更新中命中前缀缓存，但在多轮冲突更新下会引发严重的旧状态上下文污染（准确率下降 $-20.9 \sim -30.9\text{ pp}$）。另一方面，零修复后缀重定位（SCR）使复用的后缀 KV 与循环状态继续停留在陈旧 $E_{\text{old}}$ 条件分布上（多跳任务掉点最高达 $-65.0\text{ pp}$）；而浅层偏移筛选（CacheBlend-L1）与流式均值平移探针（AgentKVShift）则受制于第 0 层漂移秩倒挂（Spearman $-0.32 \sim -0.60$）、细粒度编辑极低的块均值 $R^2$（$1.6\%\text{--}5.5\%$）以及重复从 HBM 读取模型权重的开销（实测在线速度 $0.26\times\text{--}1.27\times$）。
-
-本文提出 \textbf{AgentKV}——一套洁净室实现（Apache-2.0）、\textbf{零自定义 CUDA 内核}、直接集成于在线 \texttt{SGLang~0.5.17} 的推理服务插件，在\textbf{常驻 GPU 侧存副本为 0.0\,MB}（\texttt{side\_device=pinned\_cpu}）的配置下统一支持\textbf{稠密全注意力}（Qwen3-8B、跨家族 Meta Llama-3.1-8B-Instruct）与\textbf{混合线性+全注意力}（Qwen3.5-9B、48 层 Qwen3.6-27B）大模型。AgentKV 做出三项核心贡献：（1）\textbf{二维切块批量零探针键亲和路由（\texttt{AgentKV-ZPA-K}）}：零学习权重、零探针前向、零 $V$ 访存，在 Turn-1 完成 $E_{\text{new}}$ 预填充后以 fp64 相位逆旋转采样层键 $(K^{\text{old}}, K^{\text{new}}_{E_{\text{new}}})$ 并做二维切块矩阵乘（相似度工作块上限 $\le 128\text{ MiB}$；$\sim 12\text{K}$ 上下文耗时 $5.7\text{--}24.5\text{ ms}$，$24\text{K--}30\text{K}$ 锁页内存 DMA 下 $94\text{--}116\text{ ms}$），实现 \textbf{100\% $M1$ Hit$\ge$1} 与 \textbf{58.6\%--64.4\% 统一真实依赖块召回}；（2）\textbf{双架构对称冷/热状态一致执行引擎}：全注意力冷段执行零 MLP 拷贝 $V$ + RoPE 重旋转，混合 GatedDeltaNet 层通过块内零额外内核检查点捕获与\textbf{锁页主机内存双快照恢复（\texttt{gdn\_none}：$(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$）}对齐循环与卷积边界，并通过 \texttt{save\_as} 新坐标系迁移支持多轮连续变长编辑；（3）\textbf{冷段微扰收缩界}：刻画为何零公式 \texttt{gdn\_none} 在 32 层与 48 层混合栈上持平或优于差分状态传输算子，并结合可选修复后视野 $H_{\text{decay}}$ 抑制慢衰减头跨层涂抹。在横跨两大模型家族与双架构的 \textbf{4 个开源模型}上，AgentKV 在 Letta 8 轮链式更新中保持 \textbf{77.5\%--96.9\%} 准确率（领先 Append+Radix $+18.1\text{--}+27.2\text{ pp}$、领先 SCR $+29.1\text{--}+45.6\text{ pp}$ @ $1.70\times\text{--}2.69\times$），将 Aider 首轮 TDD 通过率提升 $+15\text{--}+35\text{ pp}$（整轮墙钟耗时缩短 $11\%\text{--}24\%$）、OpenHands 6 步滑动压缩提升 $+19.5\text{--}+47.2\text{ pp}$，在 3,729 次配对公开评测中取得按唯一题目聚类的统计显著提升（MAB 聚类 $p_{\text{cluster}}{=}0.0002$，LME-MS 聚类 $p_{\text{cluster}}{=}0.0237$），在双卡在线 \texttt{TP=2} 部署中凭原始分 rank 事件流验证 100\% 跨卡逐段拼接坐标一致（Stage-2B 单次/4 轮批：$170/170$ 条评测 $+ 2/2$ 条预热；Stage-2C 增量变长链：$40/40$ 条评测 $+ 2/2$ 条预热；加速 $1.69\times\text{--}2.35\times$），并在 16 会话逐请求中段改写开环泊松测试负载下将最高实测完成吞吐提升 \textbf{2.11$\times$--3.09$\times$}（A800 三组随机种子均值 $2.23\times\text{--}3.05\times$；$\lambda{=}1.0\text{ req/s}$ 下中位总 TTFT 降低 $13.5\times\text{--}17.0\times$，$\le 2\text{s}$ SLO 达 $100\%$）。
-\end{quote}
-\vspace{4pt}
+\vspace{0.12in}
 }]
+
+{\let\thefootnote\relax\footnotetext{\textsuperscript{1}Anonymous Institution. Correspondence to: Anonymous Author <anon.email@domain.com>. Preliminary work. Under review by the International Conference on Machine Learning (ICML 2026). Do not distribute.}}
+
+\begin{center}
+{\large\bfseries 摘要}
+\end{center}
+\vspace{-0.08in}
+\begin{quote}\small
+前缀缓存引擎可高效加速严格追加（append-only）负载，但只要有状态智能体原地修改提示词的\textbf{中间区域}——核心记忆覆写（Letta/MemGPT）、可编辑代码缓冲（Aider/SWE-agent）或滑动窗口压缩（OpenHands）——未变后缀的缓存复用即失效。将原地更新改写为末尾追加会在多轮冲突更新下引发严重上下文污染（掉点 $-20.9 \sim -30.9\text{ pp}$），零修复后缀重定位（SCR）使后缀状态滞留于陈旧编辑（掉点达 $-65.0\text{ pp}$），流式平移探针（AgentKVShift）则受制于第 0 层漂移倒挂、细粒度块均值低 $R^2$（$1.6\%\text{--}5.5\%$）与重复读取 HBM 权重开销（$0.26\times\text{--}1.27\times$ 速度）。本文提出 \textbf{AgentKV}——洁净室 Apache-2.0、\textbf{零自定义 CUDA 内核}的在线 \texttt{SGLang~0.5.17} 插件，在\textbf{常驻 GPU 侧存副本为 0.0\,MB}（\texttt{pinned\_cpu}）下统一支持\textbf{稠密}（Qwen3-8B、Llama-3.1-8B）与\textbf{混合线性+全注意力}（Qwen3.5-9B、48 层 Qwen3.6-27B）大模型。AgentKV 结合二维切块零探针键亲和路由 \textbf{\texttt{AgentKV-ZPA-K}}（0 权重、0 探针、0 次 $V$ 访存，$\le 128\text{ MiB}$ 切块；$100\%$ $M1$ Hit$\ge$1，$58.6\%\text{--}64.4\%$ 真实依赖块召回）、双架构对称全注意力拼接与基于冷段收缩界及视野 $H_{\text{decay}}$ 的锁页内存 GatedDeltaNet 双快照恢复（\textbf{\texttt{gdn\_none}}）及 \texttt{save\_as} 坐标迁移。在 4 个模型上，AgentKV 在 Letta 8 轮更新中保持 \textbf{77.5\%--96.9\%} 准确率（较 Append $+18.1\text{--}+27.2\text{ pp}$，较 SCR $+29.1\text{--}+45.6\text{ pp}$ @ $1.70\times\text{--}2.69\times$），提升 Aider 首轮 TDD（$+15\text{--}+35\text{ pp}$）与 OpenHands 压缩（$+19.5\text{--}+47.2\text{ pp}$），在 3,729 次公开配对评测中取得题目聚类显著提升（MAB $p_{\text{cluster}}{=}0.0002$，LME-MS $0.0237$），在双卡在线 \texttt{TP=2} 中凭原始分 rank 事件流验证 100\% 有序跨度一致（Stage-2B：$170/170 + 2/2$ 预热；Stage-2C 变长链：$40/40 + 2/2$ 预热；$1.69\times\text{--}2.35\times$），并将 16 会话开环泊松最高实测完成吞吐提升 \textbf{2.11$\times$--3.09$\times$}（A800 三种子均值 $2.23\times\text{--}3.05\times$；$\lambda{=}1.0$ 达 $100\%$ $\le 2\text{s}$ SLO）。
+\end{quote}
+\vspace{0.04in}
 
 \section{引言}
 \label{sec:intro}
-长程大模型智能体在多轮交互中常原地改写持久化提示词的\textbf{中间区域}，而非仅维持单调追加日志：（1）遵循 Letta/MemGPT~\citep{packer2023memgpt} 的\textbf{有状态记忆智能体}通过 \texttt{core\_memory\_replace()} 原地覆写顶部的 \texttt{<core\_memory>} XML 记忆块；（2）\textbf{交互式编程智能体}（如 Aider~\citep{aider2024} 与 SWE-agent~\citep{yang2024sweagent}）在多轮测试调试历史前维护实时可编辑的代码缓冲区；（3）\textbf{上下文压缩器}（如 OpenHands 的 \texttt{ObservationMaskingCondenser}~\citep{wang2025openhands,compactbench2025}）在滑动窗口中将早期冗长工具输出原地折叠为简短摘要（每步产生 $\Delta \approx -1{,}050$ token 负位移），同时保留末尾活跃轮次。若将原地覆写强行改为末尾追加补丁，虽可在单次增量更新中命中前缀缓存，但在多轮冲突状态更新下会导致上下文膨胀并被矛盾旧事实严重污染（在 Qwen3-8B、Qwen3.5-9B 与 Llama-3.1-8B 上下降 $-20.94 \sim -30.94\text{ pp}$，见第~\ref{sec:eval_systems} 节）。
+有状态大模型智能体在多轮交互中常原地改写持久化提示词的\textbf{中间区域}：（1）遵循 Letta/MemGPT~\citep{packer2023memgpt} 的记忆智能体通过 \texttt{core\_memory\_replace()} 原地覆写 \texttt{<core\_memory>} XML 块；（2）交互式编程智能体如 Aider~\citep{aider2024} 与 SWE-agent~\citep{yang2024sweagent} 在测试历史前刷新可编辑代码缓冲区；（3）上下文压缩器如 OpenHands 的 \texttt{ObservationMaskingCondenser}~\citep{wang2025openhands,compactbench2025} 在滑动窗口中原地折叠早期观测（每步 $\Delta \approx -1{,}050$ token），保留末尾活跃轮次。
+
+\paragraph{中间可变缓存困境。}
+将原地覆写强行改为末尾追加虽可在单次增量更新中命中前缀缓存，但在多轮冲突更新下会导致上下文膨胀并被旧事实严重污染（在 Qwen3-8B、Qwen3.5-9B 与 Llama-3.1-8B 上掉点 $-20.94 \sim -30.94\text{ pp}$，见第~\ref{sec:eval_systems} 节）。
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig0_overview_zh.pdf}
+\includegraphics[width=0.97\textwidth]{figures/fig0_overview_zh.pdf}
 \caption{\textbf{AgentKV 在线 SGLang~0.5.17 系统与算法全流程总览。}\textbf{Stage 0：}Turn-0 预填充在独立 CUDA 拷贝流上将全注意力 $(K^{\text{old}}, V^{\text{old}})$ 与块内混合 GDN 检查点 $(S_c^{\text{old}}, \mathrm{Conv}_c^{\text{old}})$ 异步卸载至主机锁页内存（\textbf{0.0\,MB 常驻 GPU 侧存副本}）。\textbf{Step 1：}Turn-1 预填充完 $E_{\text{new}}$ 后，二维切块批量 \textbf{\texttt{AgentKV-ZPA-K}} 以 fp64 相位对采样层键向量去 RoPE 并完成针孔保真跨编辑亲和排序（\textbf{0 探针前向、0 学习权重、0 次 $V$ 访存}，相似度工作块 $\le 128\text{ MiB}$）。\textbf{Step 2：}热段（名义预算 $\rho{=}15\%$）走原生 FlashInfer/Triton 预填充；冷段（最多 4 段）执行双架构对称零前向恢复（全注意力拷回 $R(\Delta)K^{\text{old}} + V^{\text{old}}$；GDN 拷回 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ 双快照 \texttt{gdn\_none}），并通过 \texttt{save\_as} 迁移多轮历史。}
 \label{fig:overview}
 \end{figure*}
 
-任何中段改动都会破坏 SGLang RadixAttention~\citep{zheng2024sglang} 与 vLLM APC~\citep{kwon2023vllm} 的严格前缀不变式，迫使引擎对未改动长后缀 $S$ 执行 $O(|S|)$ 重算。现有非前缀复用方案仍面临三大瓶颈：
+任何中段改动都会破坏 SGLang RadixAttention~\citep{zheng2024sglang} 与 vLLM APC~\citep{kwon2023vllm} 的精确前缀不变式，迫使引擎对未变长后缀 $S$ 执行 $O(|S|)$ 重算。现有非前缀复用面临三大瓶颈：
 \begin{enumerate}
-  \item \textbf{多跳语义陈旧性 vs.\ 浅层漂移倒挂与碎片化：}零修复后缀重定位（SCR）~\citep{cacheslide2026} 仅重旋转 RoPE 相位~\citep{su2024roformer}，导致下游依赖块仍条件化于旧 $E_{\text{old}}$；浅层偏移选块（CacheBlend-L1~\citep{yao2025cacheblend}）及位置无关分块（EPIC~\citep{hu2024epic}）在稠密模型上出现第 0 层与中高层漂移负相关，且易将 $S$ 切碎为离散微段。
-  \item \textbf{无收缩平移噪声与流式权重带宽墙：}AgentKVShift~\citep{agentkvshift2026} 逐段探测少量 token 并施加无收缩均值平移（$\gamma{=}1$）。细粒度编辑的块均值可解释方差 $R^2$ 仅 $1.6\%\text{--}5.5\%$，无收缩平移会引入统计噪声；且流式探针反复从 HBM 读取模型权重（在我们同框架 SGLang 复现中实测速度为 $0.26\times\text{--}1.27\times$）。
-  \item \textbf{混合线性+全注意力状态失步：}现代混合模型（Qwen3.5-9B、48 层 Qwen3.6-27B）按 3:1 交替堆叠 GatedDeltaNet（GDN）~\citep{yang2025gateddeltanet} 与全注意力层。跳过冷段时若不恢复冷段出口 GDN 循环状态 $S_v^{\text{old}}$，会使后缀代码补全下降 $-6.59$ EditSim（$58.02 \to 51.43$），而 48 层混合栈还存在慢衰减头跨层涂抹。
+  \item \textbf{多跳语义陈旧 vs.\ 浅层漂移倒挂：}零修复后缀重定位（SCR）~\citep{cacheslide2026} 仅重旋转 RoPE~\citep{su2024roformer}，导致下游依赖块滞留于旧 $E_{\text{old}}$；CacheBlend-L1~\citep{yao2025cacheblend} 浅层选块与 EPIC~\citep{hu2024epic} 位置无关分块在稠密模型上出现第 0 层与中高层漂移负相关并将 $S$ 切碎为微段。
+  \item \textbf{无收缩平移噪声与流式权重带宽：}AgentKVShift~\citep{agentkvshift2026} 逐段探测并施加无收缩均值平移（$\gamma{=}1$）。细粒度编辑块均值 $R^2$ 仅 $1.6\%\text{--}5.5\%$，无收缩平移注入噪声且流式探针反复从 HBM 读权重（同框架 SGLang 复现速度仅 $0.26\times\text{--}1.27\times$）。
+  \item \textbf{混合线性+全注意力状态失步：}混合模型（Qwen3.5-9B、48 层 Qwen3.6-27B）按 3:1 交替堆叠 GatedDeltaNet（GDN）~\citep{yang2025gateddeltanet} 与全注意力层。跳过冷段若不恢复出口 GDN 状态 $S_v^{\text{old}}$，会使后缀代码补全下降 $-6.59$ EditSim（$58.02 \to 51.43$），且深层栈存在慢衰减头涂抹。
 \end{enumerate}
 
-本文构建了洁净室 Apache-2.0、零自定义 CUDA 核的 SGLang~0.5.17 插件 \textbf{AgentKV}（图~\ref{fig:overview}），在稠密与混合双架构上统一解决中间可变复用难题。
+本文构建洁净室 Apache-2.0、零自定义 CUDA 核的 SGLang~0.5.17 插件 \textbf{AgentKV}（图~\ref{fig:overview}），在稠密与混合双架构上统一解决中间可变复用问题。
 
 \section{问题形式化与残差机理诊断}
 \label{sec:problem}
-考虑多轮 $t = 1,\dots,T$ 的中间可变迁移 $X_{\text{old}} = P \oplus E_{\text{old}} \oplus S \to X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q$，位移 $\Delta = |E_{\text{new}}| - |E_{\text{old}}| \in \mathbb{Z}$。记旧/新后缀起点为 $s_{\text{old}} = |X_{\text{old}}| - |S|$ 与 $s_{\text{new}}$；公共前缀长度 $|P|$ 严格受限于 $\min(s_{\text{old}}, s_{\text{new}})$，从而保证纯插入（$|E_{\text{old}}|{=}0$）或纯删除（$|E_{\text{new}}|{=}0$）绝不越界吞入旧后缀 $S$ 中的重复 token。
+考虑多轮 $t = 1,\dots,T$ 的中间可变迁移 $X_{\text{old}} = P \oplus E_{\text{old}} \oplus S \to X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q$，位移 $\Delta = |E_{\text{new}}| - |E_{\text{old}}| \in \mathbb{Z}$。记旧/新后缀起点为 $s_{\text{old}} = |X_{\text{old}}| - |S|$ 与 $s_{\text{new}}$；公共前缀长度 $|P|$ 严格受限于 $\min(s_{\text{old}}, s_{\text{new}})$，确保纯插入（$|E_{\text{old}}|{=}0$）或纯删除（$|E_{\text{new}}|{=}0$）绝不越界吞入旧后缀 $S$ 中的重复 token。
 
-\paragraph{全注意力与线性注意力的三类失效机理。}
-（1）\emph{下游多跳语义陈旧：}当 $E_{\text{old}} \to E_{\text{new}}$ 修改被 $R_1 \subset S$（1-hop）及 $R_2 \subset S$（2-hop）引用的符号或事实时，零修复重定位保留旧 $V(X_{\text{old}})$，阻断推理链 $Q \to R_2 \to R_1 \to E_{\text{new}}$。（2）\emph{后缀碎片化：}未合并的微段修复将长后缀切碎为数十个非连续孤岛，拉低 GPU 预填充效率。（3）\emph{混合 GDN 状态与卷积边界失步：}GDN 层先对投影 $z_t = W_{qkv}x_t$ 执行 4 词因果 \texttt{Conv1d}，再按矩阵递推演化 $S_t \in \mathbb{R}^{d_v \times d_k}$：
+\paragraph{全注意力与线性注意力的失效机理。}
+（1）\emph{下游多跳陈旧：}当 $E_{\text{old}} \to E_{\text{new}}$ 修改被 $R_1 \subset S$（1-hop）及 $R_2 \subset S$（2-hop）引用的符号或事实时，零修复保留旧 $V(X_{\text{old}})$，阻断 $Q \to R_2 \to R_1 \to E_{\text{new}}$。（2）\emph{后缀碎片化：}微段修复将长后缀切碎为离散孤岛，拉低预填充吞吐。（3）\emph{混合 GDN 状态失步：}GDN 层先对 $z_t = W_{qkv}x_t$ 执行 4 词因果 \texttt{Conv1d}，再按矩阵递推演化 $S_t \in \mathbb{R}^{d_v \times d_k}$：
 \begin{equation}
 \label{eq:gdn}
-S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top,\quad \alpha_t = e^{g_t} \in (0,1),
+S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top,\;\; \alpha_t = e^{g_t} \in (0,1),
 \end{equation}
-其中 $g_t = -\exp(A_{\log})\,\mathrm{softplus}(a_t + b_{\Delta t}) < 0$，$\|k_t\|_2{=}1$，$\beta_t \in (0,1)$。跳过冷段 $(u, v]$ 时若将 GDN 冻结在入口 $S_u^{\text{new}}$，将丢失冷段 $(u, v]$ 内部写入的近期记忆并破坏 $v{+}1$ 处的 3 词卷积左边界。
+其中 $g_t = -\exp(A_{\log})\,\mathrm{softplus}(a_t + b_{\Delta t}) < 0$，$\|k_t\|_2{=}1$，$\beta_t \in (0,1)$。跳过冷段 $(u, v]$ 时冻结在 $S_u^{\text{new}}$ 会丢失冷段近期记忆并错位 $v{+}1$ 处的 3 词卷积窗口。
 
 \paragraph{双态 KV 残差规律。}
-在真实编辑对上测量逐层精确残差 $\Delta K = K^{\text{new}} - \mathrm{RoPE}_\Delta(K^{\text{old}})$ 与 $\Delta V = V^{\text{new}} - V^{\text{old}}$，得到两项经验观察：
+在真实编辑对上测量逐层残差 $\Delta K = K^{\text{new}} - \mathrm{RoPE}_\Delta(K^{\text{old}})$ 与 $\Delta V = V^{\text{new}} - V^{\text{old}}$，确立两项经验观察：
 \begin{observation}[浅层漂移秩倒挂]
-在稠密 Qwen3-8B 上，第 0 层相对漂移与真实中高层（$L/3 \dots L$）块漂移呈\textbf{负秩相关}（MAB 多跳 $-0.32$、单跳 $-0.35$、LongMemEval 多会话 $-0.60$），原因是浅层漂移幅值比中高层小 $4\times$（$0.013$ vs.\ $0.048$），被局部位置相位变化主导。
+在稠密 Qwen3-8B 上，第 0 层相对漂移与中高层（$L/3 \dots L$）块漂移呈\textbf{负秩相关}（MAB 多跳 $-0.32$、单跳 $-0.35$、LongMemEval 多会话 $-0.60$），因浅层漂移幅值小 $4\times$（$0.013$ vs.\ $0.048$）且被局部位置相位主导。
 \end{observation}
 \begin{observation}[双态残差方差分化]
-在细粒度单事实编辑下，Oracle 块均值平移可解释方差仅 $R^2 = 1.6\%\text{--}5.5\%$，无收缩探针平移（$\gamma{=}1$）产生负 $R^2$（$-0.10 \sim -0.23$）；仅在整段会话粗替换下块均值 $R^2_K$ 升至 $25.7\%\text{--}37.4\%$（详见附录~\ref{app:pdrc} 的 Stein--Wiener 收缩分析）。
+细粒度单事实编辑下块均值平移可解释方差仅 $R^2 = 1.6\%\text{--}5.5\%$，无收缩探针平移（$\gamma{=}1$）产生负 $R^2$（$-0.10 \sim -0.23$）；仅在整段粗替换下 $R^2_K$ 达 $25.7\%\text{--}37.4\%$（详见附录~\ref{app:pdrc} Stein--Wiener 收缩分析）。
 \end{observation}
 
-\section{AgentKV 设计：零探针键路由与对称状态一致修复}
+\section{AgentKV 系统与算法设计}
 \label{sec:method}
 
-\subsection{二维切块批量零探针键亲和路由（\texttt{AgentKV-ZPA-K}）}
+\subsection{二维切块批量零探针键路由（\texttt{ZPA-K}）}
 \label{sec:zpak}
-流式探针既引入重复权重读取，又受制于\emph{冷上下文探针悖论}（在 1-hop 块 $B_1$ 修复前探测 2-hop 块 $B_2$ 会得到 $\Delta V_{B_2} \approx 0$）。我们彻底取消探针前向：Turn-1 完成 $E_{\text{new}}$ 预填充时（或当 $|E_{\text{new}}|{=}0$ 进入后缀起点时），引擎已持有旧键 $K^{\text{old}}(E_{\text{old}}), K^{\text{old}}(S)$ 与新编辑键 $K^{\text{new}}(E_{\text{new}})$。均匀采样 $L_s{=}8$ 个全注意力层（固定结构常数 $b{=}256, L_s{=}8$，零学习权重），\textbf{\texttt{AgentKV-ZPA-K}} 对 $M = L_s H_{kv}$ 个层头通道在 $B = \lfloor |S|/b \rfloor$ 个完整块上批量执行三步运算（余数尾段 $|S|\bmod b$ 不参与块打分，末尾 $t_{\text{tail}}{=}16$ 个 token 固定真算保护）：
+流式探针既引入重复权重读取，又受制于\emph{冷上下文探针悖论}（在 1-hop 块 $B_1$ 修复前探测 2-hop 块 $B_2$ 得 $\Delta V_{B_2} \approx 0$）。我们彻底取消探针：Turn-1 完成 $E_{\text{new}}$ 预填充时（或 $|E_{\text{new}}|{=}0$ 进入后缀时），引擎已持有 $K^{\text{old}}(E_{\text{old}}), K^{\text{old}}(S)$ 与新键 $K^{\text{new}}(E_{\text{new}})$。均匀采样 $L_s{=}8$ 个全注意力层（常数 $b{=}256, L_s{=}8$，零学习权重），\textbf{\texttt{AgentKV-ZPA-K}} 在 $M = L_s H_{kv}$ 个通道与 $B = \lfloor |S|/b \rfloor$ 个完整块上批量执行（余数尾段不参与打分，末尾 $16$ token 固定真算）：
 \begin{enumerate}
-  \item \textbf{跨家族 fp64 相位去 RoPE 逆旋转：}以 fp64 相位精度（消除 $32\text{K}+$ 长位置的 float32 相位舍入误差）对 $K^{\text{old}}(E_{\text{old}})$、$K^{\text{new}}(E_{\text{new}})$ 与 $K^{\text{old}}(S_{1:Bb})$ 按位置 $-p$ 逆旋转——统一支持 100\% Full-RoPE（Qwen3）、25\% Partial-RoPE（Qwen3.5/3.6）及 Llama-3 分段频率缩放~\citep{dubey2024llama3}——并沿头维 $D$ 做 $L_2$ 归一化得到单位内容键 $\hat{k}_{m,p}$。
-  \item \textbf{二维切块逐 Token 最大跨编辑亲和：}同时沿后缀维（$c_s{=}2048$）与编辑维（$c_e{=}256$）做二维切块矩阵乘，使单块 FP32 相似度张量严格受限于 $M \cdot c_s \cdot c_e \cdot 4\text{ B} \le \mathbf{128\text{ MiB}}$（当 $M{=}64$ 时），\emph{与后缀总长 $|S|$ 无关}。对每个后缀 token $t \in [1, Bb]$：
+  \item \textbf{跨家族 fp64 相位去 RoPE：}以 fp64 相位精度（消除 $32\text{K}+$ 相位舍入误差）对 $K^{\text{old}}(E_{\text{old}})$、$K^{\text{new}}(E_{\text{new}})$ 与 $K^{\text{old}}(S_{1:Bb})$ 按 $-p$ 逆旋转——支持 100\% Full-RoPE（Qwen3）、25\% Partial-RoPE（Qwen3.5/3.6）及 Llama-3 分段频率缩放~\citep{dubey2024llama3}——并 $L_2$ 归一化为单位内容键 $\hat{k}_{m,p}$。
+  \item \textbf{二维切块逐词最大跨编辑亲和：}沿后缀维（$c_s{=}2048$）与编辑维（$c_e{=}256$）二维切块，使单块 FP32 相似度内存恒 $\le M \cdot c_s \cdot c_e \cdot 4\text{ B} = \mathbf{128\text{ MiB}}$（$M{=}64$，与 $|S|$ 无关）。对每个 $t \in [1, Bb]$：
   \begin{equation}
   \label{eq:affinity}
   \begin{aligned}
@@ -125,8 +146,8 @@ S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\t
   a_{m}^{\text{new}}(t) &= \max_{e \in E_{\text{new}}} \langle \hat{k}_{m,t}, \hat{k}_{m,e}\rangle,
   \end{aligned}
   \end{equation}
-  纯插入（$|E_{\text{old}}|{=}0$）时置 $a_m^{\text{old}}(t) \equiv 0$，纯删除（$|E_{\text{new}}|{=}0$）时置 $a_m^{\text{new}}(t) \equiv 0$，并记 $\delta_{m}(t) = |a_{m}^{\text{new}}(t) - a_{m}^{\text{old}}(t)|$。在每个 256-token 块 $b \in \{1,\dots,B\}$ 内池化 8 维针孔统计量（$a^{\text{old}}, a^{\text{new}}$ 的 $\max$、$\mathrm{top4}$ 均值与 $\mathrm{mean}$，以及 $\delta$ 的 $\max$ 与 $\mathrm{top4}$ 均值，其中 $\mathrm{top4}$ 为块内前 4 大元素均值），得 $F_b \in \mathbb{R}^{8M}$。
-  \item \textbf{逐序列总体标准差 Z-Score 融合与多卡归约：}当 $B{=}0$（$|S|{<}256$）时跳过路由；当 $B{=}1$ 或零编辑（$|E_{\text{old}}|{=}|E_{\text{new}}|{=}0$）时直接令 $s_1 \leftarrow 0$。当 $B \ge 2$ 时，采用总体标准差 $\sigma_c = \sqrt{\frac{1}{B}\sum_{b=1}^B (F_{b,c}-\mu_c)^2}$（$\epsilon{=}10^{-5}$，消除单块自由度零除导致的 \texttt{NaN}）逐通道标准化并均匀求均：
+  当 $|E_{\text{old}}|{=}0$ 时置 $a_m^{\text{old}} \equiv 0$，$|E_{\text{new}}|{=}0$ 时置 $a_m^{\text{new}} \equiv 0$，记 $\delta_{m}(t) = |a_{m}^{\text{new}}(t) - a_{m}^{\text{old}}(t)|$，每块池化 8 维针孔统计量（$a^{\text{old}}, a^{\text{new}}$ 的 $\max$、$\mathrm{top4}$ 均值、$\mathrm{mean}$ 及 $\delta$ 的 $\max$、$\mathrm{top4}$ 均值）得 $F_b \in \mathbb{R}^{8M}$。
+  \item \textbf{总体标准差 Z-Score 融合与多卡归约：}$B{=}0$ 时跳过路由；$B{=}1$ 或零编辑时置 $s_1 \leftarrow 0$；$B \ge 2$ 时按总体标准差 $\sigma_c = \sqrt{\frac{1}{B}\sum_{b=1}^B (F_{b,c}-\mu_c)^2}$（$\epsilon{=}10^{-5}$）标准化并求均：
   \begin{equation}
   \label{eq:zpak}
   \begin{aligned}
@@ -135,82 +156,21 @@ S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\t
   s_b &= \frac{\bar{Z}_b - \mu_{\bar{Z}}}{\sigma_{\bar{Z}} + \epsilon}.
   \end{aligned}
   \end{equation}
-  在张量并行（$\text{TP}{>}1$）下，各 rank 先对本地 KV 头通道求 $\sum_{c \in \mathcal{C}_r} Z_{b,c}$，经一次 \texttt{all\_reduce} 与 rank-0 广播即可得到与 $\text{TP}{=}1$ 逐位一致的全局选块计划。
+  在 $\text{TP}{>}1$ 下各 rank 汇总本地 KV 头通道 $\sum_{c \in \mathcal{C}_r} Z_{b,c}$ 并经一次 \texttt{all\_reduce} 得到跨卡一致选块计划。
 \end{enumerate}
-对正名义预算 $\rho > 0$（默认 $\rho{=}0.15$），路由器选取 $k = \max(1, \mathrm{round}(\rho B))$ 个最高分块（当 $\rho{=}0$、零编辑或低于 \texttt{min\_diff} 门控时 $k{=}0$）。纯去 RoPE 键 $K$ 之所以优于 $K{+}V$ 与显式图平滑（$\beta{=}0.35$），是因为 $K$ 作为内容寻址索引在 Turn-0 中高层自注意力中已隐式编码了对上游 1-hop 块的上下文聚合，直接召回 $50.0\%\text{--}55.0\%$ 的 2-hop 调用方块（第~\ref{sec:eval_ablation} 节）。
+当 $\rho > 0$（默认 $0.15$）时选 $k = \max(1, \mathrm{round}(\rho B))$ 个最高分块（$\rho{=}0$ 或空/门控时 $k{=}0$）。纯去 RoPE 键 $K$ 优于 $K{+}V$ 与图平滑（$\beta{=}0.35$），因中高层 Turn-0 键已在自注意力中编码上游 1-hop 上下文，直接召回 $50.0\%\text{--}55.0\%$ 的 2-hop 调用方块（第~\ref{sec:eval_ablation} 节）。
 
-\subsection{双架构对称执行引擎与锁页内存多轮持久化}
+\subsection{双架构对称执行与锁页内存持久化}
 \label{sec:execution}
-\paragraph{块内零额外内核锁页内存检查点捕获。}
-直接将 SGLang \texttt{chunked-prefill-size} 从 1024 降至 256 会导致首轮延迟放大 $1.8\times\text{--}3.0\times$。AgentKV 直接挂载原生 1024-token Triton 核 \texttt{chunk\_gated\_delta\_rule}（内部按 64-token 网格物化中间状态 $h$），在对齐步长 $s \in \{64, 256, 512\}$ 处切片 \texttt{bfloat16} 状态 $S_c^{\text{old}} = h[0, b+r/64]$ 及卷积前 3 列特征 $\mathrm{Conv}_c^{\text{old}} = z_{c-2:c}^\top$。通过独立 CUDA 拷贝流异步卸载至\textbf{主机锁页内存}（\texttt{side\_device=pinned\_cpu, stride=256}，且在 \texttt{none}/\texttt{frozen} 模式下 \texttt{LayerHistory} 分配 \texttt{0} 个 GPU 张量），实现 \textbf{0.0\,MB（$0.0\text{ KiB/tok}$）常驻 GPU 侧存副本}与 $133.65\text{--}133.76\text{ KiB/tok}$ 主机锁页内存（\texttt{stride=512} 时 GDN 侧存为 $50.88\text{--}51.32\text{ KiB/tok}$），同时对共享存储指针去重计量并保护在途未完成会话免遭 LRU 逐出。
-
-\paragraph{冷段微扰收缩界、\texttt{gdn\_none} 与视野 $H_{\text{decay}}$。}
-对每个冷段 \texttt{RelocateSpan} $(u, v]$，全注意力层拷贝 $V^{\text{new}}_{(u,v]} \leftarrow V^{\text{old}}_{(u,v]}$ 并原地重旋转 $K^{\text{new}}_{(u,v]} \leftarrow R(\Delta)K^{\text{old}}_{(u,v]}$。对无位置编码的混合 GDN 层，记单步衰减上界为 $\bar{\alpha} < 1$（与重算预算符号 $\rho$ 严格区分）：
-\begin{proposition}[冷段 GDN 状态微扰与收缩界]
-\label{prop:gdn_bound}
-记 $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$，$B_t = \beta_t v_t k_t^\top$，以及按时间从左向右右乘的转移算子 $\Phi_{u\to v}^{\text{old}} = A_{u+1}^{\text{old}}\cdots A_v^{\text{old}}$。由 $\|k_t\|_2{=}1$ 与 $\beta_t \in (0,1)$ 有 $\|I - \beta_t k_t k_t^\top\|_2 = 1$；若在 $(u, v]$ 上一致满足 $\alpha_t = e^{g_t} \le \bar{\alpha} < 1$、局部微扰满足 $\|\delta A_t\|_2 \le C_A \varepsilon, \|\delta B_t\|_F \le C_B \varepsilon$ 且 $\|S_t^{\text{new}}\|_F \le M_S$，记入口差 $\Delta S_u = S_u^{\text{new}} - S_u^{\text{old}}$，则：
-\begin{equation}
-\label{eq:exact_transport}
-\begin{aligned}
-S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{old}}_{u\to v}}_{\le \|\Delta S_u\|_F\,\bar{\alpha}^{v-u}} + \mathcal{E}_{u\to v},\\
-\|\mathcal{E}_{u\to v}\|_F &\le \frac{M_S C_A + C_B}{1 - \bar{\alpha}}\,\varepsilon.
-\end{aligned}
-\end{equation}
-在第 0 层，当 $t \ge u{+}4$ 跨过 4 词 \texttt{Conv1d} 边界后有 $\delta A_t, \delta B_t = 0$，而入口前 3 步卷积边界差异随 $\bar{\alpha}^{v-u-3}$ 指数衰减。
-\end{proposition}
-命题~\ref{prop:gdn_bound} 指导系统的三项核心机制设计：
-\begin{enumerate}
-  \item \textbf{零公式快照恢复（\texttt{gdn\_none}）：}由于规划器自动剔除长度 $\le g_{\text{merge}}{=}256$ 的短冷岛，保留下来的冷段通常长数百至数千 token。直接在出口 $v$ 恢复双快照 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$（\textbf{\texttt{gdn\_none}}，默认配置）完整保留了冷段局部记忆，无需存储或计算差分算子，并在实测中避免了传输项 $\Delta S_u$ 与未重算冷段全注意力 KV 之间的子空间失配。即便对比一阶迹衰减 \textbf{\texttt{meanfield}} $\widehat{\Phi}^{\text{mf}}_{u\to v} = \exp(\sum_{t=u+1}^{v}[g_t - \beta_t/d_k])I$（对 $d_k{=}128$ 的 $\ln(1-\beta_t/d_k)$ 一阶近似）及 Householder \textbf{Compact Block-WY}~\citep{bischof1987wy}，\texttt{gdn\_none} 在 \textbf{Hybrid-9B 六项基准上 6/6 持平或更优，并在 48 层 Qwen3.6-27B 上领先 \texttt{meanfield} $+2.5\text{ pp}$}（第~\ref{sec:eval_qps_gdn} 节）。
-  \item \textbf{慢衰减头尺度 $\tau_{95}$ 与可选视野 $H_{\text{decay}}$：}对超慢衰减头（$\bar{\alpha} \to 1$，偏置级 95\% 衰减尺度 $\tau_{95}(h) = \ln 20 / [\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$），$\bar{\alpha}^{256}$ 未必可忽略。32 层 Qwen3.5-9B 默认取 $H_{\text{decay}}{=}0$；而在 48 层 Qwen3.6-27B 上开启 \texttt{post\_repair\_horizon} $H_{\text{decay}}{=}1536$ 将首个修复段向右顺延，可在多跳问答上进一步消除跨层慢头涂抹（2WikiMQA 提升 $+1.89$ F1、MuSiQue 提升 $+1.67$ F1 并双双超越 Stock，见表~\ref{tab:unified_core}）。
-  \item \textbf{坐标系一致的多轮链式持久化（\texttt{save\_as}）：}在 \texttt{side\_sessions} LRU 容量范围内，\texttt{save\_as} 持久化拼装后的全注意力 KV，并对左开右闭冷段 $(u_{\text{old}}, v_{\text{old}}] \mapsto (u_{\text{new}}, v_{\text{new}}]$ 调用 \texttt{migrate\_cold\_span}：完整保留热段刚算出的新鲜入口快照 $u_{\text{new}}$，同时在新坐标系下重建平移后的累计门值、$\beta$、Block-WY 算子区间与内部传输检查点，支撑连续插入、删除与跨旧边界复用。
-\end{enumerate}
-
-\begin{algorithm}[t]
-\caption{AgentKV 在线零探针路由与对称修复（SGLang 0.5.17）}
-\label{alg:agentkv}
-\small
-\begin{algorithmic}[1]
-\REQUIRE 侧存 $\mathcal{M}_{t-1} = (K^{\text{old}}, V^{\text{old}}, \{\mathcal{H}_l^{\text{old}}\})$ 及各层公共检查点集 $\mathcal{C}$，新请求 $X_t = P \oplus E_{\text{new}} \oplus S \oplus Q$，预算 $\rho{=}0.15$，视野 $H_{\text{decay}}$（默认 $0$）
-\STATE 约束 $|P| \le \min(s_{\text{old}}, s_{\text{new}})$；预填充 $E_{\text{new}}$ 至 $s_{\text{new}}$（若前缀已命中或 $|E_{\text{new}}|{=}0$ 则在 $s_{\text{new}}$ 立即触发路由）
-\STATE 对 $L_s{=}8$ 个采样全注意力层键在 $B = \lfloor |S|/256 \rfloor$ 个块上执行二维切块 fp64 相位去 RoPE，按式~\eqref{eq:affinity}--\eqref{eq:zpak} 算 $s_b$（$\text{TP}{>}1$ 时做跨卡 \texttt{all\_reduce}）
-\STATE 若 $\rho{=}0$ 或空编辑/门控触发则取 $k{=}0$，否则选 $k = \max(1, \mathrm{round}(\rho B))$ 个最高分块；若 $H_{\text{decay}}{>}0$ 将首修复段顺延 $H_{\text{decay}}$；保护末尾 $16$ token；合并 $\le 256$ 短缝；将冷段向内对齐至实存检查点集 $\mathcal{C}$、剔除 $\le 256$ 冷段并保留至多 $K_{\max}{=}4$ 个最长冷段 \texttt{RelocateSpan}
-\FOR{划分计划中的每一段 $(u, v]$}
-  \IF{为冷段 \texttt{RelocateSpan}}
-    \STATE 全注意力层：拼接 $V^{\text{old}}_{(u,v]}$ 与 $R(\Delta)K^{\text{old}}_{(u,v]}$；混合 GDN 层：恢复 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$（\texttt{gdn\_none}）
-  \ELSE
-    \STATE 热段 \texttt{PrefillSpan}：调用原生 SGLang FlashInfer / Triton 分块预填充
-  \ENDIF
-\ENDFOR
-\STATE 若开启 \texttt{save\_as}，持久化拼装后 $(K^{\text{new}}, V^{\text{new}})$ 并在 $(u_{\text{old}}, v_{\text{old}}]$ 上迁移冷段 GDN 历史为 $\mathcal{M}_t$；预填充 $Q$ 并解码
-\end{algorithmic}
-\end{algorithm}
-
-\section{实验评测}
-\label{sec:eval}
-我们在真实在线 \textbf{SGLang~0.5.17}（主实验 \texttt{TP=1} 及双卡在线 \texttt{TP=2} 验证、\texttt{bfloat16}、\texttt{flashinfer}、\texttt{chunked-prefill-size=1024}）于 NVIDIA A100-40GB 与 A800-80GB 上评测横跨两大模型家族与双注意力架构的 \textbf{4 个开源权重模型}：稠密 \textbf{Qwen3-8B}~\citep{qwen2025qwen3}、跨家族稠密 \textbf{Meta Llama-3.1-8B-Instruct}~\citep{dubey2024llama3}、混合 \textbf{Qwen3.5-9B}（24 层 GDN + 8 层全注意力）以及 48 层混合 \textbf{Qwen3.6-27B}（36 层 GDN + 12 层全注意力）。全部逐请求遥测与逐题结果均归档于仓库 \texttt{results/} 目录；\texttt{AgentKVShift} 为我们在同一 SGLang 插件内的流式探针复现（$\gamma{=}1$，稠密步长/探针 $512/16$，混合 $1024/64$）。由于间隙合并、GDN 网格向内对齐及尾部保护会使实际预填充比例高于名义预算 $\rho{=}15\%$，下文同时公开报告\textbf{实测后缀实际重算率}（$\max(0, 1 - |S_{\text{spliced}}|/|S|)$）。
-
-\subsection{三类中间可变智能体工作流基准}
-\label{sec:eval_systems}
-我们构建了三类基于真实轨迹结构的有状态智能体工作流基准，通过链式 \texttt{save\_as} 检验连续中段改写表现（表~\ref{tab:three_systems}、图~\ref{fig:systems}）：
-\begin{enumerate}
-  \item \textbf{工作流 1 --- Letta/MemGPT \texttt{<core\_memory>}（\texttt{Letta-8Turn} 与 \texttt{Letta-LoCoMo}）：}在基于官方 LoCoMo~\citep{maharana2024locomo} 构建的 \texttt{Letta-LoCoMo}（每模型 119 题）上，\texttt{Append-Only+RadixCache} 在单次追加更新中命中前缀缓存（$11.4\times\text{--}13.8\times$），但单次编辑即额外累积 $+1{,}083\text{--}1{,}111$ 个旧 token；原地更新 \textbf{AgentKV} 实现 $0$ 额外 token 膨胀与 $1.86\times\text{--}2.49\times$ 加速（GT 证据块 Hit$\ge$1 达 $23.5\%\text{--}31.1\%$；$\sim 26\text{K}$ 锁页内存键路由耗时 $94\text{--}116\text{ ms}$）。而在连续 8 轮交替冲突覆写 \texttt{Letta-8Turn}（8B、Llama-3.1、9B 各 320 轮；27B 160 轮）上，\texttt{Append-Only+Radix} 遭遇严重\textbf{上下文污染}：整体准确率在 Qwen3-8B 上跌 \textbf{$-20.94\text{ pp}$}（$80.00\% \to 59.06\%$）、Llama-3.1-8B 上跌 \textbf{$-30.94\text{ pp}$}（$81.25\% \to 50.31\%$）、Hybrid 9B 上跌 \textbf{$-20.94\text{ pp}$}（$90.00\% \to 69.06\%$）。同时 \texttt{SCR} 与 \texttt{AgentKVShift} 在奇数新状态轮次严重失真（8B/Llama/9B/27B 第 7 轮 $T_7$ 仅 $22.5\%/10.0\%/12.5\%/5.0\%$），总 EM 跌至 $49.69\%\text{--}56.25\%$。\textbf{AgentKV} 在全部 4 个模型的奇数改写轮（$T_7{=}80.0\%/65.0\%/72.5\%/95.0\%$）与偶数轮均保持稳定高精度：Qwen3-8B \textbf{79.38\%}（较 Append $+20.32\text{ pp}$，$2.02\times$，按 40 会话链聚类 $p_{\text{sess}}{=}0.0001$ vs.\ Append \& Shift）、Llama-3.1-8B \textbf{77.50\%}（较 Append $+27.19\text{ pp}$，$2.69\times$）、Hybrid 9B \textbf{87.19\%}（较 Append $+18.13\text{ pp}$、较 SCR $+30.94\text{ pp}$，$1.70\times$，$p_{\text{sess}}{=}0.0001$）、48 层 Qwen3.6-27B \textbf{96.88\%}（高于 Stock $96.25\%$，较 SCR $+45.63\text{ pp}$；$H{=}0$ 时 $2.56\times$，$H{=}1536$ 时 $2.32\times$）。在严格同目标提示词的 \textbf{\texttt{Stock+RadixCache}} 强基线对照（$20{\times}8{=}160$ 轮，全程开启 RadixCache 且轮间不清空缓存）中，由于 \texttt{<core\_memory>} 位于顶部约 $180\text{--}210$ token 的系统前缀 $P$ 之后，任何中段覆写都会使稠密模型在 $P$ 之后的 $\sim 12\text{K}$ 未变后缀全部脱离 Radix 前缀树匹配（按 $\sum\text{cached}/\sum\text{prompt}$ 计，8B 平均仅命中 $181.4\text{ tok} = 1.38\%$，Llama-3.1 命中 $209.3\text{ tok} = 1.66\%$），而在当前默认 SGLang~0.5.17 配置（\texttt{mamba\_radix\_cache=auto}）下混合 9B 实测 $320/320$ 轮缓存命中均为 $0$（$0.00\%$），迫使 \texttt{Stock+Radix} 每轮重算 $>98\%$ 提示词；AgentKV 在 8B 上 100\% 追平 Stock+Radix（$82.50\%$ @ 单轮 TTFT $1.78\times$），在 9B 上达 $90.00\%$（$T_8{=}100\%$），在计入首轮捕获与全部 \texttt{save\_as} 写盘的 $T_0 + \sum_{t=1}^8 T_t$ 全链总耗时上实现 \textbf{1.53$\times$（8B A100：$8.99\text{s}$ vs.\ $13.76\text{s}$）}、\textbf{1.38$\times$（9B A100：$9.64\text{s}$ vs.\ $13.29\text{s}$）} 与 \textbf{2.75$\times$（9B A800 异步 DMA：$6.88\text{s}$ vs.\ $18.93\text{s}$）} 净加速。
-  \item \textbf{工作流 2 --- Aider 可编辑文件缓冲（\texttt{Aider-TDD} 与 \texttt{Aider-SWE}）：}在 20 个经 \texttt{python3 -m unittest} 验证的多文件代码仓（\texttt{Aider-TDD}，首轮拼接复用、未通过单测触发至多 2 轮重试）上，陈旧后缀使 \texttt{SCR} 与 \texttt{AgentKVShift} 的首轮通过率在 8B 上由 $75.0\% \to 60.0\%$、在 9B 上由 $50.0\% \to \mathbf{10.0\%}$。\textbf{AgentKV} 在 8B 上恢复 \textbf{75.0\%/75.0\%}（首轮 TTFT $1.90\times$，整轮平均墙钟总耗时缩短 \textbf{23.9\%}：$2{,}719 \to 2{,}070\text{ ms}$），在 9B 上达 \textbf{85.0\%/45.0\%}（\textbf{首轮通过率 $+35.0\text{ pp}$}，$1.52\times$，整轮平均总耗时由 Stock $2{,}866\text{ ms}$ / SCR $2{,}878\text{ ms}$ 降至 \textbf{$2{,}543\text{ ms}$}）。在 16 会话 79 轮链式整文件改写（\texttt{Aider-SWE}，大编辑区使实际重算率达 $30.3\%\text{--}35.7\%$）上，AgentKV 在 Hybrid 9B 上追平 Stock（$16.46\%$ @ $1.17\times$，优于 Shift $15.19\%$ @ $0.59\times$），在 Dense 8B 上接近盈亏平衡点（$13.92\%$ @ $0.87\times$ vs.\ Stock $15.19\%$、Shift $10.13\%$ @ $0.26\times$）。
-  \item \textbf{工作流 3 --- OpenHands 滑动窗口压缩（\texttt{OpenHands-6S}）：}连续 144 步（$24 \times 6$）原地折叠旧观测每步产生 $\Delta \approx -1{,}050$ token 负位移。\texttt{AgentKVShift} 在 8B/9B 上跌至 $22.92\%$（$0.35\times$）/ $58.33\%$（$0.76\times$），\texttt{SCR} 跌至 $48.61\% / 51.39\%$；\textbf{AgentKV} 达到 \textbf{70.14\%}（较 SCR $+21.53\text{ pp}$、较 Shift $+47.22\text{ pp}$，$1.92\times$）与 \textbf{77.78\%}（较 SCR $+26.39\text{ pp}$、较 Shift $+19.45\text{ pp}$，$1.50\times$）。
-\end{enumerate}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig7_multiturn_systems_zh.pdf}
-\caption{\textbf{三类中间可变智能体工作流基准（\texttt{pinned\_cpu}，0.0\,MB 常驻 GPU 侧存）：}(a) Hybrid 9B 在 \texttt{Letta-8Turn} 连续 8 轮交替覆写下的逐轮准确率，展示 \texttt{Append+Radix} 上下文污染与 \texttt{SCR}/\texttt{Shift} 奇数轮失真 vs.\ \textbf{AgentKV}（$T_7{=}72.5\%, T_8{=}100\%$）；(b) \texttt{Letta-8Turn}、\texttt{Aider-TDD} 与 \texttt{OpenHands-6S} 精度与加速对比。}
-\label{fig:systems}
-\end{figure*}
+\paragraph{块内零额外内核锁页内存捕获。}
+将 SGLang \texttt{chunked-prefill-size} 从 1024 降至 256 会放大首轮延迟 $1.8\times\text{--}3.0\times$。AgentKV 挂载原生 1024-token Triton 核 \texttt{chunk\_gated\_delta\_rule}（内部按 64-token 网格物化状态 $h$），在步长 $s \in \{64, 256, 512\}$ 切片 \texttt{bfloat16} $S_c^{\text{old}} = h[0, b+r/64]$ 及卷积前 3 列 $\mathrm{Conv}_c^{\text{old}} = z_{c-2:c}^\top$。通过独立 CUDA 流异步卸载至\textbf{主机锁页内存}（\texttt{side\_device=pinned\_cpu, stride=256}，\texttt{none}/\texttt{frozen} 下 \texttt{LayerHistory} 分配 \texttt{0} 个 GPU 张量），实现 \textbf{0.0\,MB（$0.0\text{ KiB/tok}$）常驻 GPU 侧存副本}与 $133.65\text{--}133.76\text{ KiB/tok}$ 锁页内存（\texttt{stride=512} 时 GDN 侧存 $50.88\text{--}51.32\text{ KiB/tok}$），并支持指针去重计量与在途会话 LRU 保护。
 
 \begin{table*}[t]
-\centering
 \caption{三类中间可变智能体工作流在线 \textbf{SGLang~0.5.17} 链式评测（\texttt{pinned\_cpu, stride=256}，\textbf{0.0\,MB 常驻 GPU 侧存}，全程 \texttt{save\_as}）。\texttt{Append+Radix} 向末尾追加更新（单次膨胀 $+1.1\text{K}$ token），不适用于滑动窗口压缩。}
 \label{tab:three_systems}
+\centering
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{3.3pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
 \toprule
@@ -242,28 +202,72 @@ S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{
 \end{tabular}}
 \end{table*}
 
-\subsection{跨家族与 48 层统一基准评测及 7 点 \texorpdfstring{$\rho$}{rho} 预算曲线}
-\label{sec:eval_core}
-表~\ref{tab:unified_core} 汇总了全部 4 个模型在严格固定名义预算 $\rho{=}15\%$ 下的单次编辑评测结果（含 LongBench~\citep{bai2024longbench} 中的 2WikiMultihopQA~\citep{ho20202wikimqa}、MuSiQue~\citep{trivedi2022musique} 与 RepoBench-P~\citep{liu2024repobench}；8B/Llama/9B 每任务 $n{=}100$，27B 每任务 $n{=}60$），图~\ref{fig:rho_pareto} 给出同机 A100 的 7 点预算扫描 $\rho \in \{0\%, 5\%, 10\%, 15\%, 20\%, 25\%, 30\%\}$：
-\begin{itemize}
-  \item \textbf{跨架构与跨模型家族一致性（$\rho{=}15\%$）：}在 \textbf{Dense Qwen3-8B}（A100）上，\texttt{ZPA-K}（$\rho{=}15\%$，实测后缀重算率 $19.2\%\text{--}21.8\%$）三任务宏平均 EM 超越 100\% 全量重算 \texttt{Stock}（\textbf{58.01\% vs.\ 57.53\%}，$+0.48\text{ pp}$，其中 CompAct-Bench $70.73\%$ vs.\ $68.29\%$、LME-MS $23.31\%$ vs.\ $21.80\%$，六任务 $\rho{=}15\%$ 加速范围 $1.60\times\text{--}3.90\times$），并在 MuSiQue 上超越 Stock（$36.23$ vs.\ $36.09$ F1 @ $1.68\times$）。在 \textbf{Meta Llama-3.1-8B-Instruct}（A800，\texttt{pinned\_cpu}，实际重算率 $17.7\%\text{--}21.0\%$）上，\texttt{ZPA-K} 在 $M1{+}M2$ 上较 SCR 与 Shift \textbf{提升 $+50.0\text{ pp}$}（$12.50\% \to 62.50\%$，$M2{=}100\%$ @ $3.18\times$），CompAct-Bench 挽回 $+7.32\text{ pp}$（$78.05\%$ @ $3.20\times$），并在 \textbf{LongMemEval MS 上 EM 与 F1 双超 Stock}（$21.05\% / 18.57$ vs.\ $20.30\% / 18.56$ @ $1.81\times$）。
-  \item \textbf{Hybrid 9B 与 48 层 27B 统一于 \texttt{gdn\_none}：}在 \textbf{Hybrid Qwen3.5-9B}（A100，\texttt{pinned\_cpu, stride=256}，因 256-token GDN 网格对齐实际重算率 $25.7\%\text{--}30.5\%$）上，\texttt{ZPA-K + gdn\_none} 在 $M1{+}M2$ 取得 \textbf{80.00\%}（追平 Stock，领先 Shift $+60.0\text{ pp}$），CompAct-Bench 达 \textbf{92.68\%}（高于 Stock $90.24\%$），三任务宏平均 EM 达 \textbf{66.33\%}（挽回 SCR 掉点的 $97.3\%$），六任务 $\rho{=}15\%$ 加速 $1.24\times\text{--}2.05\times$（同机 A100 $\rho{=}25\%$ 时 LME-MS F1 为 $28.85$；A800 \texttt{s64\_gpu} 配置下达 $2.63\times\text{--}2.69\times$ 及 $\rho{=}25\%$ F1 $31.25$）。在 \textbf{48 层 Qwen3.6-27B}（A800，\texttt{pinned\_cpu}）上，\texttt{ZPA-K + gdn\_none} 将 $M1{+}M2$ 从 $42.50\%$ 提升至 \textbf{90.00\%}（$+47.5\text{ pp}$，领先 \texttt{meanfield} $87.50\%$ 达 $+2.5\text{ pp}$；$H{=}0$ 时 $2.72\times$，$H{=}1536$ 时 $2.50\times$），CompAct-Bench 追平 Stock（$87.80\%$ @ $2.48\times\text{--}2.56\times$），并在 $H{=}1536$ 下于 \textbf{2WikiMQA（$71.40 > 70.57$ F1）与 MuSiQue（$60.45 > 59.61$ F1）双双超越 Stock}（在较短 LongBench 后缀上以 $38.9\%\text{--}61.0\%$ 实际重算率换取较 $H{=}0$ $+1.7\text{--}1.9$ F1 增益）。
-  \item \textbf{$\rho \in [10\%, 15\%]$ 预算拐点与配对无冲突编辑对照：}图~\ref{fig:rho_pareto}（同机 A100）显示 Dense 8B 在 $\rho{=}5\%$ 即达 $80.00\%$（$6.64\times$）、$\rho{=}10\%$ 即达 \textbf{100\% Stock（$82.50\%$，$4.97\times$）}；Hybrid 9B 在 $\rho{=}15\%$ 达 \textbf{100\% Stock（$80.00\%$，$2.01\times$，\texttt{pinned\_cpu}）}。在无关无冲突编辑（\texttt{cb\_clean}，$n{=}72$，同提示词 \texttt{Stock+RadixCache} 仅命中 $0.33\% / 0.0\%$ 前缀）配对测试中，默认 $\rho{=}15\%$ 在 8B 上保持 $90.28\%$（$=$ Stock @ $2.48\times$）、9B 上达 $95.83\%$（$>$ Stock $94.44\%$ @ $1.95\times$），显式零预算 $\rho{=}0\%$ 则分别达 $4.57\times$（$276.6\text{ ms}$）与 $5.50\times$（$210.7\text{ ms}$；由于长后缀共享语法标点的全局逐头极值 $\max\delta \in [0.15, 0.28] > 0.035$，本文不宣称标量阈值自动门控）。
-\end{itemize}
+\paragraph{冷段收缩界、\texttt{gdn\_none} 与视野 $H_{\text{decay}}$。}
+对冷段 \texttt{RelocateSpan} $(u, v]$，全注意力层拷贝 $V^{\text{new}}_{(u,v]} \leftarrow V^{\text{old}}_{(u,v]}$ 并重旋转 $K^{\text{new}}_{(u,v]} \leftarrow R(\Delta)K^{\text{old}}_{(u,v]}$。对无位置编码的 GDN 层，记单步衰减上界为 $\bar{\alpha} < 1$（与预算 $\rho$ 区分）：
+\begin{proposition}[冷段 GDN 状态微扰界]
+\label{prop:gdn_bound}
+记 $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$，$B_t = \beta_t v_t k_t^\top$，$\Phi_{u\to v}^{\text{old}} = A_{u+1}^{\text{old}}\cdots A_v^{\text{old}}$。由 $\|k_t\|_2{=}1, \beta_t \in (0,1)$ 有 $\|I - \beta_t k_t k_t^\top\|_2 = 1$；若 $(u, v]$ 上 $\alpha_t = e^{g_t} \le \bar{\alpha} < 1$，$\|\delta A_t\|_2 \le C_A \varepsilon, \|\delta B_t\|_F \le C_B \varepsilon$ 且 $\|S_t^{\text{new}}\|_F \le M_S$，记入口差 $\Delta S_u = S_u^{\text{new}} - S_u^{\text{old}}$，则：
+\begin{equation}
+\label{eq:exact_transport}
+\begin{aligned}
+S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{old}}_{u\to v}}_{\le \|\Delta S_u\|_F\,\bar{\alpha}^{v-u}} + \mathcal{E}_{u\to v},\\
+\|\mathcal{E}_{u\to v}\|_F &\le \frac{M_S C_A + C_B}{1 - \bar{\alpha}}\,\varepsilon.
+\end{aligned}
+\end{equation}
+第 0 层在 $t \ge u{+}4$ 跨过 4 词 \texttt{Conv1d} 边界后 $\delta A_t, \delta B_t = 0$，前 3 步边界误差随 $\bar{\alpha}^{v-u-3}$ 衰减。
+\end{proposition}
+命题~\ref{prop:gdn_bound} 导出三项机制（算法~\ref{alg:agentkv}）：（1）\textbf{零公式双快照恢复（\texttt{gdn\_none}，默认）：}规划器剔除 $\le 256$ 短冷岛后，直接恢复 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ 保留局部记忆并避免 $\Delta S_u$ 与冷段 KV 子空间失配，相比一阶迹衰减 \textbf{\texttt{meanfield}} $\widehat{\Phi}^{\text{mf}}_{u\to v} = \exp(\sum_{t=u+1}^{v}[g_t - \beta_t/d_k])I$ 与 \textbf{Block-WY}~\citep{bischof1987wy} 在 \textbf{9B 6/6 基准持平或更优、在 48 层 27B 领先 $+2.5\text{ pp}$}；（2）\textbf{慢衰减头视野 $H_{\text{decay}}$：}对超慢头（$\bar{\alpha} \to 1$，偏置尺度 $\tau_{95}(h) = \ln 20 / [\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$），在 48 层 27B 上设 $H_{\text{decay}}{=}1536$（32 层 9B 设 $0$）顺延首修复段以冲洗跨层涂抹（2WikiMQA/MuSiQue 提升 $+1.89/+1.67$ F1）；（3）\textbf{坐标一致 \texttt{save\_as}：}在 LRU 容量内，\texttt{migrate\_cold\_span} 在左开右闭 $(u_{\text{old}}, v_{\text{old}}] \mapsto (u_{\text{new}}, v_{\text{new}}]$ 保留新鲜热段出口 $u_{\text{new}}$ 并重建平移门值、$\beta$、WY 区间与检查点。
+
+\begin{algorithm}[t]
+\caption{AgentKV 在线零探针路由与对称修复}
+\label{alg:agentkv}
+\small
+\begin{algorithmic}[1]
+\REQUIRE 侧存 $\mathcal{M}_{t-1} = (K^{\text{old}}, V^{\text{old}}, \{\mathcal{H}_l^{\text{old}}\})$ 及公共检查点 $\mathcal{C}$，请求 $X_t = P \oplus E_{\text{new}} \oplus S \oplus Q$，$\rho{=}0.15$，$H_{\text{decay}}$
+\STATE 约束 $|P| \le \min(s_{\text{old}}, s_{\text{new}})$；预填充 $E_{\text{new}}$ 至 $s_{\text{new}}$（前缀命中或 $|E_{\text{new}}|{=}0$ 时直接路由）
+\STATE 在 $L_s{=}8$ 采样全注意力层与 $B = \lfloor |S|/256 \rfloor$ 块上执行二维切块 fp64 去 RoPE，按式~\eqref{eq:affinity}--\eqref{eq:zpak} 算 $s_b$（$\text{TP}{>}1$ 做 \texttt{all\_reduce}）
+\STATE $\rho{=}0$ 或空/门控取 $k{=}0$，否则选 $\max(1, \mathrm{round}(\rho B))$ 最高分块；首修复顺延 $H_{\text{decay}}$；保护尾 $16$ tok；合并 $\le 256$ 短缝；向内对齐至 $\mathcal{C}$、剔除 $\le 256$ 并保留 $\le 4$ 个最长冷段
+\FOR{划分中的每段 $(u, v]$}
+  \IF{冷段 \texttt{RelocateSpan}}
+    \STATE 全注意力：拷贝 $V^{\text{old}}_{(u,v]}$ 与 $R(\Delta)K^{\text{old}}_{(u,v]}$；GDN：恢复 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$（\texttt{gdn\_none}）
+  \ELSE
+    \STATE 热段 \texttt{PrefillSpan}：原生 FlashInfer / Triton 预填充
+  \ENDIF
+\ENDFOR
+\STATE 若 \texttt{save\_as}，持久化 $(K^{\text{new}}, V^{\text{new}})$ 并迁移 $(u_{\text{old}}, v_{\text{old}}]$ 冷段 GDN 历史为 $\mathcal{M}_t$；预填充 $Q$ 并解码
+\end{algorithmic}
+\end{algorithm}
+
+\section{实验评测}
+\label{sec:eval}
+我们在真实在线 \textbf{SGLang~0.5.17}（主实验 \texttt{TP=1} 及双卡在线 \texttt{TP=2} 验证、\texttt{bfloat16}、\texttt{flashinfer}、\texttt{chunked-prefill-size=1024}）于 NVIDIA A100-40GB 与 A800-80GB 上评测 \textbf{4 个开源模型}：稠密 \textbf{Qwen3-8B}~\citep{qwen2025qwen3}、跨家族稠密 \textbf{Meta Llama-3.1-8B-Instruct}~\citep{dubey2024llama3}、混合 \textbf{Qwen3.5-9B}（24 GDN + 8 全注意力）与 48 层混合 \textbf{Qwen3.6-27B}（36 GDN + 12 全注意力）。逐请求日志归档于 \texttt{results/}；\texttt{AgentKVShift} 为同插件流式探针复现（$\gamma{=}1$，稠密 $512/16$、混合 $1024/64$），并同时报告\textbf{实测后缀重算率}（$\max(0, 1 - |S_{\text{spliced}}|/|S|)$）。
+
+\subsection{三类中间可变智能体工作流基准}
+\label{sec:eval_systems}
+表~\ref{tab:three_systems} 与图~\ref{fig:systems} 通过链式 \texttt{save\_as} 评测三类有状态工作流：
+
+\paragraph{工作流 1A：Letta/MemGPT \texttt{<core\_memory>}。}
+在基于 LoCoMo~\citep{maharana2024locomo} 的 \texttt{Letta-LoCoMo}（119 题/模型）上，\texttt{Append+Radix} 单次追加命中前缀（$11.4\times\text{--}13.8\times$）但膨胀 $+1{,}083\text{--}1{,}111$ 旧 token；原地更新 \textbf{AgentKV} 零膨胀并达 $1.86\times\text{--}2.49\times$（GT Hit$\ge$1 达 $23.5\%\text{--}31.1\%$；$\sim 26\text{K}$ 锁页键路由 $94\text{--}116\text{ ms}$）。在连续 8 轮冲突覆写 \texttt{Letta-8Turn}（8B/Llama/9B 各 320 轮，27B 160 轮）上，\texttt{Append+Radix} 发生严重\textbf{上下文污染}：Qwen3-8B 跌 \textbf{$-20.94\text{ pp}$}（$80.00\% \to 59.06\%$）、Llama-3.1 跌 \textbf{$-30.94\text{ pp}$}（$81.25\% \to 50.31\%$）、Hybrid 9B 跌 \textbf{$-20.94\text{ pp}$}（$90.00\% \to 69.06\%$）；\texttt{SCR}/\texttt{Shift} 在奇数轮失真（$T_7{=}22.5\%/10.0\%/12.5\%/5.0\%$）。\textbf{AgentKV} 在奇偶轮均保持高精度（$T_7{=}80.0\%/65.0\%/72.5\%/95.0\%$）：Qwen3-8B \textbf{79.38\%}（较 Append $+20.32\text{ pp}$，$2.02\times$，会话聚类 $p_{\text{sess}}{=}0.0001$）、Llama-3.1 \textbf{77.50\%}（$+27.19\text{ pp}$，$2.69\times$）、Hybrid 9B \textbf{87.19\%}（较 Append $+18.13\text{ pp}$、较 SCR $+30.94\text{ pp}$，$1.70\times$，$p_{\text{sess}}{=}0.0001$）、Qwen3.6-27B \textbf{96.88\%}（$>$ Stock $96.25\%$，较 SCR $+45.63\text{ pp}$；$H{=}0$ 时 $2.56\times$，$H{=}1536$ 时 $2.32\times$）。
+
+\paragraph{工作流 1B：同目标提示词 \texttt{Stock+RadixCache} 对照。}
+在配对同提示词 \texttt{Stock+RadixCache} 对照（$20{\times}8{=}160$ 轮，不清缓存）中，因 \texttt{<core\_memory>} 紧接 $\sim 180\text{--}210$ token 系统头 $P$，中段覆写使 $\sim 12\text{K}$ 后缀脱离前缀树（8B 命中 $181.4\text{ tok} = 1.38\%$，Llama 命中 $209.3\text{ tok} = 1.66\%$，默认 \texttt{mamba\_radix\_cache=auto} 下 9B $320/320$ 轮为 $0.00\%$）；AgentKV 在 8B 追平 Stock+Radix（$82.50\%$ @ $1.78\times$），在 9B 达 $90.00\%$（$T_8{=}100\%$），计入 $T_0$ 捕获与 \texttt{save\_as} 的 $T_0 + \sum_{t=1}^8 T_t$ 全链净加速达 \textbf{1.53$\times$（8B A100：$8.99\text{s}$ vs.\ $13.76\text{s}$）}、\textbf{1.38$\times$（9B A100：$9.64\text{s}$ vs.\ $13.29\text{s}$）}与 \textbf{2.75$\times$（9B A800 异步 DMA：$6.88\text{s}$ vs.\ $18.93\text{s}$）}。
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig6_rho_pareto_zh.pdf}
-\caption{\textbf{同机 A100 7 点名义重算预算曲线 $\rho \in [0\%, 30\%]$}（批量 \texttt{AgentKV-ZPA-K}）：(a) 准确率在 Dense 8B $\rho{=}10\%$（$82.5\%$）与 Hybrid 9B $\rho{=}15\%$（$80.0\%$）处追平 100\% Stock；(b) 同机 A100 Turn-1 首字延迟加速比（8B \texttt{side=gpu} 在 $\rho{=}10\%$ 为 $4.97\times$、$\rho{=}15\%$ 为 $3.90\times$；9B \texttt{pinned\_cpu} 在 $\rho{=}15\%$ 为 $2.01\times$）。}
-\label{fig:rho_pareto}
+\includegraphics[width=0.95\textwidth]{figures/fig7_multiturn_systems_zh.pdf}
+\caption{\textbf{三类中间可变智能体工作流基准（\texttt{pinned\_cpu}，0.0\,MB 常驻 GPU 侧存）：}(a) Hybrid 9B 在 \texttt{Letta-8Turn} 连续 8 轮交替覆写下的逐轮准确率，展示 \texttt{Append+Radix} 上下文污染与 \texttt{SCR}/\texttt{Shift} 奇数轮失真 vs.\ \textbf{AgentKV}（$T_7{=}72.5\%, T_8{=}100\%$）；(b) \texttt{Letta-8Turn}、\texttt{Aider-TDD} 与 \texttt{OpenHands-6S} 精度与加速对比。}
+\label{fig:systems}
 \end{figure*}
 
+\paragraph{工作流 2 \& 3：Aider 文件缓冲与 OpenHands 滑动压缩。}
+在 20 个 \texttt{unittest} 代码仓（\texttt{Aider-TDD}，失败触发至多 2 轮重试）上，陈旧后缀使 \texttt{SCR}/\texttt{Shift} 首轮通过率在 8B 由 $75.0\% \to 60.0\%$、9B 由 $50.0\% \to 10.0\%$；\textbf{AgentKV} 在 8B 恢复 \textbf{75.0\%/75.0\%}（$1.90\times$，总耗时 \textbf{$-23.9\%$}：$2{,}719 \to 2{,}070\text{ ms}$），在 9B 达 \textbf{85.0\%/45.0\%}（首轮 \textbf{$+35.0\text{ pp}$}，$1.52\times$，总耗时降至 $2{,}543\text{ ms} <$ Stock $2{,}866\text{ ms}$）。在 79 轮整文件改写（\texttt{Aider-SWE}，实际重算率 $30.3\%\text{--}35.7\%$）上，9B 追平 Stock（$16.46\%$ @ $1.17\times$），8B 接近盈亏平衡（$13.92\%$ @ $0.87\times$ vs.\ Stock $15.19\%$、Shift $10.13\%$ @ $0.26\times$）。在 144 步滑动压缩（\texttt{OpenHands-6S}，$\Delta \approx -1{,}050$ tok/步）上，\textbf{AgentKV} 在 8B/9B 达 \textbf{70.14\%}（较 Shift $+47.22\text{ pp}$，$1.92\times$）与 \textbf{77.78\%}（较 SCR $+26.39\text{ pp}$，$1.50\times$）。
+
 \begin{table*}[t]
-\centering
-\caption{跨四模型固定名义预算 $\rho{=}15\%$（\texttt{stride=256, ZPA:k\_batch}）在线 \textbf{SGLang~0.5.17} 单次编辑基准总表。设备与侧存配置：Qwen3-8B 为 A100（前三项 \texttt{gpu} / LongBench \texttt{pinned\_cpu}）；Qwen3.5-9B 为 A100（\texttt{pinned\_cpu}）；Llama-3.1-8B 与 Qwen3.6-27B 为 A800（\texttt{pinned\_cpu}；27B LongBench 每任务 $n{=}60$，其余 $n{=}100$）。最右列加速范围严格取自本行 $\rho{=}15\%$ 各列。}
+\caption{跨四模型固定名义预算 $\rho{=}15\%$（\texttt{stride=256, ZPA:k\_batch}）在线 \textbf{SGLang~0.5.17} 单次编辑基准总表。设备与侧存：Qwen3-8B 为 A100（前三项 \texttt{gpu} / LongBench \texttt{pinned\_cpu}）；Qwen3.5-9B 为 A100（\texttt{pinned\_cpu}）；Llama-3.1-8B 与 Qwen3.6-27B 为 A800（\texttt{pinned\_cpu}；27B LongBench $n{=}60$，其余 $n{=}100$）。加速范围严格取自本行 $\rho{=}15\%$ 各列。}
 \label{tab:unified_core}
+\centering
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llccccccc}
 \toprule
@@ -296,46 +300,102 @@ S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{
 \end{tabular}}
 \end{table*}
 
-\subsection{开环泊松并发吞吐、显存账单与统一 GDN 算子消融}
-\label{sec:eval_qps_gdn}
-\paragraph{逐请求中段改写开环泊松 QPS 与秒级轮询原始 HBM 时序审计。}
-图~\ref{fig:qps} 在 16 个预热 $\sim 12\text{K}$ 会话上评测 \textbf{逐请求独立中段改写开环泊松到达}：主种子 $202600$ 运行 $5\text{ 档}\times 60 = 300$ 请求/模式（两模型共 $1{,}200$ 条，其 64 位 \texttt{sha256[:16]} 输入/编辑摘要由确定性改写配方离线重建并与 $1{,}200/1{,}200$ 条线上请求长度逐条核验吻合，见 \path{seed2026_input_digests_300.json}）；重复种子 $202700, 202800$ 运行 $4\text{ 档}\ \{0.5, 1.0, 2.0, 6.0\}\times 30 = 120$ 请求/种子/模式（两模型共 $960$ 条，于 HTTP 派发现场直接记录 64 位 \texttt{sha256[:16]} 摘要，见 \path{results/stage2c_closure_a800/}）。单次运行内部目标提示词 100\% 唯一（$300/300$ 与 $120/120$）且各模式服务独立重启（跨不同独立运行时，取模编辑配方使 $202800$ 与 $202600$ 每模型存在 $64/240$ 个相同目标摘要；到达间隔 RNG $\text{seed\_base}+100\lambda$ 在任一固定 $\lambda$ 的三组种子间互异，但跨不同负载档存在如 $202600@\lambda{=}2$ 与 $202700@\lambda{=}1$ 的数值重合）。由此 \texttt{Stock+RadixCache} 至多仅复用简短共享前缀（Llama-3.1-8B 为 $71.0/71\text{ tok}$ [$300/300$]；Qwen3.5-9B 平均 $45.45/54\text{ tok}$ [$0\text{--}48\text{ tok}$，$0/300$ 完整命中 $P$]），全量 $2{,}160$ 条请求无一例观测到整句重复缓存命中（$0/2{,}160$ 低于 $100\text{ ms}$，$2{,}160/2{,}160$ 正常生成 $16$ token）。计时自计划到达起算至首个已生成 token SSE（$\mathrm{TTFT}_{\text{total}} = t_{\text{client\_queue}} + t_{\text{http}}$）；在配备双口径 SSE 计时的 $960$ 条 Stage-2C 请求上（早期 $1{,}200$ 条 Stage-2B 仅记录单一口径），$960/960$（$100\%$）首个生成事件即携带非空可见文本（未分别舍入前 \texttt{vis\_minus\_gen\_ttft\_ms} 保留两位小数全为 $0.00\text{ ms}$；对同一事件先后两次调用 \texttt{perf\_counter()} 再各自按 1 位小数舍入后，$947/960$ 条字段完全相等，$13/960$ 条跨 $0.05\text{ ms}$ 舍入边界相差 $0.1\text{ ms}$）。在 \textbf{Hybrid Qwen3.5-9B} 测试负载档下，\texttt{Stock+Radix} 最高实测完成吞吐在 A800 与 A100 上分别为 $0.84\text{ req/s}$（三组种子均值 $0.86\text{ req/s}$）与 $0.74\text{ req/s}$（$\lambda{=}1.0$ 时 P50 $= 8{,}670\text{ ms}$ A800 / $13{,}822\text{ ms}$ A100，$\le 2\text{s}$ SLO $= 6.7\% / 5.0\%$）；\textbf{AgentKV} 将最高实测完成吞吐提升 \textbf{2.32$\times$（A800 主种子 $1.95\text{ req/s}$；三组种子均值 $1.91\text{ req/s} = 2.23\times$）} 与 \textbf{2.11$\times$（A100 达 $1.56\text{ req/s}$）}，在 A800 全部三组种子的 $\lambda \in \{0.5, 1.0\}$ 均实现 \textbf{100.0\% $\le 2\text{s}$ SLO}（$\lambda{=}1.0$ 主种子 P50/P99 $= 642 / 1{,}779\text{ ms}$，\textbf{降低 13.5$\times$ / 11.8$\times$}；$\lambda{=}2.0$ 达 $83.3\%\text{--}100.0\%$ SLO；A100 上 $\lambda{=}0.5$ 达 $100.0\%$ SLO、$\lambda{=}1.0$ P50 降低 $10.6\times$）。在 \textbf{Dense Meta Llama-3.1-8B}（A800，32 层全注意力 + 异步 \texttt{non\_blocking} DMA）上，\textbf{AgentKV} 将最高实测完成吞吐提升 \textbf{3.09$\times$（主种子 $0.89 \to 2.75\text{ req/s}$；三组种子均值 $0.92 \to 2.81\text{ req/s} = 3.05\times$）}，并在全部三组种子的 $\lambda \in \{0.5, 1.0, 2.0\}$ 全程保持 \textbf{100.0\% $\le 2\text{s}$ SLO}（$\lambda{=}1.0$ 时 P50/P99 $= 406 / 787\text{ ms}$ vs.\ $6{,}888 / 17{,}759\text{ ms}$，\textbf{降低 17.0$\times$ / 22.6$\times$}；$\lambda{=}2.0$ 时 P50 $428\text{ ms}$，\textbf{降低 30.8$\times$}）。对比引入异步流水前的 A100 Dense Qwen3-8B（8 会话回放吞吐提升 $2.67\times$、16 会话开环 $\lambda{=}0.5$ SLO 由 $36.7\% \to 65.0\%$，但 $\lambda{\ge}1.0$ 下同步 $1.77\text{ GiB/req}$ [$1{,}816.7\text{ MiB}$ 主机锁页 KV] PCIe 拷贝受限于 $0.57$ vs.\ $0.68\text{ req/s}$），验证了异步锁页内存 DMA 对 32--36 层稠密模型并发卸载的关键作用。
+\subsection{跨家族统一基准评测与 7 点 \texorpdfstring{$\rho$}{rho} 预算曲线}
+\label{sec:eval_core}
+表~\ref{tab:unified_core} 汇总全部 4 模型在固定名义预算 $\rho{=}15\%$ 下的 6 项单次编辑基准（含 LongBench~\citep{bai2024longbench} 2WikiMultihopQA~\citep{ho20202wikimqa}、MuSiQue~\citep{trivedi2022musique} 与 RepoBench-P~\citep{liu2024repobench}），图~\ref{fig:rho_pareto} 给出同机 A100 的 7 点扫描 $\rho \in [0\%, 30\%]$。
+
+\paragraph{跨家族与混合规模统一表现。}
+在 \textbf{Dense Qwen3-8B}（实际重算率 $19.2\%\text{--}21.8\%$）上，\texttt{ZPA-K} 三任务宏平均 EM 超越 Stock（\textbf{58.01\% vs.\ 57.53\%}，$+0.48\text{ pp}$ @ $1.60\times\text{--}3.90\times$）及 MuSiQue（$36.23 > 36.09$），在 $\rho{=}5\%$ 达 $80.00\%$（$6.64\times$）、$\rho{=}10\%$ 追平 100\% Stock（$82.50\%$，$4.97\times$）。在 \textbf{Llama-3.1-8B}（实际重算率 $17.7\%\text{--}21.0\%$）上，$M1{+}M2$ 较 SCR/Shift \textbf{提升 $+50.0\text{ pp}$}（$62.50\%$，$M2{=}100\%$ @ $3.18\times$），并在 LME-MS 双超 Stock（$21.05\% / 18.57$ @ $1.81\times$）。在 \textbf{Hybrid Qwen3.5-9B}（\texttt{pinned\_cpu, stride=256}，实际重算率 $25.7\%\text{--}30.5\%$）上，\texttt{ZPA-K + gdn\_none} 在 $M1{+}M2$ 追平 Stock（\textbf{80.00\%} @ $2.01\times$）、CB 超越 Stock（\textbf{92.68\%} vs.\ $90.24\%$）、三任务宏 EM 达 \textbf{66.33\%}（挽回 $97.3\%$ @ $1.24\times\text{--}2.05\times$；同机 A100 $\rho{=}25\%$ F1 $28.85$，A800 \texttt{s64\_gpu} 为 $2.63\times\text{--}2.69\times$ 及 $31.25$）。在 \textbf{48 层 Qwen3.6-27B} 上，$M1{+}M2$ 升至 \textbf{90.00\%}（$+47.5\text{ pp}$ vs.\ SCR，$+2.5\text{ pp}$ vs.\ \texttt{meanfield} $87.50\%$），CB 追平 Stock（$87.80\%$），$H{=}1536$ 下 \textbf{2WikiMQA（$71.40 > 70.57$）与 MuSiQue（$60.45 > 59.61$）双超 Stock}（较短后缀上实际重算率 $38.9\%\text{--}61.0\%$）。配对无关编辑（\texttt{cb\_clean}, $n{=}72$）下 $\rho{=}15\%$ 保持 $90.28\%$（$2.48\times$）/ $95.83\%$（$1.95\times$），显式 $\rho{=}0\%$ 达 $4.57\times / 5.50\times$（不宣称标量阈值自动门控）。
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig8_qps_throughput_zh.pdf}
+\includegraphics[width=0.96\textwidth]{figures/fig6_rho_pareto_zh.pdf}
+\caption{\textbf{同机 A100 7 点名义重算预算曲线 $\rho \in [0\%, 30\%]$}（批量 \texttt{AgentKV-ZPA-K}）：(a) 准确率在 Dense 8B $\rho{=}10\%$（$82.5\%$）与 Hybrid 9B $\rho{=}15\%$（$80.0\%$）处追平 100\% Stock；(b) 同机 A100 Turn-1 首字延迟加速比（8B \texttt{side=gpu} 在 $\rho{=}10\%$ 为 $4.97\times$、$\rho{=}15\%$ 为 $3.90\times$；9B \texttt{pinned\_cpu} 在 $\rho{=}15\%$ 为 $2.01\times$）。}
+\label{fig:rho_pareto}
+\end{figure*}
+
+\subsection{开环泊松并发服务、显存账单与 GDN 消融}
+\label{sec:eval_qps_gdn}
+\paragraph{三组种子开环泊松完成吞吐与尾延迟。}
+图~\ref{fig:qps} 在 16 会话（\texttt{max\_running\_requests=8, pinned\_cpu}）下评测\textbf{逐请求中段改写开环泊松到达}：主种子 $202600$（$5{\times}60{=}300$ 条/模式，离线配方重建 64 位 \texttt{sha256[:16]} 摘要并与 $1{,}200/1{,}200$ 线上长度吻合）与重复种子 $202700, 202800$（$4{\times}30{=}120$ 条/种子/模式，HTTP 派发现场记录 64 位摘要；跨运行重叠 $64/240$、跨档 RNG $\text{seed\_base}+100\lambda$ 及双口径 SSE [$947/960$ 条相等、$13/960$ 条因同事件先后两次 \texttt{perf\_counter()} 舍入差 $0.1\text{ ms}$] 详见附录~\ref{app:systems_audit}）。\texttt{Stock+RadixCache} 至多复用简短前缀（Llama $71.0/71$ tok [$300/300$]；Qwen 平均 $45.45/54$ tok [$0/300$ 完整命中 $P$]），全量 $0/2{,}160$ 低于 $100\text{ ms}$、$2{,}160/2{,}160$ 正常生成 $16$ token。在 \textbf{Hybrid Qwen3.5-9B} 上，\textbf{AgentKV} 将最高实测完成吞吐提升 \textbf{2.32$\times$}（A800 主种子 $0.84 \to 1.95\text{ req/s}$；三种子均值 $0.86 \to 1.91\text{ req/s} = 2.23\times$）与 \textbf{2.11$\times$}（A100：$0.74 \to 1.56\text{ req/s}$），在 A800 三种子 $\lambda \in \{0.5, 1.0\}$ 均达 \textbf{100\% $\le 2\text{s}$ SLO}（$\lambda{=}1.0$ P50/P99 $8{,}670 / 20{,}995 \to 642 / 1{,}779\text{ ms}$，\textbf{降低 13.5$\times$ / 11.8$\times$}）。在 \textbf{Dense Llama-3.1-8B}（A800 异步 DMA）上，最高完成吞吐提升 \textbf{3.09$\times$}（$0.89 \to 2.75\text{ req/s}$；三种子均值 $0.92 \to 2.81\text{ req/s} = 3.05\times$），在 $\lambda \in \{0.5, 1.0, 2.0\}$ 全程达 \textbf{100\% $\le 2\text{s}$ SLO}（$\lambda{=}1.0$ P50/P99 $6{,}888 / 17{,}759 \to 406 / 787\text{ ms}$，\textbf{降低 17.0$\times$ / 22.6$\times$}；对比异步前 A100 Dense 8B 同步 $1.77\text{ GiB/req}$ PCIe 拷贝）。
+
+\paragraph{同机四算子 GDN 消融与二进制 GiB HBM 审计。}
+在 A800 同机统一 \texttt{256/pinned} 四算子与六基准（492 题，图~\ref{fig:gdn_mem}--\ref{fig:smearing}，附录~\ref{app:ablation}）中，丢弃 $S_v^{\text{old}}$（\texttt{gdn\_frozen}）使 $M1{+}M2$ 降 $-5.00\text{ pp}$（A100/A800 均复现 $80.00\% \to 75.00\%$）、CrossCodeEval 降 $-6.59$ EditSim；零公式 \textbf{\texttt{gdn\_none}}（$80.00\% / 92.68\%$ @ $451.0 / 465.5\text{ ms}$）追平 \texttt{meanfield}（$476.2 / 508.8\text{ ms}$）且快 $5.3\%\text{--}8.5\%$，在 CB 优于 \texttt{scalar}（$92.68\%$ vs.\ $90.24\%$），9B 6/6 持平或更优、27B 领先 $+2.50\text{ pp}$，并在 \textbf{160 轮 8 轮链式编辑中全链快 $2.21\times$}（$90.00\%$ @ $2.75\times$ vs.\ 差分 \texttt{meanfield} $90.62\%$ @ $1.24\times$，零报错）。遥测与约每秒轮询（$\sim 0.83\text{--}0.85\text{ Hz}$）A800 \texttt{nvidia-smi} CSV 证实\textbf{插件常驻 GPU 侧存为 0.0\,B}，服务端总 HBM 按 $1\text{ GiB}{=}1024\text{ MiB}$ 严格受控（A800 9B $58.45$ vs.\ $62.50\text{ GiB}$，Llama $57.95$ vs.\ $62.59\text{ GiB}$；A100 汇总快照 $29.79$ vs.\ $31.75 / 33.75\text{ GiB}$）。
+
+\subsection{真实 Hop 审计、双卡 \texttt{TP=2} 与公开评测}
+\label{sec:eval_ablation}
+\label{sec:eval_scaling}
+\paragraph{GT Hop 召回与 Llama $2{\times}3$ 因子干预。}
+基于统一 GT 标注（表~\ref{tab:zpa_ablation}、图~\ref{fig:zpa_ablation}，附录~\ref{app:ablation}），\texttt{mean\_only} 使 9B $M1{+}M2$ 由 $80.0\% \to 57.5\%$（远端召回 $59.0\% \to 11.6\%$），关闭去 RoPE 使 8B 远端召回由 $60.0\% \to 20.0\%$，纯键 \textbf{\texttt{ZPA-K}} 取得 \textbf{100\% $M1$ Hit$\ge$1}、\textbf{58.6\% / 64.4\% 总召回}与 \textbf{55.0\% / 50.0\% 2-hop 调用方召回}（单中层 $L_s{=}1_{\text{mid}}$ 仅 $5.73\text{ ms}$ 即达 $80.0\%$）。对 Llama-3.1 单布尔字面编辑（$M1$），$2{\times}3$ 干预（\texttt{left\_ctx} $\in \{0, 16, 32\} \times \{L_s{=}8, L_s{=}2\}$）相对 $(L_s{=}8, \text{lc}{=}0)$ 指定对照显示：固定 $L_s{=}8$ 时 \texttt{lc}${=}32$ 将调用方召回提升 \textbf{7.5$\times$}（$5.0\% \to 37.5\%$），固定 \texttt{lc}${=}0$ 时 $L_s{=}2$ 提升 \textbf{3.0$\times$}（$15.0\%$），联合 $(L_s{=}2, \text{lc}{=}32)$ 提升 \textbf{8.0$\times$（$40.0\%$）}并将 $M1{+}M2$ EM 由 \textbf{62.50\% 升至 70.00\% / 72.50\%}（$3.22\times$；Qwen3-8B \texttt{lc=16} 达 \textbf{82.50\% $=$ Stock}）。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig8_qps_throughput_zh.pdf}
 \caption{\textbf{16 会话逐请求中段改写开环泊松并发评测（每档 $N{=}60$，含派发前客户端排队，三组种子 $0/2{,}160$ 亚百毫秒请求，\texttt{pinned\_cpu}）：}(a) A800 Hybrid Qwen3.5-9B（最高实测完成吞吐提升 $2.32\times$，$\lambda{=}1.0$ P50 降低 $13.5\times$）与 Dense Llama-3.1-8B（最高实测完成吞吐提升 $3.09\times$，$\lambda{=}1.0$ P50 降低 $17.0\times$）中位总延迟；(b) A800 异步 DMA 与 A100 的总 TTFT $\le 2.0\text{s}$ SLO 达标率。}
 \label{fig:qps}
 \end{figure*}
 
-\paragraph{六基准与 A800 同机统一 256/锁页内存 GDN 四算子消融、链式 \texttt{save\_as} 及原始 HBM 时序。}
-图~\ref{fig:gdn_mem}(a) 在 Hybrid 9B 六项基准（492 题，\texttt{stride=64}）上评测 GDN 冷段恢复，图~\ref{fig:smearing}(b) 在 \textbf{A800-80GB 同机单批次}下完成\textbf{统一生产协议（\texttt{stride=256, pinned\_cpu, ZPA:k\_batch}）}全部四算子对照：（1）仅恢复 $\mathrm{Conv}_v^{\text{old}}$ 而丢弃 $S_v^{\text{old}}$（\texttt{gdn\_frozen}）使统一 \texttt{256/pinned} 配置下的 $M1{+}M2$ EM \textbf{下降 $-5.00\text{ pp}$（在 A100 与 A800 上独立复现均为 $80.00\% \to 75.00\%$）}，并使后缀代码补全（\texttt{CrossCodeEval}，$n{=}100$）下降 \textbf{$-6.59$ EditSim}（$58.02 \to 51.43$），仅在局部热重算已覆盖答案的末尾问答（\texttt{CB}: $95.12\%\text{--}97.56\%$）上受影响较小；（2）在 A800 同机统一 \texttt{256/pinned} 协议下，零公式 \textbf{\texttt{gdn\_none}}（$80.00\% / 92.68\%$ @ $451.0 / 465.5\text{ ms}$）追平 \texttt{meanfield}（$80.00\% / 92.68\%$ @ $476.2 / 508.8\text{ ms}$）且 TTFT 低 $5.3\%\text{--}8.5\%$，在 CB 上优于 \texttt{scalar}（$92.68\%$ vs.\ $90.24\%$ @ $479.5 / 505.9\text{ ms}$；A100 上 \texttt{scalar} 同样测得 $80.00\% / 90.24\%$），在 \textbf{9B 6/6 基准上持平或优于 \texttt{meanfield}}，并在 48 层 Qwen3.6-27B 上领先 $+2.50\text{ pp}$（$90.00\%$ vs.\ $87.50\%$，$H{=}1536$；图~\ref{fig:smearing}(a)）；（3）在 A800 \textbf{连续 8 轮 \texttt{Letta-8Turn}（160 轮）}上，经 \texttt{LayerHistory.migrate\_cold\_span} 迁移新坐标系的差分 \texttt{meanfield} 全程零报错达 $90.62\%$ EM（$T_8{=}100\%$，$1{,}720.5\text{ ms}$ TTFT，全链加速 $1.24\times$），而零公式 \textbf{\texttt{gdn\_none}} 以 $90.00\%$ EM（$T_8{=}100\%$）实现 \textbf{单轮快 $2.94\times$（$584.4\text{ ms}$）、8 轮+$T_0$ 全链快 $2.21\times$（$2.75\times$ vs.\ $1.24\times$）}。遥测（图~\ref{fig:gdn_mem}(b)）、已归档的约每秒轮询（实测 $\sim 0.83\text{--}0.85\text{ Hz}$，最远采样间隔 $2.18\text{--}4.30\text{ s}$）A800 原始 \texttt{nvidia-smi} 时序 CSV（\path{results/stage2b_closure_a800/}、\path{results/stage2c_closure_a800/}）及 A100 Stage-2 汇总采样证实 \texttt{s256\_cpu} 下\textbf{插件常驻 GPU 侧存为 0.0\,B}（\texttt{gpu\_kv\_bytes=0, gpu\_gdn\_bytes=0}），锁页主机内存为 $133.65 / 133.76\text{ KiB/tok}$，服务端总 HBM 按 $1\text{ GiB}{=}1024\text{ MiB}$ 换算严格受控（A800：Qwen3.5-9B Stock+Radix $58.45\text{ GiB}$ [$59{,}854\text{ MiB}$] vs.\ 并发峰值 $62.50\text{ GiB}$ [$64{,}000\text{ MiB}$]，Llama-3.1-8B $57.95$ vs.\ $62.59\text{ GiB}$ [$64{,}088\text{ MiB}$]；A100 汇总快照：$29.79\text{ GiB}$ [$30{,}510\text{ MiB}$] vs.\ $31.75 / 33.75\text{ GiB}$ [$32{,}514 / 34{,}564\text{ MiB}$]）。
+\paragraph{实际成本、双卡 \texttt{TP=2} 原始事件流与 3,729 次公开评测。}
+Turn-0 异步捕获仅增 $+5.1\%\text{--}+11.5\%$（9B A100 $\Delta T_0 \approx +14\text{ ms}$，Turn-1 省 $616\text{ ms}$），单次编辑即收回成本（$N_{\text{BE}}{=}1$），并在 $15.1\%$（8B）与 $25.7\%$（9B）实际重算率追平 Stock（表~\ref{tab:scaling}、图~\ref{fig:scaling}，附录~\ref{app:systems_audit}）。在 A800 6\&7 双卡在线 \textbf{\texttt{TP=2}} 部署中，分 rank 原始事件流（\texttt{*.raw\_events.jsonl}）在 \textbf{Stage-2B（$170/170$ 条评测 $+ 2/2$ 条预热）}与 \textbf{Stage-2C（$40/40$ 条评测 $+ 2/2$ 条预热，$5{\times}4$ 逐步增量 $\Delta{=}(+48, -32, 0, +16)$ 链）}均验证 \textbf{100.0\% 跨卡 \texttt{hot\_blocks} 与有序 \texttt{splice\_spans} 一致}：CB 达 $80.49\%$（$=$ Stock, $2.35\times$）与 $92.68\%$（$>$ Stock, $1.78\times$），$M1{+}M2$ 达 $62.50\%$（$2.27\times$）与 $77.50\%$（$1.69\times$），Qwen Stage-2C 达 \textbf{总 EM 85.0\% / 末轮 100\%}（经验对照 \texttt{TP=1} 详见附录~\ref{app:systems_audit}）。在 \textbf{3,729 次配对公开评测}（$1{,}243$ 道唯一题目 $\times 3$ 模型，附录~\ref{app:pdrc}）上，AgentKV 在 \textbf{MemoryAgentBench}~\citep{memoryagentbench2025} 提升 $+1.25\text{ pp}$（$52.83\% \to 54.08\%$，$p_{\text{pool}}{=}0.0001, p_{\text{cluster}}{=}0.0002$，CI $[+0.58, +1.92]\text{ pp}$；4 分片翻转 $p_{\text{context}}{=}0.125$），在 \textbf{LongMemEval-MS}~\citep{longmemeval2025} 提升 $+2.51\text{ pp}$（$22.06\% \to 24.56\%$，$p_{\text{pool}}{=}0.0034, p_{\text{cluster}}{=}0.0237$，CI $[+0.50, +5.01]\text{ pp}$；全集 $p_{\text{cluster}}{=}0.0585$），在 \textbf{CrossCodeEval}~\citep{crosscodeeval2023} 达 $60.23$ vs.\ SCR $59.93$（$p_{\text{cluster}}{=}0.0677$，追平 Stock $60.28$）。
 
-\begin{figure*}[t]
+\section{相关工作}
+\label{sec:related}
+\paragraph{前缀缓存与非前缀 KV 复用。}PagedAttention~\citep{kwon2023vllm} 与 RadixAttention~\citep{zheng2024sglang} 优化精确前缀匹配；PromptCache~\citep{gim2024promptcache} 预计算固定模块；CacheBlend~\citep{yao2025cacheblend} 与 EPIC~\citep{hu2024epic} 面向静态 RAG 融合；CacheSlide~\citep{cacheslide2026} 与 AgentKVShift~\citep{agentkvshift2026} 在稠密模型上采用重旋转或探针平移。AgentKV 以二维切块去 RoPE 键寻址取消探针前向，并统一支持稠密与混合架构。
+
+\paragraph{混合线性注意力服务与有状态智能体。}Mamba-2~\citep{dao2024mamba2} 与 GatedDeltaNet~\citep{yang2025gateddeltanet} 支撑长上下文混合模型~\citep{qwen2025qwen3}，而 Letta/MemGPT~\citep{packer2023memgpt}、Aider~\citep{aider2024}、OpenHands~\citep{wang2025openhands} 及 SWE 智能体~\citep{jimenez2024swebench,zan2025multiswebench} 持续改写中段状态。AgentKV 通过块内锁页检查点与对称 \texttt{gdn\_none} 双快照恢复打通混合有状态服务。
+
+\section{局限性与结论}
+\label{sec:conclusion}
+\paragraph{局限性。}（1）在无冲突覆写的纯追加对话上，原生 RadixAttention 仍最优（$11\times\text{--}30\times$）；AgentKV 专攻原地记忆覆写、可编辑文件缓冲与滑动压缩。（2）当中段编辑替换提示词较大比例时（\texttt{Aider-SWE} 实际重算率 $30\%\text{--}36\%$），墙钟加速接近盈亏平衡（$0.87\times\text{--}1.17\times$）。（3）在非 QK-Norm 的 Llama-3.1 上，前缀裁剪后的单字面代码编辑（$M1$）调用方召回低于实体编辑，可通过左侧上下文窗口（\texttt{left\_ctx}）缓解。（4）跨卡归约已在双卡在线 \texttt{TP=2}（Stage-2B $170/170$ + Stage-2C $40/40$ 条评测 [另 $4$ 条预热] 凭原始事件流验证 100\% 有序跨度一致）下实测验证，混合 \texttt{DP+PP+TP} 或多机 \texttt{TP$\ge$4} 拓扑留待后续工作。
+
+\paragraph{结论。}有状态智能体面对中段编辑时既无需承受追加上下文污染，也无需付出全量重算或流式探针开销。结合\textbf{二维切块零探针键路由（\texttt{AgentKV-ZPA-K}）}与\textbf{锁页内存对称双快照恢复（\texttt{gdn\_none}）}，AgentKV 为稠密与混合大模型确立了实用的在线服务精度-时延帕累托前沿。
+
+\section*{影响声明}
+本文提出面向有状态大语言模型智能体的高效推理服务系统与算法。通过在不引入自定义 CUDA 内核或额外常驻 GPU 显存副本的前提下实现稀疏后缀修复与锁页主机内存状态恢复，AgentKV 显著降低了多轮智能体工作流的冗余预填充算力消耗、尾延迟与硬件能耗。由于近似 KV 与循环状态复用在对编辑高度敏感的代码或多跳推理任务上存在明确的精度-时延折中（已在正文评测与局限性中完整量化），在安全关键的软件工程或决策流水线中部署时应合理标定重算预算（$\rho$）并保留单元测试等独立验证环节。除近似推理服务系统的上述常规工程考量外，本研究不存在需要特别指出的负面社会或伦理风险。
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+
+\section{统一真实 Hop 块定位审计、采样层数敏感性与混合 GDN 消融}
+\label{app:ablation}
+
+\paragraph{六基准与 A800 同机统一 256/锁页内存 GDN 四算子消融。}
+图~\ref{fig:gdn_mem}(a) 在 Hybrid 9B 六项基准（492 题，\texttt{stride=64}）上评测 GDN 冷段恢复，图~\ref{fig:smearing}(b) 在 \textbf{A800-80GB 同机单批次}下完成\textbf{统一生产协议（\texttt{stride=256, pinned\_cpu, ZPA:k\_batch}）}全部四算子对照：（1）仅恢复 $\mathrm{Conv}_v^{\text{old}}$ 而丢弃 $S_v^{\text{old}}$（\texttt{gdn\_frozen}）使统一 \texttt{256/pinned} 配置下的 $M1{+}M2$ EM \textbf{下降 $-5.00\text{ pp}$（在 A100 与 A800 上独立复现均为 $80.00\% \to 75.00\%$）}，并使后缀代码补全（\texttt{CrossCodeEval}，$n{=}100$）下降 \textbf{$-6.59$ EditSim}（$58.02 \to 51.43$），仅在局部热重算已覆盖答案的末尾问答（\texttt{CB}: $95.12\%\text{--}97.56\%$）上受影响较小；（2）在 A800 同机统一 \texttt{256/pinned} 协议下，零公式 \textbf{\texttt{gdn\_none}}（$80.00\% / 92.68\%$ @ $451.0 / 465.5\text{ ms}$）追平 \texttt{meanfield}（$80.00\% / 92.68\%$ @ $476.2 / 508.8\text{ ms}$）且 TTFT 低 $5.3\%\text{--}8.5\%$，在 CB 上优于 \texttt{scalar}（$92.68\%$ vs.\ $90.24\%$ @ $479.5 / 505.9\text{ ms}$；A100 上 \texttt{scalar} 同样测得 $80.00\% / 90.24\%$），在 \textbf{9B 6/6 基准上持平或优于 \texttt{meanfield}}，并在 48 层 Qwen3.6-27B 上领先 $+2.50\text{ pp}$（$90.00\%$ vs.\ $87.50\%$，$H{=}1536$；图~\ref{fig:smearing}(a)）；（3）在 A800 \textbf{连续 8 轮 \texttt{Letta-8Turn}（160 轮）}上，经 \texttt{LayerHistory.migrate\_cold\_span} 迁移新坐标系的差分 \texttt{meanfield} 全程零报错达 $90.62\%$ EM（$T_8{=}100\%$，$1{,}720.5\text{ ms}$ TTFT，全链加速 $1.24\times$），而零公式 \textbf{\texttt{gdn\_none}} 以 $90.00\%$ EM（$T_8{=}100\%$）实现 \textbf{单轮快 $2.94\times$（$584.4\text{ ms}$）、8 轮+$T_0$ 全链快 $2.21\times$（$2.75\times$ vs.\ $1.24\times$）}。
+
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig9_gdn_snapshot_memory_zh.pdf}
+\includegraphics[width=0.94\textwidth]{figures/fig9_gdn_snapshot_memory_zh.pdf}
 \caption{\textbf{混合 GDN 状态恢复消融与常驻侧存账单：}(a) Hybrid-9B 六基准对照（492 题）：丢弃 $S_v^{\text{old}}$（\texttt{gdn\_frozen}）在末尾代码补全上下降 $-6.6$ EditSim，而 \textbf{\texttt{gdn\_none}} 6/6 持平或优于 \texttt{meanfield}；(b) $M1{+}M2$ 单会话常驻侧存开销显示 \texttt{s256\_cpu} 下\textbf{常驻 GPU 侧存副本为 0.0\,KiB/tok}。}
 \label{fig:gdn_mem}
-\end{figure*}
+\end{figure}
 
-\subsection{统一真实 Hop 块定位审计与采样层数敏感性 \texorpdfstring{$L_s$}{Ls}}
-\label{sec:eval_ablation}
-\paragraph{统一口径单变量 GT Hop 块审计。}
-采用跨全实验严格统一的真实依赖块标注口径（$M1$ 为被改写符号及 $450$ 字符 \texttt{def caller\_fn} 函数体邻域，$M2$/CB 为答案与陈旧事实区间；见 \texttt{results/per\_request/gt\_hop\_annotations.json}），表~\ref{tab:zpa_ablation}（上半部）与图~\ref{fig:zpa_ablation} 对 $\rho{=}15\%$ 下的逐请求 \texttt{hot\_blocks} 进行审计：（1）将针孔池化 \texttt{max/top4} 换为 \texttt{mean\_only} 使 Hybrid 9B $M1{+}M2$ EM 由 $80.0\% \to 57.5\%$、远端块（$b{\ge}15$，$\ge 3.84\text{K}$ tok）召回由 $59.0\% \to 11.6\%$；（2）关闭去 RoPE 使 100\% Full-RoPE Dense 8B 的远端召回由 $60.0\%$ 跌至 $20.0\%$（退化至随机基线 $23.0\%$），而 75\% 原生 NoPE 的 Hybrid 9B 仍保留 $35.8\%$；（3）剔除 $V$ 与图平滑（$\beta{=}0$）使 \textbf{\texttt{ZPA-K}} 取得双架构最高召回：\textbf{$M1$ Hit$\ge$1 达 100.0\%}、\textbf{全块召回达 58.6\% / 64.4\%}（较 $K{+}V$ \texttt{ZPA} 提升 $+14.7 / +18.4\text{ pp}$）、\textbf{2-hop 调用方召回达 55.0\% / 50.0\%}。
-
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig5_zpa_ablation_zh.pdf}
+\includegraphics[width=0.94\textwidth]{figures/fig3_hybrid27b_smearing_zh.pdf}
+\caption{\textbf{48 层 Qwen3.6-27B 与四种 GDN 状态传输算子分析：}(a) 48 层 Qwen3.6-27B 在 \texttt{SCR}、\texttt{gdn\_none}（$H{=}0, 1536$）、\texttt{meanfield}（$H{=}1536$）与 \texttt{Stock} 下的精度及加速比；(b) Hybrid Qwen3.5-9B 上四种 GDN 冷段传输算子的精度与中位 TTFT。}
+\label{fig:smearing}
+\end{figure}
+
+\paragraph{完整单变量 GT Hop 块审计、采样层数 $L_s$ 扫描与 Llama-3.1 $2{\times}3$ 因子网格。}
+采用跨全实验统一的真实依赖块标注（$M1$ 为被改写符号及 $450$ 字符 \texttt{def caller\_fn} 函数体邻域，$M2$/CB 为答案与陈旧事实区间；见 \path{results/per_request/gt_hop_annotations.json}），表~\ref{tab:zpa_ablation} 与图~\ref{fig:zpa_ablation} 汇总组件消融（上半部）与完整采样层数 $L_s$ 扫描（下半部）：（1）将针孔池化 \texttt{max/top4} 换为 \texttt{mean\_only} 使 Hybrid 9B $M1{+}M2$ EM 由 $80.0\% \to 57.5\%$、远端块（$b{\ge}15$，$\ge 3.84\text{K}$ tok）召回由 $59.0\% \to 11.6\%$；（2）关闭去 RoPE 使 100\% Full-RoPE Dense 8B 远端召回由 $60.0\%$ 跌至 $20.0\%$（随机基线 $23.0\%$），而 75\% 原生 NoPE 的 Hybrid 9B 保留 $35.8\%$；（3）剔除 $V$ 与图平滑（$\beta{=}0$）使 \textbf{\texttt{ZPA-K}} 达到 \textbf{100.0\% $M1$ Hit$\ge$1}、\textbf{58.6\% / 64.4\% 全块召回}（较 $K{+}V$ \texttt{ZPA} $+14.7 / +18.4\text{ pp}$）与 \textbf{55.0\% / 50.0\% 2-hop 调用方召回}。在 Hybrid 9B 上，单中层 $L_s{=}1_{\text{mid}}$（第 19 层）以 $5.73\text{ ms}$ 达到 $80.0\%$（召回 $61.8\%$），高于浅层 $L_s{=}1_{\text{first}}$（$72.5\%, 44.7\%$），而 $L_s{=}8_{\text{all}}$ 在 $12.56\text{ ms}$ 内将 CB Hit$\ge$1（$82.9\%$）与 $M1$ 召回（$64.4\%$）推至最高。在 Llama-3.1-8B 上，$L_s \in \{1_{\text{mid}}, 4, 8, 16, 32\}$ 均达 $100\%$ $M2$ 召回与 $75.6\%$ CB Hit$\ge$1（$L_s{=}8$ 比 $L_s{=}32$ 快 $2.35\times$），而 $L_s{=}2$（L0, L31）在 $M1$ EM/召回更高（$35.0\% / 18.7\%$）但 CB EM 略低（$75.61\%$ vs.\ $78.05\%$）。在 20 道带 caller 标注的 $M1$ 题上执行的 $2{\times}3$ 因子干预（\texttt{left\_ctx} $\in \{0, 16, 32\} \times \{L_s{=}8, L_s{=}2\}$，\texttt{stride=256, pinned\_cpu}）给出相对 $(L_s{=}8, \text{lc}{=}0)$ 的指定单元格对照（非可相乘独立效应）：固定 $L_s{=}8$ 时 \texttt{lc}: $0 \to 16 \to 32$ 将调用方召回提升 \textbf{7.5$\times$}（$5.0\% \to 30.0\% \to 37.5\%$）；固定 \texttt{lc}${=}0$ 时 $L_s$: $8 \to 2$ 提升 \textbf{3.0$\times$}（$5.0\% \to 15.0\%$；$L_s{=}2, \text{lc}{=}32$ 升 $2.67\times$ 至 $40.0\%$）；双因素联合对照 $(L_s{=}8, \text{lc}{=}0) \to (L_s{=}2, \text{lc}{=}32)$ 将调用方召回提升 \textbf{8.0$\times$（$5.0\% \to 40.0\%$）}、远端召回提升 $4.3\times$（$6.5\% \to 28.3\%$），使 $M1{+}M2$ EM 由 \textbf{62.50\% 升至 70.00\%（$L_s{=}8, \text{lc}{=}32$）/ 72.50\%（$L_s{=}2, \text{lc}{=}32$，较 SCR $+60.0\text{ pp}$ @ $3.22\times$）}，Qwen3-8B（\texttt{lc=16}）达 \textbf{82.50\%（100\% 追平 Stock @ $2.64\times$）}。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig5_zpa_ablation_zh.pdf}
 \caption{\textbf{统一口径真实 Hop 块召回消融}（直接由归档逐请求 \texttt{hot\_blocks} 重算）：(a) $M1$ 整体真实依赖块召回率（8B 达 $58.6\%$，9B 达 $64.4\%$）；(b) 远端（$b{\ge}15$，$\ge 3.84\text{K}$ tok）依赖块召回率，验证去 RoPE、针孔最大池化与纯 $K$ 内容寻址机理。}
 \label{fig:zpa_ablation}
-\end{figure*}
+\end{figure}
 
-\begin{table*}[t]
-\centering
+\begin{table}[!htbp]
 \caption{统一口径 \texttt{ZPA} 组件消融（上半部，A100，$\rho{=}15\%$）与完整采样层数 $L_s$ 扫描（下半部，A800 \texttt{ZPA:k\_batch}，完整列出 Llama-3.1 全部 7 组与 Qwen3.5-9B 全部 5 组配置）。}
 \label{tab:zpa_ablation}
+\centering
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{3.6pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llcccccccccc}
 \toprule
@@ -363,36 +423,27 @@ S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{
  & \textbf{层数扫描：}$L_s{=}4$ / $L_s{=}8$ / $L_s{=}16$ / $L_s{=}32$ & 62.5\% (25/100) & \textbf{78.05\%} & 40 / 40 / 40 / 45\% & 12.6 / 12.7 / 11.9 / 13.0\% & 5.0\% & 7.6 / 6.5 / 8.9 / 7.3\% & \textbf{100.0\%} & \textbf{75.6\%} & 14.2 / 17.4 / 25.9 / 40.8 \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
-\paragraph{采样层数敏感性 $L_s$ 与 Llama-3.1 行内字面代码编辑分析。}
-表~\ref{tab:zpa_ablation}（下半部）的完整层数扫描表明：（1）在 Hybrid 9B 上，仅采样\emph{单个}中层全注意力层（$L_s{=}1_{\text{mid}}$，第 19 层）即以 \textbf{$5.73\text{ ms}$} 路由耗时达到 \textbf{80.0\%（追平 Stock，召回 $61.8\%$）}，高于单浅层 $L_s{=}1_{\text{first}}$（$72.5\%$，召回 $44.7\%$），而 $L_s{=}8_{\text{all}}$ 在 $12.56\text{ ms}$ 内同时将 CB Hit$\ge$1（$82.9\%$）与 $M1$ 召回（$64.4\%$）推至最高。（2）在 Llama-3.1-8B 上，实体与事实编辑在 $L_s \in \{1_{\text{mid}}, 4, 8, 16, 32\}$ 上稳定达到 $100\%$ $M2$ 召回与 $75.6\%$ CB Hit$\ge$1（$L_s{=}8$ 比 $L_s{=}32$ 节省 $2.35\times$ 路由耗时），而 $L_s{=}2$（L0, L31）在 $M1$ 上取得更高 EM 与召回（$35.0\% / 18.7\%$），但 CB EM 略低（$75.61\%$ vs.\ $78.05\%$），呈现跨任务选层权衡。对于 $M1$ 前缀裁剪后仅剩单布尔字面（\texttt{False}$\to$\texttt{True}）加尾部未变标点 \texttt{):\textbackslash n ...} 的场景，在 \textbf{Llama-3.1-8B}（A800，\texttt{stride=256, pinned\_cpu}，20 道带 caller 标注的 $M1$ 题）上执行的 $2{\times}3$ 因子受控干预（\texttt{left\_ctx} $\in \{0, 16, 32\} \times \{L_s{=}8, L_s{=}2\}$）给出了相对 $(L_s{=}8, \text{lc}{=}0)$ 的指定单元格对照（非可相乘独立效应）：固定 $L_s{=}8$ 时 \texttt{lc}: $0 \to 16 \to 32$ 将 $M1$ 2-hop 调用方召回提升 \textbf{7.5 倍}（$5.0\% \to 30.0\% \to 37.5\%$）；固定 \texttt{lc}${=}0$ 时 $L_s$: $8 \to 2$ 将其提升 \textbf{3.0 倍}（$5.0\% \to 15.0\%$；在 $L_s{=}2$ 下 \texttt{lc}: $0 \to 32$ 进一步升 $2.67$ 倍至 $40.0\%$）；双因素联合对照 $(L_s{=}8, \text{lc}{=}0) \to (L_s{=}2, \text{lc}{=}32)$ 将调用方召回提升 \textbf{8.0 倍（$5.0\% \to 40.0\%$）}、远端召回提升 $4.3$ 倍（$6.5\% \to 28.3\%$），使 $M1{+}M2$ EM 由 \textbf{62.50\% 升至 70.00\%（$L_s{=}8, \text{lc}{=}32$）/ 72.50\%（$L_s{=}2, \text{lc}{=}32$，较 SCR $+60.0\text{ pp}$ @ $3.22\times$）}，同时在 \textbf{Qwen3-8B}（A100，\texttt{lc=16}）上达 \textbf{82.50\%（100\% 追平 Stock @ $2.64\times$）}；这用因果干预实证了前缀裁剪与选层是核心主因，而剩余的跨家族表征差异（$40\%$ vs.\ $60\%$ 调用方召回）则作为显式假设留待后续研究。
+\section{实际重算成本核算、双卡在线 \texttt{TP=2} 原始事件流审计与开环溯源}
+\label{app:systems_audit}
 
-\subsection{跨家族实际重算成本核算、48 层视野与 3,729 题配对显著性}
-\label{sec:eval_scaling}
-\paragraph{实际重算率核算、Turn-0 盈亏平衡与 48 层机理对照。}
-图~\ref{fig:scaling} 与表~\ref{tab:scaling} 完整核算了全部 4 个模型（\texttt{TP=1}）的实际后缀重算率与 Turn-0 + Turn-1 端到端成本。由于 Turn-0 异步捕获仅引入 $+5.1\%\text{--}+11.5\%$ 额外耗时（例如 Hybrid 9B A100 上 Turn-0 $1{,}240\text{ ms}$ vs.\ Stock $1{,}226\text{ ms}$，$\Delta T_0 \approx +14\text{ ms}$，而单次 Turn-1 即节省 $616\text{ ms}$），\emph{仅需 1 次后续中段编辑（$N_{\text{BE}}{=}1$）即可完全收回首轮捕获开销}。将准确率直接绘制在\emph{实测后缀实际重算率}横轴上（图~\ref{fig:scaling}(b)）证实：Qwen3-8B 在 $15.1\%$ 实际重算率（$\rho{=}10\%, 4.97\times$）、Hybrid 9B 在 $25.7\%$ 实际重算率（$\rho{=}15\%, 2.01\times$）即达到 100\% Stock 精度。图~\ref{fig:smearing} 对比了 48 层 Qwen3.6-27B（$H{=}0, H{=}1536$ 与 \texttt{meanfield}）及 Hybrid 9B 四种 GDN 算子（\texttt{frozen, scalar, meanfield, none}），证实 \texttt{gdn\_none} 在两种混合规模上均兼具更低延迟与更优或持平精度。
+\paragraph{开环输入摘要、短前缀复用、双口径 SSE 计时与原始 HBM 时序 CSV。}
+在 16 会话开环泊松评测（第~\ref{sec:eval_qps_gdn} 节）中，主种子 $202600$ 运行 $5\text{ 档}\times 60 = 300$ 请求/模式（两模型共 $1{,}200$ 条，其 64 位 \texttt{sha256[:16]} 输入/编辑摘要由确定性改写配方离线重建并与 $1{,}200/1{,}200$ 条线上长度逐条核验吻合，见 \path{seed2026_input_digests_300.json}）；重复种子 $202700, 202800$ 运行 $4\text{ 档}\ \{0.5, 1.0, 2.0, 6.0\}\times 30 = 120$ 请求/种子/模式（共 $960$ 条，于 HTTP 派发现场直接记录 64 位 \texttt{sha256[:16]} 摘要，见 \path{results/stage2c_closure_a800/}）。单次运行内部目标提示词 100\% 唯一（$300/300$ 与 $120/120$）且各模式服务独立重启；跨不同独立运行时，取模编辑配方使 $202800$ 与 $202600$ 每模型共享 $64/240$ 个目标摘要，到达间隔 RNG $\text{seed\_base}+100\lambda$ 在任一固定 $\lambda$ 的三组种子间互异，但跨不同负载档存在如 $202600@\lambda{=}2$ 与 $202700@\lambda{=}1$ 的数值重合。由此 \texttt{Stock+RadixCache} 至多仅复用简短共享前缀（Llama-3.1-8B 为 $71.0/71\text{ tok}$ [$300/300$]；Qwen3.5-9B 平均 $45.45/54\text{ tok}$ [$0\text{--}48\text{ tok}$，$0/300$ 完整命中 $P$]），全量 $0/2{,}160$ 整句重复缓存命中。计时自计划到达起算至首个已生成 token SSE（$\mathrm{TTFT}_{\text{total}} = t_{\text{client\_queue}} + t_{\text{http}}$）；在配备双口径 SSE 计时的 $960$ 条 Stage-2C 请求上（早期 $1{,}200$ 条 Stage-2B 仅记录单一口径），$960/960$（$100\%$）首个生成事件即携带非空可见文本（未分别舍入前 \texttt{vis\_minus\_gen\_ttft\_ms} 保留两位小数全为 $0.00\text{ ms}$；对同一事件先后两次调用 \texttt{perf\_counter()} 再各自按 1 位小数舍入后，$947/960$ 条字段完全相等，$13/960$ 条跨 $0.05\text{ ms}$ 舍入边界相差 $0.1\text{ ms}$）。在 $\lambda{=}1.0$ 时，Hybrid 9B P50/P99 由 $8{,}670\text{ ms}$（A100 $13{,}822\text{ ms}$，$6.7\% / 5.0\%$ SLO）降至 $642 / 1{,}779\text{ ms}$（降低 $13.5\times / 11.8\times$；$\lambda{=}2.0$ 达 $83.3\%\text{--}100.0\%$ SLO；A100 $\lambda{=}1.0$ P50 降低 $10.6\times$），Dense Llama-3.1-8B P50/P99 由 $6{,}888 / 17{,}759\text{ ms}$ 降至 $406 / 787\text{ ms}$（降低 $17.0\times / 22.6\times$；$\lambda{=}2.0$ P50 $428\text{ ms}$，降低 $30.8\times$；对比异步前 A100 Dense Qwen3-8B 8 会话回放 $2.67\times$、$\lambda{=}0.5$ SLO $36.7\% \to 65.0\%$ 及 $\lambda{\ge}1.0$ 同步 $1.77\text{ GiB/req}$ [$1{,}816.7\text{ MiB}$ 主机锁页 KV] PCIe 拷贝 $0.57$ vs.\ $0.68\text{ req/s}$）。约每秒轮询（实测 $\sim 0.83\text{--}0.85\text{ Hz}$，最远采样间隔 $2.18\text{--}4.30\text{ s}$）A800 原始 \texttt{nvidia-smi} CSV（\path{results/stage2b_closure_a800/}、\path{results/stage2c_closure_a800/}）与 A100 汇总快照确认 \texttt{gpu\_kv\_bytes=0, gpu\_gdn\_bytes=0}、锁页内存 $133.65 / 133.76\text{ KiB/tok}$ 及二进制 GiB 总显存（$1\text{ GiB}{=}1024\text{ MiB}$：A800 Qwen3.5-9B $58.45\text{ GiB}$ [$59{,}854\text{ MiB}$] vs.\ $62.50\text{ GiB}$ [$64{,}000\text{ MiB}$]，Llama-3.1-8B $57.95$ vs.\ $62.59\text{ GiB}$ [$64{,}088\text{ MiB}$]；A100 $29.79\text{ GiB}$ [$30{,}510\text{ MiB}$] vs.\ $31.75 / 33.75\text{ GiB}$ [$32{,}514 / 34{,}564\text{ MiB}$]）。
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig1_scaling_zh.pdf}
+\includegraphics[width=0.94\textwidth]{figures/fig1_scaling_zh.pdf}
 \caption{\textbf{跨家族加速对比与实际重算成本前沿（\texttt{TP=1}）：}(a) Qwen3-8B、Llama-3.1-8B、Qwen3.5-9B 与 48 层 Qwen3.6-27B（$H{=}0$ 及 $H{=}1536$）的 Turn-1 首字延迟加速比；(b) 7 点 $\rho \in [0\%, 30\%]$ 扫描下准确率随\emph{实测后缀实际重算率（\%）}的变化曲线（红圈标示 $\rho{=}15\%$）。}
 \label{fig:scaling}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig3_hybrid27b_smearing_zh.pdf}
-\caption{\textbf{48 层 Qwen3.6-27B 与四种 GDN 状态传输算子分析：}(a) 48 层 Qwen3.6-27B 在 \texttt{SCR}、\texttt{gdn\_none}（$H{=}0, 1536$）、\texttt{meanfield}（$H{=}1536$）与 \texttt{Stock} 下的精度及加速比；(b) Hybrid Qwen3.5-9B 上四种 GDN 冷段传输算子的精度与中位 TTFT。}
-\label{fig:smearing}
-\end{figure*}
-
-\begin{table*}[t]
-\centering
+\begin{table}[!htbp]
 \caption{跨四模型统一协议成本与侧存账单（\texttt{TP=1}，名义预算 $\rho{=}15\%$，\texttt{stride=256, ZPA:k\_batch}），同时报告 $M1{+}M2$（40 题）实测后缀重算率（\%）、路由耗时、Turn-1 TTFT、\texttt{Letta-8Turn} 表现以及常驻侧存开销。}
 \label{tab:scaling}
+\centering
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{4.0pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{lllccccccc}
 \toprule
@@ -406,52 +457,35 @@ Qwen3.6-27B (混合48层) & A800 / \texttt{pinned\_cpu} & \texttt{gdn\_none} ($1
 Qwen3.6-27B (混合48层) & A800 / \texttt{pinned\_cpu} & \texttt{meanfield} ($1536$) & 87.50\% (95.00\%) & 28.77\% & 22.09 & 1418.9 ms (2.34$\times$) & --- & \textbf{0.0 KiB/tok} & $\sim$248 KiB/tok \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
-\paragraph{双卡在线 \texttt{TP=2} 原始事件流逐段验证、\texttt{TP=1} 经验对照与 3,729 题聚类显著性。}
-在 A800 6\&7 号双卡上部署真实 \textbf{双卡张量并行 SGLang~0.5.17（\texttt{--tp-size 2}）}并同时公开归档 Rank-0 与 Rank-1 原始逐事件流（\texttt{*.raw\_events.jsonl}，SHA-256 与 \texttt{manifest.json} 一一对应并可字节级确定性提取出有序 \texttt{splice\_spans} $\{(s_{\text{new}}, \ell, \Delta)\}$），在两批独立归档实验中均证实 \textbf{100.0\% 跨卡 \texttt{hot\_blocks} 与有序逐段 \texttt{splice\_spans} 一致}：\textbf{（A）Stage-2B 单次编辑与 4 轮批（$170/170$ 条评测 $+ 2/2$ 条预热，见 \path{results/stage2b_closure_a800/tp2_verify/}）}与 \textbf{（B）Stage-2C 逐步增量 $\Delta{=}(+48, -32, 0, +16)$ 变长链（$40/40$ 条评测 $+ 2/2$ 条预热，每模型 $5\text{ 题}\times 4\text{ 轮}$，见 \path{results/stage2c_closure_a800/tp2_exact_chain/}）}。区分跨卡路由一致性与任务精度并同请求经验对照 \texttt{TP=1}（受 BF16 张量并行 GEMM 归约舍入影响而非比特级数值恒等）：（i）在稠密 \textbf{Llama-3.1-8B}（\texttt{lc=0}）上，Stage-2B \texttt{TP=2} 在 $M1{+}M2$ 达 $62.50\%$ @ $2.27\times$（与 \texttt{TP=1} 单题 EM 一致 $40/40$、热块完全相同 $37/40$、Jaccard $0.980$；未开 \texttt{lc=32} 时较 Stock $77.50\%$ 低 $15.0\text{ pp}$），CB 达 \textbf{80.49\% $=$ Stock} @ $2.35\times$；Stage-2C 20 轮增量 $(+48, -32, 0, +16)$ 链取得总 EM $45.0\%$ / 末轮 $60.0\%$（\texttt{TP=1}: $40.0\%$，逐轮 EM 一致 $19/20$，逐段完全相同 $18/20$，Jaccard $0.969$）；（ii）在混合 \textbf{Qwen3.5-9B} 上，Stage-2B \texttt{TP=2} 在 $M1{+}M2$ 达 $77.50\%$ @ $1.69\times$（Stock 为 $80.00\%$）、CB 达 \textbf{92.68\% $>$ Stock $90.24\%$} @ $1.78\times$（与 \texttt{TP=1} 81 题单次编辑 EM 一致 $80/81$、热块完全相同 $76/81$、Jaccard $0.985$），并在 4 轮 $(+174, -64, +16, +16)$ 链上 $4/4 = 100\%$；Stage-2C 20 轮增量 $(+48, -32, 0, +16)$ 链达 \textbf{总 EM $85.0\%$ / 末轮 100.0\%（$5/5$）}（\texttt{TP=1}: $80.0\%$，逐轮 EM 一致 $19/20$，逐段完全相同 $15/20$，Jaccard $0.927$）。在外部公开基准上，我们对横跨三模型合计 \textbf{3,729 次配对评测}（对应 $1{,}243$ 道唯一题目，图~\ref{fig:app_roofline}(b)）同时报告逐评测合并（$N{=}3{,}729$）与\textbf{按唯一题目聚类}（$N_{\text{cluster}}{=}1{,}243$ 道唯一题目）的 10,000 次蒙特卡洛符号翻转置换检验：（1）\textbf{MemoryAgentBench Conflict\_Resolution}（$400$ 道唯一题目 $\times 3 = 1{,}200$）~\citep{memoryagentbench2025}：AgentKV 达 $54.08\%$ vs.\ SCR $52.83\%$（\textbf{$+1.25\text{ pp}$，$p_{\text{pool}}{=}0.0001, p_{\text{cluster}}{=}0.0002$}，聚类 95\% CI $[+0.58, +1.92]\text{ pp}$；较 Append $27.33\%$ 提升 $+26.75\text{ pp}$；由于 $400$ 题源自 $4$ 个共享上下文分片、三模型净增正确题数为 $+9/+4/+2/0$，按仅含 $4$ 个粗簇的 $2^4{=}16$ 穷举翻转保守敏感性检查得 $p_{\text{context}}{=}0.125$）；（2）\textbf{LongMemEval}（$343{\times}3{=}1{,}029$：多会话 $399$、知识更新 $234$、时序推理 $396$）~\citep{longmemeval2025}：多会话子集（$133$ 道唯一题目，$n{=}399$）由 $22.06\%$ 升至 $24.56\%$（\textbf{$+2.51\text{ pp}$，$p_{\text{pool}}{=}0.0034, p_{\text{cluster}}{=}0.0237$}，聚类 95\% CI $[+0.50, +5.01]\text{ pp}$；全集 $1{,}029$ 题 $+0.87\text{ pp}$，$p_{\text{pool}}{=}0.0235, p_{\text{cluster}}{=}0.0585$，聚类 95\% CI $[-0.10, +1.94]\text{ pp}$）；（3）\textbf{CrossCodeEval Python}（$500{\times}3{=}1{,}500$）~\citep{crosscodeeval2023}：$9.93\%$ EM / $60.23$ EditSim vs.\ SCR $9.67\% / 59.93$（EditSim $p_{\text{pool}}{=}0.0810, p_{\text{cluster}}{=}0.0677$，聚类 95\% CI $[-0.08, +0.69]$，追平 Stock $60.28$）。
+\paragraph{双卡在线 \texttt{TP=2} 原始事件流逐段验证与 \texttt{TP=1} 经验对照。}
+表~\ref{tab:scaling} 与图~\ref{fig:scaling} 汇总了单卡实际成本核算；双卡在线 \textbf{\texttt{TP=2}} 部署（\texttt{--tp-size 2}，A800 6\&7 卡）完整归档 Rank-0 与 Rank-1 原始事件流（\texttt{*.raw\_events.jsonl}，SHA-256 与 \texttt{manifest.json} 匹配并由 \path{scripts/collect_server_provenance.py} 字节级确定性提取有序 \texttt{splice\_spans} $\{(s_{\text{new}}, \ell, \Delta)\}$）。两批实验均证实 \textbf{100.0\% 跨卡 \texttt{hot\_blocks} 与有序 \texttt{splice\_spans} 一致}：\textbf{Stage-2B}（$170/170$ 条评测 $+ 2/2$ 条预热，见 \path{results/stage2b_closure_a800/tp2_verify/}）与 \textbf{Stage-2C}（$40/40$ 条评测 $+ 2/2$ 条预热，每模型 $5\text{ 题}\times 4\text{ 轮}$ 逐步增量 $\Delta{=}(+48, -32, 0, +16)$，见 \path{results/stage2c_closure_a800/tp2_exact_chain/}）。同请求经验对照 \texttt{TP=1}（受 BF16 张量并行 GEMM 归约舍入影响而非比特级恒等）：在 \textbf{Llama-3.1-8B}（\texttt{lc=0}）上，Stage-2B \texttt{TP=2} 在 $M1{+}M2$ 达 $62.50\%$ @ $2.27\times$（与 \texttt{TP=1} 单题 EM 一致 $40/40$、热块完全相同 $37/40$、Jaccard $0.980$；未开 \texttt{lc=32} 时较 Stock $77.50\%$ 低 $15.0\text{ pp}$），CB 达 $80.49\% =$ Stock @ $2.35\times$；Stage-2C 达总 EM $45.0\%$ / 末轮 $60.0\%$（\texttt{TP=1}: $40.0\%$，逐轮 EM 一致 $19/20$，逐段完全相同 $18/20$，Jaccard $0.969$）。在 \textbf{Qwen3.5-9B} 上，Stage-2B \texttt{TP=2} 在 $M1{+}M2$ 达 $77.50\%$ @ $1.69\times$（Stock $80.00\%$）、CB 达 $92.68\% >$ Stock $90.24\%$ @ $1.78\times$（单次编辑 EM 一致 $80/81$、热块相同 $76/81$、Jaccard $0.985$），4 轮 $(+174, -64, +16, +16)$ 链达 $4/4 = 100\%$；Stage-2C 达总 EM $85.0\%$ / 末轮 $100.0\%$（$5/5$；\texttt{TP=1}: $80.0\%$，EM 一致 $19/20$，逐段相同 $15/20$，Jaccard $0.927$）。
 
-\section{相关工作}
-\label{sec:related}
-\textbf{前缀缓存与非前缀 KV 复用：}PagedAttention~\citep{kwon2023vllm} 与 RadixAttention~\citep{zheng2024sglang} 优化精确前缀匹配；PromptCache~\citep{gim2024promptcache} 预计算固定模板模块；CacheBlend~\citep{yao2025cacheblend} 与 EPIC~\citep{hu2024epic} 面向静态 RAG 块融合；CacheSlide~\citep{cacheslide2026} 与 AgentKVShift~\citep{agentkvshift2026} 在稠密模型上采用位置重旋转或探针引导平移。AgentKV 通过二维切块去 RoPE 键寻址消除探针前向，并将中间可变复用推广至混合线性+全注意力架构。
-
-\textbf{混合线性注意力服务与有状态智能体：}Mamba-2~\citep{dao2024mamba2} 与 GatedDeltaNet~\citep{yang2025gateddeltanet} 支撑了新一代长上下文混合模型~\citep{qwen2025qwen3}，而 Letta/MemGPT~\citep{packer2023memgpt}、Aider~\citep{aider2024}、OpenHands~\citep{wang2025openhands} 及软件工程智能体~\citep{jimenez2024swebench,zan2025multiswebench} 持续改写中段状态。AgentKV 通过块内锁页内存检查点与对称 \texttt{gdn\_none} 双快照恢复打通了混合模型的多轮有状态服务。
-
-\section{局限性与结论}
-\label{sec:conclusion}
-\textbf{局限性：}（1）在完全不发生冲突状态覆写的纯追加对话上，原生 RadixAttention 依然最优（$11\times\text{--}30\times$）；AgentKV 专门面向原地记忆覆写、可编辑文件缓冲与滑动窗口压缩。（2）当中段编辑替换了中等长度提示词的较大比例时（如 \texttt{Aider-SWE} 在 \texttt{pinned\_cpu} \texttt{save\_as} 下实际重算率达 $30\%\text{--}36\%$），墙钟加速比接近盈亏平衡点（$0.87\times\text{--}1.17\times$）。（3）在非 QK-Norm 的 Llama-3.1 上，前缀裁剪后的单布尔字面编辑（$M1$）调用方召回低于实体/事实编辑（$M2$、CB、LME、Letta），引入左侧上下文窗口（\texttt{left\_ctx}）可针对性缓解。（4）跨卡分数归约已在基于 SGLang TP 进程组的纯双卡在线 \texttt{TP=2}（Stage-2B $170/170$ 条 + Stage-2C $40/40$ 条有效评测请求 [另含 $4$ 条预热] 凭原始分 rank 事件流验证 100\% 有序跨度一致）下完成硬件实测，但混合 \texttt{DP+PP+TP} 或多机 \texttt{TP$\ge$4} 拓扑仍需显式通信组隔离并留待后续工作。
-
-\textbf{结论：}AgentKV 证明有状态智能体在面对中段编辑时，既无需承受追加模式的上下文污染，也无需付出全量重算或流式探针的高昂代价。将\textbf{二维切块零探针键路由（\texttt{AgentKV-ZPA-K}）}与\textbf{锁页内存对称双快照恢复（\texttt{gdn\_none}）}相结合，在在线 SGLang~0.5.17 上为稠密与混合大模型确立了扎实的精度-时延帕累托前沿。
-
-\bibliographystyle{plainnat}
-\bibliography{references}
-
-\clearpage
-\appendix
 \section{扩展探测空间（PDRC）与学习路由器同机对比}
 \label{app:pdrc}
 为在\textbf{完全相同的 A100-40GB 服务器}上将 \texttt{AgentKV-ZPA-K} 与其余候选路由范式（每模式 $214$ 题，覆盖 $M1{+}M2$、CompAct-Bench 与 LongMemEval MS）进行严格同机对照——包括流式经验贝叶斯收缩探针（\texttt{AgentKV-PDRC}，采用闭式 James--Stein 收缩~\citep{james1961stein} $\gamma_{l,h}^* = \max(0, 1 - (\hat{\sigma}_{l,h}^2/p)/(\|\hat{\mu}_{l,h}\|_2^2+\epsilon))$）、含 $V$ 的显式 2-hop 图传播（\texttt{ZPA}, $\beta{=}0.35$）以及在 400 条 OOD 合成轨迹上训练的 101K--134K 参数图路由器（\texttt{PDRC+ v2}）——表~\ref{tab:app_pareto} 与图~\ref{fig:app_pareto} 给出了同机 A100 完整帕累托对比，图~\ref{fig:app_roofline} 给出打包单遍探测屋顶线（\texttt{bench\_ttft\_dense8b.json}）及 3,729 次配对公开基准统计显著性汇总。
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig2_pdrc_zpa_pareto_zh.pdf}
 \caption{\textbf{同机 A100-40GB 演进帕累托前沿：}对比流式探针（\texttt{AgentKVShift}、\texttt{PDRC}、\texttt{Fast-PDRC}）、101K--134K OOD 训练路由器（\texttt{PDRC+ v2}）、$K{+}V$ 图路由 \texttt{ZPA} 与零探针 \textbf{\texttt{AgentKV-ZPA-K}}（$\star$，横轴为三任务中位 TTFT 几何平均加速比）。}
 \label{fig:app_pareto}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig4_roofline_newbench_zh.pdf}
 \caption{(a) 打包单遍探测墙钟 TTFT 屋顶线（Dense Qwen3-8B，4K--16K，源自 \texttt{bench\_ttft\_dense8b.json}）；(b) 跨 Qwen3-8B、Qwen3.5-9B 与 Qwen3.6-27B 的 3,729 次配对公开评测（$1{,}200$ MAB + $1{,}029$ LME [含 $399$ 多会话] + $1{,}500$ CCE）及 10,000 次蒙特卡洛置换检验 $p$ 值。}
 \label{fig:app_roofline}
-\end{figure*}
+\end{figure}
 
-\begin{table*}[t]
-\centering
+\begin{table}[!htbp]
 \caption{同机 A100-40GB 流式探针、OOD 训练路由与零探针路由完整对照（每配置 214 题）。表中每一行的三任务宏平均 EM 与几何平均加速比均严格由同机三列实测值直接算出。}
 \label{tab:app_pareto}
+\centering
 \footnotesize
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.12}
 \setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llcccccc}
 \toprule
@@ -477,6 +511,6 @@ Qwen3.6-27B (混合48层) & A800 / \texttt{pinned\_cpu} & \texttt{meanfield} ($1
  & \textbf{$\star$ \texttt{AgentKV-ZPA-K} (\texttt{s256/pinned/none}, J1)} & \textbf{80.00\%} & \textbf{92.68\%} & \textbf{26.32\% / 29.90} & \textbf{66.33\% (挽回 97.3\%)} & \textbf{2.01$\times$ / 2.05$\times$ / 1.36$\times$} & \textbf{1.78$\times$} \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
 \end{document}

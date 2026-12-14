@@ -1,83 +1,82 @@
 % SPDX-License-Identifier: Apache-2.0
-\documentclass[10pt,twocolumn,a4paper]{article}
+\documentclass{article}
 
 \usepackage[T1]{fontenc}
-\usepackage{mathptmx}
-\usepackage[scaled=.90]{helvet}
-\usepackage{courier}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xurl}
+\usepackage[hyperfootnotes=false]{hyperref}
+
+% Make hyperref and algorithmic work together cleanly per official ICML 2026 template:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Official ICML 2026 blind submission style (unmodified):
+\usepackage{icml2026}
+
+% Keep inline Type-1 Courier (\texttt) scaled to Times x-height with hyphenation enabled (0 Type-3 fonts):
 \DeclareFontFamily{T1}{pcr}{\hyphenchar\font=`\-}
 \DeclareFontShape{T1}{pcr}{m}{n}{<-> s * [0.85] pcrr8t}{}
 \DeclareFontShape{T1}{pcr}{b}{n}{<-> s * [0.85] pcrb8t}{}
 \DeclareFontShape{T1}{pcr}{m}{sl}{<-> s * [0.85] pcrro8t}{}
 \DeclareFontShape{T1}{pcr}{m}{it}{<-> ssub * pcr/m/sl}{}
 \DeclareFontShape{T1}{pcr}{bx}{n}{<-> ssub * pcr/b/n}{}
-\usepackage{microtype}
-\usepackage[top=1.95cm,bottom=2.05cm,left=1.72cm,right=1.72cm,columnsep=0.62cm]{geometry}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{algorithm}
-\usepackage{algorithmic}
-\usepackage{xcolor}
-\usepackage{multirow}
-\usepackage{caption}
-\usepackage{titlesec}
-\usepackage{enumitem}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
 \let\origunderscore\_
 \renewcommand{\_}{\origunderscore\allowbreak}
 
-\captionsetup{font=small,labelfont=bf}
-\titleformat{\section}{\large\bfseries\sffamily}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries\sffamily}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{1.05ex plus 0.25ex}{0.45ex}
-\titlespacing*{\subsection}{0pt}{0.75ex plus 0.2ex}{0.25ex}
-\setlist{nosep,leftmargin=1.35em}
-\setlength{\parskip}{0.22em}
-\setlength{\emergencystretch}{3em}
-\raggedbottom
-\linespread{1.03}
-
+\theoremstyle{plain}
 \newtheorem{proposition}{Proposition}
 \newtheorem{observation}{Observation}
 
+\icmltitlerunning{AgentKV: Zero-Probe Key-Space Routing and Symmetric Sparse Suffix Repair}
+
 \begin{document}
 
-\twocolumn[{
-\begin{center}
-  \rule{\linewidth}{1.6pt}\vspace{5pt}
-  {\LARGE\bfseries\sffamily AgentKV: Zero-Probe Key-Space Routing and Symmetric State-Consistent\\[2pt]
-  Sparse Suffix Repair for Mutable-Middle Dense and Hybrid LLMs}\\[7pt]
-  {\normalsize Anonymous Authors (ICML 2026 Submission v6)}\\[3pt]
-  {\small\color{black!65} Keywords: LLM Serving, Mutable-Middle KV Reuse, Hybrid Linear Attention, GatedDeltaNet, Zero-Probe Routing, Stateful Agents}
-  \vspace{4pt}\rule{\linewidth}{0.8pt}
-\end{center}
-\vspace{3pt}
-\begin{quote}\small
-\noindent\textbf{Abstract:} Prefix-caching engines such as RadixAttention accelerate append-only LLM workloads, yet cache reuse drops on unchanged suffixes whenever a stateful agent mutates the \emph{middle} of its prompt---in-place core-memory overwrites (Letta/MemGPT), live editable file buffers (Aider/SWE-agent), or sliding-window trajectory compaction (OpenHands) ($P \oplus E_{\text{old}} \oplus S \to P \oplus E_{\text{new}} \oplus S \oplus Q$). Rewriting in-place updates as append-only logs preserves prefix hits on a single additive edit, but causes severe context poisoning across conflicting multi-turn state updates ($-20.9$ to $-30.9\text{ pp}$ accuracy drop). Conversely, zero-repair Suffix Cache Relocation (SCR) leaves reused suffix KV and linear recurrent states conditioned on stale $E_{\text{old}}$ (up to $-65.0\text{ pp}$ multi-hop drop), whereas shallow-layer selection (CacheBlend-L1) and streaming mean-shift probes (AgentKVShift) suffer Layer-0 drift inversion (Spearman $-0.32$ to $-0.60$), low block-mean $R^2$ ($1.6\%\text{--}5.5\%$), and repeated HBM weight reads ($0.26\times\text{--}1.27\times$ live serving speed).
+\twocolumn[
+  \icmltitle{AgentKV: Zero-Probe Key-Space Routing and Symmetric State-Consistent Sparse Suffix Repair for Mutable-Middle Dense and Hybrid LLMs}
 
-We present \textbf{AgentKV}, a clean-room (Apache-2.0), \textbf{zero-custom-CUDA-kernel} serving plugin for live \texttt{SGLang~0.5.17} supporting both \textbf{Dense Full-Attention} (Qwen3-8B, Meta Llama-3.1-8B-Instruct) and \textbf{Hybrid Linear+Full Attention} (Qwen3.5-9B, 48-layer Qwen3.6-27B) LLMs with \textbf{0.0\,MB persistent GPU side-cache copy} (\texttt{side\_device=pinned\_cpu}). AgentKV introduces: (1) \textbf{\texttt{AgentKV-ZPA-K}}, a \emph{zero-probe, training-free} key-affinity router (0 learned weights, 0 probe forwards, 0 $V$ reads) that unrotates existing sampled keys $(K^{\text{old}}, K^{\text{new}}_{E_{\text{new}}})$ via 2D-tiled batched matrix multiplications ($\le 128\text{ MiB}$ transient similarity tile; $5.7\text{--}24.5\text{ ms}$ on $\sim 12\text{K}$ contexts, $94\text{--}116\text{ ms}$ on $24\text{K--}30\text{K}$ transcripts under pinned-CPU DMA), achieving \textbf{100\% $M1$ Hit$\ge$1} and \textbf{58.6\%--64.4\% unified ground-truth hop-block recall}; (2) \textbf{Symmetric Cold/Hot State-Consistent Execution}, combining zero-MLP $V$-copy + RoPE re-rotation for Full-Attn cold spans with zero-extra-kernel intra-1024-chunk checkpointing and \textbf{pinned-CPU snapshot restore (\texttt{gdn\_none}: $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$)} for Hybrid GatedDeltaNet layers, plus multi-turn \texttt{save\_as} coordinate migration; and (3) a \textbf{Cold-Span Contraction Bound} explaining why \texttt{gdn\_none} matches or outperforms differential state transport across 32- and 48-layer Hybrid stacks while optional post-repair horizon $H_{\text{decay}}$ mitigates slow-head smearing. Across \textbf{4 models spanning two model families and two attention architectures}, AgentKV preserves \textbf{77.5\%--96.9\% accuracy across 8-turn Letta chains} ($+18.1\text{--}+27.2\text{ pp}$ over Append+Radix and $+29.1\text{--}+45.6\text{ pp}$ over SCR @ $1.70\times\text{--}2.69\times$), boosts Aider Turn-1 TDD pass rate by $+15\text{--}+35\text{ pp}$ ($11\%\text{--}24\%$ shorter episode wall-clock) and OpenHands 6-step compaction by $+19.5\text{--}+47.2\text{ pp}$, improves 3,729 paired public evaluations with item-clustered statistical significance ($p_{\text{cluster}}{=}0.0002$ on MAB, $p_{\text{cluster}}{=}0.0237$ on LME-MS), verifies 100\% cross-rank raw-event ordered-span consensus in live 2-GPU \texttt{TP=2} serving (Stage-2B single-edit/4-turn: $170/170$ evaluated $+ 2/2$ warmup; Stage-2C incremental variable-shift chain: $40/40$ evaluated $+ 2/2$ warmup; $1.69\times\text{--}2.35\times$), and lifts highest observed 16-session open-loop Poisson completion throughput by \textbf{2.11$\times$--3.09$\times$} ($2.23\times\text{--}3.05\times$ 3-seed mean on A800; $13.5\times\text{--}17.0\times$ lower P50 TTFT and $100\%$ $\le 2\text{s}$ SLO at $\lambda{=}1.0\text{ req/s}$).
-\end{quote}
-\vspace{4pt}
-}]
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+
+  \icmlkeywords{LLM Serving, Mutable-Middle KV Reuse, Hybrid Linear Attention, GatedDeltaNet, Zero-Probe Routing, Stateful Agents}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Prefix caching accelerates append-only LLM serving, yet suffix reuse fails whenever a stateful agent mutates the \emph{middle} of its prompt---core-memory overwrites (Letta), editable file buffers (Aider), or sliding compaction (OpenHands). Append-only workarounds cause multi-turn context poisoning ($-20.9$ to $-30.9\text{ pp}$), zero-repair Suffix Cache Relocation (SCR) leaves suffix states stale (up to $-65.0\text{ pp}$), and streaming shift probes (AgentKVShift) incur Layer-0 drift inversion, low block-mean $R^2$ ($1.6\%\text{--}5.5\%$), and HBM weight reads ($0.26\times\text{--}1.27\times$). We present \textbf{AgentKV}, an Apache-2.0, \textbf{zero-custom-CUDA-kernel} plugin for live \texttt{SGLang~0.5.17} unifying \textbf{Dense} (Qwen3-8B, Llama-3.1-8B) and \textbf{Hybrid Linear+Full Attention} (Qwen3.5-9B, 48-layer Qwen3.6-27B) LLMs with \textbf{0.0\,MB persistent GPU side-cache} (\texttt{pinned\_cpu}). AgentKV pairs \textbf{\texttt{AgentKV-ZPA-K}} ($0$ weights, $0$ probes, $0$ $V$ reads, $\le 128\text{ MiB}$ 2D tile; $100\%$ $M1$ Hit$\ge$1, $58.6\%\text{--}64.4\%$ hop recall) with symmetric Full-Attn splicing, pinned-CPU GatedDeltaNet snapshot restore (\textbf{\texttt{gdn\_none}}) backed by a contraction bound with horizon $H_{\text{decay}}$, and \texttt{save\_as} migration. Across 4 models, AgentKV sustains \textbf{77.5\%--96.9\% 8-turn Letta accuracy} ($+18.1\text{--}+27.2\text{ pp}$ vs.\ Append; $+29.1\text{--}+45.6\text{ pp}$ vs.\ SCR @ $1.70\times\text{--}2.69\times$), boosts Aider TDD ($+15\text{--}+35\text{ pp}$) and OpenHands ($+19.5\text{--}+47.2\text{ pp}$), improves 3,729 public evals ($p_{\text{cluster}}{=}0.0002$ MAB, $0.0237$ LME-MS), verifies 100\% 2-GPU \texttt{TP=2} raw-event span consensus (Stage-2B: $170/170 + 2/2$ warmup; Stage-2C: $40/40 + 2/2$ warmup; $1.69\times\text{--}2.35\times$), and lifts 16-session open-loop Poisson throughput by \textbf{2.11$\times$--3.09$\times$} ($2.23\times\text{--}3.05\times$ 3-seed mean; $100\%$ $\le 2\text{s}$ SLO at $\lambda{=}1.0$).
+\end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
-Long-horizon LLM agents frequently mutate the \emph{middle} of a persistent prompt across turns rather than appending strictly monotonic chat logs: (1) \emph{stateful memory agents} following Letta/MemGPT~\citep{packer2023memgpt} update \texttt{<core\_memory>} XML blocks in place via \texttt{core\_memory\_replace()}; (2) \emph{interactive coding agents} such as Aider~\citep{aider2024} and SWE-agent~\citep{yang2024sweagent} refresh an editable repository buffer ahead of multi-turn test/debug history; and (3) \emph{context condensers} such as OpenHands' \texttt{ObservationMaskingCondenser}~\citep{wang2025openhands,compactbench2025} compact older middle tool observations in a sliding window ($\Delta \approx -1{,}050$ tokens/step) while retaining trailing active turns. Converting in-place overwrites into append-only patches preserves prefix-cache hits on a single additive update, yet across repeated conflicting updates it bloats context length and poisons attention with contradictory stale facts ($-20.94$ to $-30.94\text{ pp}$ drop across Qwen3-8B, Qwen3.5-9B, and Llama-3.1-8B; \S\ref{sec:eval_systems}).
+Stateful LLM agents routinely mutate the \emph{middle} of a persistent prompt across turns rather than appending monotonic logs: (1) memory agents following Letta/MemGPT~\citep{packer2023memgpt} overwrite \texttt{<core\_memory>} XML blocks in place via \texttt{core\_memory\_replace()}; (2) coding agents such as Aider~\citep{aider2024} and SWE-agent~\citep{yang2024sweagent} refresh an editable file buffer ahead of test/debug history; and (3) context condensers such as OpenHands' \texttt{ObservationMaskingCondenser}~\citep{wang2025openhands,compactbench2025} compact older middle tool outputs in a sliding window ($\Delta \approx -1{,}050$ tokens/step) while retaining active turns.
+
+\paragraph{The Mutable-Middle Caching Dilemma.}
+Converting in-place overwrites into append-only patches preserves prefix-cache hits on a single additive update, yet across repeated conflicting updates it bloats context length and poisons attention with contradictory stale facts ($-20.94$ to $-30.94\text{ pp}$ drop across Qwen3-8B, Qwen3.5-9B, and Llama-3.1-8B; Section~\ref{sec:eval_systems}).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig0_overview_en.pdf}
+\includegraphics[width=0.97\textwidth]{figures/fig0_overview_en.pdf}
 \caption{\textbf{AgentKV System \& Algorithm Overview} in live SGLang~0.5.17. \textbf{Stage 0:} Turn-0 prefill captures Full-Attn $(K^{\text{old}}, V^{\text{old}})$ and intra-chunk Hybrid GDN checkpoints $(S_c^{\text{old}}, \mathrm{Conv}_c^{\text{old}})$ asynchronously to pinned host DRAM (\textbf{0.0\,MB persistent GPU side-cache copy}). \textbf{Step 1:} After Turn-1 prefills $E_{\text{new}}$, 2D-tiled batched \textbf{\texttt{AgentKV-ZPA-K}} unrotates sampled keys (fp64 phase) and ranks 256-token suffix blocks via needle-preserving token-max cross-edit affinity (\textbf{0 probe forwards, 0 learned weights, 0 $V$ reads}, $\le 128\text{ MiB}$ similarity tile). \textbf{Step 2:} Hot spans (nominal budget $\rho{=}15\%$) run native FlashInfer/Triton prefill; cold spans ($\le 4$ spans) execute symmetric 0-layer-forward restoration ($R(\Delta)K^{\text{old}} + V^{\text{old}}$ for Full-Attn; $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ snapshot copy \texttt{gdn\_none} for GDN), migrating history across multi-turn \texttt{save\_as} chains.}
 \label{fig:overview}
 \end{figure*}
 
 Any mid-prompt edit breaks the exact-prefix invariant of SGLang RadixAttention~\citep{zheng2024sglang} and vLLM APC~\citep{kwon2023vllm}, forcing $O(|S|)$ recomputation of unchanged suffix $S$. Existing non-prefix reuse methods face three architectural and systems bottlenecks:
 \begin{enumerate}
-  \item \textbf{Multi-Hop Staleness vs.\ Shallow-Layer Inversion \& Fragmentation:} Zero-repair Suffix Cache Relocation (SCR)~\citep{cacheslide2026} re-rotates RoPE~\citep{su2024roformer} on $S$, leaving downstream dependent blocks conditioned on stale $E_{\text{old}}$. Shallow-layer drift selection (CacheBlend-L1~\citep{yao2025cacheblend}) and position-independent chunking (EPIC~\citep{hu2024epic}) exhibit negative rank correlation between Layer-0 and mid/late-layer drift on Dense LLMs while fragmenting $S$ into micro-spans.
-  \item \textbf{Unshrunk Shift Noise \& Streaming Weight-Bandwidth Wall:} AgentKVShift~\citep{agentkvshift2026} probes suffix chunks and shifts cached KV by an unshrunk sample mean ($\gamma{=}1$). Fine-grained edits exhibit block-mean $R^2$ of only $1.6\%\text{--}5.5\%$, so unshrunk shifts inject noise; moreover, streaming probes repeatedly stream model weights from HBM ($0.26\times\text{--}1.27\times$ live speed in our SGLang reimplementation).
+  \item \textbf{Multi-Hop Staleness vs.\ Shallow-Layer Inversion:} Zero-repair Suffix Cache Relocation (SCR)~\citep{cacheslide2026} re-rotates RoPE~\citep{su2024roformer} on $S$, leaving downstream dependent blocks conditioned on stale $E_{\text{old}}$. Shallow-layer drift selection in CacheBlend-L1~\citep{yao2025cacheblend} and position-independent chunking in EPIC~\citep{hu2024epic} exhibit negative rank correlation between Layer-0 and mid/late-layer drift on Dense LLMs while fragmenting $S$ into micro-spans.
+  \item \textbf{Unshrunk Shift Noise \& Streaming Weight Bandwidth:} AgentKVShift~\citep{agentkvshift2026} probes suffix chunks and shifts cached KV by an unshrunk sample mean ($\gamma{=}1$). Fine-grained edits exhibit block-mean $R^2$ of only $1.6\%\text{--}5.5\%$, so unshrunk shifts inject noise while streaming probes repeatedly read model weights from HBM ($0.26\times\text{--}1.27\times$ live speed in our SGLang reimplementation).
   \item \textbf{Hybrid Linear+Full Attention State Desynchronization:} Modern hybrid models (Qwen3.5-9B, 48-layer Qwen3.6-27B) interleave GatedDeltaNet (GDN)~\citep{yang2025gateddeltanet} and Full-Attention at a 3:1 ratio. Relocating Full-Attn KV without restoring GDN recurrent state $S_v^{\text{old}}$ at cold-span exits degrades suffix code completion by $-6.59$ EditSim ($58.02 \to 51.43$), while deep 48-layer stacks exhibit slow-head smearing.
 \end{enumerate}
 
@@ -88,12 +87,12 @@ We design \textbf{AgentKV} (Figure~\ref{fig:overview}), a clean-room Apache-2.0 
 Consider a mutable-middle transition $X_{\text{old}} = P \oplus E_{\text{old}} \oplus S \to X_{\text{new}} = P \oplus E_{\text{new}} \oplus S \oplus Q$ with shift $\Delta = |E_{\text{new}}| - |E_{\text{old}}| \in \mathbb{Z}$ across turns $t = 1,\dots,T$. Let $s_{\text{old}} = |X_{\text{old}}| - |S|$ and $s_{\text{new}}$ denote the old and new suffix starts; shared prefix length $|P|$ is bounded strictly by $\min(s_{\text{old}}, s_{\text{new}})$ so pure insertions ($|E_{\text{old}}|{=}0$) or deletions ($|E_{\text{new}}|{=}0$) never consume tokens from $S$.
 
 \paragraph{Failure Modes across Full and Linear Attention.}
-(1) \emph{Downstream Multi-Hop Staleness:} When $E_{\text{old}} \to E_{\text{new}}$ mutates a symbol or fact referenced by $R_1 \subset S$ (1-hop) and indirectly by $R_2 \subset S$ (2-hop), zero-repair relocation retains stale $V(X_{\text{old}})$, breaking $Q \to R_2 \to R_1 \to E_{\text{new}}$. (2) \emph{FlashInfer Fragmentation:} Unmerged micro-repairs split a 12K suffix into dozens of discontiguous prefill islands, degrading GPU utilization. (3) \emph{Hybrid GDN State Desynchronization:} Each GDN layer evolves a matrix state $S_t \in \mathbb{R}^{d_v \times d_k}$ after a 4-token causal \texttt{Conv1d} over pre-conv projection $z_t = W_{qkv}x_t$:
+(1) \emph{Downstream Multi-Hop Staleness:} When $E_{\text{old}} \to E_{\text{new}}$ mutates a symbol or fact referenced by $R_1 \subset S$ (1-hop) and indirectly by $R_2 \subset S$ (2-hop), zero-repair relocation retains stale $V(X_{\text{old}})$, breaking $Q \to R_2 \to R_1 \to E_{\text{new}}$. (2) \emph{FlashInfer Fragmentation:} Unmerged micro-repairs split a 12K suffix into discontiguous prefill islands, degrading GPU utilization. (3) \emph{Hybrid GDN State Desynchronization:} Each GDN layer evolves a matrix state $S_t \in \mathbb{R}^{d_v \times d_k}$ after a 4-token causal \texttt{Conv1d} over pre-conv projection $z_t = W_{qkv}x_t$:
 \begin{equation}
 \label{eq:gdn}
-S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top,\quad \alpha_t = e^{g_t} \in (0,1),
+S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\top,\;\; \alpha_t = e^{g_t} \in (0,1),
 \end{equation}
-where $g_t = -\exp(A_{\log})\,\mathrm{softplus}(a_t + b_{\Delta t}) < 0$, $\|k_t\|_2{=}1$, and $\beta_t \in (0,1)$. Leaving GDN state frozen at $S_u^{\text{new}}$ when skipping cold span $(u, v]$ erases all suffix memory written inside $(u, v]$ and misaligns the 3-token \texttt{Conv1d} window at $v{+}1$.
+where $g_t = -\exp(A_{\log})\,\mathrm{softplus}(a_t + b_{\Delta t}) < 0$, $\|k_t\|_2{=}1$, and $\beta_t \in (0,1)$. Leaving GDN state frozen at $S_u^{\text{new}}$ when skipping cold span $(u, v]$ erases suffix memory written inside $(u, v]$ and misaligns the 3-token \texttt{Conv1d} window at $v{+}1$.
 
 \paragraph{KV Residual Physics.}
 Measuring exact per-layer residuals $\Delta K = K^{\text{new}} - \mathrm{RoPE}_\Delta(K^{\text{old}})$ and $\Delta V = V^{\text{new}} - V^{\text{old}}$ across real edits establishes two empirical observations:
@@ -104,15 +103,15 @@ On Dense Qwen3-8B, Layer-0 relative KV drift correlates \textbf{negatively} with
 Constant per-block mean shift explains only $R^2 = 1.6\%\text{--}5.5\%$ of true residual variance on fine-grained single-fact edits, causing unshrunk probe shifts ($\gamma{=}1$) to yield negative $R^2$ ($-0.10$ to $-0.23$), whereas coarse whole-session replacements reach $R^2_K = 25.7\%\text{--}37.4\%$ (analyzed via Stein--Wiener shrinkage in Appendix~\ref{app:pdrc}).
 \end{observation}
 
-\section{AgentKV Design: Zero-Probe Key Routing \& Symmetric State-Consistent Repair}
+\section{AgentKV Design}
 \label{sec:method}
 
-\subsection{2D-Tiled Batched Zero-Probe Key-Affinity Router (\texttt{AgentKV-ZPA-K})}
+\subsection{2D-Tiled Batched Zero-Probe Key Router (\texttt{ZPA-K})}
 \label{sec:zpak}
-Streaming probes incur repeated HBM weight reads and suffer the \emph{Cold-Context Probing Paradox}: probing a 2-hop block $B_2$ before its upstream 1-hop dependency $B_1$ is repaired yields $\Delta V_{B_2} \approx 0$. We eliminate probing altogether. As soon as Turn-1 finishes prefilling $E_{\text{new}}$ (or immediately at suffix entry when $|E_{\text{new}}|{=}0$), SGLang holds old keys $K^{\text{old}}(E_{\text{old}}), K^{\text{old}}(S)$ and fresh edit keys $K^{\text{new}}(E_{\text{new}})$. Sampling $L_s{=}8$ evenly spaced Full-Attn layers (fixed structural constants $b{=}256, L_s{=}8$, 0 learned weights), \textbf{\texttt{AgentKV-ZPA-K}} executes one batched pass across all $M = L_s H_{kv}$ layer-head channels over the $B = \lfloor |S|/b \rfloor$ full suffix blocks (trailing $|S| \bmod b$ tokens are excluded from scoring, while the final $t_{\text{tail}}{=}16$ tokens are unconditionally prefilled):
+Streaming probes incur repeated HBM weight reads and suffer the \emph{Cold-Context Probing Paradox}: probing a 2-hop block $B_2$ before its upstream 1-hop dependency $B_1$ is repaired yields $\Delta V_{B_2} \approx 0$. We eliminate probing altogether. Once Turn-1 prefills $E_{\text{new}}$ (or immediately at suffix entry when $|E_{\text{new}}|{=}0$), SGLang holds old keys $K^{\text{old}}(E_{\text{old}}), K^{\text{old}}(S)$ and fresh edit keys $K^{\text{new}}(E_{\text{new}})$. Sampling $L_s{=}8$ evenly spaced Full-Attn layers (fixed structural constants $b{=}256, L_s{=}8$, 0 learned weights), \textbf{\texttt{AgentKV-ZPA-K}} executes one batched pass across all $M = L_s H_{kv}$ layer-head channels over $B = \lfloor |S|/b \rfloor$ full suffix blocks (trailing $|S| \bmod b$ tokens are excluded from scoring; final $t_{\text{tail}}{=}16$ tokens are unconditionally prefilled):
 \begin{enumerate}
-  \item \textbf{Universal fp64-Phase UnRoPE:} Invert split-half RoPE by $-p$ in fp64 phase precision (preventing phase wraparound loss at $32\text{K}+$ positions) on $K^{\text{old}}(E_{\text{old}})$, $K^{\text{new}}(E_{\text{new}})$, and $K^{\text{old}}(S_{1:Bb})$---supporting 100\% Full-RoPE (Qwen3), 25\% Partial-RoPE (Qwen3.5/3.6), and Llama-3 piecewise frequency scaling~\citep{dubey2024llama3}---and $L_2$-normalize along head dimension $D$ to obtain unit content keys $\hat{k}_{m,p}$.
-  \item \textbf{2D-Tiled Token-Max Cross-Edit Affinity:} Stack all $M$ channels and tile across \emph{both} suffix chunks ($c_s{=}2048$) and edit chunks ($c_e{=}256$), strictly bounding transient FP32 similarity memory to $M \cdot c_s \cdot c_e \cdot 4\text{ B} \le \mathbf{128\text{ MiB}}$ at $M{=}64$ \emph{independently of suffix length $|S|$}. For each suffix token $t \in [1, Bb]$:
+  \item \textbf{Universal fp64-Phase UnRoPE:} Invert split-half RoPE by $-p$ in fp64 phase precision (preventing phase wraparound at $32\text{K}+$ positions) on $K^{\text{old}}(E_{\text{old}})$, $K^{\text{new}}(E_{\text{new}})$, and $K^{\text{old}}(S_{1:Bb})$---supporting 100\% Full-RoPE (Qwen3), 25\% Partial-RoPE (Qwen3.5/3.6), and Llama-3 piecewise frequency scaling~\citep{dubey2024llama3}---and $L_2$-normalize along head dimension $D$ to unit content keys $\hat{k}_{m,p}$.
+  \item \textbf{2D-Tiled Token-Max Cross-Edit Affinity:} Stack all $M$ channels and tile across \emph{both} suffix chunks ($c_s{=}2048$) and edit chunks ($c_e{=}256$), bounding transient FP32 similarity memory to $M \cdot c_s \cdot c_e \cdot 4\text{ B} \le \mathbf{128\text{ MiB}}$ at $M{=}64$ \emph{independently of $|S|$}. For each $t \in [1, Bb]$:
   \begin{equation}
   \label{eq:affinity}
   \begin{aligned}
@@ -120,8 +119,8 @@ Streaming probes incur repeated HBM weight reads and suffer the \emph{Cold-Conte
   a_{m}^{\text{new}}(t) &= \max_{e \in E_{\text{new}}} \langle \hat{k}_{m,t}, \hat{k}_{m,e}\rangle,
   \end{aligned}
   \end{equation}
-  setting $a_m^{\text{old}}(t) \equiv 0$ on pure insertions ($|E_{\text{old}}|{=}0$) and $a_m^{\text{new}}(t) \equiv 0$ on pure deletions ($|E_{\text{new}}|{=}0$), with $\delta_{m}(t) = |a_{m}^{\text{new}}(t) - a_{m}^{\text{old}}(t)|$. Within each 256-token block $b \in \{1,\dots,B\}$, pool 8 needle-preserving statistics ($\max$, $\mathrm{top4}$ mean, and $\mathrm{mean}$ of $a^{\text{old}}, a^{\text{new}}$, plus $\max$ and $\mathrm{top4}$ mean of $\delta$, where $\mathrm{top4}$ averages the 4 largest token values in block $b$) into $F_b \in \mathbb{R}^{8M}$.
-  \item \textbf{Per-Sequence Population Z-Score Fusion \& Multi-Rank Reduction:} For $B{=}0$ ($|S|{<}256$), routing is skipped; for $B{=}1$ or identical edits ($|E_{\text{old}}|{=}|E_{\text{new}}|{=}0$), $s_1 \leftarrow 0$. For $B \ge 2$, standardize each channel across the $B$ blocks using population standard deviation $\sigma_c = \sqrt{\frac{1}{B}\sum_{b=1}^B (F_{b,c}-\mu_c)^2}$ ($\epsilon{=}10^{-5}$) and average uniformly:
+  with $a_m^{\text{old}}(t) \equiv 0$ if $|E_{\text{old}}|{=}0$, $a_m^{\text{new}}(t) \equiv 0$ if $|E_{\text{new}}|{=}0$, and $\delta_{m}(t) = |a_{m}^{\text{new}}(t) - a_{m}^{\text{old}}(t)|$. Within each block $b$, pool 8 needle-preserving statistics ($\max$, $\mathrm{top4}$ mean, and $\mathrm{mean}$ of $a^{\text{old}}, a^{\text{new}}$, plus $\max$ and $\mathrm{top4}$ mean of $\delta$) into $F_b \in \mathbb{R}^{8M}$.
+  \item \textbf{Population Z-Score Fusion \& Multi-Rank Reduction:} For $B{=}0$ ($|S|{<}256$), routing is skipped; for $B{=}1$ or $|E_{\text{old}}|{=}|E_{\text{new}}|{=}0$, $s_1 \leftarrow 0$. For $B \ge 2$, standardize each channel across blocks via population standard deviation $\sigma_c = \sqrt{\frac{1}{B}\sum_{b=1}^B (F_{b,c}-\mu_c)^2}$ ($\epsilon{=}10^{-5}$):
   \begin{equation}
   \label{eq:zpak}
   \begin{aligned}
@@ -130,80 +129,19 @@ Streaming probes incur repeated HBM weight reads and suffer the \emph{Cold-Conte
   s_b &= \frac{\bar{Z}_b - \mu_{\bar{Z}}}{\sigma_{\bar{Z}} + \epsilon}.
   \end{aligned}
   \end{equation}
-  Under tensor parallelism ($\text{TP}{>}1$), each rank computes its local KV-head channel sum $\sum_{c \in \mathcal{C}_r} Z_{b,c}$ and aggregates via a single \texttt{all\_reduce} + rank-0 broadcast, yielding bit-identical global plans to $\text{TP}{=}1$.
+  Under tensor parallelism ($\text{TP}{>}1$), each rank sums its local KV-head channels $\sum_{c \in \mathcal{C}_r} Z_{b,c}$ and aggregates via one \texttt{all\_reduce}, ensuring cross-rank plan consensus.
 \end{enumerate}
-For positive nominal budget $\rho > 0$ (default $\rho{=}0.15$), the router selects $k = \max(1, \mathrm{round}(\rho B))$ highest-scoring blocks ($k{=}0$ if $\rho{=}0$, no edit, or gated below \texttt{min\_diff}). Crucially, unrotated $K$-only beats $K{+}V$ and explicit graph propagation ($\beta{=}0.35$) because keys are trained as sharp content-addressing indices while mid/late-layer Turn-0 keys already encode contextualized attention to upstream 1-hop blocks, recalling $50.0\%\text{--}55.0\%$ of 2-hop callers directly (\S\ref{sec:eval_ablation}).
+For budget $\rho > 0$ (default $\rho{=}0.15$), the router selects $k = \max(1, \mathrm{round}(\rho B))$ top blocks ($k{=}0$ if $\rho{=}0$, empty, or gated). Unrotated $K$-only beats $K{+}V$ and graph propagation ($\beta{=}0.35$) because keys serve as sharp content-addressing indices while mid/late-layer Turn-0 keys already encode attention to upstream 1-hop blocks, recalling $50.0\%\text{--}55.0\%$ of 2-hop callers directly (Section~\ref{sec:eval_ablation}).
 
-\subsection{Symmetric Dual-Architecture Execution \& Pinned-CPU Multi-Turn Persistence}
+\subsection{Symmetric Dual-Architecture Execution \& Persistence}
 \label{sec:execution}
 \paragraph{Zero-Extra-Kernel Intra-Chunk Pinned-CPU Capture.}
-Reducing SGLang's \texttt{chunked-prefill-size} from 1024 to 256 inflates Turn-0 latency $1.8\times\text{--}3.0\times$. Instead, AgentKV hooks SGLang's native 1024-token Triton \texttt{chunk\_gated\_delta\_rule}, which internally materializes recurrent states $h$ on a 64-token grid: we slice $S_c^{\text{old}} = h[0, b+r/64]$ (stored in \texttt{bfloat16}) at aligned stride $s \in \{64, 256, 512\}$ together with 3 pre-convolution columns $\mathrm{Conv}_c^{\text{old}} = z_{c-2:c}^\top$ for exact 4-token \texttt{Conv1d} boundary restoration. Streaming snapshots asynchronously over a dedicated CUDA copy stream to \textbf{pinned host DRAM} (\texttt{side\_device=pinned\_cpu}, \texttt{stride=256}, allocating \texttt{0} GPU tensors in \texttt{LayerHistory} under \texttt{none}/\texttt{frozen}) requires \textbf{0.0\,MB ($0.0\text{ KiB/tok}$) persistent GPU side-cache copy} and $133.65\text{--}133.76\text{ KiB/tok}$ pinned host DRAM ($50.88\text{--}51.32\text{ KiB/tok}$ GDN DRAM at \texttt{stride=512}), with pointer-deduplicated accounting and in-flight LRU session protection.
-
-\paragraph{Cold-Span Contraction Bound, \texttt{gdn\_none}, \& Horizon $H_{\text{decay}}$.}
-Across each cold \texttt{RelocateSpan} $(u, v]$, Full-Attn layers copy $V^{\text{new}}_{(u,v]} \leftarrow V^{\text{old}}_{(u,v]}$ and re-rotate $K^{\text{new}}_{(u,v]} \leftarrow R(\Delta)K^{\text{old}}_{(u,v]}$. For Hybrid GDN layers, absence of positional encoding yields a conditional contraction bound (denoting the uniform decay upper bound by $\bar{\alpha} < 1$ to distinguish it from budget $\rho$):
-\begin{proposition}[Cold-Span GDN Perturbation \& Contraction Bound]
-\label{prop:gdn_bound}
-Let $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$, $B_t = \beta_t v_t k_t^\top$, and $\Phi_{u\to v}^{\text{old}} = A_{u+1}^{\text{old}}\cdots A_v^{\text{old}}$ (right-multiplied forward in time). Since $\|k_t\|_2{=}1$ and $\beta_t \in (0,1)$, $\|I - \beta_t k_t k_t^\top\|_2 = 1$; if $\alpha_t = e^{g_t} \le \bar{\alpha} < 1$ uniformly on $(u, v]$, cold-span projection perturbations satisfy $\|\delta A_t\|_2 \le C_A \varepsilon, \|\delta B_t\|_F \le C_B \varepsilon$, and $\|S_t^{\text{new}}\|_F \le M_S$, then with entry delta $\Delta S_u = S_u^{\text{new}} - S_u^{\text{old}}$:
-\begin{equation}
-\label{eq:exact_transport}
-\begin{aligned}
-S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{old}}_{u\to v}}_{\le \|\Delta S_u\|_F\,\bar{\alpha}^{v-u}} + \mathcal{E}_{u\to v},\\
-\|\mathcal{E}_{u\to v}\|_F &\le \frac{M_S C_A + C_B}{1 - \bar{\alpha}}\,\varepsilon.
-\end{aligned}
-\end{equation}
-At Layer~0, $\delta A_t, \delta B_t = 0$ for $t \ge u{+}4$ once the 4-token \texttt{Conv1d} window clears boundary $u$, while any initial 3-step boundary discrepancy decays by $\bar{\alpha}^{v-u-3}$.
-\end{proposition}
-Proposition~\ref{prop:gdn_bound} motivates three empirical design mechanisms:
-\begin{enumerate}
-  \item \textbf{Zero-Formula Snapshot Restore (\texttt{gdn\_none}):} Because planner coalescing discards cold islands $\le g_{\text{merge}}{=}256$, surviving cold spans are typically hundreds to thousands of tokens long. Restoring $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ directly at $v$ (\textbf{\texttt{gdn\_none}}, default) retains exact local suffix memory without computing or storing differential operators, and empirically avoids subspace mismatch between transported $\Delta S_u$ and un-recomputed cold Full-Attn KV. Even compared against first-order trace-matched \textbf{\texttt{meanfield}} $\widehat{\Phi}^{\text{mf}}_{u\to v} = \exp(\sum_{t=u+1}^{v}[g_t - \beta_t/d_k])I$ (first-order approximation to $\ln(1-\beta_t/d_k)$ for $d_k{=}128$) and Householder \textbf{Compact Block-WY}~\citep{bischof1987wy}, \texttt{gdn\_none} matches or outperforms \texttt{meanfield} across \textbf{6/6 Hybrid-9B suites and by $+2.5\text{ pp}$ on 48-layer Qwen3.6-27B} (\S\ref{sec:eval_qps_gdn}).
-  \item \textbf{Slow-Head Decay Time $\tau_{95}$ \& Optional Horizon $H_{\text{decay}}$:} For ultra-slow heads ($\bar{\alpha} \to 1$, bias-level 95\%-decay scale $\tau_{95}(h) = \ln 20 / [\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$), $\bar{\alpha}^{256}$ need not vanish. While 32-layer Qwen3.5-9B uses $H_{\text{decay}}{=}0$, configuring \texttt{post\_repair\_horizon} $H_{\text{decay}}{=}1536$ on 48-layer Qwen3.6-27B extends the primary repair span rightward to flush cross-layer slow-head smearing on multi-hop QA (lifting 2WikiMQA $+1.89$ F1 and MuSiQue $+1.67$ F1 above $H{=}0$ and surpassing Stock; Table~\ref{tab:unified_core}).
-  \item \textbf{Coordinate-Consistent Multi-Turn Persistence (\texttt{save\_as}):} Within configured \texttt{side\_sessions} LRU capacity, \texttt{save\_as} persists the assembled Full-Attn KV slice and calls \texttt{migrate\_cold\_span} on the left-open interval $(u_{\text{old}}, v_{\text{old}}] \mapsto (u_{\text{new}}, v_{\text{new}}]$: preserving freshly computed hot-span exit checkpoints at $u_{\text{new}}$ while reconstructing shifted cumulative gates, betas, Block-WY intervals, and transported checkpoints across arbitrary multi-turn insertions and deletions.
-\end{enumerate}
-
-\begin{algorithm}[t]
-\caption{AgentKV Live Zero-Probe Routing \& Symmetric Repair (SGLang 0.5.17)}
-\label{alg:agentkv}
-\small
-\begin{algorithmic}[1]
-\REQUIRE Side-cache $\mathcal{M}_{t-1} = (K^{\text{old}}, V^{\text{old}}, \{\mathcal{H}_l^{\text{old}}\})$ with layer-common checkpoints $\mathcal{C}$, request $X_t = P \oplus E_{\text{new}} \oplus S \oplus Q$, budget $\rho{=}0.15$, horizon $H_{\text{decay}}$ (default $0$)
-\STATE Bound $|P| \le \min(s_{\text{old}}, s_{\text{new}})$; prefill $E_{\text{new}}$ to $s_{\text{new}}$ (or route immediately at $s_{\text{new}}$ if prefix-cached / $|E_{\text{new}}|{=}0$)
-\STATE Run 2D-tiled fp64-phase UnRoPE on $L_s{=}8$ Full-Attn layers' keys over $B = \lfloor |S|/256 \rfloor$ blocks; compute $s_b$ via Eqs.~\eqref{eq:affinity}--\eqref{eq:zpak} (with \texttt{all\_reduce} if $\text{TP}{>}1$)
-\STATE Select $k = 0$ if ($\rho{=}0$ or empty/gated edit) else $\max(1, \mathrm{round}(\rho B))$ top blocks; if $H_{\text{decay}}{>}0$ extend first repair by $H_{\text{decay}}$; protect tail $16$ tokens; merge gaps $\le 256$; align cold spans inward to $\mathcal{C}$, drop spans $\le 256$, and keep up to $K_{\max}{=}4$ longest cold \texttt{RelocateSpan}s
-\FOR{each span $(u, v]$ in resulting partition}
-  \IF{cold \texttt{RelocateSpan}}
-    \STATE Full-Attn: splice $V^{\text{old}}_{(u,v]}$ and $R(\Delta)K^{\text{old}}_{(u,v]}$; Hybrid GDN: restore $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ (\texttt{gdn\_none})
-  \ELSE
-    \STATE Hot \texttt{PrefillSpan}: native SGLang FlashInfer / Triton chunked prefill
-  \ENDIF
-\ENDFOR
-\STATE If \texttt{save\_as}, persist assembled $(K^{\text{new}}, V^{\text{new}})$ and migrate cold-span GDN histories on $(u_{\text{old}}, v_{\text{old}}]$ as $\mathcal{M}_t$; prefill $Q$ \& decode
-\end{algorithmic}
-\end{algorithm}
-
-\section{Experimental Evaluation}
-\label{sec:eval}
-We evaluate AgentKV in live \textbf{SGLang~0.5.17} (\texttt{TP=1} across all suites plus live 2-GPU \texttt{TP=2} verification, \texttt{bfloat16}, \texttt{flashinfer}, \texttt{chunked-prefill-size=1024}) on NVIDIA A100-40GB and A800-80GB GPUs across \textbf{4 open-weight models} spanning two model families and two attention architectures: Dense \textbf{Qwen3-8B}~\citep{qwen2025qwen3}, Cross-Family Dense \textbf{Meta Llama-3.1-8B-Instruct}~\citep{dubey2024llama3}, Hybrid \textbf{Qwen3.5-9B} (24 GDN + 8 Full-Attn), and 48-layer Hybrid \textbf{Qwen3.6-27B} (36 GDN + 12 Full-Attn). All request-level telemetry and per-item outputs are archived under \texttt{results/}; \texttt{AgentKVShift} denotes our SGLang streaming-probe reimplementation ($\gamma{=}1$, stride/probe $512/16$ on Dense, $1024/64$ on Hybrid). Because planner gap-merging, GDN stride inward-alignment, prefix/edit prefill, and tail protection add tokens beyond the nominal $\rho{=}15\%$ hot blocks, we explicitly report \textbf{measured realized suffix recompute rates} ($\max(0, 1 - |S_{\text{spliced}}|/|S|)$) alongside nominal $\rho$.
-
-\subsection{Three Mutable-Middle Agent Workflow Benchmarks}
-\label{sec:eval_systems}
-We construct three trace-driven stateful agent workflow benchmarks exercising continuous middle mutations with chained \texttt{save\_as} persistence (Table~\ref{tab:three_systems}, Figure~\ref{fig:systems}):
-\begin{enumerate}
-  \item \textbf{Workflow 1 --- Letta/MemGPT \texttt{<core\_memory>} (\texttt{Letta-8Turn} \& \texttt{Letta-LoCoMo}):} On \texttt{Letta-LoCoMo} (119 multi-session QA items/model built on official LoCoMo~\citep{maharana2024locomo}), \texttt{Append-Only+RadixCache} hits prefixes on a single additive update ($11.4\times\text{--}13.8\times$) at the cost of $+1{,}083\text{--}1{,}111$ extra stale tokens, while in-place \textbf{AgentKV} adds $+0$ token bloat at $1.86\times\text{--}2.49\times$ TTFT ($23.5\%\text{--}31.1\%$ GT evidence Hit$\ge$1; router $94\text{--}116\text{ ms}$ on $\sim 26\text{K}$ pinned-CPU keys). Across 8 consecutive alternating conflicting \texttt{core\_memory\_replace} turns (\texttt{Letta-8Turn}: $320$ turns/mode on 8B, Llama-3.1, and 9B; $160$ turns on 27B), \texttt{Append-Only+Radix} suffers severe \textbf{context poisoning}: overall accuracy drops \textbf{$-20.94\text{ pp}$} on Qwen3-8B ($80.00\% \to 59.06\%$), \textbf{$-30.94\text{ pp}$} on Llama-3.1-8B ($81.25\% \to 50.31\%$), and \textbf{$-20.94\text{ pp}$} on Hybrid 9B ($90.00\% \to 69.06\%$). Meanwhile, \texttt{SCR} and \texttt{AgentKVShift} fail on odd mutated-state turns ($T_7{=}22.5\%/10.0\%/12.5\%/5.0\%$ on 8B/Llama/9B/27B), yielding $49.69\%\text{--}56.25\%$ overall EM. \textbf{AgentKV} sustains high accuracy on \emph{both} odd mutated turns ($T_7{=}80.0\%/65.0\%/72.5\%/95.0\%$) and even turns across all 4 models: \textbf{79.38\%} on Qwen3-8B ($+20.32\text{ pp}$ vs.\ Append, $2.02\times$, session-clustered $p_{\text{sess}}{=}0.0001$ vs.\ Append \& Shift), \textbf{77.50\%} on Llama-3.1-8B ($+27.19\text{ pp}$ vs.\ Append, $2.69\times$), \textbf{87.19\%} on Hybrid 9B ($+18.13\text{ pp}$ vs.\ Append, $+30.94\text{ pp}$ vs.\ SCR, $1.70\times$, $p_{\text{sess}}{=}0.0001$), and \textbf{96.88\%} ($>$ Stock $96.25\%$, $+45.63\text{ pp}$ vs.\ SCR) on 48-layer Qwen3.6-27B ($2.56\times$ at $H{=}0$; $2.32\times$ at $H{=}1536$). In a paired \textbf{same-target-prompt \texttt{Stock+RadixCache}} control ($20{\times}8{=}160$ turns, RadixCache active without inter-turn flush), because \texttt{<core\_memory>} sits immediately after the $\sim 180\text{--}210$-token system header $P$, any middle edit invalidates RadixAttention's exact-prefix tree across all $\sim 12\text{K}$ suffix tokens on Dense models ($181.4\text{ tok} = 1.38\%$ total-token hit on 8B; $209.3\text{ tok} = 1.66\%$ on Llama-3.1, $\sum\text{cached}/\sum\text{prompt}$) while under our default SGLang~0.5.17 configuration (\texttt{mamba\_radix\_cache=auto}) Hybrid 9B records $0/320$ cached tokens ($0.00\%$), forcing \texttt{Stock+Radix} to re-prefill $>98\%$ of each turn; AgentKV matches $100\%$ Stock+Radix accuracy on 8B ($82.50\%$ @ $1.78\times$ TTFT) and reaches $90.00\%$ ($T_8{=}100\%$) on 9B, delivering \textbf{1.53$\times$ (8B A100: $8.99\text{s}$ vs.\ $13.76\text{s}$)}, \textbf{1.38$\times$ (9B A100: $9.64\text{s}$ vs.\ $13.29\text{s}$)}, and \textbf{2.75$\times$ (9B A800 async-DMA: $6.88\text{s}$ vs.\ $18.93\text{s}$)} net $T_0 + \sum_{t=1}^8 T_t$ chain wall-clock speedup including Turn-0 capture and all \texttt{save\_as} writes.
-  \item \textbf{Workflow 2 --- Aider Editable File Buffer (\texttt{Aider-TDD} \& \texttt{Aider-SWE}):} Across 20 multi-file Python workspaces verified by \texttt{python3 -m unittest} (\texttt{Aider-TDD}, where Turn-1 splices from Turn-0 and failed tests trigger up to 2 full-prefill retry turns), stale suffixes drop \texttt{SCR} and \texttt{AgentKVShift} Turn-1 pass rate from $75.0\% \to 60.0\%$ on 8B and from $50.0\% \to \mathbf{10.0\%}$ on 9B. \textbf{AgentKV} recovers \textbf{75.0\%/75.0\%} ($1.90\times$ $T_1$ TTFT, cutting mean total episode wall-clock by \textbf{23.9\%}: $2{,}719 \to 2{,}070\text{ ms}$) on 8B and \textbf{85.0\%/45.0\%} (\textbf{$+35.0\text{ pp}$ $T_1$ pass}, $1.52\times$ $T_1$ TTFT, cutting mean episode wall-clock below \emph{both} Stock $2{,}866\text{ ms}$ and SCR $2{,}878\text{ ms}$ to \textbf{$2{,}543\text{ ms}$}) on 9B. On 79 chained whole-file SWE rewrite rounds (\texttt{Aider-SWE}, 16 sessions where large $|E_{\text{new}}|$ yields $30.3\%\text{--}35.7\%$ realized recompute), AgentKV matches Stock on Hybrid 9B ($16.46\%$ @ $1.17\times$ vs.\ Shift $15.19\%$ @ $0.59\times$) while trading near break-even on Dense 8B ($13.92\%$ @ $0.87\times$ vs.\ Stock $15.19\%$ and Shift $10.13\%$ @ $0.26\times$).
-  \item \textbf{Workflow 3 --- OpenHands Sliding Compaction (\texttt{OpenHands-6S}):} Compacting older tool outputs shifts $S$ by $\Delta \approx -1{,}050$ tokens every step across 144 chained steps ($24 \times 6$). \texttt{AgentKVShift} drops to $22.92\%$ ($0.35\times$) on 8B and $58.33\%$ ($0.76\times$) on 9B, and \texttt{SCR} drops to $48.61\% / 51.39\%$. \textbf{AgentKV} reaches \textbf{70.14\%} ($+21.53\text{ pp}$ vs.\ SCR, $+47.22\text{ pp}$ vs.\ Shift, $1.92\times$) on 8B and \textbf{77.78\%} ($+26.39\text{ pp}$ vs.\ SCR, $+19.45\text{ pp}$ vs.\ Shift, $1.50\times$) on 9B.
-\end{enumerate}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/fig7_multiturn_systems_en.pdf}
-\caption{\textbf{Mutable-Middle Agent Workflow Benchmarks (\texttt{pinned\_cpu}, 0.0\,MB persistent GPU side-cache):} (a) \texttt{Letta-8Turn} per-turn accuracy on Hybrid 9B across 8 alternating \texttt{core\_memory\_replace} turns showing \texttt{Append+Radix} context poisoning and \texttt{SCR}/\texttt{Shift} odd-turn collapse vs.\ \textbf{AgentKV} ($T_7{=}72.5\%, T_8{=}100\%$); (b) accuracy and Turn-1 TTFT speedup across \texttt{Letta-8Turn}, \texttt{Aider-TDD}, and \texttt{OpenHands-6S}.}
-\label{fig:systems}
-\end{figure*}
+Reducing SGLang's \texttt{chunked-prefill-size} from 1024 to 256 inflates Turn-0 latency $1.8\times\text{--}3.0\times$. Instead, AgentKV hooks SGLang's native 1024-token Triton \texttt{chunk\_gated\_delta\_rule}, which materializes internal recurrent states $h$ on a 64-token grid: we slice $S_c^{\text{old}} = h[0, b+r/64]$ (\texttt{bfloat16}) at aligned stride $s \in \{64, 256, 512\}$ with 3 pre-convolution columns $\mathrm{Conv}_c^{\text{old}} = z_{c-2:c}^\top$ for exact 4-token \texttt{Conv1d} restoration. Asynchronous DMA over a dedicated copy stream to \textbf{pinned host DRAM} (\texttt{side\_device=pinned\_cpu, stride=256}, allocating \texttt{0} GPU tensors in \texttt{LayerHistory} under \texttt{none}/\texttt{frozen}) uses \textbf{0.0\,MB ($0.0\text{ KiB/tok}$) persistent GPU side-cache copy} and $133.65\text{--}133.76\text{ KiB/tok}$ pinned DRAM ($50.88\text{--}51.32\text{ KiB/tok}$ GDN DRAM at \texttt{stride=512}), with pointer-deduplicated accounting and in-flight LRU session protection.
 
 \begin{table*}[t]
-\centering
 \caption{Three mutable-middle agent workflow benchmarks in live \textbf{SGLang~0.5.17} (\texttt{pinned\_cpu, stride=256}, \textbf{0.0\,MB persistent GPU side-cache}, chained \texttt{save\_as}). \texttt{Append+Radix} appends updates ($+1.1\text{K}$ extra tokens/edit) and is inapplicable to sliding compaction.}
 \label{tab:three_systems}
+\centering
 \footnotesize
 \setlength{\tabcolsep}{3.3pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
@@ -236,26 +174,70 @@ Workflow Benchmark (Chained Scale) & Model & \texttt{Stock} (100\%) & \texttt{Ap
 \end{tabular}}
 \end{table*}
 
-\subsection{Cross-Family \& 48-Layer Unified Benchmarks and 7-Point \texorpdfstring{$\rho$}{rho} Budget Curve}
-\label{sec:eval_core}
-Table~\ref{tab:unified_core} reports single-edit benchmarks across all 4 models at strictly fixed nominal budget $\rho{=}15\%$ (including LongBench~\citep{bai2024longbench} 2WikiMultihopQA~\citep{ho20202wikimqa}, MuSiQue~\citep{trivedi2022musique}, and RepoBench-P~\citep{liu2024repobench}; $n{=}100$/task on 8B/Llama/9B, $n{=}60$/task on 27B), while Figure~\ref{fig:rho_pareto} plots the same-machine A100 7-point budget curve $\rho \in \{0\%, 5\%, 10\%, 15\%, 20\%, 25\%, 30\%\}$:
-\begin{itemize}
-  \item \textbf{Cross-Architecture \& Cross-Family Generality ($\rho{=}15\%$):} On \textbf{Dense Qwen3-8B} (A100), \texttt{ZPA-K} ($\rho{=}15\%$, realized suffix recompute $19.2\%\text{--}21.8\%$) exceeds 100\% full-recompute \texttt{Stock} on 3-suite macro EM (\textbf{58.01\% vs.\ 57.53\%}, $+0.48\text{ pp}$, with $70.73\%$ vs.\ $68.29\%$ on CompAct-Bench and $23.31\%$ vs.\ $21.80\%$ on LME-MS @ $1.60\times\text{--}3.90\times$ across the 6 suites) and lifts MuSiQue above Stock ($36.23$ vs.\ $36.09$ F1 @ $1.68\times$). On \textbf{Meta Llama-3.1-8B-Instruct} (A800, \texttt{pinned\_cpu}), \texttt{ZPA-K} (realized $17.7\%\text{--}21.0\%$) gains \textbf{$+50.0\text{ pp}$ over SCR and Shift} on $M1{+}M2$ ($12.50\% \to 62.50\%$, $M2{=}100\%$ @ $3.18\times$), recovers $+7.32\text{ pp}$ on CompAct-Bench ($78.05\%$ @ $3.20\times$), and \textbf{surpasses Stock on LongMemEval MS} ($21.05\%$ EM / $18.57$ F1 vs.\ $20.30\% / 18.56$ @ $1.81\times$).
-  \item \textbf{Hybrid 9B \& 48-Layer 27B Unified Under \texttt{gdn\_none}:} On \textbf{Hybrid Qwen3.5-9B} (A100, \texttt{pinned\_cpu, stride=256}), \texttt{ZPA-K + gdn\_none} ($\rho{=}15\%$, realized $25.7\%\text{--}30.5\%$ due to 256-token GDN grid alignment) reaches \textbf{80.00\%} on $M1{+}M2$ ($=$ Stock, $+60.0\text{ pp}$ vs.\ Shift), \textbf{92.68\%} ($>$ Stock $90.24\%$) on CompAct-Bench, and \textbf{66.33\%} 3-suite macro EM ($97.3\%$ recovery of SCR's drop to $50.20\%$) at $1.24\times\text{--}2.05\times$ ($28.85$ F1 on A100 at $\rho{=}25\%$; on A800 \texttt{s64\_gpu}, $2.63\times\text{--}2.69\times$ and $31.25$ F1 at $\rho{=}25\%$). On \textbf{48-layer Qwen3.6-27B} (A800, \texttt{pinned\_cpu}), \texttt{ZPA-K + gdn\_none} lifts $M1{+}M2$ from $42.50\% \to \mathbf{90.00\%}$ ($+47.5\text{ pp}$, beating \texttt{meanfield} $87.50\%$ by $+2.5\text{ pp}$ @ $2.72\times$ [$H{=}0$] / $2.50\times$ [$H{=}1536$]), matches Stock on CompAct-Bench ($87.80\%$ @ $2.48\times\text{--}2.56\times$), and at $H{=}1536$ \textbf{surpasses Stock on both 2WikiMQA ($71.40$ vs.\ $70.57$ F1) and MuSiQue ($60.45$ vs.\ $59.61$ F1)} (trading higher realized recompute $38.9\%\text{--}61.0\%$ on shorter LongBench suffixes for $+1.7\text{--}1.9$ F1 over $H{=}0$).
-  \item \textbf{Pareto Knee at $\rho \in [10\%, 15\%]$ \& Paired Clean-Edit Control:} In Figure~\ref{fig:rho_pareto} (same-machine A100), Dense 8B hits $80.00\%$ at $\rho{=}5\%$ ($6.64\times$) and matches \textbf{100\% Stock ($82.50\%$)} at $\rho{=}10\%$ ($4.97\times$); Hybrid 9B reaches \textbf{100\% Stock ($80.00\%$)} at $\rho{=}15\%$ ($2.01\times$, \texttt{pinned\_cpu}). Against paired same-prompt \texttt{Stock+RadixCache} on unrelated clean edits (\texttt{cb\_clean}, $n{=}72$, where RadixCache hits only $0.33\% / 0.0\%$ prefix tokens), default $\rho{=}15\%$ preserves $90.28\%$ ($=$ Stock @ $2.48\times$) on 8B and $95.83\%$ ($>$ Stock $94.44\%$ @ $1.95\times$) on 9B, while caller-specified $\rho{=}0\%$ reaches $4.57\times$ ($276.6\text{ ms}$) on 8B and $5.50\times$ ($210.7\text{ ms}$) on 9B (we do not claim automatic scalar affinity gating, as global token-head maxima $\max\delta \in [0.15, 0.28]$ exceed $0.035$ on shared syntax tokens).
-\end{itemize}
+\paragraph{Cold-Span Contraction Bound, \texttt{gdn\_none}, \& $H_{\text{decay}}$.}
+Across each cold \texttt{RelocateSpan} $(u, v]$, Full-Attn layers copy $V^{\text{new}}_{(u,v]} \leftarrow V^{\text{old}}_{(u,v]}$ and re-rotate $K^{\text{new}}_{(u,v]} \leftarrow R(\Delta)K^{\text{old}}_{(u,v]}$. For Hybrid GDN layers, denoting the uniform step-decay bound by $\bar{\alpha} < 1$ (distinct from budget $\rho$):
+\begin{proposition}[Cold-Span GDN Perturbation Bound]
+\label{prop:gdn_bound}
+Let $A_t = \alpha_t(I - \beta_t k_t k_t^\top)$, $B_t = \beta_t v_t k_t^\top$, and $\Phi_{u\to v}^{\text{old}} = A_{u+1}^{\text{old}}\cdots A_v^{\text{old}}$. Since $\|k_t\|_2{=}1$ and $\beta_t \in (0,1)$, $\|I - \beta_t k_t k_t^\top\|_2 = 1$; if $\alpha_t = e^{g_t} \le \bar{\alpha} < 1$ on $(u, v]$, $\|\delta A_t\|_2 \le C_A \varepsilon, \|\delta B_t\|_F \le C_B \varepsilon$, and $\|S_t^{\text{new}}\|_F \le M_S$, then for entry delta $\Delta S_u = S_u^{\text{new}} - S_u^{\text{old}}$:
+\begin{equation}
+\label{eq:exact_transport}
+\begin{aligned}
+S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{old}}_{u\to v}}_{\le \|\Delta S_u\|_F\,\bar{\alpha}^{v-u}} + \mathcal{E}_{u\to v},\\
+\|\mathcal{E}_{u\to v}\|_F &\le \frac{M_S C_A + C_B}{1 - \bar{\alpha}}\,\varepsilon.
+\end{aligned}
+\end{equation}
+At Layer~0, $\delta A_t, \delta B_t = 0$ for $t \ge u{+}4$ once \texttt{Conv1d} clears $u$, while initial 3-step boundary error decays by $\bar{\alpha}^{v-u-3}$.
+\end{proposition}
+Proposition~\ref{prop:gdn_bound} motivates three mechanisms (Algorithm~\ref{alg:agentkv}): (1) \textbf{Zero-Formula Snapshot Restore (\texttt{gdn\_none}, default):} planner coalescing drops cold islands $\le 256$, so restoring $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ directly at $v$ retains local suffix memory while avoiding subspace mismatch between transported $\Delta S_u$ and un-recomputed cold Full-Attn KV, matching or beating first-order trace-matched \textbf{\texttt{meanfield}} $\widehat{\Phi}^{\text{mf}}_{u\to v} = \exp(\sum_{t=u+1}^{v}[g_t - \beta_t/d_k])I$ and Householder \textbf{Block-WY}~\citep{bischof1987wy} across \textbf{6/6 Hybrid-9B suites and $+2.5\text{ pp}$ on 48-layer Qwen3.6-27B}; (2) \textbf{Slow-Head Horizon $H_{\text{decay}}$:} for ultra-slow heads ($\bar{\alpha} \to 1$, bias-level $\tau_{95}(h) = \ln 20 / [\exp(A_{\log,h})\mathrm{softplus}(b_{\Delta t,h})]$), setting $H_{\text{decay}}{=}1536$ on 48-layer Qwen3.6-27B ($H_{\text{decay}}{=}0$ on 32-layer 9B) extends the primary repair rightward to flush cross-layer smearing ($+1.89$ / $+1.67$ F1 on 2WikiMQA / MuSiQue); and (3) \textbf{Coordinate-Consistent \texttt{save\_as}:} within \texttt{side\_sessions} LRU capacity, \texttt{migrate\_cold\_span} maps $(u_{\text{old}}, v_{\text{old}}] \mapsto (u_{\text{new}}, v_{\text{new}}]$, preserving fresh hot exits at $u_{\text{new}}$ while shifting cumulative gates, betas, WY intervals, and internal checkpoints across multi-turn insertions and deletions.
+
+\begin{algorithm}[t]
+\caption{AgentKV Live Zero-Probe Routing \& Repair}
+\label{alg:agentkv}
+\small
+\begin{algorithmic}[1]
+\REQUIRE Side-cache $\mathcal{M}_{t-1} = (K^{\text{old}}, V^{\text{old}}, \{\mathcal{H}_l^{\text{old}}\})$ with checkpoints $\mathcal{C}$, request $X_t = P \oplus E_{\text{new}} \oplus S \oplus Q$, $\rho{=}0.15$, $H_{\text{decay}}$
+\STATE Bound $|P| \le \min(s_{\text{old}}, s_{\text{new}})$; prefill $E_{\text{new}}$ to $s_{\text{new}}$ (or route at $s_{\text{new}}$ if prefix-cached / $|E_{\text{new}}|{=}0$)
+\STATE 2D-tiled fp64 UnRoPE on $L_s{=}8$ Full-Attn layers over $B = \lfloor |S|/256 \rfloor$ blocks; score $s_b$ via Eqs.~\eqref{eq:affinity}--\eqref{eq:zpak} (\texttt{all\_reduce} if $\text{TP}{>}1$)
+\STATE Pick $k{=}0$ if ($\rho{=}0$ or empty/gated) else $\max(1, \mathrm{round}(\rho B))$ top blocks; extend first repair by $H_{\text{decay}}$; protect tail $16$ tok; merge gaps $\le 256$; align cold spans inward to $\mathcal{C}$, drop $\le 256$, keep $\le 4$ longest cold \texttt{RelocateSpan}s
+\FOR{each span $(u, v]$ in partition}
+  \IF{cold \texttt{RelocateSpan}}
+    \STATE Full-Attn: copy $V^{\text{old}}_{(u,v]}$ \& $R(\Delta)K^{\text{old}}_{(u,v]}$; GDN: restore $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$ (\texttt{gdn\_none})
+  \ELSE
+    \STATE Hot \texttt{PrefillSpan}: native FlashInfer / Triton prefill
+  \ENDIF
+\ENDFOR
+\STATE If \texttt{save\_as}, persist $(K^{\text{new}}, V^{\text{new}})$ and migrate cold GDN histories on $(u_{\text{old}}, v_{\text{old}}]$ as $\mathcal{M}_t$; prefill $Q$ \& decode
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Evaluation}
+\label{sec:eval}
+We evaluate AgentKV in live \textbf{SGLang~0.5.17} (\texttt{TP=1} across all suites plus live 2-GPU \texttt{TP=2} verification, \texttt{bfloat16}, \texttt{flashinfer}, \texttt{chunked-prefill-size=1024}) on NVIDIA A100-40GB and A800-80GB GPUs across \textbf{4 open-weight models} spanning two families and two architectures: Dense \textbf{Qwen3-8B}~\citep{qwen2025qwen3}, Dense \textbf{Meta Llama-3.1-8B-Instruct}~\citep{dubey2024llama3}, Hybrid \textbf{Qwen3.5-9B} (24 GDN + 8 Full-Attn), and 48-layer Hybrid \textbf{Qwen3.6-27B} (36 GDN + 12 Full-Attn). All request-level telemetry and per-item logs are archived under \texttt{results/}; \texttt{AgentKVShift} denotes our SGLang streaming-probe reimplementation ($\gamma{=}1$, stride/probe $512/16$ Dense, $1024/64$ Hybrid). Alongside nominal $\rho{=}15\%$, we report \textbf{measured realized suffix recompute} ($\max(0, 1 - |S_{\text{spliced}}|/|S|)$).
+
+\subsection{Three Mutable-Middle Agent Workflow Benchmarks}
+\label{sec:eval_systems}
+Table~\ref{tab:three_systems} and Figure~\ref{fig:systems} evaluate three trace-driven stateful agent workflows with chained \texttt{save\_as} persistence:
+
+\paragraph{Workflow 1A: Letta/MemGPT \texttt{<core\_memory>}.}
+On \texttt{Letta-LoCoMo} ($119$ multi-session QA items/model from LoCoMo~\citep{maharana2024locomo}), \texttt{Append+Radix} hits prefixes on a single additive edit ($11.4\times\text{--}13.8\times$) but adds $+1{,}083\text{--}1{,}111$ stale tokens, whereas in-place \textbf{AgentKV} adds $+0$ bloat at $1.86\times\text{--}2.49\times$ TTFT ($23.5\%\text{--}31.1\%$ GT Hit$\ge$1; router $94\text{--}116\text{ ms}$ on $\sim 26\text{K}$ pinned-CPU keys). Across 8 alternating conflicting \texttt{core\_memory\_replace} turns (\texttt{Letta-8Turn}: $320$ turns/mode on 8B/Llama/9B; $160$ on 27B), \texttt{Append+Radix} suffers \textbf{context poisoning}: accuracy drops \textbf{$-20.94\text{ pp}$} on Qwen3-8B ($80.00\% \to 59.06\%$), \textbf{$-30.94\text{ pp}$} on Llama-3.1-8B ($81.25\% \to 50.31\%$), and \textbf{$-20.94\text{ pp}$} on Hybrid 9B ($90.00\% \to 69.06\%$). \texttt{SCR} and \texttt{Shift} collapse on odd mutated turns ($T_7{=}22.5\%/10.0\%/12.5\%/5.0\%$), whereas \textbf{AgentKV} sustains both odd ($T_7{=}80.0\%/65.0\%/72.5\%/95.0\%$) and even turns: \textbf{79.38\%} on Qwen3-8B ($+20.32\text{ pp}$ vs.\ Append, $2.02\times$, session-clustered $p_{\text{sess}}{=}0.0001$ vs.\ Append \& Shift), \textbf{77.50\%} on Llama-3.1-8B ($+27.19\text{ pp}$, $2.69\times$), \textbf{87.19\%} on Hybrid 9B ($+18.13\text{ pp}$ vs.\ Append, $+30.94\text{ pp}$ vs.\ SCR, $1.70\times$, $p_{\text{sess}}{=}0.0001$), and \textbf{96.88\%} ($>$ Stock $96.25\%$, $+45.63\text{ pp}$ vs.\ SCR) on Qwen3.6-27B ($2.56\times$ [$H{=}0$]; $2.32\times$ [$H{=}1536$]).
+
+\paragraph{Workflow 1B: Paired Same-Prompt \texttt{Stock+RadixCache}.}
+In a paired same-target-prompt \texttt{Stock+RadixCache} control ($20{\times}8{=}160$ turns, no inter-turn flush), because \texttt{<core\_memory>} sits immediately after the $\sim 180\text{--}210$-tok system header $P$, middle edits invalidate Radix prefixes across all $\sim 12\text{K}$ suffix tokens ($181.4\text{ tok} = 1.38\%$ total-token hit on 8B; $209.3\text{ tok} = 1.66\%$ on Llama-3.1; $0/320 = 0.00\%$ on Hybrid 9B under default \texttt{mamba\_radix\_cache=auto}); AgentKV matches Stock+Radix on 8B ($82.50\%$ @ $1.78\times$ TTFT) and reaches $90.00\%$ ($T_8{=}100\%$) on 9B, yielding \textbf{1.53$\times$ (8B A100: $8.99\text{s}$ vs.\ $13.76\text{s}$)}, \textbf{1.38$\times$ (9B A100: $9.64\text{s}$ vs.\ $13.29\text{s}$)}, and \textbf{2.75$\times$ (9B A800 async-DMA: $6.88\text{s}$ vs.\ $18.93\text{s}$)} net $T_0 + \sum_{t=1}^8 T_t$ wall-clock speedup including Turn-0 capture and \texttt{save\_as}.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig6_rho_pareto_en.pdf}
-\caption{\textbf{Same-Machine A100 7-Point Nominal Budget Curve $\rho \in [0\%, 30\%]$} for batched \texttt{AgentKV-ZPA-K}: (a) Exact Match accuracy vs.\ $\rho$ reaching 100\% Stock parity at $\rho{=}10\%$ on Dense 8B ($82.5\%$) and $\rho{=}15\%$ on Hybrid 9B ($80.0\%$); (b) Turn-1 TTFT speedup vs.\ $\rho$ on A100 ($4.97\times$ at $\rho{=}10\%$, $3.90\times$ at $\rho{=}15\%$ on 8B \texttt{side=gpu}; $2.01\times$ at $\rho{=}15\%$ on 9B \texttt{pinned\_cpu}).}
-\label{fig:rho_pareto}
+\includegraphics[width=0.96\textwidth]{figures/fig7_multiturn_systems_en.pdf}
+\caption{\textbf{Mutable-Middle Agent Workflow Benchmarks (\texttt{pinned\_cpu}, 0.0\,MB persistent GPU side-cache):} (a) \texttt{Letta-8Turn} per-turn accuracy on Hybrid 9B across 8 alternating \texttt{core\_memory\_replace} turns showing \texttt{Append+Radix} context poisoning and \texttt{SCR}/\texttt{Shift} odd-turn collapse vs.\ \textbf{AgentKV} ($T_7{=}72.5\%, T_8{=}100\%$); (b) accuracy and Turn-1 TTFT speedup across \texttt{Letta-8Turn}, \texttt{Aider-TDD}, and \texttt{OpenHands-6S}.}
+\label{fig:systems}
 \end{figure*}
 
+\paragraph{Workflows 2 \& 3: Aider File Buffer \& OpenHands Compaction.}
+Across 20 multi-file Python repos verified by \texttt{unittest} (\texttt{Aider-TDD}, up to 2 full-prefill retries on failure), stale suffixes drop \texttt{SCR}/\texttt{Shift} Turn-1 pass rate from $75.0\% \to 60.0\%$ (8B) and $50.0\% \to 10.0\%$ (9B); \textbf{AgentKV} recovers \textbf{75.0\%/75.0\%} ($1.90\times$ $T_1$ TTFT, \textbf{$-23.9\%$} episode time: $2{,}719 \to 2{,}070\text{ ms}$) on 8B and \textbf{85.0\%/45.0\%} (\textbf{$+35.0\text{ pp}$ $T_1$ pass}, $1.52\times$, cutting episode time below Stock $2{,}866\text{ ms}$ and SCR $2{,}878\text{ ms}$ to $2{,}543\text{ ms}$) on 9B. On 79 chained whole-file SWE rewrites (\texttt{Aider-SWE}, $30.3\%\text{--}35.7\%$ realized recompute), AgentKV matches Stock on 9B ($16.46\%$ @ $1.17\times$) while approaching break-even on 8B ($13.92\%$ @ $0.87\times$ vs.\ Stock $15.19\%$, Shift $10.13\%$ @ $0.26\times$). On 144 chained sliding-compaction steps (\texttt{OpenHands-6S}, $\Delta \approx -1{,}050$ tok/step), \textbf{AgentKV} reaches \textbf{70.14\%} ($+21.53\text{ pp}$ vs.\ SCR, $+47.22\text{ pp}$ vs.\ Shift, $1.92\times$) on 8B and \textbf{77.78\%} ($+26.39\text{ pp}$ vs.\ SCR, $+19.45\text{ pp}$ vs.\ Shift, $1.50\times$) on 9B.
+
 \begin{table*}[t]
-\centering
-\caption{Unified live \textbf{SGLang~0.5.17} single-edit benchmark suite at fixed nominal budget $\rho{=}15\%$ (\texttt{stride=256, ZPA:k\_batch}). Hardware/tier: Qwen3-8B on A100 (\texttt{gpu} core / \texttt{pinned\_cpu} LongBench); Qwen3.5-9B on A100 (\texttt{pinned\_cpu}); Llama-3.1-8B and Qwen3.6-27B on A800 (\texttt{pinned\_cpu}; 27B LongBench $n{=}60$/task vs.\ $100$/task). Speedup Range spans strictly the $\rho{=}15\%$ columns in each row.}
+\caption{Unified live \textbf{SGLang~0.5.17} single-edit benchmark suite at fixed nominal budget $\rho{=}15\%$ (\texttt{stride=256, ZPA:k\_batch}). Hardware/tier: Qwen3-8B on A100 (\texttt{gpu} core / \texttt{pinned\_cpu} LongBench); Qwen3.5-9B on A100 (\texttt{pinned\_cpu}); Llama-3.1-8B and Qwen3.6-27B on A800 (\texttt{pinned\_cpu}; 27B LongBench $n{=}60$/task vs.\ $100$/task). Speedup spans strictly the $\rho{=}15\%$ columns in each row.}
 \label{tab:unified_core}
+\centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llccccccc}
@@ -289,44 +271,106 @@ Model (Hardware) & Live SGLang Mode ($\rho{=}15\%$) & $M1{+}M2$ (40) & CompAct-B
 \end{tabular}}
 \end{table*}
 
-\subsection{Open-Loop Poisson Throughput, Memory Accounting, \& Unified GDN Ablation}
-\label{sec:eval_qps_gdn}
-\paragraph{Open-Loop Poisson Scheduled-Arrival QPS \& Raw HBM Time-Series.}
-Figure~\ref{fig:qps} evaluates 16-session concurrent serving (\texttt{max\_running\_requests=8, pinned\_cpu}) under \textbf{per-request mutable-middle Open-Loop Poisson arrivals}: primary seed $202600$ runs $5\text{ rates}\times 60 = 300$ requests/mode ($1{,}200$ requests across 2 models, with 64-bit \texttt{sha256[:16]} input/edit digests deterministically reconstructed from the mutation recipe and length-verified $1{,}200/1{,}200$ in \path{seed2026_input_digests_300.json}), and replication seeds $202700, 202800$ run $4\text{ rates}\ \{0.5, 1.0, 2.0, 6.0\}\times 30 = 120$ requests/seed/mode ($960$ requests with 64-bit \texttt{sha256[:16]} digests logged live at HTTP dispatch in \path{results/stage2c_closure_a800/}). Prompts are 100\% intra-run unique ($300/300$ and $120/120$) and each server mode starts cleanly (across separate runs, modular perturbation shares $64/240$ target digests per model between $202800$ and $202600$, and arrival-offset RNG $\text{seed\_base}+100\lambda$ is distinct across the 3 seeds at every fixed $\lambda$ though colliding across different $\lambda$ tiers such as $202600@\lambda{=}2$ vs.\ $202700@\lambda{=}1$). Consequently, \texttt{Stock+RadixCache} reuses at most the short shared prefix ($71.0/71\text{ tok}$ [$300/300$] on Llama-3.1-8B; mean $45.45/54\text{ tok}$ [$0\text{--}48\text{ tok}$, $0/300$ full-$P$] on Qwen3.5-9B), with $0/2{,}160$ observed duplicate full-prompt hits ($0/2{,}160$ sub-100\,ms requests; $2{,}160/2{,}160$ generating $16$ tokens). Timing measures scheduled arrival to first generated-token SSE ($\mathrm{TTFT}_{\text{total}} = t_{\text{client\_queue}} + t_{\text{http}}$); across the $960$ Stage-2C requests instrumented with dual-SSE timestamps (the earlier $1{,}200$ Stage-2B requests logged single-metric TTFT only), $960/960$ ($100\%$) carry non-empty visible text on the first generated-token event (\texttt{vis\_minus\_gen\_ttft\_ms}${=}0.00\text{ ms}$ to 2 decimals before per-field rounding; $947/960$ 1-decimal fields are identical and $13/960$ differ by $0.1\text{ ms}$ from two sequential \texttt{perf\_counter()} reads straddling a $0.05\text{ ms}$ rounding boundary). On \textbf{Hybrid Qwen3.5-9B}, \texttt{Stock+Radix} reaches a highest observed completion throughput across tested rates of $0.84\text{ req/s}$ on A800 ($3$-seed mean $0.86\text{ req/s}$) and $0.74\text{ req/s}$ on A100 ($\lambda{=}1.0$: P50 $= 8{,}670\text{ ms}$ A800 / $13{,}822\text{ ms}$ A100, $\le 2\text{s}$ SLO $= 6.7\% / 5.0\%$), whereas \textbf{AgentKV} lifts highest observed completion throughput by \textbf{2.32$\times$ ($1.95\text{ req/s}$ primary; $1.91\text{ req/s} = 2.23\times$ 3-seed mean on A800)} and \textbf{2.11$\times$ ($1.56\text{ req/s}$, A100)}, achieving \textbf{100.0\% $\le 2\text{s}$ SLO at $\lambda \in \{0.5, 1.0\}$ across all 3 A800 seeds} ($\lambda{=}1.0$ primary P50/P99 $= 642 / 1{,}779\text{ ms}$, \textbf{13.5$\times$ / 11.8$\times$ lower}; $83.3\%\text{--}100.0\%$ SLO at $\lambda{=}2.0$; on A100, $100.0\%$ SLO at $\lambda{=}0.5$ and $10.6\times$ lower P50 at $\lambda{=}1.0$). On \textbf{Dense Meta Llama-3.1-8B} (A800, 32 Full-Attn layers with async \texttt{non\_blocking} DMA), \textbf{AgentKV} lifts highest observed completion throughput by \textbf{3.09$\times$ ($0.89 \to 2.75\text{ req/s}$ primary; $0.92 \to 2.81\text{ req/s} = 3.05\times$ 3-seed mean)} and sustains \textbf{100.0\% $\le 2\text{s}$ SLO across $\lambda \in \{0.5, 1.0, 2.0\}$ on all 3 seeds} ($\lambda{=}1.0$: P50/P99 $= 406 / 787\text{ ms}$ vs.\ $6{,}888 / 17{,}759\text{ ms}$, \textbf{17.0$\times$ / 22.6$\times$ lower}; $\lambda{=}2.0$: P50 $428\text{ ms}$, \textbf{30.8$\times$ lower}). Contrasting this with A100 Dense Qwen3-8B prior to async H2D pipelining ($2.67\times$ in 8-session replay and $65.0\%$ vs.\ $36.7\%$ SLO at $\lambda{=}0.5$, but $0.57$ vs.\ $0.68\text{ req/s}$ above $\lambda{\ge}1.0$ under synchronous $1.77\text{ GiB/req}$ [$1{,}816.7\text{ MiB}$ pinned host DRAM KV] PCIe copies) isolates the benefit of asynchronous pinned-CPU DMA for 32--36-layer Dense KV offload.
+\subsection{Cross-Family Unified Benchmarks \& \texorpdfstring{$\rho$}{rho} Budget Curve}
+\label{sec:eval_core}
+Table~\ref{tab:unified_core} evaluates all 4 models at fixed nominal $\rho{=}15\%$ across 6 single-edit benchmarks (including LongBench~\citep{bai2024longbench} 2WikiMultihopQA~\citep{ho20202wikimqa}, MuSiQue~\citep{trivedi2022musique}, and RepoBench-P~\citep{liu2024repobench}), while Figure~\ref{fig:rho_pareto} plots the same-machine A100 7-point sweep $\rho \in [0\%, 30\%]$.
+
+\paragraph{Dense \& Hybrid Generality at $\rho{=}15\%$.}
+On \textbf{Dense Qwen3-8B} (realized $19.2\%\text{--}21.8\%$), \texttt{ZPA-K} exceeds Stock on 3-suite macro EM (\textbf{58.01\% vs.\ 57.53\%}, $+0.48\text{ pp}$ @ $1.60\times\text{--}3.90\times$) and MuSiQue ($36.23 > 36.09$), hitting $80.00\%$ at $\rho{=}5\%$ ($6.64\times$) and 100\% Stock ($82.50\%$) at $\rho{=}10\%$ ($4.97\times$). On \textbf{Llama-3.1-8B} (realized $17.7\%\text{--}21.0\%$), \texttt{ZPA-K} gains \textbf{$+50.0\text{ pp}$ over SCR/Shift} on $M1{+}M2$ ($62.50\%$, $M2{=}100\%$ @ $3.18\times$), recovers $+7.32\text{ pp}$ on CB ($78.05\%$ @ $3.20\times$), and beats Stock on LME-MS ($21.05\% / 18.57$ @ $1.81\times$).
+
+\paragraph{32-Layer \& 48-Layer Hybrid Scaling and Clean Control.}
+On \textbf{Hybrid Qwen3.5-9B} (\texttt{pinned\_cpu, stride=256}, realized $25.7\%\text{--}30.5\%$), \texttt{ZPA-K + gdn\_none} matches Stock on $M1{+}M2$ (\textbf{80.00\%} @ $2.01\times$), beats Stock on CB (\textbf{92.68\%} vs.\ $90.24\%$), and reaches \textbf{66.33\%} 3-suite macro EM ($97.3\%$ recovery @ $1.24\times\text{--}2.05\times$; $28.85$ F1 at $\rho{=}25\%$ on A100, $31.25$ F1 / $2.63\times\text{--}2.69\times$ on A800 \texttt{s64\_gpu}). On \textbf{48-layer Qwen3.6-27B}, \texttt{ZPA-K + gdn\_none} lifts $M1{+}M2$ to \textbf{90.00\%} ($+47.5\text{ pp}$ vs.\ SCR, $+2.5\text{ pp}$ vs.\ \texttt{meanfield} $87.50\%$), matches Stock on CB ($87.80\%$), and at $H{=}1536$ \textbf{surpasses Stock on 2WikiMQA ($71.40 > 70.57$) and MuSiQue ($60.45 > 59.61$)} (realized $38.9\%\text{--}61.0\%$ on shorter LongBench suffixes). On paired unrelated edits (\texttt{cb\_clean}, $n{=}72$, Radix hit $\le 0.33\%$), $\rho{=}15\%$ preserves $90.28\%$ ($2.48\times$) on 8B and $95.83\%$ ($1.95\times$) on 9B, while caller-set $\rho{=}0\%$ reaches $4.57\times$ / $5.50\times$ (we do not claim automatic scalar affinity gating, as $\max\delta \in [0.15, 0.28]$ on shared syntax tokens).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig8_qps_throughput_en.pdf}
+\includegraphics[width=0.96\textwidth]{figures/fig6_rho_pareto_en.pdf}
+\caption{\textbf{Same-Machine A100 7-Point Nominal Budget Curve $\rho \in [0\%, 30\%]$} for batched \texttt{AgentKV-ZPA-K}: (a) Exact Match accuracy vs.\ $\rho$ reaching 100\% Stock parity at $\rho{=}10\%$ on Dense 8B ($82.5\%$) and $\rho{=}15\%$ on Hybrid 9B ($80.0\%$); (b) Turn-1 TTFT speedup vs.\ $\rho$ on A100 ($4.97\times$ at $\rho{=}10\%$, $3.90\times$ at $\rho{=}15\%$ on 8B \texttt{side=gpu}; $2.01\times$ at $\rho{=}15\%$ on 9B \texttt{pinned\_cpu}).}
+\label{fig:rho_pareto}
+\end{figure*}
+
+\subsection{Open-Loop Poisson Serving, HBM, \& GDN Ablation}
+\label{sec:eval_qps_gdn}
+\paragraph{3-Seed Open-Loop Poisson Throughput \& Tail Latency.}
+Figure~\ref{fig:qps} evaluates 16-session serving (\texttt{max\_running\_requests=8, pinned\_cpu}) under \textbf{per-request mutable-middle Open-Loop Poisson arrivals}: primary seed $202600$ ($5{\times}60{=}300$ req/mode, offline recipe-reconstructed 64-bit \texttt{sha256[:16]} digests verified against $1{,}200/1{,}200$ live lengths) and seeds $202700, 202800$ ($4{\times}30{=}120$ req/seed/mode, live-dispatched 64-bit \texttt{sha256[:16]} digests; full cross-seed overlap [$64/240$ between $202800$ and $202600$, cross-tier RNG $\text{seed\_base}+100\lambda$] and dual-SSE provenance [$947/960$ identical 1-decimal fields, $13/960$ differing by $0.1\text{ ms}$ from sequential \texttt{perf\_counter()} calls] in Appendix~\ref{app:systems_audit}). \texttt{Stock+RadixCache} reuses at most the short shared prefix ($71.0/71$ tok [$300/300$] on Llama-3.1; mean $45.45/54$ tok [$0/300$ full-$P$] on Qwen3.5-9B), with $0/2{,}160$ sub-100\,ms requests and $2{,}160/2{,}160$ generating $16$ tokens. On \textbf{Hybrid Qwen3.5-9B}, \textbf{AgentKV} lifts highest observed completion throughput by \textbf{2.32$\times$} on A800 ($0.84 \to 1.95\text{ req/s}$ primary; $0.86 \to 1.91\text{ req/s} = 2.23\times$ 3-seed mean) and \textbf{2.11$\times$} on A100 ($0.74 \to 1.56\text{ req/s}$), achieving \textbf{100\% $\le 2\text{s}$ SLO at $\lambda \in \{0.5, 1.0\}$ across all 3 A800 seeds} ($\lambda{=}1.0$ P50/P99 $8{,}670 / 20{,}995 \to 642 / 1{,}779\text{ ms}$, \textbf{13.5$\times$ / 11.8$\times$ lower}). On \textbf{Dense Llama-3.1-8B} (A800 async DMA), AgentKV lifts peak observed throughput by \textbf{3.09$\times$} ($0.89 \to 2.75\text{ req/s}$; $0.92 \to 2.81\text{ req/s} = 3.05\times$ 3-seed mean) with \textbf{100\% $\le 2\text{s}$ SLO across $\lambda \in \{0.5, 1.0, 2.0\}$} ($\lambda{=}1.0$ P50/P99 $6{,}888 / 17{,}759 \to 406 / 787\text{ ms}$, \textbf{17.0$\times$ / 22.6$\times$ lower}; vs.\ pre-async A100 Dense 8B synchronous $1.77\text{ GiB/req}$ PCIe copies).
+
+\paragraph{Unified 4-Operator GDN Ablation \& Binary-GiB HBM.}
+In same-machine A800 unified \texttt{256/pinned} 4-operator GDN ablations and 6-benchmark sweeps (492 items; Figures~\ref{fig:gdn_mem}--\ref{fig:smearing}, Appendix~\ref{app:ablation}), omitting $S_v^{\text{old}}$ while keeping $\mathrm{Conv}_v^{\text{old}}$ (\texttt{gdn\_frozen}) drops $M1{+}M2$ EM by $-5.00\text{ pp}$ ($80.00\% \to 75.00\%$, independently reproduced on both A100 and A800) and CrossCodeEval ($n{=}100$) by $-6.59$ EditSim ($58.02 \to 51.43$). On A800 unified \texttt{256/pinned}, zero-formula \textbf{\texttt{gdn\_none}} ($80.00\% / 92.68\%$ @ $451.0 / 465.5\text{ ms}$) matches \texttt{meanfield} ($80.00\% / 92.68\%$ @ $476.2 / 508.8\text{ ms}$) with $5.3\%\text{--}8.5\%$ lower TTFT, beats \texttt{scalar} on CB ($92.68\%$ vs.\ $90.24\%$ @ $479.5 / 505.9\text{ ms}$), ties or beats \texttt{meanfield} across \textbf{6/6 Hybrid-9B suites} and by $+2.50\text{ pp}$ on 48-layer Qwen3.6-27B ($90.00\%$ vs.\ $87.50\%$ at $H{=}1536$), and runs \textbf{$2.94\times$ faster per turn ($584.4$ vs.\ $1{,}720.5\text{ ms}$) and $2.21\times$ faster across 160 chained 8-turn edits} ($90.00\%$ @ $2.75\times$ vs.\ coordinate-migrated \texttt{meanfield} $90.62\%$ @ $1.24\times$, 0 errors). Plugin telemetry and $\sim 1\text{s}$-polled ($\sim 0.83\text{--}0.85\text{ Hz}$, max gap $2.18\text{--}4.30\text{ s}$) A800 \texttt{nvidia-smi} CSVs confirm \textbf{0.0\,B persistent plugin GPU side-cache} (\texttt{gpu\_kv\_bytes=0, gpu\_gdn\_bytes=0}), $133.65 / 133.76\text{ KiB/tok}$ pinned DRAM, and bounded binary-GiB server HBM ($1\text{ GiB}{=}1024\text{ MiB}$: $58.45$ vs.\ $62.50\text{ GiB}$ on A800 9B; $57.95$ vs.\ $62.59\text{ GiB}$ on Llama; $29.79$ vs.\ $31.75 / 33.75\text{ GiB}$ from A100 summary snapshots).
+
+\subsection{GT Hop Audit, Cost, Live \texttt{TP=2}, \& Public Evals}
+\label{sec:eval_ablation}
+\label{sec:eval_scaling}
+\paragraph{GT Hop-Block Recall \& Llama $2{\times}3$ Intervention.}
+Auditing request-level \texttt{hot\_blocks} against unified GT annotations (Table~\ref{tab:zpa_ablation}, Figure~\ref{fig:zpa_ablation}, Appendix~\ref{app:ablation}) shows: \texttt{mean\_only} collapses 9B $M1{+}M2$ from $80.0\% \to 57.5\%$ (far recall $59.0\% \to 11.6\%$); disabling UnRoPE cuts 8B far recall from $60.0\% \to 20.0\%$; and $K$-only \textbf{\texttt{ZPA-K}} reaches \textbf{100\% $M1$ Hit$\ge$1}, \textbf{58.6\% / 64.4\% recall}, and \textbf{55.0\% / 50.0\% 2-hop caller recall} (with a single mid-layer $L_s{=}1_{\text{mid}}$ hitting $80.0\%$ in $5.73\text{ ms}$ on 9B). On Llama-3.1 1-token boolean diffs ($M1$), a $2{\times}3$ intervention (\texttt{left\_ctx} $\in \{0, 16, 32\} \times \{L_s{=}8, L_s{=}2\}$) yields designated contrasts vs.\ $(L_s{=}8, \text{lc}{=}0)$: \texttt{lc}${=}32$ at $L_s{=}8$ lifts caller recall \textbf{7.5$\times$} ($5.0\% \to 37.5\%$); $L_s{=}2$ at \texttt{lc}${=}0$ lifts it \textbf{3.0$\times$} ($15.0\%$); and joint $(L_s{=}2, \text{lc}{=}32)$ lifts caller recall \textbf{8.0$\times$ ($40.0\%$)} and $M1{+}M2$ EM from \textbf{62.50\% $\to$ 70.00\% / 72.50\%} ($3.22\times$; Qwen3-8B \texttt{lc=16} hits \textbf{82.50\% $=$ Stock}), leaving residual QK-Norm representation gaps as a hypothesis.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig8_qps_throughput_en.pdf}
 \caption{\textbf{16-Session Per-Request Mutable Open-Loop Poisson Serving ($N{=}60$/rate, incl.\ client queue, $0/2{,}160$ sub-100\,ms requests across 3 seeds, \texttt{pinned\_cpu}):} (a) A800 median scheduled-arrival-to-first-token latency on Hybrid Qwen3.5-9B ($2.32\times$ peak completion throughput, $13.5\times$ lower P50 at $\lambda{=}1.0$) and Dense Llama-3.1-8B ($3.09\times$ peak completion throughput, $17.0\times$ lower P50 at $\lambda{=}1.0$); (b) $\le 2.0\text{s}$ total-TTFT SLO pass rate across A800 async-DMA and A100.}
 \label{fig:qps}
 \end{figure*}
 
-\paragraph{6-Benchmark \& Same-Machine A800 Unified 256/Pinned GDN Ablation, Chained \texttt{save\_as}, \& Raw HBM CSVs.}
-Figure~\ref{fig:gdn_mem}(a) evaluates Hybrid-9B GDN restoration across 6 benchmarks (492 items, \texttt{stride=64}), and Figure~\ref{fig:smearing}(b) executes all 4 operators in a single same-machine batch on \textbf{A800-80GB} under the \textbf{unified production protocol (\texttt{stride=256, pinned\_cpu, ZPA:k\_batch})}: (1) omitting $S_v^{\text{old}}$ while keeping $\mathrm{Conv}_v^{\text{old}}$ (\texttt{gdn\_frozen}) drops unified \texttt{256/pinned} $M1{+}M2$ EM by \textbf{$-5.00\text{ pp}$ ($80.00\% \to 75.00\%$, independently reproduced on both A100 and A800)} and \texttt{CrossCodeEval} ($n{=}100$) by \textbf{$-6.59$ EditSim} ($58.02 \to 51.43$), although on self-contained trailing QA (\texttt{CB}: $95.12\%\text{--}97.56\%$) local hot prefill compensates; (2) on A800 unified \texttt{256/pinned}, \textbf{\texttt{gdn\_none}} ($80.00\% / 92.68\%$ @ $451.0 / 465.5\text{ ms}$) matches \texttt{meanfield} ($80.00\% / 92.68\%$ @ $476.2 / 508.8\text{ ms}$) with $5.3\%\text{--}8.5\%$ lower TTFT, beats \texttt{scalar} on CB ($92.68\%$ vs.\ $90.24\%$ @ $479.5 / 505.9\text{ ms}$; A100 \texttt{scalar} identically yields $80.00\% / 90.24\%$), ties or beats \texttt{meanfield} on \textbf{6/6 Hybrid-9B suites}, and beats \texttt{meanfield} by \textbf{$+2.50\text{ pp}$ on 48-layer Qwen3.6-27B} ($90.00\%$ vs.\ $87.50\%$ at $H{=}1536$; Figure~\ref{fig:smearing}(a)); (3) across \textbf{160 chained 8-turn \texttt{Letta-8Turn} edits} on A800, coordinate-migrated differential \texttt{meanfield} (\texttt{LayerHistory.migrate\_cold\_span}) executes with 0 errors at $90.62\%$ EM ($T_8{=}100\%$, $1{,}720.5\text{ ms}$ TTFT, $1.24\times$ chain speedup), while zero-formula \textbf{\texttt{gdn\_none}} achieves $90.00\%$ EM ($T_8{=}100\%$) \textbf{$2.94\times$ faster per turn ($584.4\text{ ms}$) and $2.21\times$ faster across the full 8-turn+$T_0$ chain ($2.75\times$ vs.\ $1.24\times$)}. Telemetry (Figure~\ref{fig:gdn_mem}(b)), raw $\sim 1\text{s}$-polled ($\sim 0.83\text{--}0.85\text{ Hz}$, max gap $2.18\text{--}4.30\text{ s}$) A800 \texttt{nvidia-smi} CSV traces (\path{results/stage2b_closure_a800/}, \path{results/stage2c_closure_a800/}), and A100 Stage-2 summary snapshots confirm \textbf{0.0\,B persistent plugin GPU side-cache} (\texttt{gpu\_kv\_bytes=0, gpu\_gdn\_bytes=0}), $133.65 / 133.76\text{ KiB/tok}$ pinned DRAM, and bounded total server HBM ($1\text{ GiB}{=}1024\text{ MiB}$: $58.45\text{ GiB}$ [$59{,}854\text{ MiB}$] Stock+Radix vs.\ $62.50\text{ GiB}$ [$64{,}000\text{ MiB}$] on Qwen3.5-9B and $57.95$ vs.\ $62.59\text{ GiB}$ [$64{,}088\text{ MiB}$] on Llama-3.1-8B on A800-80GB; $29.79\text{ GiB}$ [$30{,}510\text{ MiB}$] vs.\ $31.75 / 33.75\text{ GiB}$ [$32{,}514 / 34{,}564\text{ MiB}$] from A100-40GB summary snapshots under \texttt{mem\_fraction\_static=0.72}).
+\paragraph{Realized Cost \& Live 2-GPU \texttt{TP=2} Verification.}
+Turn-0 async capture adds only $+5.1\%\text{--}+11.5\%$ ($\Delta T_0 \approx +14\text{ ms}$ on 9B A100: $1{,}240$ vs.\ $1{,}226\text{ ms}$ Stock, saving $616\text{ ms}$ on Turn-1), reaching break-even on a \emph{single} edit ($N_{\text{BE}}{=}1$) and full Stock parity at $15.1\%$ (8B) and $25.7\%$ (9B) realized recompute (Table~\ref{tab:scaling}, Figure~\ref{fig:scaling}, Appendix~\ref{app:systems_audit}). In live \textbf{2-GPU \texttt{TP=2}} serving on A800 GPUs 6\&7, verbatim per-rank raw event streams (\texttt{*.raw\_events.jsonl}, SHA-256-matched to \texttt{manifest.json}) verify \textbf{100.0\% cross-rank \texttt{hot\_blocks} and ordered \texttt{splice\_spans} consensus} across \textbf{Stage-2B ($170/170$ evaluated $+ 2/2$ warmup)} and \textbf{Stage-2C ($40/40$ evaluated $+ 2/2$ warmup on $5{\times}4$ sequential incremental $\Delta{=}(+48, -32, 0, +16)$ chains)}. Separating cross-rank consensus from task accuracy and comparing against empirical \texttt{TP=1} (subject to BF16 GEMM reduction differences): Llama-3.1 (\texttt{lc=0}) reaches $62.50\%$ ($2.27\times$, $40/40$ EM agreement, $37/40$ identical block sets, $0.980$ Jaccard vs.\ \texttt{TP=1}; vs.\ Stock $77.50\%$) on $M1{+}M2$, $80.49\%$ ($=$ Stock, $2.35\times$) on CB, and $45.0\%$ overall / $60.0\%$ Turn-4 EM on Stage-2C (\texttt{TP=1}: $40.0\%$, $19/20$ EM, $18/20$ exact spans, $0.969$ Jaccard); Qwen3.5-9B reaches $77.50\%$ ($1.69\times$, vs.\ Stock $80.00\%$) on $M1{+}M2$, $92.68\%$ ($>$ Stock $90.24\%$, $1.78\times$, $80/81$ EM agreement, $76/81$ identical block sets, $0.985$ Jaccard) on CB, and \textbf{85.0\% overall / 100.0\% ($5/5$) Turn-4 EM} on Stage-2C (\texttt{TP=1}: $80.0\%$, $19/20$ EM, $15/20$ exact spans, $0.927$ Jaccard; Appendix~\ref{app:systems_audit}).
 
-\begin{figure*}[t]
+\paragraph{3,729 Paired Public Evaluations.}
+Across \textbf{3,729 paired public evaluations} ($1{,}243$ unique items $\times 3$ models; Appendix~\ref{app:pdrc}), AgentKV improves \textbf{MemoryAgentBench}~\citep{memoryagentbench2025} ($52.83\% \to 54.08\%$, $p_{\text{pool}}{=}0.0001, p_{\text{cluster}}{=}0.0002$, CI $[+0.58, +1.92]\text{ pp}$; 4-split sign-flip $p_{\text{context}}{=}0.125$) and \textbf{LongMemEval-MS}~\citep{longmemeval2025} ($22.06\% \to 24.56\%$, $p_{\text{pool}}{=}0.0034, p_{\text{cluster}}{=}0.0237$, CI $[+0.50, +5.01]\text{ pp}$; all-$1{,}029$ LME $p_{\text{cluster}}{=}0.0585$, CI $[-0.10, +1.94]\text{ pp}$), while matching Stock on \textbf{CrossCodeEval}~\citep{crosscodeeval2023} ($60.23$ vs.\ $59.93$ SCR, $p_{\text{cluster}}{=}0.0677$, CI $[-0.08, +0.69]$).
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Prefix Caching \& Non-Prefix KV Reuse.} PagedAttention~\citep{kwon2023vllm} and RadixAttention~\citep{zheng2024sglang} optimize exact prefix hits. PromptCache~\citep{gim2024promptcache} precomputes fixed template modules; CacheBlend~\citep{yao2025cacheblend} and EPIC~\citep{hu2024epic} target static RAG chunk fusion; CacheSlide~\citep{cacheslide2026} and AgentKVShift~\citep{agentkvshift2026} apply positional re-rotation or streaming probe shifts on Dense models. AgentKV eliminates probing via 2D-tiled UnRoPE key addressing and unifies Dense and Hybrid architectures.
+
+\paragraph{Hybrid Linear-Attention Serving \& Stateful Agents.} Mamba-2~\citep{dao2024mamba2} and GatedDeltaNet~\citep{yang2025gateddeltanet} power long-context hybrid LLMs~\citep{qwen2025qwen3}, while stateful agents including Letta/MemGPT~\citep{packer2023memgpt}, Aider~\citep{aider2024}, OpenHands~\citep{wang2025openhands}, and SWE-bench agents~\citep{jimenez2024swebench,zan2025multiswebench} repeatedly mutate mid-prompt state. AgentKV bridges stateful agent execution and hybrid recurrence via intra-chunk pinned-CPU checkpointing and symmetric \texttt{gdn\_none} snapshot restoration.
+
+\section{Limitations and Conclusion}
+\label{sec:conclusion}
+\paragraph{Limitations.} (1) For strictly append-only transcripts with zero conflicting overwrites, native RadixAttention remains optimal ($11\times\text{--}30\times$); AgentKV targets in-place memory overwrites, editable file buffers, and sliding compaction. (2) When middle edits replace a large fraction of a moderate prompt (\texttt{Aider-SWE}, $30\%\text{--}36\%$ realized recompute with \texttt{pinned\_cpu} \texttt{save\_as}), wall-clock speedup approaches break-even ($0.87\times\text{--}1.17\times$). (3) On non-QK-Norm Llama-3.1, prefix-trimmed 1-token boolean code diffs ($M1$) yield lower caller recall than entity/fact edits, motivating left-context windowing (\texttt{left\_ctx}). (4) While cross-rank score reduction over SGLang's TP group is verified live at 2-GPU \texttt{TP=2} ($170/170$ Stage-2B $+ 40/40$ Stage-2C evaluated requests [$+4$ warmup] with $100\%$ raw-event ordered-span consensus), hybrid \texttt{DP+PP+TP} or multi-node \texttt{TP$\ge$4} topologies require explicit group scoping and remain future work.
+
+\paragraph{Conclusion.} Stateful agents need neither suffer append-only context poisoning nor pay full-recompute or streaming-probe costs upon middle edits. Pairing \textbf{2D-tiled zero-probe key routing (\texttt{AgentKV-ZPA-K})} with \textbf{pinned-CPU symmetric snapshot restoration (\texttt{gdn\_none})} establishes a practical accuracy--latency Pareto frontier for live SGLang serving across Dense and Hybrid LLMs.
+
+\section*{Impact Statement}
+This paper presents systems and algorithmic methods to advance efficient inference serving for stateful Large Language Model agents. By enabling sparse suffix repair and pinned-host-memory state restoration without custom CUDA kernels or duplicate GPU HBM side-caches, AgentKV reduces redundant prefill computation, tail latency, and accelerator energy consumption on multi-turn agentic workloads. Because approximate KV and recurrent-state reuse introduces an explicit accuracy--latency trade-off on edit-sensitive code or multi-hop reasoning tasks (quantified across our evaluation and limitations), deployments in safety-critical software engineering or decision-making pipelines should calibrate recomputation budgets ($\rho$) or retain full verification passes such as unit-test execution. Beyond these standard deployment considerations for approximate LLM serving systems, we foresee no specific negative societal or ethical consequences requiring special mitigation.
+
+\bibliography{references}
+\bibliographystyle{icml2026}
+
+\newpage
+\appendix
+\onecolumn
+
+\section{Unified GT Hop-Block Audit, Layer Sensitivity, and Hybrid GDN Ablations}
+\label{app:ablation}
+
+\paragraph{6-Benchmark \& Same-Machine A800 Unified 256/Pinned GDN Ablation.}
+Figure~\ref{fig:gdn_mem}(a) evaluates Hybrid-9B GDN restoration across 6 benchmarks (492 items, \texttt{stride=64}), and Figure~\ref{fig:smearing}(b) executes all 4 operators in a single same-machine batch on \textbf{A800-80GB} under the \textbf{unified production protocol (\texttt{stride=256, pinned\_cpu, ZPA:k\_batch})}: (1) omitting $S_v^{\text{old}}$ while keeping $\mathrm{Conv}_v^{\text{old}}$ (\texttt{gdn\_frozen}) drops unified \texttt{256/pinned} $M1{+}M2$ EM by \textbf{$-5.00\text{ pp}$ ($80.00\% \to 75.00\%$, independently reproduced on both A100 and A800)} and \texttt{CrossCodeEval} ($n{=}100$) by \textbf{$-6.59$ EditSim} ($58.02 \to 51.43$), although on self-contained trailing QA (\texttt{CB}: $95.12\%\text{--}97.56\%$) local hot prefill compensates; (2) on A800 unified \texttt{256/pinned}, \textbf{\texttt{gdn\_none}} ($80.00\% / 92.68\%$ @ $451.0 / 465.5\text{ ms}$) matches \texttt{meanfield} ($80.00\% / 92.68\%$ @ $476.2 / 508.8\text{ ms}$) with $5.3\%\text{--}8.5\%$ lower TTFT, beats \texttt{scalar} on CB ($92.68\%$ vs.\ $90.24\%$ @ $479.5 / 505.9\text{ ms}$; A100 \texttt{scalar} identically yields $80.00\% / 90.24\%$), ties or beats \texttt{meanfield} on \textbf{6/6 Hybrid-9B suites}, and beats \texttt{meanfield} by \textbf{$+2.50\text{ pp}$ on 48-layer Qwen3.6-27B} ($90.00\%$ vs.\ $87.50\%$ at $H{=}1536$; Figure~\ref{fig:smearing}(a)); (3) across \textbf{160 chained 8-turn \texttt{Letta-8Turn} edits} on A800, coordinate-migrated differential \texttt{meanfield} (\texttt{LayerHistory.migrate\_cold\_span}) executes with 0 errors at $90.62\%$ EM ($T_8{=}100\%$, $1{,}720.5\text{ ms}$ TTFT, $1.24\times$ chain speedup), while zero-formula \textbf{\texttt{gdn\_none}} achieves $90.00\%$ EM ($T_8{=}100\%$) \textbf{$2.94\times$ faster per turn ($584.4\text{ ms}$) and $2.21\times$ faster across the full 8-turn+$T_0$ chain ($2.75\times$ vs.\ $1.24\times$)}.
+
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig9_gdn_snapshot_memory_en.pdf}
+\includegraphics[width=0.94\textwidth]{figures/fig9_gdn_snapshot_memory_en.pdf}
 \caption{\textbf{Hybrid GDN State Restoration \& Persistent Side-Cache Footprint:} (a) 6-benchmark Hybrid-9B ablation (492 items): dropping $S_v^{\text{old}}$ (\texttt{gdn\_frozen}) loses $-6.6$ EditSim on suffix code completion while \textbf{\texttt{gdn\_none}} ties or beats \texttt{meanfield} 6/6; (b) per-session persistent side-cache footprint on $M1{+}M2$ showing \textbf{0.0\,KiB/tok persistent GPU copy} under \texttt{s256\_cpu}.}
 \label{fig:gdn_mem}
-\end{figure*}
+\end{figure}
 
-\subsection{Unified GT Hop-Block Audit \& Sampled Layer Sensitivity \texorpdfstring{$L_s$}{Ls}}
-\label{sec:eval_ablation}
-\paragraph{Unified Single-Factor GT Hop-Block Audit.}
-Using a single deterministic ground-truth block annotation across all runs (edited symbols + $450$-char \texttt{def caller\_fn} body neighborhoods on $M1$, answer/stale spans on $M2$/CB; \path{results/per_request/gt_hop_annotations.json}), Table~\ref{tab:zpa_ablation} (top) and Figure~\ref{fig:zpa_ablation} audit request-level \texttt{hot\_blocks} at $\rho{=}15\%$: (1) replacing needle-preserving \texttt{max/top4} pooling with \texttt{mean\_only} collapses Hybrid 9B $M1{+}M2$ EM from $80.0\% \to 57.5\%$ and distant ($b{\ge}15$, $\ge 3.84\text{K}$ tok) recall from $59.0\% \to 11.6\%$; (2) disabling UnRoPE cuts distant $M1$ recall on 100\% Full-RoPE Dense 8B from $60.0\% \to 20.0\%$ (matching random $23.0\%$), while 75\%-NoPE Hybrid 9B retains $35.8\%$; (3) removing $V$ and graph smoothing ($\beta{=}0$) lifts \textbf{\texttt{ZPA-K}} to the highest recall across both architectures: \textbf{100.0\% $M1$ Hit$\ge$1}, \textbf{58.6\% / 64.4\% all-hop recall} ($+14.7 / +18.4\text{ pp}$ over $K{+}V$ \texttt{ZPA}), and \textbf{55.0\% / 50.0\% 2-hop caller recall}.
-
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig5_zpa_ablation_en.pdf}
+\includegraphics[width=0.94\textwidth]{figures/fig3_hybrid27b_smearing_en.pdf}
+\caption{\textbf{48-Layer Qwen3.6-27B \& 4-Operator GDN Transport Analysis:} (a) 48-layer Qwen3.6-27B accuracy and TTFT speedup across \texttt{SCR}, \texttt{gdn\_none} ($H{=}0, 1536$), \texttt{meanfield} ($H{=}1536$), and \texttt{Stock}; (b) 4-operator GDN state-transport accuracy and median TTFT on Hybrid Qwen3.5-9B.}
+\label{fig:smearing}
+\end{figure}
+
+\paragraph{Complete Single-Factor GT Hop-Block Audit, Layer Sweep $L_s$, \& Llama-3.1 $2{\times}3$ Factorial Grid.}
+Using a single deterministic ground-truth block annotation across all runs (edited symbols + $450$-char \texttt{def caller\_fn} body neighborhoods on $M1$, answer/stale spans on $M2$/CB; \path{results/per_request/gt_hop_annotations.json}), Table~\ref{tab:zpa_ablation} and Figure~\ref{fig:zpa_ablation} report the complete component ablation (top) and sampled layer-count sweep $L_s$ (bottom): (1) replacing needle-preserving \texttt{max/top4} pooling with \texttt{mean\_only} collapses Hybrid 9B $M1{+}M2$ EM from $80.0\% \to 57.5\%$ and distant ($b{\ge}15$, $\ge 3.84\text{K}$ tok) recall from $59.0\% \to 11.6\%$; (2) disabling UnRoPE cuts distant $M1$ recall on 100\% Full-RoPE Dense 8B from $60.0\% \to 20.0\%$ (matching random $23.0\%$), while 75\%-NoPE Hybrid 9B retains $35.8\%$; (3) removing $V$ and graph smoothing ($\beta{=}0$) lifts \textbf{\texttt{ZPA-K}} to \textbf{100.0\% $M1$ Hit$\ge$1}, \textbf{58.6\% / 64.4\% all-hop recall} ($+14.7 / +18.4\text{ pp}$ over $K{+}V$ \texttt{ZPA}), and \textbf{55.0\% / 50.0\% 2-hop caller recall}. On Hybrid 9B, $L_s{=}1_{\text{mid}}$ (Layer 19) achieves $80.0\%$ ($61.8\%$ recall) in $5.73\text{ ms}$ vs.\ $72.5\%$ ($44.7\%$) at $L_s{=}1_{\text{first}}$, while $L_s{=}8_{\text{all}}$ reaches $82.9\%$ CB Hit$\ge$1 and $64.4\%$ $M1$ recall in $12.56\text{ ms}$. On Llama-3.1-8B, $L_s \in \{1_{\text{mid}}, 4, 8, 16, 32\}$ reaches $100\%$ $M2$ recall and $75.6\%$ CB Hit$\ge$1 ($L_s{=}8$ is $2.35\times$ faster than $L_s{=}32$), whereas $L_s{=}2$ (L0, L31) trades higher $M1$ EM/recall ($35.0\% / 18.7\%$) against lower CB EM ($75.61\%$ vs.\ $78.05\%$). Across the $2{\times}3$ factorial intervention (\texttt{left\_ctx} $\in \{0, 16, 32\} \times \{L_s{=}8, L_s{=}2\}$, \texttt{stride=256, pinned\_cpu}, 20 caller-annotated $M1$ items), designated cell contrasts relative to $(L_s{=}8, \text{lc}{=}0)$ (not multiplicatively independent effects) show: holding $L_s{=}8$ fixed, \texttt{lc}: $0 \to 16 \to 32$ lifts caller recall \textbf{7.5$\times$} ($5.0\% \to 30.0\% \to 37.5\%$); holding \texttt{lc}${=}0$ fixed, $L_s$: $8 \to 2$ lifts it \textbf{3.0$\times$} ($5.0\% \to 15.0\%$, reaching $40.0\% = 2.67\times$ at $L_s{=}2, \text{lc}{=}32$); and joint $(L_s{=}8, \text{lc}{=}0) \to (L_s{=}2, \text{lc}{=}32)$ lifts caller recall \textbf{8.0$\times$ ($5.0\% \to 40.0\%$)}, distant recall $4.3\times$ ($6.5\% \to 28.3\%$), and $M1{+}M2$ EM from \textbf{62.50\% $\to$ 70.00\% ($L_s{=}8, \text{lc}{=}32$) / 72.50\% ($L_s{=}2, \text{lc}{=}32$, $+60.0\text{ pp}$ vs.\ SCR @ $3.22\times$)}, while \texttt{lc=16} on Qwen3-8B reaches \textbf{82.50\% ($=$ 100\% Stock @ $2.64\times$)}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig5_zpa_ablation_en.pdf}
 \caption{\textbf{Unified Ground-Truth Hop-Block Recall Ablation} computed directly from archived request-level \texttt{hot\_blocks}: (a) overall $M1$ hop-block recall ($58.6\%$ on 8B, $64.4\%$ on 9B); (b) distant ($b{\ge}15$, $\ge 3.84\text{K}$ tok) hop recall, demonstrating UnRoPE phase invariance, needle-preserving max/top4 pooling, and $K$-only addressing.}
 \label{fig:zpa_ablation}
-\end{figure*}
+\end{figure}
 
-\begin{table*}[t]
-\centering
+\begin{table}[!htbp]
 \caption{Unified Ground-Truth hop-block audit across \texttt{ZPA} variants (top, A100, $\rho{=}15\%$) and complete sampled layer-count sweep $L_s$ (bottom, A800 \texttt{ZPA:k\_batch}, including all 7 Llama-3.1 and 5 Qwen3.5-9B settings).}
 \label{tab:zpa_ablation}
+\centering
 \footnotesize
 \setlength{\tabcolsep}{3.6pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llcccccccccc}
@@ -355,34 +399,25 @@ Model & Router Variant / Sampled Layers $L_s$ & $M1{+}M2$ ($M1/M2$) & $CB$ EM & 
  & \textbf{Layer Sweep:} $L_s{=}4$ / $L_s{=}8$ / $L_s{=}16$ / $L_s{=}32$ & 62.5\% (25/100) & \textbf{78.05\%} & 40 / 40 / 40 / 45\% & 12.6 / 12.7 / 11.9 / 13.0\% & 5.0\% & 7.6 / 6.5 / 8.9 / 7.3\% & \textbf{100.0\%} & \textbf{75.6\%} & 14.2 / 17.4 / 25.9 / 40.8 \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
-\paragraph{Layer-Count Sensitivity $L_s$ \& Sub-Line Code Edits on Llama-3.1.}
-Sweeping $L_s$ on A800 (Table~\ref{tab:zpa_ablation}, bottom) shows: (1) On Hybrid 9B, sampling a \emph{single} mid-depth Full-Attn layer ($L_s{=}1_{\text{mid}}$, Layer 19) achieves \textbf{80.0\% ($=$ Stock, $61.8\%$ recall) in $5.73\text{ ms}$} vs.\ $72.5\%$ ($44.7\%$ recall) at shallow $L_s{=}1_{\text{first}}$, while $L_s{=}8_{\text{all}}$ maximizes CB Hit$\ge$1 ($82.9\%$) and $M1$ recall ($64.4\%$) in $12.56\text{ ms}$. (2) On Llama-3.1-8B, entity/fact edits reach $100\%$ $M2$ recall and $75.6\%$ CB Hit$\ge$1 across $L_s \in \{1_{\text{mid}}, 4, 8, 16, 32\}$ (with $L_s{=}8$ saving $2.35\times$ router time vs.\ $L_s{=}32$), whereas $L_s{=}2$ (L0, L31) trades higher $M1$ EM/recall ($35.0\% / 18.7\%$) against lower CB EM ($75.61\%$ vs.\ $78.05\%$). On $M1$, prefix trimming leaves only a 1-token boolean literal (\texttt{False}$\to$\texttt{True}) plus shared trailing punctuation \texttt{):\textbackslash n ...} in $E$: a $2{\times}3$ factorial intervention (\texttt{left\_ctx} $\in \{0, 16, 32\} \times \{L_s{=}8, L_s{=}2\}$, \texttt{stride=256, pinned\_cpu}) on \textbf{Llama-3.1-8B} (A800, 20 caller-annotated $M1$ items) reports designated cell contrasts relative to $(L_s{=}8, \text{lc}{=}0)$ (not multiplicatively independent effects): holding $L_s{=}8$ fixed, \texttt{lc}: $0 \to 16 \to 32$ lifts $M1$ 2-hop caller recall \textbf{7.5$\times$} ($5.0\% \to 30.0\% \to 37.5\%$); holding \texttt{lc}${=}0$ fixed, $L_s$: $8 \to 2$ lifts it \textbf{3.0$\times$} ($5.0\% \to 15.0\%$, reaching $40.0\% = 2.67\times$ at $L_s{=}2, \text{lc}{=}32$); and the joint contrast $(L_s{=}8, \text{lc}{=}0) \to (L_s{=}2, \text{lc}{=}32)$ lifts caller recall \textbf{8.0$\times$ ($5.0\% \to 40.0\%$)}, distant recall $4.3\times$ ($6.5\% \to 28.3\%$), and $M1{+}M2$ EM from \textbf{62.50\% $\to$ 70.00\% ($L_s{=}8, \text{lc}{=}32$) / 72.50\% ($L_s{=}2, \text{lc}{=}32$, $+60.0\text{ pp}$ vs.\ SCR @ $3.22\times$)}, while \texttt{left\_ctx=16} on \textbf{Qwen3-8B} (A100) lifts $M1{+}M2$ to \textbf{82.50\% ($=$ 100\% Stock @ $2.64\times$)}; this confirms diff trimming and layer selection as primary causal drivers while leaving any residual QK-Norm representation difference ($40\%$ vs.\ $60\%$ caller recall) as an explicit hypothesis.
+\section{Realized Cost Accounting, Live 2-GPU \texttt{TP=2} Raw-Event Audit, and Open-Loop Provenance}
+\label{app:systems_audit}
 
-\subsection{Cross-Family Cost Accounting, 48-Layer Horizon, \& 3,729 Paired Public Evals}
-\label{sec:eval_scaling}
-\paragraph{Realized Recompute Cost, Turn-0 Break-Even, \& 48-Layer Analysis.}
-Figure~\ref{fig:scaling} and Table~\ref{tab:scaling} audit actual realized recompute rates and end-to-end Turn-0 + Turn-1 costs across all 4 models (\texttt{TP=1}). Because Turn-0 asynchronous capture adds only $+5.1\%\text{--}+11.5\%$ over native prefill (e.g., $1{,}240\text{ ms}$ on Hybrid 9B A100 vs.\ $1{,}226\text{ ms}$ Stock, $\Delta T_0 \approx +14\text{ ms}$, saving $616\text{ ms}$ on Turn-1), a \emph{single} subsequent middle edit ($N_{\text{BE}}{=}1$) already amortizes Turn-0 capture cost. Plotting accuracy directly against \emph{measured realized suffix recompute} (Figure~\ref{fig:scaling}(b)) confirms that AgentKV reaches full Stock parity at $15.1\%$ realized recompute on Qwen3-8B ($\rho{=}10\%, 4.97\times$) and $25.7\%$ on Hybrid 9B ($\rho{=}15\%, 2.01\times$). Figure~\ref{fig:smearing} contrasts 48-layer Qwen3.6-27B ($H{=}0$ vs.\ $H{=}1536$ vs.\ \texttt{meanfield}) alongside the 4-operator GDN comparison (\texttt{frozen}, \texttt{scalar}, \texttt{meanfield}, \texttt{none}), confirming \texttt{gdn\_none} achieves the lowest latency and highest or tied accuracy across both Hybrid scales.
+\paragraph{Open-Loop Input Digests, Short-Prefix Reuse, Dual-SSE Timing, \& Raw HBM CSVs.}
+In our 16-session Open-Loop Poisson evaluation (Section~\ref{sec:eval_qps_gdn}), primary seed $202600$ runs $5\text{ rates}\times 60 = 300$ requests/mode ($1{,}200$ requests across 2 models, with 64-bit \texttt{sha256[:16]} input/edit digests deterministically reconstructed from the mutation recipe and length-verified $1{,}200/1{,}200$ in \path{seed2026_input_digests_300.json}), while replication seeds $202700, 202800$ run $4\text{ rates}\ \{0.5, 1.0, 2.0, 6.0\}\times 30 = 120$ requests/seed/mode ($960$ requests with 64-bit \texttt{sha256[:16]} digests logged live at HTTP dispatch in \path{results/stage2c_closure_a800/}). Prompts are 100\% intra-run unique ($300/300$ and $120/120$) and each server mode starts cleanly; across separate runs, modular perturbation shares $64/240$ target digests per model between $202800$ and $202600$, and arrival-offset RNG $\text{seed\_base}+100\lambda$ is distinct across the 3 seeds at every fixed $\lambda$ though colliding across different $\lambda$ tiers such as $202600@\lambda{=}2$ vs.\ $202700@\lambda{=}1$. Consequently, \texttt{Stock+RadixCache} reuses at most the short shared prefix ($71.0/71\text{ tok}$ [$300/300$] on Llama-3.1-8B; mean $45.45/54\text{ tok}$ [$0\text{--}48\text{ tok}$, $0/300$ full-$P$] on Qwen3.5-9B), with $0/2{,}160$ duplicate full-prompt hits. Timing measures scheduled arrival to first generated-token SSE ($\mathrm{TTFT}_{\text{total}} = t_{\text{client\_queue}} + t_{\text{http}}$); across the $960$ Stage-2C requests instrumented with dual-SSE timestamps (earlier $1{,}200$ Stage-2B requests logged single-metric TTFT only), $960/960$ ($100\%$) carry non-empty visible text on the first generated-token event (\texttt{vis\_minus\_gen\_ttft\_ms}${=}0.00\text{ ms}$ to 2 decimals before per-field rounding; $947/960$ 1-decimal fields are identical and $13/960$ differ by $0.1\text{ ms}$ from two sequential \texttt{perf\_counter()} reads straddling a $0.05\text{ ms}$ rounding boundary). At $\lambda{=}1.0$, Hybrid 9B P50/P99 drops from $8{,}670 \text{ ms}$ ($13{,}822\text{ ms}$ A100, $6.7\% / 5.0\%$ SLO) to $642 / 1{,}779\text{ ms}$ ($13.5\times / 11.8\times$ lower; $83.3\%\text{--}100.0\%$ SLO at $\lambda{=}2.0$; $10.6\times$ lower P50 at $\lambda{=}1.0$ on A100), and Dense Llama-3.1-8B P50/P99 drops from $6{,}888 / 17{,}759\text{ ms}$ to $406 / 787\text{ ms}$ ($17.0\times / 22.6\times$ lower; $\lambda{=}2.0$ P50 $428\text{ ms}$, $30.8\times$ lower; contrasting with pre-async A100 Dense Qwen3-8B $2.67\times$ in 8-session replay, $65.0\%$ vs.\ $36.7\%$ SLO at $\lambda{=}0.5$, and $0.57$ vs.\ $0.68\text{ req/s}$ above $\lambda{\ge}1.0$ under synchronous $1.77\text{ GiB/req}$ [$1{,}816.7\text{ MiB}$ pinned host DRAM KV] PCIe copies). Raw $\sim 1\text{s}$-polled ($\sim 0.83\text{--}0.85\text{ Hz}$, max gap $2.18\text{--}4.30\text{ s}$) A800 \texttt{nvidia-smi} CSV traces (\path{results/stage2b_closure_a800/}, \path{results/stage2c_closure_a800/}) and A100 Stage-2 summary snapshots confirm \texttt{gpu\_kv\_bytes=0, gpu\_gdn\_bytes=0}, $133.65 / 133.76\text{ KiB/tok}$ pinned DRAM, and binary-GiB total server HBM ($1\text{ GiB}{=}1024\text{ MiB}$: $58.45\text{ GiB}$ [$59{,}854\text{ MiB}$] Stock+Radix vs.\ $62.50\text{ GiB}$ [$64{,}000\text{ MiB}$] on Qwen3.5-9B and $57.95$ vs.\ $62.59\text{ GiB}$ [$64{,}088\text{ MiB}$] on Llama-3.1-8B on A800-80GB; $29.79\text{ GiB}$ [$30{,}510\text{ MiB}$] vs.\ $31.75 / 33.75\text{ GiB}$ [$32{,}514 / 34{,}564\text{ MiB}$] on A100-40GB under \texttt{mem\_fraction\_static=0.72}).
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig1_scaling_en.pdf}
+\includegraphics[width=0.94\textwidth]{figures/fig1_scaling_en.pdf}
 \caption{\textbf{Cross-Family Speedup \& Realized-Recompute Cost Frontier (\texttt{TP=1}):} (a) Turn-1 TTFT speedup across Qwen3-8B, Llama-3.1-8B, Qwen3.5-9B, and 48-layer Qwen3.6-27B ($H{=}0$ \& $H{=}1536$); (b) Exact Match accuracy vs.\ \emph{measured realized suffix recompute (\%)} across the 7-point $\rho \in [0\%, 30\%]$ sweep (red circles mark $\rho{=}15\%$).}
 \label{fig:scaling}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig3_hybrid27b_smearing_en.pdf}
-\caption{\textbf{48-Layer Qwen3.6-27B \& 4-Operator GDN Transport Analysis:} (a) 48-layer Qwen3.6-27B accuracy and TTFT speedup across \texttt{SCR}, \texttt{gdn\_none} ($H{=}0, 1536$), \texttt{meanfield} ($H{=}1536$), and \texttt{Stock}; (b) 4-operator GDN state-transport accuracy and median TTFT on Hybrid Qwen3.5-9B.}
-\label{fig:smearing}
-\end{figure*}
-
-\begin{table*}[t]
-\centering
+\begin{table}[!htbp]
 \caption{Cross-family unified protocol cost \& memory accounting (\texttt{TP=1}, nominal $\rho{=}15\%$, \texttt{stride=256, ZPA:k\_batch}) across all 4 models on $M1{+}M2$ (40) and \texttt{Letta-8Turn}, reporting realized suffix recompute (\%), router time, Turn-1 TTFT, speedup, and persistent side-cache memory.}
 \label{tab:scaling}
+\centering
 \footnotesize
 \setlength{\tabcolsep}{4.0pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{lllccccccc}
@@ -397,50 +432,33 @@ Qwen3.6-27B (Hybrid 48L) & A800 / \texttt{pinned\_cpu} & \texttt{gdn\_none} ($15
 Qwen3.6-27B (Hybrid 48L) & A800 / \texttt{pinned\_cpu} & \texttt{meanfield} ($1536$) & 87.50\% (95.00\%) & 28.77\% & 22.09 & 1418.9 ms (2.34$\times$) & --- & \textbf{0.0 KiB/tok} & $\sim$248 KiB/tok \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
-\paragraph{Live 2-GPU \texttt{TP=2} Raw-Event Verification, Empirical \texttt{TP=1} Comparison, \& Clustered Public Evals.}
-Deploying AgentKV in live \textbf{2-GPU Tensor-Parallel SGLang~0.5.17 (\texttt{--tp-size 2})} on A800 GPUs 6\&7 with verbatim Rank-0 and Rank-1 raw event streams (\texttt{*.raw\_events.jsonl}, SHA-256-matched to \texttt{manifest.json} and deterministically condensed to ordered \texttt{splice\_spans} $\{(s_{\text{new}}, \ell, \Delta)\}$) verifies \textbf{100.0\% cross-rank \texttt{hot\_blocks} and ordered per-span \texttt{splice\_spans} consensus} across two distinct archived batches: \textbf{(A) Stage-2B single-edit \& 4-turn batch ($170/170$ evaluated $+ 2/2$ warmup; \path{results/stage2b_closure_a800/tp2_verify/})} and \textbf{(B) Stage-2C sequential incremental $\Delta{=}(+48, -32, 0, +16)$ chain ($40/40$ evaluated $+ 2/2$ warmup, $5\text{ items}\times 4\text{ turns/model}$; \path{results/stage2c_closure_a800/tp2_exact_chain/})}. Separating cross-rank consensus from task accuracy and empirically comparing against same-request \texttt{TP=1} (which exhibits minor BF16 tensor-parallel GEMM reduction differences rather than bit-exact numerical identity): (i) on \textbf{Dense Llama-3.1-8B} (\texttt{lc=0}), Stage-2B \texttt{TP=2} achieves $62.50\%$ on $M1{+}M2$ @ $2.27\times$ ($40/40$ item EM agreement, $37/40$ identical block sets, $0.980$ Jaccard vs.\ \texttt{TP=1}; $-15.0\text{ pp}$ vs.\ Stock $77.50\%$ prior to \texttt{lc=32}) and \textbf{80.49\% $=$ Stock} on CB @ $2.35\times$, while Stage-2C reaches $45.0\%$ overall / $60.0\%$ Turn-4 EM across the 20-turn incremental $(+48, -32, 0, +16)$ chain (\texttt{TP=1}: $40.0\%$, $19/20$ turn EM agreement, $18/20$ exact spans, $0.969$ Jaccard); (ii) on \textbf{Hybrid Qwen3.5-9B}, Stage-2B \texttt{TP=2} reaches $77.50\%$ on $M1{+}M2$ @ $1.69\times$ (vs.\ Stock $80.00\%$), \textbf{92.68\% $>$ Stock $90.24\%$} on CB @ $1.78\times$ ($80/81$ single-edit EM agreement, $76/81$ identical block sets, $0.985$ Jaccard vs.\ \texttt{TP=1}), and $4/4 = 100\%$ on a 4-turn $(+174, -64, +16, +16)$ chain, while Stage-2C reaches \textbf{85.0\% overall / 100.0\% ($5/5$) Turn-4 EM} across the 20-turn incremental $(+48, -32, 0, +16)$ chain (\texttt{TP=1}: $80.0\%$, $19/20$ turn EM agreement, $15/20$ exact spans, $0.927$ Jaccard). Across external public benchmarks, we evaluate \textbf{3,729 paired evaluations} ($1{,}243$ unique items $\times$ 3 models: Qwen3-8B, Qwen3.5-9B, Qwen3.6-27B; Figure~\ref{fig:app_roofline}(b)), reporting pooled ($N{=}3{,}729$) and \textbf{item-clustered} ($N_{\text{cluster}}{=}1{,}243$ unique items) 10,000-trial Monte Carlo sign-flip permutation $p$-values: (1) \textbf{MemoryAgentBench Conflict\_Resolution} ($400$ unique questions $\times 3 = 1{,}200$)~\citep{memoryagentbench2025}: AgentKV reaches $54.08\%$ vs.\ SCR $52.83\%$ (\textbf{$+1.25\text{ pp}$, $p_{\text{pool}}{=}0.0001, p_{\text{cluster}}{=}0.0002$}, cluster 95\% CI $[+0.58, +1.92]\text{ pp}$; $+26.75\text{ pp}$ over Append $27.33\%$; because the $400$ questions span $4$ shared-context splits with net 3-model gains $+9/+4/+2/0$, an exhaustive $2^4{=}16$ split-level sign-flip yields $p_{\text{context}}{=}0.125$ across only $4$ context clusters); (2) \textbf{LongMemEval} ($343{\times}3{=}1{,}029$: $399$ MS, $234$ KU, $396$ TR)~\citep{longmemeval2025}: Multi-Session ($133$ unique items, $n{=}399$) improves $22.06\% \to 24.56\%$ (\textbf{$+2.51\text{ pp}$, $p_{\text{pool}}{=}0.0034, p_{\text{cluster}}{=}0.0237$}, cluster 95\% CI $[+0.50, +5.01]\text{ pp}$; all $1{,}029$ items: $+0.87\text{ pp}$, $p_{\text{pool}}{=}0.0235, p_{\text{cluster}}{=}0.0585$, cluster 95\% CI $[-0.10, +1.94]\text{ pp}$); and (3) \textbf{CrossCodeEval Python} ($500{\times}3{=}1{,}500$)~\citep{crosscodeeval2023}: $9.93\%$ EM / $60.23$ EditSim vs.\ SCR $9.67\% / 59.93$ ($p_{\text{pool}}{=}0.0810, p_{\text{cluster}}{=}0.0677$, cluster 95\% CI $[-0.08, +0.69]$ on EditSim) and Stock $9.80\% / 60.28$.
+\paragraph{Live 2-GPU \texttt{TP=2} Raw-Event Verification \& Empirical \texttt{TP=1} Comparison.}
+Table~\ref{tab:scaling} and Figure~\ref{fig:scaling} summarize single-GPU cost accounting, while live \textbf{2-GPU \texttt{TP=2}} serving (\texttt{--tp-size 2}, A800 GPUs 6\&7) archives verbatim Rank-0 and Rank-1 raw event streams (\texttt{*.raw\_events.jsonl}, SHA-256-matched to \texttt{manifest.json} and deterministically condensed via \path{scripts/collect_server_provenance.py} to ordered \texttt{splice\_spans} $\{(s_{\text{new}}, \ell, \Delta)\}$). Both batches verify \textbf{100.0\% cross-rank \texttt{hot\_blocks} and ordered \texttt{splice\_spans} consensus}: \textbf{Stage-2B} ($170/170$ evaluated $+ 2/2$ warmup; \path{results/stage2b_closure_a800/tp2_verify/}) and \textbf{Stage-2C} ($40/40$ evaluated $+ 2/2$ warmup, $5\text{ items}\times 4\text{ turns/model}$ sequential incremental $\Delta{=}(+48, -32, 0, +16)$; \path{results/stage2c_closure_a800/tp2_exact_chain/}). Empirically comparing \texttt{TP=2} against same-request \texttt{TP=1} (subject to BF16 tensor-parallel GEMM reduction differences rather than bit-exact identity): on \textbf{Llama-3.1-8B} (\texttt{lc=0}), Stage-2B \texttt{TP=2} achieves $62.50\%$ on $M1{+}M2$ @ $2.27\times$ ($40/40$ item EM agreement, $37/40$ identical block sets, $0.980$ Jaccard vs.\ \texttt{TP=1}; $-15.0\text{ pp}$ vs.\ Stock $77.50\%$ prior to \texttt{lc=32}) and $80.49\% =$ Stock on CB @ $2.35\times$, while Stage-2C achieves $45.0\%$ overall / $60.0\%$ Turn-4 EM (\texttt{TP=1}: $40.0\%$, $19/20$ turn EM agreement, $18/20$ exact spans, $0.969$ Jaccard); on \textbf{Qwen3.5-9B}, Stage-2B \texttt{TP=2} reaches $77.50\%$ on $M1{+}M2$ @ $1.69\times$ (vs.\ Stock $80.00\%$), $92.68\% >$ Stock $90.24\%$ on CB @ $1.78\times$ ($80/81$ single-edit EM agreement, $76/81$ identical block sets, $0.985$ Jaccard vs.\ \texttt{TP=1}), and $4/4 = 100\%$ on a 4-turn $(+174, -64, +16, +16)$ chain, while Stage-2C reaches $85.0\%$ overall / $100.0\%$ ($5/5$) Turn-4 EM (\texttt{TP=1}: $80.0\%$, $19/20$ turn EM agreement, $15/20$ exact spans, $0.927$ Jaccard).
 
-\section{Related Work}
-\label{sec:related}
-\textbf{Prefix Caching \& Non-Prefix KV Reuse:} PagedAttention~\citep{kwon2023vllm} and RadixAttention~\citep{zheng2024sglang} optimize exact prefix matches. PromptCache~\citep{gim2024promptcache} precomputes fixed-template modules; CacheBlend~\citep{yao2025cacheblend} and EPIC~\citep{hu2024epic} address static RAG chunk fusion; CacheSlide~\citep{cacheslide2026} and AgentKVShift~\citep{agentkvshift2026} apply positional re-rotation or probe-guided shifts on Dense models. AgentKV eliminates probe forwards via 2D-tiled UnRoPE key addressing while extending mutable-middle reuse to Hybrid Linear+Full Attention models.
-
-\textbf{Hybrid Linear-Attention Serving \& Stateful Agents:} Mamba-2~\citep{dao2024mamba2} and GatedDeltaNet~\citep{yang2025gateddeltanet} power long-context hybrid LLMs~\citep{qwen2025qwen3}, while agent architectures such as Letta/MemGPT~\citep{packer2023memgpt}, Aider~\citep{aider2024}, OpenHands~\citep{wang2025openhands}, and SWE-bench agents~\citep{jimenez2024swebench,zan2025multiswebench} mutate mid-prompt state. AgentKV bridges stateful agent patterns and hybrid recurrence via intra-chunk pinned-CPU checkpointing and symmetric \texttt{gdn\_none} snapshot restoration.
-
-\section{Limitations and Conclusion}
-\label{sec:conclusion}
-\textbf{Limitations:} (1) For strictly append-only transcripts with zero conflicting overwrites, native RadixAttention remains optimal ($11\times\text{--}30\times$); AgentKV specifically targets in-place memory overwrites, editable file buffers, and sliding compaction. (2) When a middle edit replaces a large fraction of a moderate prompt (\texttt{Aider-SWE}, $30\%\text{--}36\%$ realized recompute with \texttt{pinned\_cpu} \texttt{save\_as}), wall-clock speedup approaches break-even ($0.87\times\text{--}1.17\times$). (3) On non-QK-Norm Llama-3.1, prefix-trimmed 1-token boolean code diffs ($M1$) yield lower caller recall than entity/fact edits ($M2$, CB, LME, Letta), motivating left-context windowing (\texttt{left\_ctx}). (4) While cross-rank score reduction over SGLang's TP process group is verified live at 2-GPU \texttt{TP=2} ($170/170$ Stage-2B $+ 40/40$ Stage-2C evaluated requests [$+4$ warmup] with $100\%$ raw-event ordered-span consensus), hybrid \texttt{DP+PP+TP} or multi-node \texttt{TP$\ge$4} topologies require explicit group scoping and are left to future work.
-
-\textbf{Conclusion:} AgentKV demonstrates that stateful agents need neither suffer append-only context poisoning nor pay full-recompute or streaming-probe costs upon middle edits. Combining \textbf{2D-tiled zero-probe key routing (\texttt{AgentKV-ZPA-K})} with \textbf{pinned-CPU symmetric snapshot restoration (\texttt{gdn\_none})} establishes a practical accuracy--latency Pareto frontier for live SGLang serving across Dense and Hybrid LLMs.
-
-\bibliographystyle{plainnat}
-\bibliography{references}
-
-\clearpage
-\appendix
 \section{Extended Probe-Space (PDRC) \& Learned-Router Comparisons}
 \label{app:pdrc}
 To benchmark \texttt{AgentKV-ZPA-K} against alternative routing paradigms on the \textbf{exact same A100-40GB server} ($214$ items/mode across $M1{+}M2$, CompAct-Bench, and LongMemEval MS)---including streaming Empirical-Bayes shrinkage probes (\texttt{AgentKV-PDRC} with James--Stein shrinkage~\citep{james1961stein} $\gamma_{l,h}^* = \max(0, 1 - (\hat{\sigma}_{l,h}^2/p)/(\|\hat{\mu}_{l,h}\|_2^2+\epsilon))$), explicit 2-hop $K{+}V$ graph routing (\texttt{ZPA}, $\beta{=}0.35$), and a 101K--134K-parameter Scale-Free Graph Transformer trained on 400 OOD synthetic trajectories (\texttt{PDRC+ v2})---Table~\ref{tab:app_pareto} and Figure~\ref{fig:app_pareto} report the complete same-machine A100 Pareto comparison on Dense Qwen3-8B and Hybrid Qwen3.5-9B, alongside the packed single-pass probe roofline (\texttt{bench\_ttft\_dense8b.json}) and 3,729-item public benchmark significance summary (Figure~\ref{fig:app_roofline}).
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig2_zpak_pareto_en.pdf}
 \caption{\textbf{Same-Machine A100-40GB Evolution Pareto Frontier} comparing streaming probes (\texttt{AgentKVShift}, \texttt{PDRC}, \texttt{Fast-PDRC}), 101K--134K OOD-trained router (\texttt{PDRC+ v2}), $K{+}V$ graph \texttt{ZPA}, and zero-probe \textbf{\texttt{AgentKV-ZPA-K}} ($\star$, geometric-mean TTFT speedup across $M1{+}M2$, CompAct-Bench, and LME-MS).}
 \label{fig:app_pareto}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig4_roofline_newbench_en.pdf}
 \caption{(a) Packed single-pass probing wall-clock TTFT roofline on Dense Qwen3-8B (4K--16K, \texttt{bench\_ttft\_dense8b.json}); (b) 3,729 paired public evaluations ($1{,}200$ MAB + $1{,}029$ LME [$399$ MS] + $1{,}500$ CCE) across Qwen3-8B, Qwen3.5-9B, and Qwen3.6-27B with 10,000-trial Monte Carlo sign-flip permutation $p$-values.}
 \label{fig:app_roofline}
-\end{figure*}
+\end{figure}
 
-\begin{table*}[t]
-\centering
+\begin{table}[!htbp]
 \caption{Same-machine A100-40GB comparison across streaming-probe, OOD-trained, and zero-probe routers (214 items/mode). Every row's 3-suite macro EM and geometric-mean speedup are computed directly from the three suite columns on the same A100 host.}
 \label{tab:app_pareto}
+\centering
 \footnotesize
 \setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{\begin{tabular}{llcccccc}
@@ -467,6 +485,6 @@ Model (A100) & Live SGLang Router Mode & $M1{+}M2$ (40) & CompAct-Bench (41) & L
  & \textbf{$\star$ \texttt{AgentKV-ZPA-K} (\texttt{s256/pinned/none}, J1)} & \textbf{80.00\%} & \textbf{92.68\%} & \textbf{26.32\% / 29.90} & \textbf{66.33\% (97.3\% rec)} & \textbf{2.01$\times$ / 2.05$\times$ / 1.36$\times$} & \textbf{1.78$\times$} \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
 \end{document}

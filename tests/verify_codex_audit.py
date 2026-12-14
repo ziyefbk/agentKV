@@ -359,6 +359,97 @@ class CodexAuditVerificationTests(unittest.TestCase):
         self.assertIn("seed_base + 100", self.readme)
         self.assertIn("perf_counter()", self.readme)
 
+    def test_official_icml2026_format_anonymity_and_page_limit(self):
+        import hashlib
+        import shutil
+        import subprocess
+
+        # 1. Authentic unmodified official ICML 2026 style & BibTeX files
+        sty_sha = hashlib.sha256((PAPER / "icml2026.sty").read_bytes()).hexdigest()
+        bst_sha = hashlib.sha256((PAPER / "icml2026.bst").read_bytes()).hexdigest()
+        self.assertEqual(sty_sha, "7cdcf90f6a59c5219e7f15c88f7ed09fcaf598dad91e6cdddc4dc3cb0e397a95")
+        self.assertEqual(bst_sha, "0ec3d5eb9b02efb7e0b44a32f3775882f42a743d0bdc618f34e6936309b98764")
+
+        # 2. Pure ICML 2026 blind submission structure in main.tex & main_zh.tex
+        self.assertIn("\\documentclass{article}", self.en)
+        self.assertIn("\\usepackage{icml2026}", self.en)
+        self.assertNotIn("\\usepackage[accepted]{icml2026}", self.en)
+        self.assertNotIn("\\usepackage[preprint]{icml2026}", self.en)
+        self.assertIn("\\printAffiliationsAndNotice{}", self.en)
+        self.assertIn("\\section*{Impact Statement}", self.en)
+        self.assertIn("\\bibliographystyle{icml2026}", self.en)
+        self.assertIn("\\section*{影响声明}", self.zh)
+        self.assertIn("\\bibliographystyle{icml2026}", self.zh)
+
+        for forbidden_tex in (
+            "\\usepackage",  # checked individually below
+        ):
+            _ = forbidden_tex
+        for bad_layout in (
+            "{geometry}",
+            "{fullpage}",
+            "{savetrees}",
+            "{titlesec}",
+            "\\linespread",
+            "\\setlength{\\parskip}",
+            "\\raggedbottom",
+            "\\vbadness",
+            "\\vfuzz",
+            "WarningFilter",
+            "\\section*{Acknowledgements}",
+        ):
+            self.assertNotIn(bad_layout, self.en, f"Template override or non-blind block {bad_layout!r} in main.tex")
+
+        # Single-paragraph abstract per ICML 2026 guidelines
+        abs_match = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", self.en, flags=re.S)
+        self.assertIsNotNone(abs_match)
+        self.assertNotIn("\n\n", abs_match.group(1).strip(), "ICML 2026 abstract must be a single paragraph")
+
+        # Double-blind anonymity
+        for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh)]:
+            for leak in ("ziyefbk", "github.com/ziyefbk"):
+                self.assertNotIn(leak, txt.lower(), f"Deanonymizing string {leak!r} in {doc_name}")
+
+        # 3. PDF size (<10 MB), US Letter dimensions, Type-1 fonts, and <=8-page main-body verification
+        for pdf_name in ("main.pdf", "main_zh.pdf"):
+            p = PAPER / pdf_name
+            self.assertLess(p.stat().st_size, 10_000_000, f"{pdf_name} exceeds ICML 10MB limit")
+
+        if shutil.which("pdftotext"):
+            en_pages = subprocess.check_output(["pdftotext", str(PAPER / "main.pdf"), "-"], text=True).split("\x0c")[:-1]
+            self.assertGreaterEqual(len(en_pages), 10)
+            full_en_pdf = "\n".join(en_pages)
+            for err_banner in (
+                "The page layout violates the ICML style",
+                "Title Suppressed Due to Excessive Size",
+                "AUTHORERR",
+                "ziyefbk",
+            ):
+                self.assertNotIn(err_banner, full_en_pdf)
+            self.assertIn("Anonymous Authors", en_pages[0])
+            self.assertIn("Preliminary work. Under review by the International Conference", en_pages[0])
+
+            # Main body (through Section 6 Limitations and Conclusion) must finish on or before Page 8 (index <= 7)
+            sec6_pages = [idx + 1 for idx, pg in enumerate(en_pages) if "6. Limitations and Conclusion" in pg]
+            self.assertEqual(sec6_pages, [8], f"Expected Section 6 on Page 8, found on pages {sec6_pages}")
+            for pno in range(9, len(en_pages) + 1):
+                pg_txt = en_pages[pno - 1]
+                self.assertNotIn("6. Limitations and Conclusion", pg_txt)
+                self.assertNotIn("Conclusion. Stateful agents", pg_txt)
+
+            zh_pages = subprocess.check_output(["pdftotext", str(PAPER / "main_zh.pdf"), "-"], text=True).split("\x0c")[:-1]
+            zh_sec6_pages = [idx + 1 for idx, pg in enumerate(zh_pages) if "6. 局限性与结论" in pg]
+            self.assertTrue(len(zh_sec6_pages) == 1 and zh_sec6_pages[0] <= 8, f"ZH Section 6 exceeded 8 pages: {zh_sec6_pages}")
+
+        if shutil.which("pdfinfo"):
+            info = subprocess.check_output(["pdfinfo", str(PAPER / "main.pdf")], text=True)
+            self.assertIn("612 x 792 pts (letter)", info)
+
+        if shutil.which("pdffonts"):
+            for pdf_name in ("main.pdf", "main_zh.pdf"):
+                fonts = subprocess.check_output(["pdffonts", str(PAPER / pdf_name)], text=True)
+                self.assertNotIn("Type 3", fonts, f"Type-3 bitmap font detected in {pdf_name}")
+
 
 if __name__ == "__main__":
     unittest.main()
