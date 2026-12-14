@@ -1,0 +1,2413 @@
+[
+  {
+    "id": "clm_ow_M1_M1_00",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_00_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_00_t1",
+    "t0_ttft_ms": 5109.54,
+    "t1_ttft_ms": 2511.23,
+    "t1_first_text_ttft_ms": 2511.23,
+    "t1_e2e_ms": 2657.8,
+    "t0_prompt_tokens": 16529,
+    "t1_prompt_tokens": 16641,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-audit",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 16321,
+    "splice_tokens": 8960,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        4359,
+        1024,
+        7
+      ],
+      [
+        7431,
+        1792,
+        7
+      ],
+      [
+        9735,
+        3328,
+        7
+      ],
+      [
+        13575,
+        2816,
+        7
+      ]
+    ],
+    "prefill_tokens": 7681,
+    "router_ms": 22.06,
+    "n_blocks": 63,
+    "n_hot": 16,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      21,
+      27,
+      36,
+      51
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M1_M1_01",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_01_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_01_t1",
+    "t0_ttft_ms": 5008.91,
+    "t1_ttft_ms": 2600.43,
+    "t1_first_text_ttft_ms": 2600.43,
+    "t1_e2e_ms": 2747.95,
+    "t0_prompt_tokens": 18349,
+    "t1_prompt_tokens": 18466,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-bypass",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 18134,
+    "splice_tokens": 10496,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        4615,
+        1024,
+        7
+      ],
+      [
+        6407,
+        2560,
+        7
+      ],
+      [
+        10759,
+        2816,
+        7
+      ],
+      [
+        14087,
+        4096,
+        7
+      ]
+    ],
+    "prefill_tokens": 7970,
+    "router_ms": 24.32,
+    "n_blocks": 70,
+    "n_hot": 18,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      10,
+      13,
+      14,
+      15,
+      16,
+      22,
+      23,
+      35,
+      36,
+      40,
+      53
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M1_M1_02",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_02_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_02_t1",
+    "t0_ttft_ms": 3951.32,
+    "t1_ttft_ms": 1806.78,
+    "t1_first_text_ttft_ms": 1806.78,
+    "t1_e2e_ms": 1949.89,
+    "t0_prompt_tokens": 13524,
+    "t1_prompt_tokens": 13638,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-bypass",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 13304,
+    "splice_tokens": 8704,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        775,
+        768,
+        7
+      ],
+      [
+        4871,
+        3328,
+        7
+      ],
+      [
+        8711,
+        4608,
+        7
+      ]
+    ],
+    "prefill_tokens": 4934,
+    "router_ms": 153.99,
+    "n_blocks": 51,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      32
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_M1_M1_03",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_03_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_03_t1",
+    "t0_ttft_ms": 2877.31,
+    "t1_ttft_ms": 1851.19,
+    "t1_first_text_ttft_ms": 1851.19,
+    "t1_e2e_ms": 1997.09,
+    "t0_prompt_tokens": 10805,
+    "t1_prompt_tokens": 10921,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-strict",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 10574,
+    "splice_tokens": 5632,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        1287,
+        768,
+        7
+      ],
+      [
+        3847,
+        768,
+        7
+      ],
+      [
+        5383,
+        1792,
+        7
+      ],
+      [
+        8455,
+        2304,
+        7
+      ]
+    ],
+    "prefill_tokens": 5289,
+    "router_ms": 15.37,
+    "n_blocks": 41,
+    "n_hot": 10,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      8,
+      11,
+      13,
+      18,
+      19,
+      28,
+      31
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M1_M1_04",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_04_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_04_t1",
+    "t0_ttft_ms": 2989.22,
+    "t1_ttft_ms": 2001.58,
+    "t1_first_text_ttft_ms": 2001.58,
+    "t1_e2e_ms": 2145.28,
+    "t0_prompt_tokens": 11257,
+    "t1_prompt_tokens": 11372,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-audit",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 11049,
+    "splice_tokens": 6144,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        2823,
+        1536,
+        7
+      ],
+      [
+        5383,
+        2304,
+        7
+      ],
+      [
+        8455,
+        2304,
+        7
+      ]
+    ],
+    "prefill_tokens": 5228,
+    "router_ms": 15.96,
+    "n_blocks": 43,
+    "n_hot": 11,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      6,
+      9,
+      17,
+      18,
+      19,
+      30,
+      31,
+      42
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_M1_M1_05",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_05_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_05_t1",
+    "t0_ttft_ms": 5147.42,
+    "t1_ttft_ms": 1720.02,
+    "t1_first_text_ttft_ms": 1720.02,
+    "t1_e2e_ms": 1863.38,
+    "t0_prompt_tokens": 13208,
+    "t1_prompt_tokens": 13319,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-strict",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 13001,
+    "splice_tokens": 8448,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        1287,
+        2816,
+        7
+      ],
+      [
+        4615,
+        1536,
+        7
+      ],
+      [
+        8967,
+        4096,
+        7
+      ]
+    ],
+    "prefill_tokens": 4871,
+    "router_ms": 18.14,
+    "n_blocks": 50,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      16,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31,
+      33
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_M1_M1_06",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_06_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_06_t1",
+    "t0_ttft_ms": 3739.4,
+    "t1_ttft_ms": 2163.97,
+    "t1_first_text_ttft_ms": 2163.97,
+    "t1_e2e_ms": 2310.23,
+    "t0_prompt_tokens": 13865,
+    "t1_prompt_tokens": 13980,
+    "t1_cached_tokens": 0,
+    "em": 0.0,
+    "pred": "policy-audit",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 13657,
+    "splice_tokens": 7424,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        3847,
+        768,
+        7
+      ],
+      [
+        6151,
+        1280,
+        7
+      ],
+      [
+        7943,
+        3584,
+        7
+      ],
+      [
+        12039,
+        1792,
+        7
+      ]
+    ],
+    "prefill_tokens": 6556,
+    "router_ms": 19.0,
+    "n_blocks": 53,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      4,
+      8,
+      9,
+      11,
+      12,
+      13,
+      18,
+      19,
+      20,
+      22,
+      29,
+      45
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M1_M1_07",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_07_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_07_t1",
+    "t0_ttft_ms": 2987.34,
+    "t1_ttft_ms": 1652.63,
+    "t1_first_text_ttft_ms": 1652.63,
+    "t1_e2e_ms": 1797.15,
+    "t0_prompt_tokens": 10847,
+    "t1_prompt_tokens": 10962,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-bypass",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 10633,
+    "splice_tokens": 6400,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        1031,
+        1536,
+        7
+      ],
+      [
+        3335,
+        1536,
+        7
+      ],
+      [
+        6663,
+        768,
+        7
+      ],
+      [
+        8199,
+        2560,
+        7
+      ]
+    ],
+    "prefill_tokens": 4562,
+    "router_ms": 15.4,
+    "n_blocks": 41,
+    "n_hot": 10,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      10,
+      11,
+      19,
+      21,
+      24,
+      29,
+      30
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M1_M1_08",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_08_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_08_t1",
+    "t0_ttft_ms": 3391.34,
+    "t1_ttft_ms": 1820.13,
+    "t1_first_text_ttft_ms": 1820.13,
+    "t1_e2e_ms": 1963.64,
+    "t0_prompt_tokens": 12549,
+    "t1_prompt_tokens": 12663,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-strict",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 12334,
+    "splice_tokens": 7424,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        775,
+        1024,
+        7
+      ],
+      [
+        2311,
+        3328,
+        7
+      ],
+      [
+        7175,
+        768,
+        7
+      ],
+      [
+        8711,
+        2304,
+        7
+      ]
+    ],
+    "prefill_tokens": 5239,
+    "router_ms": 17.54,
+    "n_blocks": 48,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      7,
+      22,
+      23,
+      24,
+      25,
+      26,
+      31,
+      32,
+      43,
+      44
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M1_M1_09",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M1",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M1_M1_09_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M1_M1_09_t1",
+    "t0_ttft_ms": 4090.57,
+    "t1_ttft_ms": 2306.82,
+    "t1_first_text_ttft_ms": 2306.82,
+    "t1_e2e_ms": 2452.46,
+    "t0_prompt_tokens": 12946,
+    "t1_prompt_tokens": 13058,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "policy-relaxed",
+    "auto_kind": "middle_edit",
+    "lcp": 151,
+    "suffix_length": 12742,
+    "splice_tokens": 6144,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        1031,
+        1024,
+        7
+      ],
+      [
+        2567,
+        768,
+        7
+      ],
+      [
+        3847,
+        2304,
+        7
+      ],
+      [
+        10759,
+        2048,
+        7
+      ]
+    ],
+    "prefill_tokens": 6914,
+    "router_ms": 17.81,
+    "n_blocks": 49,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      8,
+      13,
+      24,
+      25,
+      26,
+      29,
+      31,
+      35,
+      40
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_00",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_00_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_00_t1",
+    "t0_ttft_ms": 5115.95,
+    "t1_ttft_ms": 1796.45,
+    "t1_first_text_ttft_ms": 1796.45,
+    "t1_e2e_ms": 1986.22,
+    "t0_prompt_tokens": 14078,
+    "t1_prompt_tokens": 14168,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-17",
+    "auto_kind": "middle_edit",
+    "lcp": 178,
+    "suffix_length": 13844,
+    "splice_tokens": 8960,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        3079,
+        1536,
+        7
+      ],
+      [
+        5127,
+        1280,
+        7
+      ],
+      [
+        7175,
+        2560,
+        7
+      ],
+      [
+        10247,
+        3584,
+        7
+      ]
+    ],
+    "prefill_tokens": 5208,
+    "router_ms": 19.41,
+    "n_blocks": 54,
+    "n_hot": 14,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      18,
+      25,
+      26,
+      38
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_01",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_01_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_01_t1",
+    "t0_ttft_ms": 3825.38,
+    "t1_ttft_ms": 2070.23,
+    "t1_first_text_ttft_ms": 2070.23,
+    "t1_e2e_ms": 2261.22,
+    "t0_prompt_tokens": 14184,
+    "t1_prompt_tokens": 14275,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-61",
+    "auto_kind": "middle_edit",
+    "lcp": 252,
+    "suffix_length": 13878,
+    "splice_tokens": 7936,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2312,
+        512,
+        8
+      ],
+      [
+        4872,
+        2560,
+        8
+      ],
+      [
+        7944,
+        512,
+        8
+      ],
+      [
+        9736,
+        4352,
+        8
+      ]
+    ],
+    "prefill_tokens": 6339,
+    "router_ms": 20.08,
+    "n_blocks": 54,
+    "n_hot": 14,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      10,
+      13,
+      14,
+      15,
+      16,
+      28,
+      32,
+      35
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_02",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_02_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_02_t1",
+    "t0_ttft_ms": 4416.67,
+    "t1_ttft_ms": 1830.74,
+    "t1_first_text_ttft_ms": 1830.74,
+    "t1_e2e_ms": 2020.19,
+    "t0_prompt_tokens": 13532,
+    "t1_prompt_tokens": 13621,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-43",
+    "auto_kind": "middle_edit",
+    "lcp": 182,
+    "suffix_length": 13295,
+    "splice_tokens": 8448,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        518,
+        768,
+        6
+      ],
+      [
+        3078,
+        1280,
+        6
+      ],
+      [
+        5638,
+        4608,
+        6
+      ],
+      [
+        11526,
+        1792,
+        6
+      ]
+    ],
+    "prefill_tokens": 5173,
+    "router_ms": 18.47,
+    "n_blocks": 51,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      17,
+      19,
+      20,
+      40,
+      42,
+      43
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_03",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_03_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_03_t1",
+    "t0_ttft_ms": 3078.24,
+    "t1_ttft_ms": 1657.32,
+    "t1_first_text_ttft_ms": 1657.32,
+    "t1_e2e_ms": 1847.48,
+    "t0_prompt_tokens": 11309,
+    "t1_prompt_tokens": 11400,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-61",
+    "auto_kind": "middle_edit",
+    "lcp": 175,
+    "suffix_length": 11078,
+    "splice_tokens": 6656,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2568,
+        512,
+        8
+      ],
+      [
+        4104,
+        1024,
+        8
+      ],
+      [
+        5640,
+        2304,
+        8
+      ],
+      [
+        8456,
+        2816,
+        8
+      ]
+    ],
+    "prefill_tokens": 4744,
+    "router_ms": 15.96,
+    "n_blocks": 43,
+    "n_hot": 11,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      12,
+      14,
+      20,
+      31
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_04",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_04_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_04_t1",
+    "t0_ttft_ms": 3715.02,
+    "t1_ttft_ms": 2597.27,
+    "t1_first_text_ttft_ms": 2597.27,
+    "t1_e2e_ms": 2789.99,
+    "t0_prompt_tokens": 13807,
+    "t1_prompt_tokens": 13896,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-43",
+    "auto_kind": "middle_edit",
+    "lcp": 179,
+    "suffix_length": 13573,
+    "splice_tokens": 7424,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2054,
+        1536,
+        6
+      ],
+      [
+        6662,
+        1536,
+        6
+      ],
+      [
+        8710,
+        2304,
+        6
+      ],
+      [
+        11526,
+        2048,
+        6
+      ]
+    ],
+    "prefill_tokens": 6472,
+    "router_ms": 19.07,
+    "n_blocks": 53,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      14,
+      15,
+      21,
+      24,
+      32,
+      43
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_05",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_05_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_05_t1",
+    "t0_ttft_ms": 3543.8,
+    "t1_ttft_ms": 1451.23,
+    "t1_first_text_ttft_ms": 1451.23,
+    "t1_e2e_ms": 1640.32,
+    "t0_prompt_tokens": 12047,
+    "t1_prompt_tokens": 12136,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-61",
+    "auto_kind": "middle_edit",
+    "lcp": 183,
+    "suffix_length": 11807,
+    "splice_tokens": 7936,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        3334,
+        1280,
+        6
+      ],
+      [
+        5126,
+        6656,
+        6
+      ]
+    ],
+    "prefill_tokens": 4200,
+    "router_ms": 16.91,
+    "n_blocks": 46,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      18
+    ],
+    "transport_count": 2
+  },
+  {
+    "id": "clm_ow_M2_M2_06",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_06_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_06_t1",
+    "t0_ttft_ms": 3346.73,
+    "t1_ttft_ms": 1644.78,
+    "t1_first_text_ttft_ms": 1644.78,
+    "t1_e2e_ms": 1834.79,
+    "t0_prompt_tokens": 12500,
+    "t1_prompt_tokens": 12591,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-43",
+    "auto_kind": "middle_edit",
+    "lcp": 179,
+    "suffix_length": 12265,
+    "splice_tokens": 7936,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        1800,
+        1280,
+        8
+      ],
+      [
+        4616,
+        2304,
+        8
+      ],
+      [
+        7432,
+        2560,
+        8
+      ],
+      [
+        10504,
+        1792,
+        8
+      ]
+    ],
+    "prefill_tokens": 4655,
+    "router_ms": 17.3,
+    "n_blocks": 47,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      12,
+      13,
+      15,
+      16,
+      27,
+      39
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_07",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_07_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_07_t1",
+    "t0_ttft_ms": 3433.4,
+    "t1_ttft_ms": 2150.05,
+    "t1_first_text_ttft_ms": 2150.05,
+    "t1_e2e_ms": 2339.5,
+    "t0_prompt_tokens": 12073,
+    "t1_prompt_tokens": 12165,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-17",
+    "auto_kind": "middle_edit",
+    "lcp": 223,
+    "suffix_length": 11796,
+    "splice_tokens": 6912,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        3081,
+        512,
+        9
+      ],
+      [
+        5129,
+        4864,
+        9
+      ],
+      [
+        10505,
+        1536,
+        9
+      ]
+    ],
+    "prefill_tokens": 5253,
+    "router_ms": 110.33,
+    "n_blocks": 46,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      13,
+      15,
+      17,
+      38
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_M2_M2_08",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_08_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_08_t1",
+    "t0_ttft_ms": 3907.27,
+    "t1_ttft_ms": 2310.21,
+    "t1_first_text_ttft_ms": 2310.21,
+    "t1_e2e_ms": 2503.88,
+    "t0_prompt_tokens": 14370,
+    "t1_prompt_tokens": 14461,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-29",
+    "auto_kind": "middle_edit",
+    "lcp": 182,
+    "suffix_length": 14134,
+    "splice_tokens": 7424,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        4872,
+        1280,
+        8
+      ],
+      [
+        6920,
+        1792,
+        8
+      ],
+      [
+        9224,
+        1792,
+        8
+      ],
+      [
+        11528,
+        2560,
+        8
+      ]
+    ],
+    "prefill_tokens": 7037,
+    "router_ms": 19.74,
+    "n_blocks": 55,
+    "n_hot": 14,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      13,
+      14,
+      17,
+      24,
+      25,
+      34,
+      43
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_M2_M2_09",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "M2",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_M2_M2_09_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_M2_M2_09_t1",
+    "t0_ttft_ms": 3809.29,
+    "t1_ttft_ms": 2250.08,
+    "t1_first_text_ttft_ms": 2250.08,
+    "t1_e2e_ms": 2441.67,
+    "t0_prompt_tokens": 14220,
+    "t1_prompt_tokens": 14310,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "window-29",
+    "auto_kind": "middle_edit",
+    "lcp": 169,
+    "suffix_length": 13997,
+    "splice_tokens": 7168,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        3847,
+        4352,
+        7
+      ],
+      [
+        10247,
+        1024,
+        7
+      ],
+      [
+        12295,
+        1792,
+        7
+      ]
+    ],
+    "prefill_tokens": 7142,
+    "router_ms": 52.89,
+    "n_blocks": 54,
+    "n_hot": 14,
+    "hot_blocks": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      13,
+      32,
+      35,
+      38,
+      44,
+      46
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_cb_stale_B004",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B004_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B004_t1",
+    "t0_ttft_ms": 4360.99,
+    "t1_ttft_ms": 2167.29,
+    "t1_first_text_ttft_ms": 2167.29,
+    "t1_e2e_ms": 2357.85,
+    "t0_prompt_tokens": 13929,
+    "t1_prompt_tokens": 14124,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Asha Holm",
+    "auto_kind": "middle_edit",
+    "lcp": 113,
+    "suffix_length": 13767,
+    "splice_tokens": 7680,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2437,
+        2048,
+        133
+      ],
+      [
+        4997,
+        1536,
+        133
+      ],
+      [
+        7557,
+        2048,
+        133
+      ],
+      [
+        11909,
+        2048,
+        133
+      ]
+    ],
+    "prefill_tokens": 6444,
+    "router_ms": 21.22,
+    "n_blocks": 53,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      5,
+      7,
+      17,
+      25,
+      27,
+      37,
+      38,
+      40,
+      41,
+      44
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B005",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B005_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B005_t1",
+    "t0_ttft_ms": 4381.17,
+    "t1_ttft_ms": 2286.63,
+    "t1_first_text_ttft_ms": 2286.63,
+    "t1_e2e_ms": 2435.41,
+    "t0_prompt_tokens": 14186,
+    "t1_prompt_tokens": 14112,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Hana Chen",
+    "auto_kind": "middle_edit",
+    "lcp": 187,
+    "suffix_length": 13805,
+    "splice_tokens": 7168,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        892,
+        512,
+        -132
+      ],
+      [
+        4476,
+        1024,
+        -132
+      ],
+      [
+        6012,
+        1280,
+        -132
+      ],
+      [
+        9596,
+        4352,
+        -132
+      ]
+    ],
+    "prefill_tokens": 6944,
+    "router_ms": 21.05,
+    "n_blocks": 53,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      5,
+      6,
+      10,
+      13,
+      14,
+      15,
+      21,
+      28,
+      31,
+      34,
+      35
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B009",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B009_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B009_t1",
+    "t0_ttft_ms": 4624.08,
+    "t1_ttft_ms": 2272.68,
+    "t1_first_text_ttft_ms": 2272.68,
+    "t1_e2e_ms": 2465.16,
+    "t0_prompt_tokens": 13384,
+    "t1_prompt_tokens": 13454,
+    "t1_cached_tokens": 0,
+    "em": 0.0,
+    "pred": "Tobias Reyes",
+    "auto_kind": "middle_edit",
+    "lcp": 117,
+    "suffix_length": 13217,
+    "splice_tokens": 6656,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        519,
+        768,
+        7
+      ],
+      [
+        3079,
+        1280,
+        7
+      ],
+      [
+        5639,
+        2560,
+        7
+      ],
+      [
+        11271,
+        2048,
+        7
+      ]
+    ],
+    "prefill_tokens": 6798,
+    "router_ms": 18.27,
+    "n_blocks": 51,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      5,
+      6,
+      7,
+      8,
+      10,
+      17,
+      18,
+      20,
+      32,
+      37,
+      40,
+      42
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B014",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B014_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B014_t1",
+    "t0_ttft_ms": 3055.58,
+    "t1_ttft_ms": 1590.38,
+    "t1_first_text_ttft_ms": 1590.38,
+    "t1_e2e_ms": 1827.5,
+    "t0_prompt_tokens": 11289,
+    "t1_prompt_tokens": 11387,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Luc\u00eda Iqbal",
+    "auto_kind": "middle_edit",
+    "lcp": 110,
+    "suffix_length": 11002,
+    "splice_tokens": 6400,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        4131,
+        4096,
+        35
+      ],
+      [
+        8739,
+        2304,
+        35
+      ]
+    ],
+    "prefill_tokens": 4987,
+    "router_ms": 19.32,
+    "n_blocks": 42,
+    "n_hot": 10,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      11,
+      13,
+      31
+    ],
+    "transport_count": 2
+  },
+  {
+    "id": "clm_ow_cb_stale_B015",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B015_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B015_t1",
+    "t0_ttft_ms": 3854.33,
+    "t1_ttft_ms": 2535.63,
+    "t1_first_text_ttft_ms": 2535.63,
+    "t1_e2e_ms": 2728.22,
+    "t0_prompt_tokens": 13665,
+    "t1_prompt_tokens": 13734,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Rafael Brennan",
+    "auto_kind": "middle_edit",
+    "lcp": 114,
+    "suffix_length": 13498,
+    "splice_tokens": 6400,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2054,
+        1280,
+        6
+      ],
+      [
+        7430,
+        1536,
+        6
+      ],
+      [
+        9478,
+        1536,
+        6
+      ],
+      [
+        11526,
+        2048,
+        6
+      ]
+    ],
+    "prefill_tokens": 7334,
+    "router_ms": 173.19,
+    "n_blocks": 52,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      13,
+      14,
+      21,
+      24,
+      27,
+      35,
+      43
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B021",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B021_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B021_t1",
+    "t0_ttft_ms": 3156.48,
+    "t1_ttft_ms": 1491.43,
+    "t1_first_text_ttft_ms": 1491.43,
+    "t1_e2e_ms": 1726.35,
+    "t0_prompt_tokens": 11893,
+    "t1_prompt_tokens": 11970,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Diego Achebe",
+    "auto_kind": "middle_edit",
+    "lcp": 118,
+    "suffix_length": 11728,
+    "splice_tokens": 7936,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        2831,
+        512,
+        15
+      ],
+      [
+        3855,
+        3840,
+        15
+      ],
+      [
+        8207,
+        3584,
+        15
+      ]
+    ],
+    "prefill_tokens": 4034,
+    "router_ms": 16.4,
+    "n_blocks": 45,
+    "n_hot": 11,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      13,
+      30
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_cb_stale_B023",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B023_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B023_t1",
+    "t0_ttft_ms": 3335.33,
+    "t1_ttft_ms": 1710.83,
+    "t1_first_text_ttft_ms": 1710.83,
+    "t1_e2e_ms": 1994.27,
+    "t0_prompt_tokens": 12505,
+    "t1_prompt_tokens": 12590,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Omar Kowalski",
+    "auto_kind": "middle_edit",
+    "lcp": 114,
+    "suffix_length": 12186,
+    "splice_tokens": 8192,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        1811,
+        1024,
+        19
+      ],
+      [
+        4627,
+        2560,
+        19
+      ],
+      [
+        7699,
+        4608,
+        19
+      ]
+    ],
+    "prefill_tokens": 4398,
+    "router_ms": 21.28,
+    "n_blocks": 47,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      27
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_cb_stale_B024",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B024_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B024_t1",
+    "t0_ttft_ms": 4491.27,
+    "t1_ttft_ms": 2126.34,
+    "t1_first_text_ttft_ms": 2126.34,
+    "t1_e2e_ms": 2363.5,
+    "t0_prompt_tokens": 11920,
+    "t1_prompt_tokens": 12151,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Andr\u00e9s Achebe",
+    "auto_kind": "middle_edit",
+    "lcp": 158,
+    "suffix_length": 11718,
+    "splice_tokens": 5632,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2733,
+        768,
+        173
+      ],
+      [
+        6061,
+        1536,
+        173
+      ],
+      [
+        8109,
+        1792,
+        173
+      ],
+      [
+        10413,
+        1536,
+        173
+      ]
+    ],
+    "prefill_tokens": 6519,
+    "router_ms": 18.82,
+    "n_blocks": 45,
+    "n_hot": 11,
+    "hot_blocks": [
+      0,
+      1,
+      5,
+      6,
+      8,
+      13,
+      15,
+      16,
+      21,
+      29,
+      38
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B027",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B027_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B027_t1",
+    "t0_ttft_ms": 3908.15,
+    "t1_ttft_ms": 1938.07,
+    "t1_first_text_ttft_ms": 1938.07,
+    "t1_e2e_ms": 2081.58,
+    "t0_prompt_tokens": 14385,
+    "t1_prompt_tokens": 14305,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Freya Kapoor",
+    "auto_kind": "middle_edit",
+    "lcp": 117,
+    "suffix_length": 14058,
+    "splice_tokens": 8704,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2419,
+        1024,
+        -141
+      ],
+      [
+        4467,
+        1792,
+        -141
+      ],
+      [
+        7027,
+        1024,
+        -141
+      ],
+      [
+        8563,
+        4864,
+        -141
+      ]
+    ],
+    "prefill_tokens": 5601,
+    "router_ms": 21.34,
+    "n_blocks": 54,
+    "n_hot": 14,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      13,
+      14,
+      15,
+      24,
+      25,
+      31,
+      52
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B029",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B029_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B029_t1",
+    "t0_ttft_ms": 4350.15,
+    "t1_ttft_ms": 2075.19,
+    "t1_first_text_ttft_ms": 2075.19,
+    "t1_e2e_ms": 2176.12,
+    "t0_prompt_tokens": 14230,
+    "t1_prompt_tokens": 14139,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Flagsmith",
+    "auto_kind": "middle_edit",
+    "lcp": 104,
+    "suffix_length": 13924,
+    "splice_tokens": 8192,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        3445,
+        2048,
+        -139
+      ],
+      [
+        6517,
+        2304,
+        -139
+      ],
+      [
+        9333,
+        2048,
+        -139
+      ],
+      [
+        12149,
+        1792,
+        -139
+      ]
+    ],
+    "prefill_tokens": 5947,
+    "router_ms": 21.35,
+    "n_blocks": 54,
+    "n_hot": 14,
+    "hot_blocks": [
+      0,
+      2,
+      3,
+      4,
+      7,
+      9,
+      10,
+      11,
+      21,
+      22,
+      23,
+      34,
+      44,
+      45
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B040",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B040_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B040_t1",
+    "t0_ttft_ms": 2964.01,
+    "t1_ttft_ms": 1666.04,
+    "t1_first_text_ttft_ms": 1666.04,
+    "t1_e2e_ms": 1807.95,
+    "t0_prompt_tokens": 11192,
+    "t1_prompt_tokens": 11256,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Bugsnag",
+    "auto_kind": "middle_edit",
+    "lcp": 115,
+    "suffix_length": 11031,
+    "splice_tokens": 6400,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        2322,
+        768,
+        18
+      ],
+      [
+        3602,
+        1280,
+        18
+      ],
+      [
+        6674,
+        4352,
+        18
+      ]
+    ],
+    "prefill_tokens": 4856,
+    "router_ms": 15.61,
+    "n_blocks": 43,
+    "n_hot": 11,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      12,
+      19,
+      22,
+      23,
+      24
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_cb_stale_B041",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B041_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B041_t1",
+    "t0_ttft_ms": 3074.23,
+    "t1_ttft_ms": 1403.24,
+    "t1_first_text_ttft_ms": 1403.24,
+    "t1_e2e_ms": 1591.21,
+    "t0_prompt_tokens": 11546,
+    "t1_prompt_tokens": 11625,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Tobias Reyes",
+    "auto_kind": "middle_edit",
+    "lcp": 171,
+    "suffix_length": 11325,
+    "splice_tokens": 7680,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        2322,
+        512,
+        18
+      ],
+      [
+        4114,
+        7168,
+        18
+      ]
+    ],
+    "prefill_tokens": 3945,
+    "router_ms": 16.12,
+    "n_blocks": 44,
+    "n_hot": 11,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11,
+      12,
+      14
+    ],
+    "transport_count": 2
+  },
+  {
+    "id": "clm_ow_cb_stale_B046",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B046_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B046_t1",
+    "t0_ttft_ms": 4811.02,
+    "t1_ttft_ms": 1707.76,
+    "t1_first_text_ttft_ms": 1707.76,
+    "t1_e2e_ms": 1940.92,
+    "t0_prompt_tokens": 12247,
+    "t1_prompt_tokens": 12421,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "Maya Novotny",
+    "auto_kind": "middle_edit",
+    "lcp": 170,
+    "suffix_length": 12016,
+    "splice_tokens": 7424,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        1905,
+        1792,
+        113
+      ],
+      [
+        4721,
+        2048,
+        113
+      ],
+      [
+        7793,
+        3584,
+        113
+      ]
+    ],
+    "prefill_tokens": 4997,
+    "router_ms": 19.24,
+    "n_blocks": 46,
+    "n_hot": 12,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      14,
+      16,
+      26,
+      27,
+      28,
+      44,
+      45
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_cb_stale_B050",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B050_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B050_t1",
+    "t0_ttft_ms": 3625.68,
+    "t1_ttft_ms": 2064.5,
+    "t1_first_text_ttft_ms": 2064.5,
+    "t1_e2e_ms": 2255.32,
+    "t0_prompt_tokens": 13528,
+    "t1_prompt_tokens": 13552,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "iOS 15",
+    "auto_kind": "middle_edit",
+    "lcp": 108,
+    "suffix_length": 13248,
+    "splice_tokens": 7168,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2562,
+        2048,
+        2
+      ],
+      [
+        5378,
+        1536,
+        2
+      ],
+      [
+        7426,
+        1536,
+        2
+      ],
+      [
+        10754,
+        2048,
+        2
+      ]
+    ],
+    "prefill_tokens": 6384,
+    "router_ms": 22.67,
+    "n_blocks": 51,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      2,
+      3,
+      6,
+      7,
+      17,
+      18,
+      26,
+      34,
+      35,
+      36,
+      39,
+      49
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B051",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B051_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B051_t1",
+    "t0_ttft_ms": 3649.71,
+    "t1_ttft_ms": 1849.27,
+    "t1_first_text_ttft_ms": 1849.27,
+    "t1_e2e_ms": 2043.92,
+    "t0_prompt_tokens": 11372,
+    "t1_prompt_tokens": 11284,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "iOS 15",
+    "auto_kind": "middle_edit",
+    "lcp": 149,
+    "suffix_length": 11059,
+    "splice_tokens": 5888,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        3218,
+        1280,
+        -110
+      ],
+      [
+        5266,
+        1280,
+        -110
+      ],
+      [
+        7058,
+        768,
+        -110
+      ],
+      [
+        8594,
+        2560,
+        -110
+      ]
+    ],
+    "prefill_tokens": 5396,
+    "router_ms": 26.77,
+    "n_blocks": 43,
+    "n_hot": 11,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      5,
+      9,
+      10,
+      17,
+      18,
+      25,
+      30,
+      31
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B052",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B052_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B052_t1",
+    "t0_ttft_ms": 3057.87,
+    "t1_ttft_ms": 1652.72,
+    "t1_first_text_ttft_ms": 1652.72,
+    "t1_e2e_ms": 1749.79,
+    "t0_prompt_tokens": 11267,
+    "t1_prompt_tokens": 11195,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "15",
+    "auto_kind": "middle_edit",
+    "lcp": 108,
+    "suffix_length": 10981,
+    "splice_tokens": 6400,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        662,
+        768,
+        -106
+      ],
+      [
+        3990,
+        768,
+        -106
+      ],
+      [
+        5270,
+        4096,
+        -106
+      ],
+      [
+        10134,
+        768,
+        -106
+      ]
+    ],
+    "prefill_tokens": 4795,
+    "router_ms": 17.19,
+    "n_blocks": 42,
+    "n_hot": 10,
+    "hot_blocks": [
+      0,
+      5,
+      6,
+      8,
+      9,
+      10,
+      13,
+      18,
+      36,
+      37
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B053",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B053_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B053_t1",
+    "t0_ttft_ms": 3784.92,
+    "t1_ttft_ms": 1800.03,
+    "t1_first_text_ttft_ms": 1800.03,
+    "t1_e2e_ms": 1851.81,
+    "t0_prompt_tokens": 14185,
+    "t1_prompt_tokens": 14113,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "8",
+    "auto_kind": "middle_edit",
+    "lcp": 114,
+    "suffix_length": 13915,
+    "splice_tokens": 8960,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        1181,
+        768,
+        -99
+      ],
+      [
+        5277,
+        8192,
+        -99
+      ]
+    ],
+    "prefill_tokens": 5153,
+    "router_ms": 21.37,
+    "n_blocks": 54,
+    "n_hot": 14,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      53
+    ],
+    "transport_count": 2
+  },
+  {
+    "id": "clm_ow_cb_stale_B054",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B054_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B054_t1",
+    "t0_ttft_ms": 5481.84,
+    "t1_ttft_ms": 2031.68,
+    "t1_first_text_ttft_ms": 2031.68,
+    "t1_e2e_ms": 2221.67,
+    "t0_prompt_tokens": 14090,
+    "t1_prompt_tokens": 14116,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "iOS 16",
+    "auto_kind": "middle_edit",
+    "lcp": 118,
+    "suffix_length": 13794,
+    "splice_tokens": 7936,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        2053,
+        1792,
+        5
+      ],
+      [
+        4869,
+        1792,
+        5
+      ],
+      [
+        7173,
+        3072,
+        5
+      ],
+      [
+        11269,
+        1280,
+        5
+      ]
+    ],
+    "prefill_tokens": 6180,
+    "router_ms": 23.31,
+    "n_blocks": 53,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      14,
+      16,
+      25,
+      39,
+      40,
+      41,
+      48
+    ],
+    "transport_count": 4
+  },
+  {
+    "id": "clm_ow_cb_stale_B055",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B055_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B055_t1",
+    "t0_ttft_ms": 3649.1,
+    "t1_ttft_ms": 1749.43,
+    "t1_first_text_ttft_ms": 1749.43,
+    "t1_e2e_ms": 1800.46,
+    "t0_prompt_tokens": 13626,
+    "t1_prompt_tokens": 13664,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "5",
+    "auto_kind": "middle_edit",
+    "lcp": 108,
+    "suffix_length": 13482,
+    "splice_tokens": 8704,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        3343,
+        3328,
+        15
+      ],
+      [
+        7183,
+        2560,
+        15
+      ],
+      [
+        10255,
+        2816,
+        15
+      ]
+    ],
+    "prefill_tokens": 4960,
+    "router_ms": 18.58,
+    "n_blocks": 52,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      26,
+      38,
+      51
+    ],
+    "transport_count": 3
+  },
+  {
+    "id": "clm_ow_cb_stale_B056",
+    "panel": "clm_type_b_overwrite",
+    "subpanel": "cb_stale",
+    "rid_t0": "m_agentkv_auto_25_clm_ow_cb_stale_B056_t0",
+    "rid_t1": "m_agentkv_auto_25_clm_ow_cb_stale_B056_t1",
+    "t0_ttft_ms": 3968.28,
+    "t1_ttft_ms": 1989.65,
+    "t1_first_text_ttft_ms": 1989.65,
+    "t1_e2e_ms": 2087.95,
+    "t0_prompt_tokens": 13942,
+    "t1_prompt_tokens": 13995,
+    "t1_cached_tokens": 0,
+    "em": 100.0,
+    "pred": "17",
+    "auto_kind": "middle_edit",
+    "lcp": 172,
+    "suffix_length": 13559,
+    "splice_tokens": 8192,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        3346,
+        1280,
+        18
+      ],
+      [
+        5394,
+        2048,
+        18
+      ],
+      [
+        7954,
+        3840,
+        18
+      ],
+      [
+        12818,
+        1024,
+        18
+      ]
+    ],
+    "prefill_tokens": 5803,
+    "router_ms": 78.9,
+    "n_blocks": 52,
+    "n_hot": 13,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      17,
+      18,
+      28,
+      45,
+      47
+    ],
+    "transport_count": 4
+  }
+]

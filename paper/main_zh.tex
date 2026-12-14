@@ -82,31 +82,31 @@
 \end{center}
 \vspace{-0.08in}
 \begin{quote}\small
-跨位置 KV 段搬移（CacheSlide）与探针引导残差平移（AgentKVShift）尝试在智能体原地修改提示词\textbf{中间区域}——核心记忆覆写（Letta/MemGPT）、代码缓冲（Aider）或滑动压缩（OpenHands，改写为追加会引发上下文污染掉点 $-20.9 \sim -30.9\text{ pp}$）——后复用未变后缀；但零修复重定位（SCR）使下游状态滞留于陈旧编辑（掉点达 $-65.0\text{ pp}$），流式探针受制于第 0 层漂移倒挂与 HBM 权重读取开销（$0.26\times\text{--}1.27\times$），且混合线性注意力状态会失步。本文提出 \textbf{AgentKV}——洁净室 Apache-2.0、\textbf{零自定义 CUDA 内核}的在线 \texttt{SGLang~0.5.17} 插件，在\textbf{常驻 GPU 侧存副本为 0.0\,MB}（\texttt{pinned\_cpu}）下统一支持\textbf{稠密}（Qwen3-8B、Llama-3.1-8B）与\textbf{混合线性+全注意力}（Qwen3.5-9B、48 层 Qwen3.6-27B）大模型。AgentKV 结合二维切块零探针键路由（\textbf{\texttt{AgentKV-ZPA-K}}：0 权重、0 探针、0 次 $V$ 访存，$\le 128\text{ MiB}$ 切块）、对称全注意力拼接与基于冷段收缩界及视野 $H_{\text{decay}}$ 的锁页内存 GatedDeltaNet 双快照恢复（\textbf{\texttt{gdn\_none}}）及 \texttt{save\_as} 迁移。在分任务单独展示（不以宏平均掩盖掉点）的同栈同质量评测中，AgentKV 在 Hybrid-9B $M1{+}M2$ 上以较浅层 \texttt{Shallow-L0} 低 $35.5\%$ 的端到端 TTFT 追平 Stock（$80.00\%$，$545.5$ vs.\ $845.8\text{ ms}$，$2.01\times$ vs.\ $1.30\times$；\texttt{Boundary+Recency} $\le 52.50\%$），在 Hybrid-9B CompAct-Bench 以 $364.6\text{ ms}$（$3.17\times$）达 $92.68\%$，且是 Llama-3.1 CompAct-Bench（$252.2\text{ ms}, 3.93\times$）及敏感任务 $M1{+}M2$（$\rho{=}50\%, \text{lc}{=}32$ 下 $685.0\text{ ms}, 1.48\times$）中\emph{唯一}进入 $\Delta\text{EM}\ge -2.5\text{ pp}$ 同质量带的近似方法。等长零位移（$\Delta{=}0$）受控实验证实内容依赖修复机理（$80.00\%$ vs.\ SCR $42.50\%$），181 题锁定热块计划实验将 $+7.50\text{ pp}$ $M1{+}M2$ EM 与 $+2.59$ CrossCodeEval EditSim 独立归因于 $S_v^{\text{old}}$ 恢复。AgentKV 在 Letta 8 轮更新达 $77.5\%\text{--}96.9\%$（$1.70\times\text{--}2.69\times$），在 3,729 次公开评测显著提升（MAB $p_{\text{cluster}}{=}0.0002$，LME-MS $0.0237$），凭原始分 rank 事件流验证双卡 \texttt{TP=2} 100\% 跨度一致（Stage-2B：$170/170 + 2/2$ 预热；Stage-2C：$40/40 + 2/2$ 预热），并将 16 会话开环完成吞吐提升 $2.11\times\text{--}3.09\times$。
+跨位置 KV 段搬移（CacheSlide、SCR）与探针引导残差平移（AgentKVShift）在智能体原地修改提示词\textbf{中间区域}——核心记忆覆写（Letta/MemGPT）、代码缓冲（Aider）、滑动压缩（OpenHands）或文件镜像上下文语言模型（CLM，改写为追加会引发上下文污染掉点 $-20.9 \sim -30.9\text{ pp}$）——后复用未变后缀；但零修复重定位（SCR）使下游状态滞留于陈旧编辑（掉点达 $-65.0\text{ pp}$）并预留数十 GB GPU 侧存（27B 达 $21.97\text{ GiB}$），流式探针受制于第 0 层漂移倒挂（$0.26\times\text{--}1.27\times$），且混合线性注意力状态会失步。本文提出 \textbf{AgentKV}——洁净室 Apache-2.0、\textbf{零自定义 CUDA 内核}的在线 \texttt{SGLang~0.5.17} 插件，在\textbf{常驻 GPU 侧存副本为 0.0\,MB}（\texttt{pinned\_cpu}）及零侵入 OpenAI \texttt{/v1/chat/completions} 自动会话下统一支持\textbf{稠密}（Qwen3-8B、Llama-3.1-8B）与\textbf{混合线性+全注意力}（Qwen3.5-9B、48 层 Qwen3.6-27B）大模型。AgentKV 结合二维切块零探针键路由（\textbf{\texttt{AgentKV-ZPA-K}}：0 权重、0 探针、0 次 $V$ 访存，$\le 128\text{ MiB}$ 切块）、对称全注意力拼接与基于冷段收缩界及视野 $H_{\text{decay}}$ 的锁页内存 GatedDeltaNet 双快照恢复（\textbf{\texttt{gdn\_none}}）及 \texttt{save\_as} 迁移。在分任务独立展示（零宏平均掩盖）的同栈同质量评测中，AgentKV 在 Hybrid-9B $M1{+}M2$ 上以较浅层 \texttt{Shallow-L0} 低 $35.5\%$ 的端到端 TTFT 追平 Stock（$80.00\%$，$545.5$ vs.\ $845.8\text{ ms}$，$2.01\times$ vs.\ $1.30\times$；\texttt{Boundary} $\le 52.50\%$），在 Hybrid-9B CompAct-Bench 以 $364.6\text{ ms}$（$3.17\times$）达 $92.68\%$，且是 Llama-3.1 CompAct-Bench（$252.2\text{ ms}, 3.93\times$）及敏感任务 $M1{+}M2$（$\rho{=}50\%, \text{lc}{=}32$ 下 $685.0\text{ ms}, 1.48\times$）中\emph{唯一}进入 $\Delta\text{EM}\ge -2.5\text{ pp}$ 同质量带的近似方法。等长零位移（$\Delta{=}0$）受控实验证实内容依赖修复机理（$80.00\%$ vs.\ SCR $42.50\%$），181 题锁定热块计划将 $+7.50\text{ pp}$ $M1{+}M2$ EM 与 $+2.59$ CrossCodeEval EditSim 归因于 $S_v^{\text{old}}$ 恢复。服务未修改外部 \texttt{ClmAgent} 时 27B 完整追平 $0.9583$ ContextBench 奖励（$0.0\text{ MB}$ GPU 侧存，预填充 token 省 $62.9\%$），在 \texttt{LIVE\_CTX\_MAIN.txt} 工作笔记覆写上较 SCR 挽回 $+40.0/+45.0\text{ pp}$（$87.50\%/92.50\%$ vs.\ $47.50\%$ @ $1.65\times/2.60\times$；$\rho{=}25\%$ 达 $95.00\%, 1.89\times$）。AgentKV 在 Letta 8 轮更新达 $77.5\%\text{--}96.9\%$（$1.70\times\text{--}2.69\times$），在 3,729 次公开评测显著提升（MAB $p_{\text{cluster}}{=}0.0002$，LME-MS $0.0237$），凭原始分 rank 事件流验证双卡 \texttt{TP=2} 100\% 跨度一致（Stage-2B：$170/170 + 2/2$ 预热；Stage-2C：$40/40 + 2/2$ 预热），并将 16 会话开环完成吞吐提升 $2.11\times\text{--}3.09\times$。
 \end{quote}
 \vspace{0.04in}
 
 \section{引言}
 \label{sec:intro}
-有状态大模型智能体在多轮交互中常原地改写持久化提示词的\textbf{中间区域}：Letta/MemGPT~\citep{packer2023memgpt} 通过 \texttt{core\_memory\_replace()} 覆写 \texttt{<core\_memory>} 块；Aider~\citep{aider2024} 与 SWE-agent~\citep{yang2024sweagent} 在测试历史前编辑活跃文件缓冲；OpenHands~\citep{wang2025openhands,compactbench2025} 原地折叠早期观测（每步 $\Delta \approx -1{,}050$ tok）。将原地覆写改为末尾追加虽可在单轮命中前缀缓存~\citep{kwon2023vllm,zheng2024sglang}，但在多轮冲突更新下会导致上下文膨胀并引发旧事实污染（掉点 $-20.94 \sim -30.94\text{ pp}$，第~\ref{sec:eval_systems} 节）。
+有状态大模型智能体在多轮交互中常原地改写持久化提示词的\textbf{中间区域}：Letta/MemGPT~\citep{packer2023memgpt} 通过 \texttt{core\_memory\_replace()} 覆写 \texttt{<core\_memory>} 块；Aider~\citep{aider2024} 与 SWE-agent~\citep{yang2024sweagent} 在测试历史前编辑活跃文件缓冲；OpenHands~\citep{wang2025openhands,compactbench2025} 原地折叠早期观测（每步 $\Delta \approx -1{,}050$ tok）；上下文语言模型（CLM）~\citep{shao2026context} 将对话映射为可编辑文件（\texttt{LIVE\_CTX\_MAIN.txt}）由模型通过脚本原地改写。将原地覆写改为末尾追加虽可在单轮命中前缀缓存~\citep{kwon2023vllm,zheng2024sglang}，但在多轮冲突更新下会导致上下文膨胀并引发旧事实污染（掉点 $-20.94 \sim -30.94\text{ pp}$，第~\ref{sec:eval_systems} 节）。
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/fig0_overview_zh.pdf}
+\includegraphics[width=0.90\textwidth]{figures/fig0_overview_zh.pdf}
 \caption{\textbf{AgentKV 在线 SGLang~0.5.17 总览。}\textbf{Stage 0：}Turn-0 预填充将全注意力 $(K^{\text{old}}, V^{\text{old}})$ 与 64-token 网格 GDN 检查点 $(S_c^{\text{old}}, \mathrm{Conv}_c^{\text{old}})$ 异步卸载至主机锁页内存（\textbf{0.0\,MB 常驻 GPU 侧存}）。\textbf{Step 1：}Turn-1 预填充 $E_{\text{new}}$ 后，二维切块 \textbf{\texttt{AgentKV-ZPA-K}} 以 fp64 相位去 RoPE 并按跨编辑键亲和排序 256-token 块（\textbf{0 探针、0 权重、0 次 $V$ 访存}，切块 $\le 128\text{ MiB}$）。\textbf{Step 2：}热段（$\rho{=}15\%$）原生预填充；冷段（$\le 4$ 段）恢复 $R(\Delta)K^{\text{old}} + V^{\text{old}}$ 与 $(S_v^{\text{old}}, \mathrm{Conv}_v^{\text{old}})$（\texttt{gdn\_none}），经 \texttt{save\_as} 链式迁移。}
 \label{fig:overview}
 \end{figure*}
 
 \paragraph{既有非前缀复用进展与核心开放问题。}
-近期工作已确立非前缀 KV 复用方向：CacheBlend~\citep{yao2025cacheblend} 与 EPIC~\citep{hu2024epic} 利用浅层漂移对静态 RAG 分块做选择性重算；CacheSlide~\citep{cacheslide2026} 通过 RoPE~\citep{su2024roformer} 重旋转跨位置搬移稳定段；AgentKVShift~\citep{agentkvshift2026} 在可变智能体历史中引入流式探针校正复用残差。然而，决定实际部署价值的关键问题仍未闭环：\emph{在相同服务栈与同等质量要求下——不改模型权重、不维护自定义 CUDA 核——同会话原地近似复用能否在稠密与混合线性注意力模型上稳定取得低于强稀疏重算基线的端到端延迟？}这需解决三大瓶颈：
+CacheBlend~\citep{yao2025cacheblend} 与 EPIC~\citep{hu2024epic} 利用浅层漂移对静态 RAG 分块做选择性重算；CacheSlide~\citep{cacheslide2026} 与 CLM 的后缀缓存复用（SCR）~\citep{shao2026context} 通过 RoPE~\citep{su2024roformer} 重旋转跨位置搬移未变片段；AgentKVShift~\citep{agentkvshift2026} 引入流式探针校正复用残差。然而关键部署问题仍未闭环：\emph{在相同服务栈与同等质量要求下——不改模型权重、不维护自定义 CUDA 核——同会话近似复用能否在稠密与混合模型上稳定取得低于强稀疏重算基线的端到端延迟？}这需解决三大瓶颈：
 \begin{enumerate}
-  \item \textbf{超越位置对齐的内容依赖陈旧：}即便编辑完全等长（$\Delta{=}0$，后缀位置零移动），零修复（SCR）仍使下游 1-hop/2-hop 块滞留于旧 $E_{\text{old}}$（跌 $-37.5 \sim -65.0\text{ pp}$）；启发式边界/近期重算遗漏内部依赖，第 0 层漂移与中高层呈负秩相关，无收缩均值探针（$\gamma{=}1$，块均值 $R^2 = 1.6\%\text{--}5.5\%$）则反复读取 HBM 权重（速度仅 $0.26\times\text{--}1.27\times$）。
-  \item \textbf{混合循环状态独立归因：}混合模型（Qwen3.5-9B、48 层 Qwen3.6-27B）按 3:1 堆叠 GatedDeltaNet（GDN）~\citep{yang2025gateddeltanet} 与全注意力层；跳过冷段若不恢复出口状态 $S_v^{\text{old}}$，即便热块计划完全相同也会破坏后缀记忆。
-  \item \textbf{任务敏感度边界：}宏平均会掩盖上下文压缩与单 token 代码反转之间的精度落差，必须按任务独立绘制同质量延迟曲线并暴露适用边界。
+  \item \textbf{超越位置对齐的内容陈旧：}即便编辑等长（$\Delta{=}0$）或在 CLM 工作笔记覆写下，零修复 SCR~\citep{shao2026context} 仍使下游 1-hop/2-hop 块滞留于旧 $E_{\text{old}}$（跌 $-37.5 \sim -65.0\text{ pp}$），且在 Qwen3.6-27B 占用 $21.97\text{ GiB}$ 常驻 GPU 侧存；边界/近期重算遗漏内部依赖，第 0 层漂移与中高层负相关，无收缩探针（$\gamma{=}1$，$R^2 = 1.6\%\text{--}5.5\%$）开销高（$0.26\times\text{--}1.27\times$）。
+  \item \textbf{细粒度混合循环快照：}混合模型（Qwen3.5-9B、48 层 Qwen3.6-27B）按 3:1 堆叠 GatedDeltaNet（GDN）~\citep{yang2025gateddeltanet} 与全注意力层；仅在请求末尾保存状态会在中段编辑时丢失内部前缀（\citet{shao2026context} 列为开放问题），且丢弃 $S_v^{\text{old}}$ 会破坏后缀记忆。
+  \item \textbf{任务敏感度边界：}宏平均会掩盖冗余清理与单 token 代码反转间的落差，需分任务绘制同质量前沿。
 \end{enumerate}
 
 \paragraph{本文贡献。}
-我们构建 Apache-2.0 在线 SGLang~0.5.17 插件 \textbf{AgentKV}（图~\ref{fig:overview}，0 自定义 CUDA 核，\textbf{0.0\,MB 常驻 GPU 侧存}）：（1）\textbf{零探针键空间路由（\texttt{AgentKV-ZPA-K}）与同质量优势：}以二维切块（$\le 128\text{ MiB}$）fp64 去 RoPE 纯键亲和在同服务栈上取得低于 \texttt{Shallow-L0} 与 \texttt{Boundary+Recency} 的同质量（$\Delta\text{EM}\ge -2.5\text{ pp}$ 及 $0.0\text{ pp}$）单轮与 8 轮链式延迟，并通过 $2{\times}2$（$\Delta \in \{0, +64\}$）受控实验将内容依赖选择与位置对齐解耦（第~\ref{sec:eval_iso} 节）；（2）\textbf{锁页内存混合 GDN 双快照恢复（\texttt{gdn\_none}）：}挂载原生 64-token 网格并建立冷段收缩界与视野 $H_{\text{decay}}$，在 181 题完全锁定热块计划下将 $+7.50\text{ pp}$ $M1{+}M2$ EM 与 $+2.59$ CrossCodeEval EditSim 独立归因于 $S_v^{\text{old}}$ 恢复（第~\ref{sec:execution}、\ref{sec:eval_iso} 节）；（3）\textbf{明确敏感边界与系统可信度验证：}分任务界定 $\rho{=}5\%\text{--}15\%$ 无损加速 $2.0\times\text{--}3.9\times$ 的工作负载与非 QK-Norm Llama-3.1 单布尔编辑（$M1$）需 $\rho{=}50\%$（\texttt{lc=32}, $1.48\times$）或单测闭环（\texttt{Aider-TDD}）的边界，并经双卡 \texttt{TP=2}、三种子开环与 3,729 次公开评测交叉核验。
+我们构建 Apache-2.0 在线 SGLang~0.5.17 插件 \textbf{AgentKV}（图~\ref{fig:overview}，0 自定义 CUDA 核，\textbf{0.0\,MB 常驻 GPU 侧存}）：（1）\textbf{零探针键路由（\texttt{AgentKV-ZPA-K}）：}以二维切块（$\le 128\text{ MiB}$）fp64 去 RoPE 纯键亲和取得低于 \texttt{Shallow-L0} 与 \texttt{Boundary+Recency} 的同质量单轮与 8 轮延迟，并以 $2{\times}2$（$\Delta \in \{0, +64\}$）实验解耦内容依赖与位置对齐（第~\ref{sec:eval_iso} 节）；（2）\textbf{锁页内存 GDN 恢复（\texttt{gdn\_none}）与自动会话：}挂载 64-token 网格并建立收缩视野 $H_{\text{decay}}$ 与 \texttt{/v1/chat/completions} 自动会话（\texttt{AGENTKV\_AUTO\_SESSION=1}），在 181 题锁定热块计划下将 $+7.50\text{ pp}$ $M1{+}M2$ EM 与 $+2.59$ CCE EditSim 归因于 $S_v^{\text{old}}$（第~\ref{sec:execution}、\ref{sec:eval_iso} 节）；（3）\textbf{适用范围与系统核验：}界定 $\rho{=}5\%\text{--}15\%$ 无损加速 $2.0\times\text{--}3.9\times$ 负载、未修改 \texttt{ClmAgent} 在线服务与 Llama-3.1 单布尔编辑边界（$\rho{=}50\%, \text{lc}{=}32, 1.48\times$），经双卡 \texttt{TP=2}、三种子开环与 3,729 次公开评测核验。
 
 \section{问题形式化与残差机理诊断}
 \label{sec:problem}
@@ -161,8 +161,8 @@ S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t v_t k_t^\t
 
 \subsection{双架构对称执行与锁页内存持久化}
 \label{sec:execution}
-\paragraph{块内零额外内核锁页内存捕获。}
-将 SGLang \texttt{chunked-prefill-size} 从 1024 降至 256 会放大首轮延迟 $1.8\times\text{--}3.0\times$。AgentKV 挂载原生 1024-token Triton 核 \texttt{chunk\_gated\_delta\_rule}（内部按 64-token 网格物化状态 $h$），在步长 $s \in \{64, 256, 512\}$ 切片 \texttt{bfloat16} $S_c^{\text{old}} = h[0, b+r/64]$ 及卷积前 3 列 $\mathrm{Conv}_c^{\text{old}} = z_{c-2:c}^\top$。通过独立 CUDA 流异步卸载至\textbf{主机锁页内存}（\texttt{side\_device=pinned\_cpu, stride=256}，\texttt{none}/\texttt{frozen} 下 \texttt{LayerHistory} 分配 \texttt{0} 个 GPU 张量），实现 \textbf{0.0\,MB（$0.0\text{ KiB/tok}$）常驻 GPU 侧存副本}与 $133.65\text{--}133.76\text{ KiB/tok}$ 锁页内存（\texttt{stride=512} 时 GDN 侧存 $50.88\text{--}51.32\text{ KiB/tok}$），并支持指针去重计量与在途会话 LRU 保护。
+\paragraph{块内零额外内核锁页内存捕获与自动会话。}
+将 SGLang \texttt{chunked-prefill-size} 从 1024 降至 256 会放大首轮延迟 $1.8\times\text{--}3.0\times$。AgentKV 挂载原生 1024-token Triton 核 \texttt{chunk\_gated\_delta\_rule}（内部按 64-token 网格物化状态 $h$），在步长 $s \in \{64, 256, 512\}$ 切片 \texttt{bfloat16} $S_c^{\text{old}} = h[0, b+r/64]$ 及卷积前 3 列 $\mathrm{Conv}_c^{\text{old}} = z_{c-2:c}^\top$。通过异步卸载至\textbf{主机锁页内存}（\texttt{side\_device=pinned\_cpu, stride=256}，\texttt{none}/\texttt{frozen} 下 \texttt{LayerHistory} 含 \texttt{0} 个 GPU 张量），实现 \textbf{0.0\,MB（$0.0\text{ KiB/tok}$）常驻 GPU 侧存副本}与 $133.65\text{--}133.76\text{ KiB/tok}$ 锁页内存（\texttt{stride=512} 时 GDN 侧存 $50.88\text{--}51.32\text{ KiB/tok}$），支持指针去重计量与在途 LRU 保护。面向未修改 OpenAI \texttt{/v1/chat/completions} 智能体（\texttt{AGENTKV\_AUTO\_SESSION=1}），C 数组 LCP 与 32-token 锚点匹配（$\sim 1\text{ ms}$）自动关联多轮会话，同步拼接内部前缀检查点（$\Delta{=}0$）与多段后缀并在 \texttt{save\_as} 分配前回收旧锁页缓冲。
 
 \begin{table*}[t]
 \caption{三类中间可变智能体工作流在线 \textbf{SGLang~0.5.17} 链式评测（\texttt{pinned\_cpu, stride=256}，\textbf{0.0\,MB 常驻 GPU 侧存}，全程 \texttt{save\_as}）。\texttt{Append+Radix} 向末尾追加更新（单次膨胀 $+1.1\text{K}$ token），不适用于滑动窗口压缩。}
@@ -247,7 +247,7 @@ S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig6_rho_pareto_zh.pdf}
+\includegraphics[width=0.90\textwidth]{figures/fig6_rho_pareto_zh.pdf}
 \caption{\textbf{同服务栈同质量准确率–端到端 Turn-1 TTFT 对比（A800，\texttt{pinned\_cpu, stride=256}，分任务独立绘图、零宏平均掩盖）：}阴影带标示相对配对 \texttt{Stock+Radix} 的预设 $\Delta\text{EM} \ge -2.5\text{ pp}$ 同质量带。(a) Hybrid-9B CB：AgentKV 以 $364.6\text{ ms}$（$3.17\times$，实际重算 $10.4\%$）达 $92.68\%$；(b) Hybrid-9B $M1{+}M2$：AgentKV 以 $545.5\text{ ms}$（$2.01\times$，实际 $25.7\%$）无损追平 $80.00\%$ vs.\ \texttt{Shallow-L0@35\%} $845.8\text{ ms}$（实际 $57.8\%$）及 \texttt{Boundary} $\le 52.5\%$；(c) Llama-3.1 CB：\emph{仅} AgentKV 进入 $-2.5\text{ pp}$ 带（$252.2\text{ ms}, 3.93\times$）并追平 $80.49\%$（$696\text{--}704\text{ ms}$）；(d) Llama-3.1 $M1{+}M2$：AgentKV（\texttt{lc=32}）在 $318.4\text{ ms}$（$3.18\times$）达 $70.0\%$，且是\emph{唯一}进入 $-2.5\text{ pp}$ 的近似方法（$\rho{=}50\%$ 时 $75.0\%, 685.0\text{ ms}, 1.48\times$）。}
 \label{fig:rho_pareto}
 \end{figure*}
@@ -267,13 +267,13 @@ S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig7_multiturn_systems_zh.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig7_multiturn_systems_zh.pdf}
 \caption{\textbf{三类中间可变智能体工作流基准（\texttt{pinned\_cpu}，0.0\,MB 常驻 GPU 侧存）：}(a) Hybrid 9B 在 \texttt{Letta-8Turn} 连续 8 轮覆写下的逐轮准确率，展示 \texttt{Append+Radix} 污染与 \texttt{SCR}/\texttt{Shift} 奇数轮失真 vs.\ \textbf{AgentKV}（$T_7{=}72.5\%, T_8{=}100\%$）；(b) \texttt{Letta-8Turn}、\texttt{Aider-TDD} 与 \texttt{OpenHands-6S} 精度与加速对比。}
 \label{fig:systems}
 \end{figure*}
 
-\paragraph{工作流 2 \& 3：Aider 文件缓冲与 OpenHands 压缩。}
-在 20 个 \texttt{unittest} 仓（\texttt{Aider-TDD}）上，陈旧后缀使 \texttt{SCR}/\texttt{Shift} 首轮通过率由 $75.0\% \to 60.0\%$（8B）、$50.0\% \to 10.0\%$（9B）；\textbf{AgentKV} 恢复 \textbf{75.0\%/75.0\%}（8B，$1.90\times$，总耗时 \textbf{$-23.9\%$}：$2{,}719 \to 2{,}070\text{ ms}$）与 \textbf{85.0\%/45.0\%}（9B，首轮 \textbf{$+35.0\text{ pp}$}，$1.52\times$，总耗时 $2{,}543 < 2{,}866\text{ ms}$ Stock）。在 79 轮整文件改写（\texttt{Aider-SWE}，实际重算 $30.3\%\text{--}35.7\%$）上，9B 追平 Stock（$16.46\%$ @ $1.17\times$），8B 接近盈亏平衡（$13.92\%$ @ $0.87\times$ vs.\ Stock $15.19\%$、Shift $10.13\%$ @ $0.26\times$）。在 144 步压缩（\texttt{OpenHands-6S}，$\Delta \approx -1{,}050$ tok/步）上，AgentKV 达 \textbf{70.14\%}（较 Shift $+47.22\text{ pp}, 1.92\times$）与 \textbf{77.78\%}（较 SCR $+26.39\text{ pp}, 1.50\times$）。
+\paragraph{工作流 2--4：Aider、OpenHands 与真实在线 CLM。}
+在 \texttt{Aider-TDD}（20 仓）上，陈旧后缀使 \texttt{SCR}/\texttt{Shift} 首轮通过率由 $75.0\% \to 60.0\%$（8B）、$50.0\% \to 10.0\%$（9B）；\textbf{AgentKV} 恢复 \textbf{75.0\%/75.0\%}（$1.90\times$，总耗时 $-23.9\%$）与 \textbf{85.0\%/45.0\%}（首轮 $+35.0\text{ pp}, 1.52\times$）。在 79 轮整文件改写（\texttt{Aider-SWE}，实际重算 $30.3\%\text{--}35.7\%$）上，9B 追平 Stock（$16.46\%$ @ $1.17\times$），8B 为 $13.92\%$ @ $0.87\times$（Stock $15.19\%$）。在 144 步压缩（\texttt{OpenHands-6S}）上，AgentKV 达 \textbf{70.14\%}（较 Shift $+47.22\text{ pp}, 1.92\times$）与 \textbf{77.78\%}（较 SCR $+26.39\text{ pp}, 1.50\times$）。通过 \texttt{/v1/chat/completions}（\texttt{AGENTKV\_AUTO\_SESSION=1}，表~\ref{tab:stage4_clm}）直接服务未修改外部 \textbf{\texttt{ClmAgent}}~\citep{shao2026context}：在 36 局闭环 ContextBench 上，48 层 Qwen3.6-27B 以 \textbf{0.0\,MB GPU 侧存}（总 HBM $70.92\text{ GiB}$，对比官方 SCR 需 $21.97\text{ GiB}$ GPU 侧存）逐题追平 \texttt{Stock+Radix} 奖励（\textbf{$0.9583$}），回放预填充 token 省 \textbf{$62.9\%$（$2.70\times$；\texttt{sudoku} 省 $83.9\%$）}（9B 省 $69.9\%$ [$3.32\times$]，\texttt{needle} $1.000$，局均 $115.3\text{s}$，总奖励 $0.8333$；$4\text{K--}9\text{K}$ 短轮受 \texttt{save\_as} PCIe 写回影响处于 $0.88\times\text{--}1.50\times$ 平衡区）。在配对 $12\text{K--}13\text{K}$ \texttt{LIVE\_CTX\_MAIN.txt} 镜像（80 局/模型）上，Type-A 清理保持 $97.50\%/100.00\%{=}\text{Stock}$（AgentKV $1.32\times/2.05\times$；SCR $2.94\times/6.43\times$），而在 Type-B \texttt{[[CTX\_TURN]]} 工作笔记覆写上 SCR 暴跌 $-40.0/-50.0\text{ pp}$ 至 $47.50\%$，\textbf{AgentKV@15\% 在 9B 恢复 $87.50\%$（$=$Stock，$+40.0\text{ pp}$）@ $1.65\times$（$755.2\text{ ms}$），在 27B 恢复 $92.50\%$（$+45.0\text{ pp}$）@ $2.60\times$（$1{,}377.9\text{ ms}$；$\rho{=}25\%$ 达 $95.00\%, 1.89\times$）}。
 
 \begin{table*}[t]
 \caption{跨四模型固定名义预算 $\rho{=}15\%$（\texttt{stride=256, ZPA:k\_batch}）在线 \textbf{SGLang~0.5.17} 单次编辑基准总表。设备与侧存：Qwen3-8B 为 A100（前三项 \texttt{gpu} / LongBench \texttt{pinned\_cpu}）；Qwen3.5-9B 为 A100（\texttt{pinned\_cpu}）；Llama-3.1-8B 与 Qwen3.6-27B 为 A800（\texttt{pinned\_cpu}；27B LongBench $n{=}60$，其余 $n{=}100$）。加速范围严格取自本行 $\rho{=}15\%$ 各列。}
@@ -315,7 +315,7 @@ S_v^{\text{new}} &= S_v^{\text{old}} + \underbrace{\Delta S_u \cdot \Phi^{\text{
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.93\textwidth]{figures/fig8_qps_throughput_zh.pdf}
+\includegraphics[width=0.88\textwidth]{figures/fig8_qps_throughput_zh.pdf}
 \caption{\textbf{16 会话逐请求中段改写开环泊松并发评测（每档 $N{=}60$，含派发前排队，三种子 $0/2{,}160$ 亚百毫秒请求，\texttt{pinned\_cpu}）：}(a) A800 Hybrid 9B（峰值完成吞吐提升 $2.32\times$，$\lambda{=}1.0$ P50 降 $13.5\times$）与 Llama-3.1（提升 $3.09\times$，$\lambda{=}1.0$ P50 降 $17.0\times$）中位总延迟；(b) 总 TTFT $\le 2.0\text{s}$ SLO 达标率。}
 \label{fig:qps}
 \end{figure*}
@@ -336,13 +336,13 @@ Turn-0 异步捕获仅增 $+5.1\%\text{--}11.5\%$（9B A100 $\Delta T_0 \approx 
 
 \section{相关工作}
 \label{sec:related}
-\paragraph{前缀缓存与非前缀 KV 复用。}PagedAttention~\citep{kwon2023vllm} 与 RadixAttention~\citep{zheng2024sglang} 优化精确前缀匹配；PromptCache~\citep{gim2024promptcache} 预计算固定模块；CacheBlend~\citep{yao2025cacheblend} 与 EPIC~\citep{hu2024epic} 面向静态 RAG 融合；CacheSlide~\citep{cacheslide2026} 与 AgentKVShift~\citep{agentkvshift2026} 在稠密模型上采用重旋转或探针平移。AgentKV 以二维切块去 RoPE 键寻址取消探针前向，并统一支持稠密与混合架构。
+\paragraph{前缀缓存与非前缀 KV 复用。}PagedAttention~\citep{kwon2023vllm} 与 RadixAttention~\citep{zheng2024sglang} 优化精确前缀匹配；PromptCache~\citep{gim2024promptcache} 预计算固定模块；CacheBlend~\citep{yao2025cacheblend} 与 EPIC~\citep{hu2024epic} 面向静态 RAG 融合；CacheSlide~\citep{cacheslide2026} 与 AgentKVShift~\citep{agentkvshift2026} 在稠密模型上采用重旋转或探针平移；CLM 的 SCR~\citep{shao2026context} 以 $21.97\text{ GiB}$ GPU 侧存与请求末尾循环快照重定位未变文件片段但不做稀疏修复。AgentKV 引入二维切块零探针键修复、$0.0\text{ MB}$ 锁页侧存与 64-token 块内 GDN 快照。
 
-\paragraph{混合线性注意力服务与有状态智能体。}Mamba-2~\citep{dao2024mamba2} 与 GatedDeltaNet~\citep{yang2025gateddeltanet} 支撑长上下文混合模型~\citep{qwen2025qwen3}，而 Letta/MemGPT~\citep{packer2023memgpt}、Aider~\citep{aider2024}、OpenHands~\citep{wang2025openhands} 及 SWE 智能体~\citep{jimenez2024swebench,zan2025multiswebench} 持续改写中段状态。AgentKV 通过块内锁页检查点与对称 \texttt{gdn\_none} 双快照恢复打通混合有状态服务。
+\paragraph{混合线性注意力服务与有状态智能体。}Mamba-2~\citep{dao2024mamba2} 与 GatedDeltaNet~\citep{yang2025gateddeltanet} 支撑长上下文混合模型~\citep{qwen2025qwen3}，而 Letta/MemGPT~\citep{packer2023memgpt}、Aider~\citep{aider2024}、OpenHands~\citep{wang2025openhands}、SWE 智能体~\citep{jimenez2024swebench,zan2025multiswebench} 与 CLM~\citep{shao2026context} 持续改写中段状态。AgentKV 通过块内锁页检查点与对称 \texttt{gdn\_none} 双快照恢复打通混合有状态服务。
 
 \section{局限性与结论}
 \label{sec:conclusion}
-\paragraph{局限性。}（1）在无冲突覆写的纯追加对话上，原生 RadixAttention 仍最优（$11\times\text{--}30\times$）；AgentKV 专攻原地记忆覆写、可编辑文件缓冲与滑动压缩。（2）当中段编辑替换提示词较大比例时（\texttt{Aider-SWE} 实际重算率 $30\%\text{--}36\%$），墙钟加速接近盈亏平衡（$0.87\times\text{--}1.17\times$）。（3）在非 QK-Norm 的 Llama-3.1 上，单布尔字面代码编辑（$M1$）需 $\rho{=}50\%$ 配合 \texttt{left\_ctx=32}（$75.00\%, 1.48\times$）方能进入 $\Delta\text{EM}\ge -2.5\text{ pp}$ 同质量带（对比 CompAct-Bench 与 Qwen 仅需 $\rho{=}10\%\text{--}15\%$）；在未经留出会话标定前，我们不宣称请求到达时的自动风险门控，建议在高度编辑敏感代码任务上配合单测闭环（\texttt{Aider-TDD}）或提高 $\rho$。（4）跨卡归约已在双卡在线 \texttt{TP=2}（Stage-2B $170/170$ + Stage-2C $40/40$ 条评测 [另 $4$ 条预热] 凭原始事件流验证 100\% 有序跨度一致）下实测验证，混合 \texttt{DP+PP+TP} 或多机 \texttt{TP$\ge$4} 拓扑留待后续工作。
+\paragraph{局限性。}（1）在无冲突覆写的纯追加对话上，原生 RadixAttention 仍最优（$11\times\text{--}30\times$）；AgentKV 专攻原地记忆覆写、文件缓冲、滑动压缩与 CLM 镜像。（2）当中段编辑替换提示词较大比例（\texttt{Aider-SWE} 实际重算 $30\%\text{--}36\%$）或 $4\text{K--}9\text{K}$ 流式短轮 CLM 经 PCIe 同步写回全量 \texttt{pinned\_cpu} \texttt{save\_as} 快照时，墙钟 TTFT 接近盈亏平衡（$0.87\times\text{--}1.17\times$ 与 $0.88\times\text{--}1.50\times$），在 $\sim 10\text{K--}13\text{K}$ 以上留存后缀上摊薄（$1.65\times\text{--}2.60\times$）。（3）在非 QK-Norm 的 Llama-3.1 上，单布尔代码编辑（$M1$）需 $\rho{=}50\%$ 配合 \texttt{left\_ctx=32}（$75.00\%, 1.48\times$）进入 $\Delta\text{EM}\ge -2.5\text{ pp}$ 带（对比 CB 与 Qwen 仅需 $\rho{=}10\%\text{--}15\%$）；未经留出会话标定前不宣称到达时自动风险门控，建议敏感代码任务配合单测闭环（\texttt{Aider-TDD}）或提高 $\rho$。（4）跨卡归约已在双卡在线 \texttt{TP=2}（Stage-2B $170/170$ + Stage-2C $40/40$ 条评测 [另 $4$ 条预热] 凭原始事件流验证 100\% 有序跨度一致）下实测验证，混合 \texttt{DP+PP+TP} 或多机 \texttt{TP$\ge$4} 拓扑留待后续工作。
 
 \paragraph{结论。}有状态智能体面对中段编辑时既无需承受追加上下文污染，也无需付出全量重算或流式探针开销。结合\textbf{二维切块零探针键路由（\texttt{AgentKV-ZPA-K}）}与\textbf{锁页内存对称双快照恢复（\texttt{gdn\_none}）}，AgentKV 为稠密与混合大模型确立了实用的在线服务精度-时延帕累托前沿。
 
@@ -492,6 +492,35 @@ Qwen3.6-27B (混合48层) & A800 / \texttt{pinned\_cpu} & \texttt{meanfield} ($1
 
 \paragraph{双卡在线 \texttt{TP=2} 原始事件流逐段验证与 \texttt{TP=1} 经验对照。}
 表~\ref{tab:scaling} 与图~\ref{fig:scaling} 汇总了单卡实际成本核算；双卡在线 \textbf{\texttt{TP=2}} 部署（\texttt{--tp-size 2}，A800 6\&7 卡）完整归档 Rank-0 与 Rank-1 原始事件流（\texttt{*.raw\_events.jsonl}，SHA-256 与 \texttt{manifest.json} 匹配并由 \path{scripts/collect_server_provenance.py} 字节级确定性提取有序 \texttt{splice\_spans} $\{(s_{\text{new}}, \ell, \Delta)\}$）。两批实验均证实 \textbf{100.0\% 跨卡 \texttt{hot\_blocks} 与有序 \texttt{splice\_spans} 一致}：\textbf{Stage-2B}（$170/170$ 条评测 $+ 2/2$ 条预热，见 \path{results/stage2b_closure_a800/tp2_verify/}）与 \textbf{Stage-2C}（$40/40$ 条评测 $+ 2/2$ 条预热，每模型 $5\text{ 题}\times 4\text{ 轮}$ 逐步增量 $\Delta{=}(+48, -32, 0, +16)$，见 \path{results/stage2c_closure_a800/tp2_exact_chain/}）。同请求经验对照 \texttt{TP=1}（受 BF16 张量并行 GEMM 归约舍入影响而非比特级恒等）：在 \textbf{Llama-3.1-8B}（\texttt{lc=0}）上，Stage-2B \texttt{TP=2} 在 $M1{+}M2$ 达 $62.50\%$ @ $2.27\times$（与 \texttt{TP=1} 单题 EM 一致 $40/40$、热块完全相同 $37/40$、Jaccard $0.980$；未开 \texttt{lc=32} 时较 Stock $77.50\%$ 低 $15.0\text{ pp}$），CB 达 $80.49\% =$ Stock @ $2.35\times$；Stage-2C 达总 EM $45.0\%$ / 末轮 $60.0\%$（\texttt{TP=1}: $40.0\%$，逐轮 EM 一致 $19/20$，逐段完全相同 $18/20$，Jaccard $0.969$）。在 \textbf{Qwen3.5-9B} 上，Stage-2B \texttt{TP=2} 在 $M1{+}M2$ 达 $77.50\%$ @ $1.69\times$（Stock $80.00\%$）、CB 达 $92.68\% >$ Stock $90.24\%$ @ $1.78\times$（单次编辑 EM 一致 $80/81$、热块相同 $76/81$、Jaccard $0.985$），4 轮 $(+174, -64, +16, +16)$ 链达 $4/4 = 100\%$；Stage-2C 达总 EM $85.0\%$ / 末轮 $100.0\%$（$5/5$；\texttt{TP=1}: $80.0\%$，EM 一致 $19/20$，逐段相同 $15/20$，Jaccard $0.927$）。
+
+\paragraph{Stage-4 真实在线自主 CLM（\texttt{ClmAgent}）与 \texttt{LIVE\_CTX\_MAIN.txt} OpenAI 自动会话审计。}
+表~\ref{tab:stage4_clm} 给出 \path{results/stage4_clm_live_a800/}（$64$ 份溯源文件，核验 $1{,}453$ 次 \texttt{session\_saved} 事件的 \texttt{gpu\_kv\_bytes=0} 与 \texttt{gpu\_gdn\_bytes=0}）通过标准 \texttt{/v1/chat/completions}（\texttt{AGENTKV\_AUTO\_SESSION=1}）服务未修改 \texttt{ClmStream}（\texttt{ClmAgent} + \texttt{LocalBashEnvironment}~\citep{shao2026context}）及 $160$ 局配对 \texttt{LIVE\_CTX\_MAIN.txt} 会话的完整结果：（上）在闭环 ContextBench（\texttt{needle-retention-K4-C8} 与 \texttt{sudoku-sketchpad-t8} 各 3 种子）上，48 层 Qwen3.6-27B 在单张 80\,GB A800 上以 $68.89 \to 70.92\text{ GiB}$ 总峰值 HBM 运行（\texttt{mem\_fraction\_static=0.85}，官方 SCR 的 $21.97\text{ GiB}$ 静态 GPU 侧存将超 80\,GB 上限），逐题追平 \texttt{Stock+Radix} 奖励（$0.9583$）并将配对回放预填充 token 削减 $62.9\%$（$171{,}964$ vs.\ $463{,}476$；\texttt{sudoku} 省 $83.9\%$）；在 Qwen3.5-9B（$58.46 \to 60.94\text{ GiB}$）上，三模式在 \texttt{needle-retention} 均获满分 $1.000$，仅在 \texttt{sudoku-sketchpad-t8-seed43} 出现 1 局闭环正则失配（总分 $0.8333$ vs.\ $0.9792$，局均耗时 $115.27\text{s} < 118.96\text{s}$，回放预填充 token 省 $69.9\%$）；（下）在每模型 $80$ 局 $12.3\text{K--}13.2\text{K}$ token 的 \texttt{LIVE\_CTX\_MAIN.txt} 配对评测（9B HBM $58.47 \to 61.19\text{ GiB}$，27B $68.89 \to 73.42\text{ GiB}$）上，Type-A 冗余删除下 \texttt{SCR}（$0\%$）与 \textbf{AgentKV} 均无损保持 $97.50\%/100.00\%$（含同步 \texttt{save\_as} 加速 $2.94\times/6.43\times$ 与 $1.32\times/2.05\times$），而在 Type-B \texttt{[[CTX\_TURN]]} 工作笔记覆写下 \texttt{SCR} 暴跌 $-40.00\text{ pp}$（CI $[-55.0, -25.0]$）与 $-50.00\text{ pp}$（CI $[-65.0, -35.0]$）至 $47.50\%$，\textbf{AgentKV@15\% 在 9B 恢复 $87.50\%$（$=$Stock，$+40.0\text{ pp}$）@ $1.65\times$（CI $[1.51, 1.70]\times$），在 27B 恢复 $92.50\%$（$+45.0\text{ pp}$）@ $2.60\times$（CI $[2.36, 2.73]\times$；$\rho{=}25\%$ 达 $95.00\%, \Delta\text{EM}{=}-2.5\text{ pp}$ @ $1.89\times$）}。
+
+\begin{table}[!htbp]
+\caption{Stage-4 零侵入 OpenAI \texttt{/v1/chat/completions}（\texttt{AGENTKV\_AUTO\_SESSION=1, pinned\_cpu, stride=256}，\textbf{0.0\,MB 常驻 GPU 侧存}）A800-80GB 在线评测：（上）未修改 \texttt{ClmStream}~\citep{shao2026context} 在 ContextBench 的闭环评测与配对轨迹流式 TTFT 回放；（下）配对 \texttt{LIVE\_CTX\_MAIN.txt} Type-A 冗余清理（$n{=}40$）与 Type-B 工作笔记覆写（$n{=}40$，含 Turn-1 \texttt{save\_as} 写回）。}
+\label{tab:stage4_clm}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllccccc}
+\toprule
+CLM 评测集 & 模型（A800 峰值 HBM） & 指标 / 编辑场景 & \texttt{Stock+Radix} & \texttt{SCR} (0\% auto) & \textbf{$\star$ \texttt{AgentKV}@15\% (auto)} & \textbf{\texttt{AgentKV}@25\% (auto)} \\
+\midrule
+\multirow{4}{*}{\textbf{在线 ClmStream}}
+ & Qwen3.5-9B ($58.5 \to 60.9$ GiB) & 闭环奖励 (Needle / Sudoku) & 0.979 (1.00 / 0.958) & 0.833 (1.00 / 0.667) & \textbf{0.833 (1.00 / 0.667, 115.3s)} & --- \\
+ & Qwen3.5-9B (70 轮 post-$T_0$) & 回放预填充 Tok / Sudoku P50 (总 P50) & 852.8K / 423.3ms (640.5ms) & 224.6K / 312.6ms (\textbf{1.50$\times$}, 427.1ms) & \textbf{256.7K (-69.9\%) / 397.9ms (1.06$\times$)} & --- \\
+ & Qwen3.6-27B ($68.9 \to 70.9$ GiB) & 闭环奖励 (Needle / Sudoku) & 0.9583 (0.917 / 1.00) & 0.9583 (0.917 / 1.00) & \textbf{0.9583 (=Stock 6/6, 51 次)} & --- \\
+ & Qwen3.6-27B (45 轮 post-$T_0$) & 回放预填充 Tok / Sudoku 拼接 (总 P50) & 463.5K / 0 (1238.7ms) & 165.0K / 86.6\% (1385.3ms, 0.89$\times$) & \textbf{172.0K (-62.9\%) / 83.9\% (1413.5ms)} & --- \\
+\midrule
+\multirow{4}{*}{\textbf{配对文件镜像}}
+ & Qwen3.5-9B ($58.5 \to 61.2$ GiB) & Type-A 冗余清理 ($n{=}40$, 12.3K tok) & 97.50\% / 1077.1ms (1.00$\times$) & \textbf{97.50\% / 366.0ms (2.94$\times$)} & \textbf{97.50\% (=Stock) / 813.9ms (1.32$\times$)} & 97.50\% / 944.8ms (1.14$\times$) \\
+ & Qwen3.5-9B (\texttt{[[CTX\_TURN]]}) & Type-B 笔记覆写 ($n{=}40$, 13.2K tok) & 87.50\% / 1248.3ms (1.00$\times$) & 47.50\% (-40.0 pp) / 395.2ms & \textbf{87.50\% (+40.0 pp) / 755.2ms (1.65$\times$)} & \textbf{87.50\% / 928.6ms (1.34$\times$)} \\
+ & Qwen3.6-27B ($68.9 \to 73.4$ GiB) & Type-A 冗余清理 ($n{=}40$, 12.3K tok) & 100.00\% / 3089.9ms (1.00$\times$) & \textbf{100.00\% / 480.2ms (6.43$\times$)} & \textbf{100.00\% (=Stock) / 1504.6ms (2.05$\times$)} & 100.00\% / 2032.9ms (1.52$\times$) \\
+ & Qwen3.6-27B (对比 21.97 GiB SCR) & Type-B 笔记覆写 ($n{=}40$, 13.2K tok) & 97.50\% / 3582.9ms (1.00$\times$) & 47.50\% (-50.0 pp) / 498.8ms & \textbf{92.50\% (+45.0 pp) / 1377.9ms (2.60$\times$)} & \textbf{95.00\% (+47.5 pp) / 1894.6ms (1.89$\times$)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{扩展探测空间（PDRC）与学习路由器同机对比}
 \label{app:pdrc}

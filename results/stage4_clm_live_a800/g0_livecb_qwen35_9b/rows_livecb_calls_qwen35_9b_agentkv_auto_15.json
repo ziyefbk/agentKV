@@ -1,0 +1,1841 @@
+[
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 0,
+    "req_sha16": "228905f0e8c0d8c6",
+    "status": 200,
+    "call_e2e_ms": 10428.54,
+    "prompt_tokens": 8919,
+    "completion_tokens": 253,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 8919,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 1,
+    "req_sha16": "6dce9bf3533072b5",
+    "status": 200,
+    "call_e2e_ms": 6452.57,
+    "prompt_tokens": 9429,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3490,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6101,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 2,
+    "req_sha16": "492df7a79469f1ea",
+    "status": 200,
+    "call_e2e_ms": 7642.46,
+    "prompt_tokens": 9569,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3501,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6241,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 3,
+    "req_sha16": "23300d58f245a146",
+    "status": 200,
+    "call_e2e_ms": 6428.98,
+    "prompt_tokens": 9706,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3688,
+    "suffix_length": 0,
+    "splice_tokens": 3584,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3584,
+        0
+      ]
+    ],
+    "prefill_tokens": 6122,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 4,
+    "req_sha16": "1ad4efb4ef6850a2",
+    "status": 200,
+    "call_e2e_ms": 7839.08,
+    "prompt_tokens": 9970,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3878,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6130,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 5,
+    "req_sha16": "ccf71444fe25065d",
+    "status": 200,
+    "call_e2e_ms": 6054.81,
+    "prompt_tokens": 10135,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4070,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6295,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 6,
+    "req_sha16": "30e4b9d3568c8f14",
+    "status": 200,
+    "call_e2e_ms": 6425.67,
+    "prompt_tokens": 10335,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4260,
+    "suffix_length": 0,
+    "splice_tokens": 4096,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4096,
+        0
+      ]
+    ],
+    "prefill_tokens": 6239,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed42",
+    "call_idx": 7,
+    "req_sha16": "ae4e143b01cae051",
+    "status": 200,
+    "call_e2e_ms": 6061.89,
+    "prompt_tokens": 10526,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4449,
+    "suffix_length": 0,
+    "splice_tokens": 4352,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4352,
+        0
+      ]
+    ],
+    "prefill_tokens": 6174,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 0,
+    "req_sha16": "b17a88d42077d47d",
+    "status": 200,
+    "call_e2e_ms": 7237.03,
+    "prompt_tokens": 8834,
+    "completion_tokens": 262,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 8834,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 1,
+    "req_sha16": "62a91cc2f7a3a8c0",
+    "status": 200,
+    "call_e2e_ms": 5574.45,
+    "prompt_tokens": 9437,
+    "completion_tokens": 187,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3495,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6109,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 2,
+    "req_sha16": "2871c30c4a50d35a",
+    "status": 200,
+    "call_e2e_ms": 5627.51,
+    "prompt_tokens": 9576,
+    "completion_tokens": 187,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3506,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6248,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 3,
+    "req_sha16": "a704bbcbc7f9d2c5",
+    "status": 200,
+    "call_e2e_ms": 5861.38,
+    "prompt_tokens": 9749,
+    "completion_tokens": 187,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3690,
+    "suffix_length": 0,
+    "splice_tokens": 3584,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3584,
+        0
+      ]
+    ],
+    "prefill_tokens": 6165,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 4,
+    "req_sha16": "28df2541041f8ba7",
+    "status": 200,
+    "call_e2e_ms": 5751.8,
+    "prompt_tokens": 9965,
+    "completion_tokens": 187,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3888,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6125,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 5,
+    "req_sha16": "94da9f7eefd0dd73",
+    "status": 200,
+    "call_e2e_ms": 5794.34,
+    "prompt_tokens": 10140,
+    "completion_tokens": 187,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4077,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6300,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 6,
+    "req_sha16": "f5b1264285b95558",
+    "status": 200,
+    "call_e2e_ms": 5787.07,
+    "prompt_tokens": 10362,
+    "completion_tokens": 187,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4275,
+    "suffix_length": 0,
+    "splice_tokens": 4096,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4096,
+        0
+      ]
+    ],
+    "prefill_tokens": 6266,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed43",
+    "call_idx": 7,
+    "req_sha16": "cfcd47aa03340d48",
+    "status": 200,
+    "call_e2e_ms": 6081.66,
+    "prompt_tokens": 10500,
+    "completion_tokens": 187,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4470,
+    "suffix_length": 0,
+    "splice_tokens": 4352,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4352,
+        0
+      ]
+    ],
+    "prefill_tokens": 6148,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 0,
+    "req_sha16": "2563833727480538",
+    "status": 200,
+    "call_e2e_ms": 7105.57,
+    "prompt_tokens": 8886,
+    "completion_tokens": 257,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 8886,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 1,
+    "req_sha16": "27fc70f4cf774c5f",
+    "status": 200,
+    "call_e2e_ms": 6205.84,
+    "prompt_tokens": 9458,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3488,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6130,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 2,
+    "req_sha16": "477db64bb73993aa",
+    "status": 200,
+    "call_e2e_ms": 6350.01,
+    "prompt_tokens": 9531,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3499,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6203,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 3,
+    "req_sha16": "5911146fd78c521d",
+    "status": 200,
+    "call_e2e_ms": 6123.22,
+    "prompt_tokens": 9733,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3696,
+    "suffix_length": 0,
+    "splice_tokens": 3584,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3584,
+        0
+      ]
+    ],
+    "prefill_tokens": 6149,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 4,
+    "req_sha16": "26c34cc6dfb0b41d",
+    "status": 200,
+    "call_e2e_ms": 6278.44,
+    "prompt_tokens": 9950,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 3884,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6110,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 5,
+    "req_sha16": "cc9f4e6cae6f70c0",
+    "status": 200,
+    "call_e2e_ms": 6094.36,
+    "prompt_tokens": 10115,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4071,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6275,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 6,
+    "req_sha16": "b0bbdf760387b03b",
+    "status": 200,
+    "call_e2e_ms": 6219.4,
+    "prompt_tokens": 10395,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4264,
+    "suffix_length": 0,
+    "splice_tokens": 4096,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4096,
+        0
+      ]
+    ],
+    "prefill_tokens": 6299,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007",
+    "mode": "agentkv_auto_15",
+    "episode_id": "needle-retention-K4-C8-seed44",
+    "call_idx": 7,
+    "req_sha16": "14eb251e6ceb3afe",
+    "status": 200,
+    "call_e2e_ms": 6111.88,
+    "prompt_tokens": 10538,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 4451,
+    "suffix_length": 0,
+    "splice_tokens": 4352,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4352,
+        0
+      ]
+    ],
+    "prefill_tokens": 6186,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 0,
+    "req_sha16": "551d6e88dfe6ba55",
+    "status": 200,
+    "call_e2e_ms": 46910.27,
+    "prompt_tokens": 6479,
+    "completion_tokens": 1879,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 6479,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 1,
+    "req_sha16": "232fdebd628fc6bf",
+    "status": 200,
+    "call_e2e_ms": 1208.63,
+    "prompt_tokens": 10245,
+    "completion_tokens": 30,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 6479,
+    "suffix_length": 0,
+    "splice_tokens": 6400,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ]
+    ],
+    "prefill_tokens": 3845,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 2,
+    "req_sha16": "e2106964a8e847ba",
+    "status": 200,
+    "call_e2e_ms": 8092.07,
+    "prompt_tokens": 10393,
+    "completion_tokens": 302,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 6475,
+    "suffix_length": 3762,
+    "splice_tokens": 8960,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ],
+      [
+        6908,
+        1280,
+        -4
+      ],
+      [
+        8700,
+        1280,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1433,
+    "router_ms": 178.66,
+    "n_blocks": 14,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 3,
+    "req_sha16": "5812a5c11fb824e0",
+    "status": 200,
+    "call_e2e_ms": 7756.14,
+    "prompt_tokens": 10814,
+    "completion_tokens": 302,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1814,
+    "splice_tokens": 9468,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8700,
+        1280,
+        0
+      ]
+    ],
+    "prefill_tokens": 1346,
+    "router_ms": 5.36,
+    "n_blocks": 7,
+    "n_hot": 1,
+    "hot_blocks": [
+      0
+    ],
+    "transport_count": 2
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 4,
+    "req_sha16": "c04266ba01307747",
+    "status": 200,
+    "call_e2e_ms": 7746.62,
+    "prompt_tokens": 10814,
+    "completion_tokens": 302,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1789,
+    "splice_tokens": 9468,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8700,
+        1280,
+        0
+      ]
+    ],
+    "prefill_tokens": 1346,
+    "router_ms": 5.09,
+    "n_blocks": 6,
+    "n_hot": 1,
+    "hot_blocks": [
+      0
+    ],
+    "transport_count": 2
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 5,
+    "req_sha16": "09800326c3788663",
+    "status": 200,
+    "call_e2e_ms": 7841.0,
+    "prompt_tokens": 10818,
+    "completion_tokens": 305,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1783,
+    "splice_tokens": 9468,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8700,
+        1280,
+        0
+      ]
+    ],
+    "prefill_tokens": 1350,
+    "router_ms": 5.08,
+    "n_blocks": 6,
+    "n_hot": 1,
+    "hot_blocks": [
+      0
+    ],
+    "transport_count": 2
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 6,
+    "req_sha16": "7da8bc95aabed0a1",
+    "status": 200,
+    "call_e2e_ms": 7830.97,
+    "prompt_tokens": 10824,
+    "completion_tokens": 304,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1768,
+    "splice_tokens": 9212,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8957,
+        1024,
+        1
+      ]
+    ],
+    "prefill_tokens": 1612,
+    "router_ms": 5.47,
+    "n_blocks": 6,
+    "n_hot": 1,
+    "hot_blocks": [
+      0
+    ],
+    "transport_count": 2
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 7,
+    "req_sha16": "271c7f16bb12b10a",
+    "status": 200,
+    "call_e2e_ms": 7843.24,
+    "prompt_tokens": 10823,
+    "completion_tokens": 305,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1761,
+    "splice_tokens": 9212,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8957,
+        1024,
+        0
+      ]
+    ],
+    "prefill_tokens": 1611,
+    "router_ms": 5.48,
+    "n_blocks": 6,
+    "n_hot": 1,
+    "hot_blocks": [
+      0
+    ],
+    "transport_count": 2
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 8,
+    "req_sha16": "e3987469333c0e00",
+    "status": 200,
+    "call_e2e_ms": 7814.44,
+    "prompt_tokens": 10827,
+    "completion_tokens": 305,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1754,
+    "splice_tokens": 9212,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8958,
+        1024,
+        1
+      ]
+    ],
+    "prefill_tokens": 1615,
+    "router_ms": 5.51,
+    "n_blocks": 6,
+    "n_hot": 1,
+    "hot_blocks": [
+      0
+    ],
+    "transport_count": 2
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 0,
+    "req_sha16": "03dfe82ad8c74ac0",
+    "status": 200,
+    "call_e2e_ms": 9971.16,
+    "prompt_tokens": 6474,
+    "completion_tokens": 382,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 6474,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c001",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 1,
+    "req_sha16": "b20910a925a7641f",
+    "status": 200,
+    "call_e2e_ms": 47292.38,
+    "prompt_tokens": 7035,
+    "completion_tokens": 1952,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 6470,
+    "suffix_length": 0,
+    "splice_tokens": 6400,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ]
+    ],
+    "prefill_tokens": 635,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 2,
+    "req_sha16": "a409308539496a1a",
+    "status": 200,
+    "call_e2e_ms": 8637.68,
+    "prompt_tokens": 10870,
+    "completion_tokens": 343,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 7035,
+    "suffix_length": 0,
+    "splice_tokens": 6912,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6912,
+        0
+      ]
+    ],
+    "prefill_tokens": 3958,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 3,
+    "req_sha16": "cd68d05b29678ff5",
+    "status": 200,
+    "call_e2e_ms": 3608.5,
+    "prompt_tokens": 11387,
+    "completion_tokens": 120,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 7031,
+    "suffix_length": 3831,
+    "splice_tokens": 9728,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        6912,
+        0
+      ],
+      [
+        7420,
+        1280,
+        -4
+      ],
+      [
+        9212,
+        1536,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1659,
+    "router_ms": 159.11,
+    "n_blocks": 14,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 4,
+    "req_sha16": "320e6895b9f23df5",
+    "status": 200,
+    "call_e2e_ms": 3143.44,
+    "prompt_tokens": 15569,
+    "completion_tokens": 107,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 11387,
+    "suffix_length": 0,
+    "splice_tokens": 11260,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        11260,
+        0
+      ]
+    ],
+    "prefill_tokens": 4309,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 5,
+    "req_sha16": "f70b29fe797f21fd",
+    "status": 200,
+    "call_e2e_ms": 4040.69,
+    "prompt_tokens": 20559,
+    "completion_tokens": 123,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 15569,
+    "suffix_length": 0,
+    "splice_tokens": 15356,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        15356,
+        0
+      ]
+    ],
+    "prefill_tokens": 5203,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 6,
+    "req_sha16": "4536d819efe092d3",
+    "status": 200,
+    "call_e2e_ms": 3595.45,
+    "prompt_tokens": 25776,
+    "completion_tokens": 101,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 20559,
+    "suffix_length": 0,
+    "splice_tokens": 20476,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        20476,
+        0
+      ]
+    ],
+    "prefill_tokens": 5300,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 7,
+    "req_sha16": "e3880d8bf5551f27",
+    "status": 200,
+    "call_e2e_ms": 8195.56,
+    "prompt_tokens": 31209,
+    "completion_tokens": 47,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 11383,
+    "suffix_length": 14377,
+    "splice_tokens": 22524,
+    "splice_count": 4,
+    "splice_spans": [
+      [
+        0,
+        11260,
+        0
+      ],
+      [
+        12536,
+        2816,
+        -4
+      ],
+      [
+        16372,
+        3840,
+        -8
+      ],
+      [
+        20976,
+        4608,
+        -12
+      ]
+    ],
+    "prefill_tokens": 8685,
+    "router_ms": 1333.74,
+    "n_blocks": 56,
+    "n_hot": 8,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      16,
+      18,
+      35,
+      36
+    ],
+    "transport_count": 4
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 0,
+    "req_sha16": "ba8c1c1cea6cdcdd",
+    "status": 200,
+    "call_e2e_ms": 47430.31,
+    "prompt_tokens": 6484,
+    "completion_tokens": 1971,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 6484,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 1,
+    "req_sha16": "70d339a7b50df41d",
+    "status": 200,
+    "call_e2e_ms": 2466.26,
+    "prompt_tokens": 10347,
+    "completion_tokens": 76,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 6484,
+    "suffix_length": 0,
+    "splice_tokens": 6400,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ]
+    ],
+    "prefill_tokens": 3947,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 2,
+    "req_sha16": "f0319dbfaf6bef79",
+    "status": 200,
+    "call_e2e_ms": 47224.58,
+    "prompt_tokens": 10543,
+    "completion_tokens": 1956,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 6480,
+    "suffix_length": 3859,
+    "splice_tokens": 9216,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ],
+      [
+        6908,
+        1280,
+        -4
+      ],
+      [
+        8700,
+        1536,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1327,
+    "router_ms": 7.33,
+    "n_blocks": 15,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 3,
+    "req_sha16": "a9fa2a842a61ea8e",
+    "status": 200,
+    "call_e2e_ms": 2317.03,
+    "prompt_tokens": 14392,
+    "completion_tokens": 76,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 10543,
+    "suffix_length": 0,
+    "splice_tokens": 10492,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        10492,
+        0
+      ]
+    ],
+    "prefill_tokens": 3900,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 4,
+    "req_sha16": "ad486ff2dc45181a",
+    "status": 200,
+    "call_e2e_ms": 45337.9,
+    "prompt_tokens": 14588,
+    "completion_tokens": 1886,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 10539,
+    "suffix_length": 3845,
+    "splice_tokens": 13308,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        10492,
+        0
+      ],
+      [
+        11000,
+        1280,
+        -4
+      ],
+      [
+        12792,
+        1536,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1280,
+    "router_ms": 8.0,
+    "n_blocks": 15,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 5,
+    "req_sha16": "fdc9d174261d29e1",
+    "status": 200,
+    "call_e2e_ms": 1291.86,
+    "prompt_tokens": 18368,
+    "completion_tokens": 30,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 14588,
+    "suffix_length": 0,
+    "splice_tokens": 14584,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        14584,
+        0
+      ]
+    ],
+    "prefill_tokens": 3784,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 6,
+    "req_sha16": "6d938d0362e5cc2c",
+    "status": 200,
+    "call_e2e_ms": 45580.62,
+    "prompt_tokens": 18518,
+    "completion_tokens": 1887,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 14584,
+    "suffix_length": 3776,
+    "splice_tokens": 16888,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        14328,
+        0
+      ],
+      [
+        15092,
+        1280,
+        -4
+      ],
+      [
+        16884,
+        1280,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1630,
+    "router_ms": 8.6,
+    "n_blocks": 14,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 7,
+    "req_sha16": "7069c205a58c8280",
+    "status": 200,
+    "call_e2e_ms": 1340.01,
+    "prompt_tokens": 22300,
+    "completion_tokens": 30,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 18518,
+    "suffix_length": 0,
+    "splice_tokens": 18420,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        18420,
+        0
+      ]
+    ],
+    "prefill_tokens": 3880,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 8,
+    "req_sha16": "11fc646b6181ccc1",
+    "status": 200,
+    "call_e2e_ms": 45464.92,
+    "prompt_tokens": 22448,
+    "completion_tokens": 1887,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 18514,
+    "suffix_length": 3778,
+    "splice_tokens": 21236,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        18420,
+        0
+      ],
+      [
+        18928,
+        1280,
+        -4
+      ],
+      [
+        20720,
+        1536,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1212,
+    "router_ms": 9.31,
+    "n_blocks": 14,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 9,
+    "req_sha16": "0facbe8366c5ac7a",
+    "status": 200,
+    "call_e2e_ms": 1408.05,
+    "prompt_tokens": 26230,
+    "completion_tokens": 30,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 22448,
+    "suffix_length": 0,
+    "splice_tokens": 22256,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        22256,
+        0
+      ]
+    ],
+    "prefill_tokens": 3974,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 10,
+    "req_sha16": "edb61c88bf3a2f2b",
+    "status": 200,
+    "call_e2e_ms": 45400.87,
+    "prompt_tokens": 26380,
+    "completion_tokens": 1887,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 22444,
+    "suffix_length": 3778,
+    "splice_tokens": 25072,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        22256,
+        0
+      ],
+      [
+        22764,
+        1280,
+        -4
+      ],
+      [
+        24556,
+        1536,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1308,
+    "router_ms": 9.99,
+    "n_blocks": 14,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 11,
+    "req_sha16": "7aa35e17ede02ead",
+    "status": 200,
+    "call_e2e_ms": 1462.77,
+    "prompt_tokens": 30162,
+    "completion_tokens": 30,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 26380,
+    "suffix_length": 0,
+    "splice_tokens": 26348,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        26348,
+        0
+      ]
+    ],
+    "prefill_tokens": 3814,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 12,
+    "req_sha16": "cf17a8f4812b7732",
+    "status": 200,
+    "call_e2e_ms": 46309.23,
+    "prompt_tokens": 30312,
+    "completion_tokens": 1887,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "middle_edit",
+    "lcp": 26376,
+    "suffix_length": 3778,
+    "splice_tokens": 28908,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        0,
+        26348,
+        0
+      ],
+      [
+        26856,
+        1280,
+        -4
+      ],
+      [
+        28648,
+        1280,
+        -4
+      ]
+    ],
+    "prefill_tokens": 1404,
+    "router_ms": 10.63,
+    "n_blocks": 14,
+    "n_hot": 2,
+    "hot_blocks": [
+      0,
+      7
+    ],
+    "transport_count": 3
+  },
+  {
+    "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013",
+    "mode": "agentkv_auto_15",
+    "episode_id": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 13,
+    "req_sha16": "e391c068283ef7d7",
+    "status": 200,
+    "call_e2e_ms": 2214.19,
+    "prompt_tokens": 34193,
+    "completion_tokens": 30,
+    "cached_tokens": 0,
+    "has_tool_call": true,
+    "auto_kind": "prefix_only",
+    "lcp": 30308,
+    "suffix_length": 0,
+    "splice_tokens": 30184,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        30184,
+        0
+      ]
+    ],
+    "prefill_tokens": 4009,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  }
+]

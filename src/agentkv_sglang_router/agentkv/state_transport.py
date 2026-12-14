@@ -315,8 +315,8 @@ def install(store):
             if h is not None:
                 assert raw is not None and h.shape[0] == 1
                 conv_w = cache.conv[0].shape[-1]
-                for pos in range((start // store.config.stride + 1) * store.config.stride,
-                                 end, store.config.stride):
+                first_pos = (start // store.config.stride + 1) * store.config.stride if start % 64 == 0 else start + store.config.stride
+                for pos in range(first_pos, end, store.config.stride):
                     rel = pos - start
                     if rel % 64 or rel < conv_w:
                         continue
@@ -326,7 +326,7 @@ def install(store):
                     assert conv.shape == cache.conv[0][slot].shape
                     history.checkpoint(pos, state, conv, None if cumulative is None else cumulative[rel - 1], pooled=False,
                                        beta=None if store.config.transport_mode in ('none', 'frozen', 'scalar') else history.beta_cumulative[rel - 1])
-            if end % store.config.stride == 0 or end in session_boundaries[slot] or end == len(store.by_slot[slot]._agentkv_capture.tokens):
+            if end % store.config.stride == 0 or (end - start) % store.config.stride == 0 or end in session_boundaries[slot] or end == len(store.by_slot[slot]._agentkv_capture.tokens):
                 state = kwargs['ssm_states'][indices[i]]
                 history.checkpoint(end, state, cache.conv[0][slot])
         return result

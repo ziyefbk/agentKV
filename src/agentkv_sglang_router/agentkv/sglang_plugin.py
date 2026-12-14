@@ -7,7 +7,7 @@ import statistics
 import time
 import torch
 from .config import Config
-from .planner import decode_metadata, plan_edit
+from .planner import decode_metadata, infer_auto_session_edit, plan_edit
 from .rope import rerotate_keys
 from .store import Session, SessionStore, allocate_kv
 from .state_transport import install as install_states, transport
@@ -134,6 +134,77 @@ def install():
                     session.message_boundaries = [i for i,t in enumerate(session.tokens) if t == config.message_token_id]
                 store.put(req.extra_key, session)
                 req._agentkv_capture = session
+        elif not metadata and config.auto_session:
+            salt = str(getattr(req, 'cache_salt', '') or '')
+            new_ids = list(req.origin_input_ids)
+            if (salt != 'agentkv:off'
+                    and not str(req.rid).startswith('HEALTH_CHECK')
+                    and config.auto_min_prefix <= len(new_ids) <= config.side_tokens):
+                best_key, best_sess, best_lcp, best_gap = None, None, 0, None
+                for skey, sess in reversed(list(store.sessions.items())):
+                    if not sess.complete or getattr(sess, 'auto_salt', '') != salt:
+                        continue
+                    lim = min(len(sess.tokens), len(new_ids))
+                    p = 0
+                    while p < lim and sess.tokens[p] == new_ids[p]:
+                        p += 1
+                    if p >= config.auto_min_prefix:
+                        gap = abs(len(sess.tokens) - len(new_ids))
+                        if p > best_lcp or (p == best_lcp and (best_gap is None or gap < best_gap)):
+                            best_key, best_sess, best_lcp, best_gap = skey, sess, p, gap
+                def _next_auto_key():
+                    idx = runtime.get('auto_seq', 0)
+                    runtime['auto_seq'] = idx + 1
+                    return f'auto_{idx}'
+                if best_sess is not None:
+                    store.get(best_key)
+                    auto_meta = infer_auto_session_edit(
+                        best_sess.tokens, new_ids,
+                        min_prefix=config.auto_min_prefix,
+                        min_suffix=max(256, config.gap_merge),
+                    )
+                else:
+                    auto_meta = None
+                if auto_meta is not None:
+                    same_conv = (auto_meta['kind'] == 'middle_edit'
+                                 or auto_meta['lcp'] >= int(0.6 * len(best_sess.tokens)))
+                    target_key = best_key if same_conv else _next_auto_key()
+                    auto_meta['save_as'] = target_key
+                    auto_meta['save_len'] = len(new_ids)
+                    req._agentkv_meta = auto_meta
+                    req._agentkv_source = best_sess
+                    avail_ckpts = (set.intersection(*(set(h.checkpoints) for h in best_sess.scalar.values()))
+                                   if best_sess.scalar else None)
+                    req._agentkv_avail_ckpts = avail_ckpts
+                    req._agentkv_plan = plan_edit(best_sess.tokens, new_ids, auto_meta, runtime['hybrid'], config, best_sess.message_boundaries, avail_ckpts)
+                    _tfrac = float(auto_meta.get('top_frac', config.router_top_frac))
+                    if config.router_ckpt and _tfrac > 0.0 and not auto_meta.get('repair_token_spans') and auto_meta.get('suffix_length', 0) > 0:
+                        req._agentkv_need_route = True
+                        req._agentkv_s_new_start = int(auto_meta['suffix_start'])
+                    else:
+                        req._agentkv_need_route = False
+                    cap_sess = Session(new_ids)
+                    cap_sess.auto_salt = salt
+                    if config.message_token_id >= 0:
+                        cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
+                    req._agentkv_capture = cap_sess
+                    req._agentkv_save_as = target_key
+                    emit('auto_session', rid=req.rid, kind=auto_meta['kind'], source_session=best_key,
+                         save_session=target_key, lcp=int(auto_meta['lcp']),
+                         suffix_length=int(auto_meta['suffix_length']),
+                         relocated_candidates=int(auto_meta['relocated_candidates']),
+                         prompt_tokens=len(new_ids))
+                else:
+                    target_key = _next_auto_key()
+                    cap_sess = Session(new_ids)
+                    cap_sess.auto_salt = salt
+                    if config.message_token_id >= 0:
+                        cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
+                    req._agentkv_capture = cap_sess
+                    req._agentkv_save_as = target_key
+                    emit('auto_session', rid=req.rid, kind='first', source_session=None,
+                         save_session=target_key, lcp=0, suffix_length=0,
+                         relocated_candidates=0, prompt_tokens=len(new_ids))
         return native(scheduler, req, *args, **kwargs)
 
     def _route_request(req, pool, loc_slice_fn):
@@ -179,10 +250,27 @@ def install():
                 runtime['router'] = _r
                 runtime['router_meta'] = _ck['meta']
                 runtime['router_feat_fn'] = compute_zero_probe_features
-        old_toks = source.tokens
+        old_stop = max(0, min(int(req._agentkv_meta.get('old_stop', len(source.tokens))), len(source.tokens)))
+        old_toks = source.tokens[:old_stop]
         new_toks = list(req.origin_input_ids)
-        s_len = max(0, min(int(req._agentkv_meta.get('suffix_length', 0)), len(old_toks), len(new_toks) - s_new_start))
-        s_old_start = len(old_toks) - s_len
+        eq_spans = req._agentkv_meta.get('equal_spans')
+        if eq_spans:
+            s_len = max(0, min(int(req._agentkv_meta.get('suffix_length', 0)), len(new_toks) - s_new_start))
+            s_old_start = max(0, min(int(eq_spans[0][0]), old_stop))
+        else:
+            s_len = max(0, min(int(req._agentkv_meta.get('suffix_length', 0)), len(old_toks), len(new_toks) - s_new_start))
+            s_old_start = len(old_toks) - s_len
+        def _align_old_kv(t):
+            if not eq_spans or (len(eq_spans) == 1 and s_old_start + s_len == old_stop):
+                return t[:old_stop]
+            head = t[:s_old_start]
+            suf = torch.zeros((s_len, *t.shape[1:]), dtype=t.dtype, device=t.device)
+            for ar, br, xr, yr in eq_spans:
+                ns = max(0, int(xr) - s_new_start)
+                ln = min(max(0, int(br) - int(ar)), max(0, int(yr) - int(xr)), max(0, s_len - ns))
+                if ln > 0:
+                    suf[ns : ns + ln] = t[int(ar) : int(ar) + ln]
+            return torch.cat((head, suf), dim=0)
         p_lim = min(s_old_start, s_new_start)
         p_len = 0
         while p_len < p_lim and old_toks[p_len] == new_toks[p_len]:
@@ -255,7 +343,7 @@ def install():
                 if freq is None:
                     freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
                     runtime['freq'] = freq
-                k_old_list.append(source.kv[lid][0])
+                k_old_list.append(_align_old_kv(source.kv[lid][0]))
                 k_enew_list.append(key_buf[loc_enew])
             with torch.no_grad():
                 if tp_world > 1:
@@ -289,7 +377,7 @@ def install():
                 if freq is None:
                     freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
                     runtime['freq'] = freq
-                ok, ov = source.kv[lid]
+                ok, ov = _align_old_kv(source.kv[lid][0]), _align_old_kv(source.kv[lid][1])
                 if ok.device != key_buf.device:
                     ok, ov = ok.to(key_buf.device), ov.to(val_buf.device)
                 kv_old_sub.append((ok, ov))
@@ -327,9 +415,10 @@ def install():
             if len(req.prefix_indices) >= req._agentkv_s_new_start:
                 pool = runtime['scheduler'].token_to_kv_pool_allocator.get_kvcache()
                 _route_request(req, pool, lambda p_l, s_ns: req.prefix_indices[p_l:s_ns].long())
-            else:
-                return result
+        need_route = getattr(req, '_agentkv_need_route', False)
         for span in req._agentkv_plan.relocations:
+            if need_route and span.new_end > req._agentkv_s_new_start:
+                continue
             if span.new_start in req._agentkv_done or len(req.prefix_indices) != span.new_start:
                 continue
             scheduler = runtime['scheduler']
@@ -360,7 +449,7 @@ def install():
                         val_v = (val_v.float() + wv).to(val_v.dtype)
                 key[loc] = rot_k
                 value[loc] = val_v
-            req.prefix_indices = torch.cat((req.prefix_indices, loc))
+            req.prefix_indices = loc if len(req.prefix_indices) == 0 else torch.cat((req.prefix_indices.to(loc.device), loc))
             req._agentkv_pending = span
             req._agentkv_done.add(span.new_start)
             emit('splice', rid=req.rid, tokens=len(loc), shift=span.shift, new_start=span.new_start)
@@ -407,14 +496,26 @@ def install():
             span = getattr(req, '_agentkv_pending', None)
             if span is not None:
                 if runtime['hybrid']:
+                    slot = int(req.mamba_pool_idx)
+                    m_clr = getattr(batch, 'mamba_clear_indices', None)
+                    if m_clr is not None:
+                        keep_clr = m_clr[m_clr != slot]
+                        batch.mamba_clear_indices = keep_clr if keep_clr.numel() > 0 else None
                     cap_s = getattr(req, '_agentkv_capture', None)
+                    eff_mode = 'none' if (span.old_start == 0 and span.new_start == 0) else config.transport_mode
                     for layer_id, history in req._agentkv_source.scalar.items():
                         cache = batch.req_to_token_pool.mamba2_layer_cache(layer_id)
-                        slot = int(req.mamba_pool_idx)
-                        entry_st = cache.temporal[slot].clone() if cap_s is not None else None
-                        entry_cv = cache.conv[0][slot].clone() if cap_s is not None else None
+                        if cap_s is not None:
+                            if span.new_start == 0:
+                                entry_st = torch.zeros_like(cache.temporal[slot])
+                                entry_cv = torch.zeros_like(cache.conv[0][slot])
+                            else:
+                                entry_st = cache.temporal[slot].clone()
+                                entry_cv = cache.conv[0][slot].clone()
+                        else:
+                            entry_st, entry_cv = None, None
                         transport(cache.temporal[slot], cache.conv[0][slot], history,
-                                  span.old_start, span.old_end, bool(config.scalar_verify), mode=config.transport_mode)
+                                  span.old_start, span.old_end, bool(config.scalar_verify), mode=eff_mode)
                         if cap_s is not None:
                             from .state_transport import LayerHistory
                             h_dim = history.total.shape[-1] if history.total is not None else cache.temporal.shape[1]
@@ -526,6 +627,11 @@ def install():
             if getattr(req, '_agentkv_save_as', None):
                 if req.extend_range.end >= len(session.tokens):
                     end = len(session.tokens)
+                    prev_s = store.sessions.get(req._agentkv_save_as)
+                    if prev_s is not None and prev_s is getattr(req, '_agentkv_source', None):
+                        store.sessions.pop(req._agentkv_save_as, None)
+                        prev_s.kv.clear()
+                        req._agentkv_source = None
                     all_loc = batch.req_to_token_pool.req_to_token[req.req_pool_idx, 0:end].long()
                     for layer_id in runtime['layers']:
                         key, value = pool.get_kv_buffer(layer_id)

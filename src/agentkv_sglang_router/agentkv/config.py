@@ -26,6 +26,8 @@ class Config:
     pdrc_max_frac: float = 0.25
     router_ckpt: str = ''
     router_top_frac: float = 0.15
+    auto_session: int = 0
+    auto_min_prefix: int = 64
 
     def __post_init__(self):
         assert self.transport_mode in ('none', 'frozen', 'scalar', 'meanfield', 'block_wy')
@@ -33,6 +35,8 @@ class Config:
         assert self.stride in (64, 256, 512, 1024)
         assert self.side_device in ('gpu', 'pinned_cpu')
         assert self.post_repair_horizon >= 0
+        assert self.auto_session in (0, 1)
+        assert self.auto_min_prefix >= 16
 
     @classmethod
     def from_env(cls):

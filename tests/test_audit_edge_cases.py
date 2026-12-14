@@ -35,7 +35,7 @@ for p in (str(ROUTER_PKG), str(PDRC_PKG)):
         sys.path.insert(0, p)
 
 from agentkv.config import Config
-from agentkv.planner import decode_metadata, encode_metadata, plan_edit
+from agentkv.planner import decode_metadata, encode_metadata, infer_auto_session_edit, plan_edit
 from agentkv.rope import rerotate_keys
 from agentkv.sglang_plugin import _build_model_inv_freq
 from agentkv.state_transport import (
@@ -570,6 +570,79 @@ class AuditP1PlannerRopeAndAlgebraTests(unittest.TestCase):
         self.assertEqual(decode_metadata(encode_metadata("rid-0", payload)), payload)
         for py in (ROOT / "src" / "agentkv_sglang_router" / "agentkv").glob("*.py"):
             self.assertTrue(py.read_text().startswith("# SPDX-License-Identifier: Apache-2.0"), str(py))
+
+    def test_auto_session_openai_chat_middle_edit_multi_hunk_and_trailing_tail(self):
+        cfg = Config(stride=256, gap_merge=256, max_splices=4, auto_session=1)
+        # 1. Unrelated conversation (LCP < min_prefix) returns None
+        self.assertIsNone(infer_auto_session_edit(list(range(1000)), list(range(5000, 6000)), min_prefix=64))
+
+        # 2. Pure append / footer update (no post-edit surviving suffix >= 256) -> prefix_only with prefix splice
+        old_app = list(range(1600)) + [9001] * 40
+        new_app = list(range(1600)) + list(range(20000, 20600))
+        meta_app = infer_auto_session_edit(old_app, new_app, min_prefix=64, min_suffix=256)
+        self.assertEqual(meta_app["kind"], "prefix_only")
+        self.assertEqual(meta_app["lcp"], 1600)
+        for hyb in (False, True):
+            ckpts = list(range(0, len(old_app) + 1, 256)) if hyb else None
+            pl_app = plan_edit(old_app, new_app, meta_app, hybrid=hyb, config=cfg, available_checkpoints=ckpts)
+            self.assertTrue(pl_app.relocations)
+            self.assertEqual(pl_app.relocations[0].new_start, 0)
+            self.assertEqual(pl_app.relocations[0].shift, 0)
+            if hyb:
+                self.assertEqual(pl_app.relocations[0].old_end, 1536)
+
+        # 3. Single-hunk middle edit WITH trailing chat-template footer on BOTH old and new, plus pure deletion
+        prefix = list(range(1100))
+        s_body = list(range(3000, 5600))  # 2600 surviving tokens
+        old_chat = prefix + [70001] * 420 + s_body + [80001] * 95
+        new_chat = prefix + [70002] * 130 + s_body + [80002] * 140
+        meta_mid = infer_auto_session_edit(old_chat, new_chat, min_prefix=64, min_suffix=256)
+        self.assertEqual(meta_mid["kind"], "middle_edit")
+        self.assertEqual(meta_mid["lcp"], 1100)
+        self.assertEqual(meta_mid["old_stop"], 1100 + 420 + 2600)
+        self.assertEqual(meta_mid["suffix_start"], 1100 + 130)
+        self.assertEqual(meta_mid["suffix_length"], 2600)
+        for hyb in (False, True):
+            ckpts = list(range(0, len(old_chat) + 1, 256)) if hyb else None
+            meta_routed = dict(meta_mid, repair_token_spans=[[512, 768]])
+            pl_mid = plan_edit(old_chat, new_chat, meta_routed, hybrid=hyb, config=cfg, available_checkpoints=ckpts)
+            self.assertEqual(pl_mid.spans[0].new_start, 0)
+            self.assertEqual(pl_mid.spans[-1].new_end, len(new_chat))
+            for l_sp, r_sp in zip(pl_mid.spans, pl_mid.spans[1:]):
+                self.assertEqual(l_sp.new_end, r_sp.new_start)
+            self.assertEqual(pl_mid.relocations[0].new_start, 0)
+            self.assertLess(pl_mid.relocations[0].new_end, meta_mid["suffix_start"])
+            for rel in pl_mid.relocations:
+                self.assertEqual(old_chat[rel.old_start:rel.old_end], new_chat[rel.new_start:rel.new_end])
+
+        # Pure deletion at aligned boundary 1024: prefix splice must stay strictly < suffix_start (1024)
+        p_aligned = list(range(1024))
+        old_del = p_aligned + [71001] * 300 + s_body + [81001] * 60
+        new_del = p_aligned + s_body + [81002] * 75
+        meta_del = infer_auto_session_edit(old_del, new_del, min_prefix=64, min_suffix=256)
+        self.assertEqual(meta_del["suffix_start"], 1024)
+        pl_del = plan_edit(
+            old_del, new_del, meta_del, hybrid=True, config=cfg,
+            available_checkpoints=list(range(0, len(old_del) + 1, 256)),
+        )
+        self.assertLess(pl_del.relocations[0].new_end, 1024)
+
+        # 4. Multi-hunk CLM edit (two separate deletions in LIVE_CTX_MAIN.txt with distinct shifts)
+        s1 = list(range(10000, 11800))  # 1800 tokens
+        s2 = list(range(20000, 21400))  # 1400 tokens
+        old_mh = prefix + [91001] * 250 + s1 + [92001] * 1900 + s2 + [93001] * 80
+        new_mh = prefix + [91002] * 40 + s1 + [92002] * 12 + s2 + [93002] * 110
+        meta_mh = infer_auto_session_edit(old_mh, new_mh, min_prefix=64, min_suffix=256)
+        self.assertEqual(meta_mh["kind"], "middle_edit")
+        self.assertEqual(len(meta_mh["equal_spans"]), 2)
+        pl_mh = plan_edit(
+            old_mh, new_mh, meta_mh, hybrid=True, config=cfg,
+            available_checkpoints=list(range(0, len(old_mh) + 1, 256)),
+        )
+        shifts = sorted({r.shift for r in pl_mh.relocations})
+        self.assertEqual(shifts, [-2098, -210, 0])
+        for rel in pl_mh.relocations:
+            self.assertEqual(old_mh[rel.old_start:rel.old_end], new_mh[rel.new_start:rel.new_end])
 
 
 if __name__ == "__main__":

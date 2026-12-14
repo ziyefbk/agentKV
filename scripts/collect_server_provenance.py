@@ -67,6 +67,10 @@ def condense_event_jsonl(src_path: Path, dst_path: Path) -> dict:
                 for k in ("router_ms", "n_blocks", "n_hot", "hot_blocks", "max_sim", "max_diff", "e_old_len", "e_new_len"):
                     if k in ev:
                         rec[k] = ev[k]
+            elif etype == "auto_session":
+                for k in ("kind", "source_session", "save_session", "lcp", "suffix_length", "relocated_candidates", "prompt_tokens"):
+                    if k in ev:
+                        rec["auto_" + k if k == "kind" else k] = ev[k]
             elif etype == "pdrc_recompute":
                 rec["pdrc_recomp_tokens"] = rec.get("pdrc_recomp_tokens", 0) + int(ev.get("tokens", 0))
                 rec["pdrc_max_drift"] = max(rec.get("pdrc_max_drift", 0.0), float(ev.get("drift", 0.0)))
@@ -99,7 +103,9 @@ def collect(base_root: Path, rel_dirs: list[str], out_root: Path):
             if not p.is_file():
                 continue
             rel_p = p.relative_to(base_root)
-            if (p.suffix == ".json" and p.name != "synth_400.json") or p.suffix == ".csv":
+            if "trials" in rel_p.parts or "storage_" in str(rel_p):
+                continue
+            if (p.suffix == ".json" and p.name != "synth_400.json") or p.suffix == ".csv" or p.name.endswith(".proxy_calls.jsonl"):
                 dst = out_root / rel_p
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 data = p.read_bytes()
@@ -109,7 +115,7 @@ def collect(base_root: Path, rel_dirs: list[str], out_root: Path):
                     "bytes": len(data),
                     "sha256_16": hashlib.sha256(data).hexdigest()[:16],
                 }
-            elif p.suffix == ".jsonl" and p.stat().st_size > 0:
+            elif p.suffix == ".jsonl" and not p.name.endswith(".requests.jsonl") and p.stat().st_size > 0:
                 dst = out_root / rel_p.with_suffix(".requests.jsonl")
                 info = condense_event_jsonl(p, dst)
                 manifest[str(rel_p.with_suffix(".requests.jsonl"))] = {

@@ -792,6 +792,89 @@ def build_stage3_isoquality_and_attribution() -> dict:
     }
 
 
+def build_stage4_clm_live_provenance() -> dict:
+    s4_root = RES / "stage4_clm_live_a800"
+    live_9b = load_json("stage4_clm_live_a800/g0_livecb_qwen35_9b/summary_live_cb_qwen35_9b.json")
+    live_27b = load_json("stage4_clm_live_a800/g2_livecb_qwen36_27b/summary_live_cb_qwen36_27b.json")
+    mir_9b = load_json("stage4_clm_live_a800/g3_mirror_qwen35_9b/summary_paired_clm_qwen35_9b.json")
+    mir_27b = load_json("stage4_clm_live_a800/g4_mirror_qwen36_27b/summary_paired_clm_qwen36_27b.json")
+
+    # 1. Independently verify 0.0 B persistent GPU side-cache across all plugin requests.jsonl
+    checked_saved_reqs = 0
+    for rfile in sorted(s4_root.rglob("*.requests.jsonl")):
+        for line in rfile.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            obj = json.loads(line)
+            if "gpu_kv_bytes" in obj or "gpu_gdn_bytes" in obj:
+                assert int(obj.get("gpu_kv_bytes", 0)) == 0, f"Non-zero gpu_kv_bytes in {rfile}: {obj}"
+                assert int(obj.get("gpu_gdn_bytes", 0)) == 0, f"Non-zero gpu_gdn_bytes in {rfile}: {obj}"
+                checked_saved_reqs += 1
+    assert checked_saved_reqs > 0
+
+    # 2. Independently recompute paired mirror EM and P50 TTFT from raw rows_mirror_*.json
+    mirror_verified = 0
+    for sub, mlabel, msum in [
+        ("g3_mirror_qwen35_9b", "qwen35_9b", mir_9b),
+        ("g4_mirror_qwen36_27b", "qwen36_27b", mir_27b),
+    ]:
+        for mode_name in ("stock_radix", "scr_auto_0", "agentkv_auto_15", "agentkv_auto_25"):
+            for pname in ("clm_type_a_cleanup", "clm_type_b_overwrite"):
+                rows = load_json(f"stage4_clm_live_a800/{sub}/rows_mirror_{mlabel}_{mode_name}_{pname}.json")
+                assert len(rows) == 40
+                calc_em = round(statistics.mean(r["em"] for r in rows), 2)
+                calc_p50 = round(statistics.median(r["t1_ttft_ms"] for r in rows), 2)
+                assert abs(calc_em - msum["modes"][mode_name][pname]["em"]) <= 0.01
+                assert abs(calc_p50 - msum["modes"][mode_name][pname]["p50_t1_ttft_ms"]) <= 0.01
+                mirror_verified += len(rows)
+
+    # 3. Extract peak binary-GiB HBM (1 GiB = 1024 MiB) across all 4 nvidia-smi CSV traces
+    hbm_peaks = {}
+    smi_files = []
+    for sub, csv_name in [
+        ("g0_livecb_qwen35_9b", "nvidia_smi_live_cb_qwen35_9b.csv"),
+        ("g2_livecb_qwen36_27b", "nvidia_smi_live_cb_qwen36_27b.csv"),
+        ("g3_mirror_qwen35_9b", "nvidia_smi_paired_clm_qwen35_9b.csv"),
+        ("g4_mirror_qwen36_27b", "nvidia_smi_paired_clm_qwen36_27b.csv"),
+    ]:
+        cp = s4_root / sub / csv_name
+        assert cp.exists() and cp.stat().st_size > 100
+        smi_files.append(f"stage4_clm_live_a800/{sub}/{csv_name}")
+        by_phase = {}
+        for ln in cp.read_text(encoding="utf-8").splitlines()[1:]:
+            parts = [x.strip() for x in ln.split(",")]
+            if len(parts) >= 6:
+                phase = parts[2]
+                mib = int(float(parts[4]))
+                by_phase[phase] = max(by_phase.get(phase, 0), mib)
+        hbm_peaks[sub] = {
+            ph: {"peak_mib": mv, "peak_gib": round(mv / 1024.0, 2)}
+            for ph, mv in sorted(by_phase.items())
+        }
+
+    return {
+        "protocol": (
+            "Zero-intrusion OpenAI /v1/chat/completions auto-session mode (AGENTKV_AUTO_SESSION=1, "
+            "pinned_cpu 0.0 MB persistent GPU side-cache, 256-token GDN checkpoints, ZPA:k_batch) "
+            "on live SGLang 0.5.17 A800-80GB across Hybrid Qwen3.5-9B and 48-layer Qwen3.6-27B"
+        ),
+        "verified_zero_gpu_side_cache_saves": checked_saved_reqs,
+        "verified_paired_mirror_rows": mirror_verified,
+        "official_scr_27b_side_buffer_reference_gib": 21.97,
+        "agentkv_persistent_gpu_side_cache_gib": 0.0,
+        "live_clm_contextbench": {
+            "Qwen3.5-9B": live_9b,
+            "Qwen3.6-27B": live_27b,
+        },
+        "paired_clm_mirror_80_per_model": {
+            "Qwen3.5-9B": mir_9b,
+            "Qwen3.6-27B": mir_27b,
+        },
+        "hbm_binary_gib_by_phase": hbm_peaks,
+        "nvidia_smi_csv_traces": smi_files,
+    }
+
+
 def main():
     master = {
         "table1_three_systems": load_json("merged_three_systems_summary.json"),
@@ -960,6 +1043,9 @@ def main():
 
     if (RES / "stage3_isoquality_a800").exists():
         master["stage3_isoquality_and_attribution"] = build_stage3_isoquality_and_attribution()
+
+    if (RES / "stage4_clm_live_a800").exists():
+        master["stage4_clm_live_a800"] = build_stage4_clm_live_provenance()
 
     out_p = RES / "provenance_master.json"
     out_p.write_text(json.dumps(master, indent=2, ensure_ascii=False))

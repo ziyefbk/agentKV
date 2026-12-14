@@ -1,0 +1,2788 @@
+[
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c002",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 2,
+    "req_sha16": "1d09dde4370bef1c",
+    "status": "ok",
+    "total_ttft_ms": 76.29,
+    "first_text_ttft_ms": 76.29,
+    "e2e_ms": 438.82,
+    "text": "The image is completely black \u2014 there are no visible objects, text, colors,",
+    "finish_reason": "length",
+    "prompt_tokens": 82,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 82,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c000",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 0,
+    "req_sha16": "228905f0e8c0d8c6",
+    "status": "ok",
+    "total_ttft_ms": 1465.04,
+    "first_text_ttft_ms": 1465.04,
+    "e2e_ms": 1829.62,
+    "text": "THOUGHT: I need to delete the filler block from this chunk while keeping",
+    "finish_reason": "length",
+    "prompt_tokens": 8919,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 8919,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c001",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 1,
+    "req_sha16": "e359c0557273abbb",
+    "status": "ok",
+    "total_ttft_ms": 440.61,
+    "first_text_ttft_ms": 440.61,
+    "e2e_ms": 802.71,
+    "text": "THOUGHT: I need to delete the filler block from this chunk while keeping",
+    "finish_reason": "length",
+    "prompt_tokens": 8919,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 8449,
+    "splice_tokens": 7680,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        6656,
+        0
+      ]
+    ],
+    "prefill_tokens": 1239,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c003",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 3,
+    "req_sha16": "1d318cb57b365a8e",
+    "status": "ok",
+    "total_ttft_ms": 962.28,
+    "first_text_ttft_ms": 962.28,
+    "e2e_ms": 1327.78,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9429,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3020,
+    "splice_tokens": 2304,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1280,
+        0
+      ]
+    ],
+    "prefill_tokens": 7125,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c004",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 4,
+    "req_sha16": "6438407975811865",
+    "status": "ok",
+    "total_ttft_ms": 413.49,
+    "first_text_ttft_ms": 413.49,
+    "e2e_ms": 777.9,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9431,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 8961,
+    "splice_tokens": 7936,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1536,
+        0
+      ],
+      [
+        3842,
+        5376,
+        2
+      ]
+    ],
+    "prefill_tokens": 1495,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c005",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 5,
+    "req_sha16": "fd32156087261342",
+    "status": "ok",
+    "total_ttft_ms": 899.3,
+    "first_text_ttft_ms": 899.3,
+    "e2e_ms": 1262.11,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9569,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3031,
+    "splice_tokens": 2304,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1280,
+        0
+      ]
+    ],
+    "prefill_tokens": 7265,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c006",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 6,
+    "req_sha16": "22f2bea80eeef6c4",
+    "status": "ok",
+    "total_ttft_ms": 467.53,
+    "first_text_ttft_ms": 467.53,
+    "e2e_ms": 832.89,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9571,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9101,
+    "splice_tokens": 7936,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1536,
+        0
+      ],
+      [
+        4098,
+        5376,
+        2
+      ]
+    ],
+    "prefill_tokens": 1635,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c007",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 7,
+    "req_sha16": "dbbd3d4dbbd725cb",
+    "status": "ok",
+    "total_ttft_ms": 1079.66,
+    "first_text_ttft_ms": 1079.66,
+    "e2e_ms": 1445.55,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9706,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3218,
+    "splice_tokens": 2560,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1536,
+        0
+      ]
+    ],
+    "prefill_tokens": 7146,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c008",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 8,
+    "req_sha16": "bc84bcdcf7d6cb9a",
+    "status": "ok",
+    "total_ttft_ms": 666.14,
+    "first_text_ttft_ms": 666.14,
+    "e2e_ms": 1030.38,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9708,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9238,
+    "splice_tokens": 7936,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1792,
+        0
+      ],
+      [
+        4354,
+        5120,
+        2
+      ]
+    ],
+    "prefill_tokens": 1772,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c009",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 9,
+    "req_sha16": "38cc5e2eaf07d388",
+    "status": "ok",
+    "total_ttft_ms": 783.36,
+    "first_text_ttft_ms": 783.36,
+    "e2e_ms": 1146.0,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9970,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3408,
+    "splice_tokens": 2816,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1792,
+        0
+      ]
+    ],
+    "prefill_tokens": 7154,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c010",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 10,
+    "req_sha16": "7bb57c388c3c39df",
+    "status": "ok",
+    "total_ttft_ms": 403.82,
+    "first_text_ttft_ms": 403.82,
+    "e2e_ms": 766.55,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9972,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9502,
+    "splice_tokens": 8448,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2048,
+        0
+      ],
+      [
+        4354,
+        5376,
+        2
+      ]
+    ],
+    "prefill_tokens": 1524,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c011",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 11,
+    "req_sha16": "93f4ac3550e51d1d",
+    "status": "ok",
+    "total_ttft_ms": 849.91,
+    "first_text_ttft_ms": 849.91,
+    "e2e_ms": 1209.65,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10135,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3600,
+    "splice_tokens": 2816,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1792,
+        0
+      ]
+    ],
+    "prefill_tokens": 7319,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c012",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 12,
+    "req_sha16": "3ceff9dc7ef1f4f7",
+    "status": "ok",
+    "total_ttft_ms": 388.94,
+    "first_text_ttft_ms": 388.94,
+    "e2e_ms": 747.46,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10137,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9667,
+    "splice_tokens": 8448,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2048,
+        0
+      ],
+      [
+        4610,
+        5376,
+        2
+      ]
+    ],
+    "prefill_tokens": 1689,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c013",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 13,
+    "req_sha16": "379783c1e5cdc662",
+    "status": "ok",
+    "total_ttft_ms": 831.86,
+    "first_text_ttft_ms": 831.86,
+    "e2e_ms": 1192.62,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10335,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3790,
+    "splice_tokens": 3072,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2048,
+        0
+      ]
+    ],
+    "prefill_tokens": 7263,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c014",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 14,
+    "req_sha16": "9cf54b1ed4c99a86",
+    "status": "ok",
+    "total_ttft_ms": 411.56,
+    "first_text_ttft_ms": 411.56,
+    "e2e_ms": 771.22,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10337,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9867,
+    "splice_tokens": 8704,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2304,
+        0
+      ],
+      [
+        4866,
+        5376,
+        2
+      ]
+    ],
+    "prefill_tokens": 1633,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c015",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 15,
+    "req_sha16": "816b1c39bbf1d9db",
+    "status": "ok",
+    "total_ttft_ms": 862.97,
+    "first_text_ttft_ms": 862.97,
+    "e2e_ms": 1226.56,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10526,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3979,
+    "splice_tokens": 3328,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2304,
+        0
+      ]
+    ],
+    "prefill_tokens": 7198,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed42_c016",
+    "task": "needle-retention-K4-C8-seed42",
+    "call_idx": 16,
+    "req_sha16": "5a0ec43f87c6cce6",
+    "status": "ok",
+    "total_ttft_ms": 407.65,
+    "first_text_ttft_ms": 407.65,
+    "e2e_ms": 768.64,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10528,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 10058,
+    "splice_tokens": 8960,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2560,
+        0
+      ],
+      [
+        5122,
+        5376,
+        2
+      ]
+    ],
+    "prefill_tokens": 1568,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c000",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 0,
+    "req_sha16": "b17a88d42077d47d",
+    "status": "ok",
+    "total_ttft_ms": 838.37,
+    "first_text_ttft_ms": 838.37,
+    "e2e_ms": 1197.22,
+    "text": "THOUGHT: This is chunk 1 of 8. I need to",
+    "finish_reason": "length",
+    "prompt_tokens": 8834,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 8834,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c001",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 1,
+    "req_sha16": "c4fe504176183952",
+    "status": "ok",
+    "total_ttft_ms": 311.61,
+    "first_text_ttft_ms": 311.61,
+    "e2e_ms": 672.8,
+    "text": "THOUGHT: This is chunk 1 of 8. I need to",
+    "finish_reason": "length",
+    "prompt_tokens": 8834,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 8364,
+    "splice_tokens": 7680,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        6656,
+        0
+      ]
+    ],
+    "prefill_tokens": 1154,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c002",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 2,
+    "req_sha16": "8ff0300d9a2d65a1",
+    "status": "ok",
+    "total_ttft_ms": 772.14,
+    "first_text_ttft_ms": 772.14,
+    "e2e_ms": 1136.63,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9436,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3025,
+    "splice_tokens": 2304,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1280,
+        0
+      ]
+    ],
+    "prefill_tokens": 7132,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c003",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 3,
+    "req_sha16": "3a3237609215f7bb",
+    "status": "ok",
+    "total_ttft_ms": 402.28,
+    "first_text_ttft_ms": 402.28,
+    "e2e_ms": 762.41,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9437,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 8967,
+    "splice_tokens": 7680,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1280,
+        0
+      ],
+      [
+        3841,
+        5376,
+        1
+      ]
+    ],
+    "prefill_tokens": 1757,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c004",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 4,
+    "req_sha16": "ff7617488b1c2dd1",
+    "status": "ok",
+    "total_ttft_ms": 819.98,
+    "first_text_ttft_ms": 819.98,
+    "e2e_ms": 1177.95,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9576,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3036,
+    "splice_tokens": 2304,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1280,
+        0
+      ]
+    ],
+    "prefill_tokens": 7272,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c005",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 5,
+    "req_sha16": "aab84cfdbaf9d0dd",
+    "status": "ok",
+    "total_ttft_ms": 393.93,
+    "first_text_ttft_ms": 393.93,
+    "e2e_ms": 750.59,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9576,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9106,
+    "splice_tokens": 7936,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1536,
+        0
+      ],
+      [
+        4096,
+        5376,
+        0
+      ]
+    ],
+    "prefill_tokens": 1640,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c006",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 6,
+    "req_sha16": "6ce5f5e3c4be6fd7",
+    "status": "ok",
+    "total_ttft_ms": 816.12,
+    "first_text_ttft_ms": 816.12,
+    "e2e_ms": 1174.21,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9749,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3220,
+    "splice_tokens": 2560,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1536,
+        0
+      ]
+    ],
+    "prefill_tokens": 7189,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c007",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 7,
+    "req_sha16": "89712f0dbf284ee6",
+    "status": "ok",
+    "total_ttft_ms": 377.5,
+    "first_text_ttft_ms": 377.5,
+    "e2e_ms": 741.95,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9749,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9279,
+    "splice_tokens": 8448,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1792,
+        0
+      ],
+      [
+        4096,
+        5632,
+        0
+      ]
+    ],
+    "prefill_tokens": 1301,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c008",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 8,
+    "req_sha16": "d79d01d4ad317d1e",
+    "status": "ok",
+    "total_ttft_ms": 786.68,
+    "first_text_ttft_ms": 786.68,
+    "e2e_ms": 1152.49,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9965,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3418,
+    "splice_tokens": 2816,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1792,
+        0
+      ]
+    ],
+    "prefill_tokens": 7149,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c009",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 9,
+    "req_sha16": "efb7edba7fcfa4fb",
+    "status": "ok",
+    "total_ttft_ms": 394.49,
+    "first_text_ttft_ms": 394.49,
+    "e2e_ms": 757.68,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9965,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9495,
+    "splice_tokens": 8448,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2048,
+        0
+      ],
+      [
+        4352,
+        5376,
+        0
+      ]
+    ],
+    "prefill_tokens": 1517,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c010",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 10,
+    "req_sha16": "8aa1fc5764e10e88",
+    "status": "ok",
+    "total_ttft_ms": 830.6,
+    "first_text_ttft_ms": 830.6,
+    "e2e_ms": 1194.91,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10140,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3607,
+    "splice_tokens": 2816,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        1792,
+        0
+      ]
+    ],
+    "prefill_tokens": 7324,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c011",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 11,
+    "req_sha16": "cdca1bec88f69eb0",
+    "status": "ok",
+    "total_ttft_ms": 396.79,
+    "first_text_ttft_ms": 396.79,
+    "e2e_ms": 759.93,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10140,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9670,
+    "splice_tokens": 8704,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2048,
+        0
+      ],
+      [
+        4352,
+        5632,
+        0
+      ]
+    ],
+    "prefill_tokens": 1436,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c012",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 12,
+    "req_sha16": "d18aaebd51a1659e",
+    "status": "ok",
+    "total_ttft_ms": 831.0,
+    "first_text_ttft_ms": 831.0,
+    "e2e_ms": 1197.26,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10362,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 3805,
+    "splice_tokens": 3072,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2048,
+        0
+      ]
+    ],
+    "prefill_tokens": 7290,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c013",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 13,
+    "req_sha16": "55d03c514695039b",
+    "status": "ok",
+    "total_ttft_ms": 394.58,
+    "first_text_ttft_ms": 394.58,
+    "e2e_ms": 755.28,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10362,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 9892,
+    "splice_tokens": 8960,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2304,
+        0
+      ],
+      [
+        4608,
+        5632,
+        0
+      ]
+    ],
+    "prefill_tokens": 1402,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c014",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 14,
+    "req_sha16": "21ce1301a646f084",
+    "status": "ok",
+    "total_ttft_ms": 836.75,
+    "first_text_ttft_ms": 836.75,
+    "e2e_ms": 1197.0,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10500,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 4000,
+    "splice_tokens": 3328,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2304,
+        0
+      ]
+    ],
+    "prefill_tokens": 7172,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed43_c015",
+    "task": "needle-retention-K4-C8-seed43",
+    "call_idx": 15,
+    "req_sha16": "1c3a969dbf9d350e",
+    "status": "ok",
+    "total_ttft_ms": 397.37,
+    "first_text_ttft_ms": 397.37,
+    "e2e_ms": 756.48,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10500,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 469,
+    "suffix_length": 10030,
+    "splice_tokens": 8960,
+    "splice_count": 3,
+    "splice_spans": [
+      [
+        768,
+        1024,
+        0
+      ],
+      [
+        2048,
+        2560,
+        0
+      ],
+      [
+        4864,
+        5376,
+        0
+      ]
+    ],
+    "prefill_tokens": 1540,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 3
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c000",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 0,
+    "req_sha16": "2563833727480538",
+    "status": "ok",
+    "total_ttft_ms": 832.41,
+    "first_text_ttft_ms": 832.41,
+    "e2e_ms": 1189.63,
+    "text": "THOUGHT: I need to delete the filler block from this chunk while keeping",
+    "finish_reason": "length",
+    "prompt_tokens": 8886,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 8886,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c001",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 1,
+    "req_sha16": "7ad14f637358139f",
+    "status": "ok",
+    "total_ttft_ms": 657.56,
+    "first_text_ttft_ms": 657.56,
+    "e2e_ms": 1018.27,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9458,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 3488,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6130,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c002",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 2,
+    "req_sha16": "5863e9adcaaeec7f",
+    "status": "ok",
+    "total_ttft_ms": 1196.35,
+    "first_text_ttft_ms": 1196.35,
+    "e2e_ms": 1560.86,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9531,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 3499,
+    "suffix_length": 0,
+    "splice_tokens": 3328,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3328,
+        0
+      ]
+    ],
+    "prefill_tokens": 6203,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c003",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 3,
+    "req_sha16": "d74951dda999af95",
+    "status": "ok",
+    "total_ttft_ms": 3955.22,
+    "first_text_ttft_ms": 3955.22,
+    "e2e_ms": 4313.65,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9733,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 3696,
+    "suffix_length": 0,
+    "splice_tokens": 3584,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3584,
+        0
+      ]
+    ],
+    "prefill_tokens": 6149,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c004",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 4,
+    "req_sha16": "d77bf207499cacb7",
+    "status": "ok",
+    "total_ttft_ms": 1043.82,
+    "first_text_ttft_ms": 1043.82,
+    "e2e_ms": 1403.22,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 9950,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 3884,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6110,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c005",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 5,
+    "req_sha16": "c4698be153d9a2ad",
+    "status": "ok",
+    "total_ttft_ms": 748.84,
+    "first_text_ttft_ms": 748.84,
+    "e2e_ms": 1106.0,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10115,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 4071,
+    "suffix_length": 0,
+    "splice_tokens": 3840,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        3840,
+        0
+      ]
+    ],
+    "prefill_tokens": 6275,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c006",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 6,
+    "req_sha16": "47ade5592f08c175",
+    "status": "ok",
+    "total_ttft_ms": 741.75,
+    "first_text_ttft_ms": 741.75,
+    "e2e_ms": 1096.15,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10395,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 4264,
+    "suffix_length": 0,
+    "splice_tokens": 4096,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4096,
+        0
+      ]
+    ],
+    "prefill_tokens": 6299,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_needle-retention-K4-C8-seed44_c007",
+    "task": "needle-retention-K4-C8-seed44",
+    "call_idx": 7,
+    "req_sha16": "191b89b683d2f058",
+    "status": "ok",
+    "total_ttft_ms": 744.27,
+    "first_text_ttft_ms": 744.27,
+    "e2e_ms": 1100.87,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10538,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 4451,
+    "suffix_length": 0,
+    "splice_tokens": 4352,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        4352,
+        0
+      ]
+    ],
+    "prefill_tokens": 6186,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c000",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 0,
+    "req_sha16": "551d6e88dfe6ba55",
+    "status": "ok",
+    "total_ttft_ms": 731.35,
+    "first_text_ttft_ms": 731.35,
+    "e2e_ms": 1089.13,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\ncat <<",
+    "finish_reason": "length",
+    "prompt_tokens": 6479,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 6479,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c001",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 1,
+    "req_sha16": "19ce762bd7c4bb31",
+    "status": "ok",
+    "total_ttft_ms": 489.28,
+    "first_text_ttft_ms": 489.28,
+    "e2e_ms": 848.85,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\necho READY",
+    "finish_reason": "length",
+    "prompt_tokens": 10245,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 6479,
+    "suffix_length": 0,
+    "splice_tokens": 6400,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ]
+    ],
+    "prefill_tokens": 3845,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c002",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 2,
+    "req_sha16": "c89f99a15d9c6385",
+    "status": "ok",
+    "total_ttft_ms": 272.51,
+    "first_text_ttft_ms": 272.51,
+    "e2e_ms": 632.35,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10393,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 6475,
+    "suffix_length": 3762,
+    "splice_tokens": 9728,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ],
+      [
+        6652,
+        3328,
+        -4
+      ]
+    ],
+    "prefill_tokens": 665,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c003",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 3,
+    "req_sha16": "995198bd1d5a1a6f",
+    "status": "ok",
+    "total_ttft_ms": 265.59,
+    "first_text_ttft_ms": 265.59,
+    "e2e_ms": 624.58,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10814,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1814,
+    "splice_tokens": 9724,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8444,
+        1536,
+        0
+      ]
+    ],
+    "prefill_tokens": 1090,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c004",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 4,
+    "req_sha16": "8bdd1fc441125118",
+    "status": "ok",
+    "total_ttft_ms": 296.59,
+    "first_text_ttft_ms": 296.59,
+    "e2e_ms": 654.98,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10814,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1789,
+    "splice_tokens": 9724,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8444,
+        1536,
+        0
+      ]
+    ],
+    "prefill_tokens": 1090,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c005",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 5,
+    "req_sha16": "f88db221b98ae02b",
+    "status": "ok",
+    "total_ttft_ms": 298.39,
+    "first_text_ttft_ms": 298.39,
+    "e2e_ms": 656.2,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10818,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1783,
+    "splice_tokens": 9724,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8444,
+        1536,
+        0
+      ]
+    ],
+    "prefill_tokens": 1094,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c006",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 6,
+    "req_sha16": "96461629e540acad",
+    "status": "ok",
+    "total_ttft_ms": 311.0,
+    "first_text_ttft_ms": 311.0,
+    "e2e_ms": 670.72,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10824,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1768,
+    "splice_tokens": 9468,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8701,
+        1280,
+        1
+      ]
+    ],
+    "prefill_tokens": 1356,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c007",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 7,
+    "req_sha16": "6be11f456970c691",
+    "status": "ok",
+    "total_ttft_ms": 302.74,
+    "first_text_ttft_ms": 302.74,
+    "e2e_ms": 661.63,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10823,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1761,
+    "splice_tokens": 9469,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8700,
+        1281,
+        0
+      ]
+    ],
+    "prefill_tokens": 1354,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed42_c008",
+    "task": "sudoku-sketchpad-t8-seed42",
+    "call_idx": 8,
+    "req_sha16": "e81803a00601284e",
+    "status": "ok",
+    "total_ttft_ms": 312.81,
+    "first_text_ttft_ms": 312.81,
+    "e2e_ms": 670.52,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 10827,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8370,
+    "suffix_length": 1754,
+    "splice_tokens": 9469,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8188,
+        0
+      ],
+      [
+        8701,
+        1281,
+        1
+      ]
+    ],
+    "prefill_tokens": 1358,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c000",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 0,
+    "req_sha16": "03dfe82ad8c74ac0",
+    "status": "ok",
+    "total_ttft_ms": 1116.97,
+    "first_text_ttft_ms": 1116.97,
+    "e2e_ms": 1473.59,
+    "text": "THOUGHT: I need to apply the first move: Place F in cell",
+    "finish_reason": "length",
+    "prompt_tokens": 6474,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 6474,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c001",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 1,
+    "req_sha16": "079710b0487e2fdf",
+    "status": "ok",
+    "total_ttft_ms": 382.59,
+    "first_text_ttft_ms": 382.59,
+    "e2e_ms": 740.91,
+    "text": "THOUGHT: The error indicates that the regex pattern for finding `<<<SK",
+    "finish_reason": "length",
+    "prompt_tokens": 7035,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 6470,
+    "suffix_length": 0,
+    "splice_tokens": 6400,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ]
+    ],
+    "prefill_tokens": 635,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c002",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 2,
+    "req_sha16": "4eb2f6475b107303",
+    "status": "ok",
+    "total_ttft_ms": 500.67,
+    "first_text_ttft_ms": 500.67,
+    "e2e_ms": 854.05,
+    "text": "THOUGHT: Good, the board was printed. Now I need to save",
+    "finish_reason": "length",
+    "prompt_tokens": 10858,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 7035,
+    "suffix_length": 0,
+    "splice_tokens": 6912,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6912,
+        0
+      ]
+    ],
+    "prefill_tokens": 3946,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c003",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 3,
+    "req_sha16": "7c628ca64f561a41",
+    "status": "ok",
+    "total_ttft_ms": 291.41,
+    "first_text_ttft_ms": 291.41,
+    "e2e_ms": 647.09,
+    "text": "THOUGHT: The error is that the substring '=== board 1 move",
+    "finish_reason": "length",
+    "prompt_tokens": 11373,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 7031,
+    "suffix_length": 3819,
+    "splice_tokens": 10496,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        6912,
+        0
+      ],
+      [
+        7164,
+        3584,
+        -4
+      ]
+    ],
+    "prefill_tokens": 877,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c004",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 4,
+    "req_sha16": "a33eeec5182136d9",
+    "status": "ok",
+    "total_ttft_ms": 214.99,
+    "first_text_ttft_ms": 214.99,
+    "e2e_ms": 575.0,
+    "text": "THOUGHT: I see - the file contains the conversation history, and the",
+    "finish_reason": "length",
+    "prompt_tokens": 11824,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 11373,
+    "suffix_length": 0,
+    "splice_tokens": 11260,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        11260,
+        0
+      ]
+    ],
+    "prefill_tokens": 564,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c005",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 5,
+    "req_sha16": "4f5a65dc32f72a64",
+    "status": "ok",
+    "total_ttft_ms": 332.65,
+    "first_text_ttft_ms": 332.65,
+    "e2e_ms": 694.49,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 12353,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 10819,
+    "suffix_length": 447,
+    "splice_tokens": 10748,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        10748,
+        0
+      ]
+    ],
+    "prefill_tokens": 1605,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c006",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 6,
+    "req_sha16": "8e112cdb5d41dac6",
+    "status": "ok",
+    "total_ttft_ms": 298.8,
+    "first_text_ttft_ms": 298.8,
+    "e2e_ms": 658.82,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 11505,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8987,
+    "suffix_length": 1824,
+    "splice_tokens": 10492,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8956,
+        0
+      ],
+      [
+        9212,
+        1536,
+        0
+      ]
+    ],
+    "prefill_tokens": 1013,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c007",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 7,
+    "req_sha16": "2c5741f2c67b265c",
+    "status": "ok",
+    "total_ttft_ms": 290.81,
+    "first_text_ttft_ms": 290.81,
+    "e2e_ms": 652.81,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 11427,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8987,
+    "suffix_length": 1804,
+    "splice_tokens": 10492,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8956,
+        0
+      ],
+      [
+        9212,
+        1536,
+        0
+      ]
+    ],
+    "prefill_tokens": 935,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c008",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 8,
+    "req_sha16": "461187a1b6f6804b",
+    "status": "ok",
+    "total_ttft_ms": 299.44,
+    "first_text_ttft_ms": 299.44,
+    "e2e_ms": 656.51,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 11431,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8987,
+    "suffix_length": 1798,
+    "splice_tokens": 10492,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8956,
+        0
+      ],
+      [
+        9213,
+        1536,
+        1
+      ]
+    ],
+    "prefill_tokens": 939,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c009",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 9,
+    "req_sha16": "a3085c2e7fe323b4",
+    "status": "ok",
+    "total_ttft_ms": 301.69,
+    "first_text_ttft_ms": 301.69,
+    "e2e_ms": 664.74,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 11430,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8987,
+    "suffix_length": 1792,
+    "splice_tokens": 10493,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8956,
+        0
+      ],
+      [
+        9213,
+        1537,
+        1
+      ]
+    ],
+    "prefill_tokens": 937,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c010",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 10,
+    "req_sha16": "35c00c84aef1b60a",
+    "status": "ok",
+    "total_ttft_ms": 288.71,
+    "first_text_ttft_ms": 288.71,
+    "e2e_ms": 646.02,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 11429,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8987,
+    "suffix_length": 1779,
+    "splice_tokens": 10494,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8956,
+        0
+      ],
+      [
+        9212,
+        1538,
+        0
+      ]
+    ],
+    "prefill_tokens": 935,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed43_c011",
+    "task": "sudoku-sketchpad-t8-seed43",
+    "call_idx": 11,
+    "req_sha16": "3d7d56804b4bdf1b",
+    "status": "ok",
+    "total_ttft_ms": 294.71,
+    "first_text_ttft_ms": 294.71,
+    "e2e_ms": 656.84,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\npython3",
+    "finish_reason": "length",
+    "prompt_tokens": 11435,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 8987,
+    "suffix_length": 1772,
+    "splice_tokens": 10494,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        8956,
+        0
+      ],
+      [
+        9212,
+        1538,
+        0
+      ]
+    ],
+    "prefill_tokens": 941,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c000",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 0,
+    "req_sha16": "ba8c1c1cea6cdcdd",
+    "status": "ok",
+    "total_ttft_ms": 633.17,
+    "first_text_ttft_ms": 633.17,
+    "e2e_ms": 990.1,
+    "text": "THOUGHT: I need to apply the first move: Place 5 in",
+    "finish_reason": "length",
+    "prompt_tokens": 6484,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "first",
+    "lcp": 0,
+    "suffix_length": 0,
+    "splice_tokens": 0,
+    "splice_count": 0,
+    "splice_spans": [],
+    "prefill_tokens": 6484,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 0
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c001",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 1,
+    "req_sha16": "c0b0986b6c8855ca",
+    "status": "ok",
+    "total_ttft_ms": 494.43,
+    "first_text_ttft_ms": 494.43,
+    "e2e_ms": 852.07,
+    "text": "THOUGHT: The board has been printed with the first move applied (cell",
+    "finish_reason": "length",
+    "prompt_tokens": 10347,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 6484,
+    "suffix_length": 0,
+    "splice_tokens": 6400,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ]
+    ],
+    "prefill_tokens": 3947,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c002",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 2,
+    "req_sha16": "33b2ad1b5cb21edc",
+    "status": "ok",
+    "total_ttft_ms": 271.99,
+    "first_text_ttft_ms": 271.99,
+    "e2e_ms": 630.68,
+    "text": "THOUGHT: I need to apply the second move: Place 7 in",
+    "finish_reason": "length",
+    "prompt_tokens": 10543,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 6480,
+    "suffix_length": 3859,
+    "splice_tokens": 9984,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        6400,
+        0
+      ],
+      [
+        6652,
+        3584,
+        -4
+      ]
+    ],
+    "prefill_tokens": 559,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c003",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 3,
+    "req_sha16": "015b7f0090ec72a6",
+    "status": "ok",
+    "total_ttft_ms": 548.78,
+    "first_text_ttft_ms": 548.78,
+    "e2e_ms": 912.15,
+    "text": "THOUGHT: The board has been printed with the second move applied (cell",
+    "finish_reason": "length",
+    "prompt_tokens": 14395,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 10543,
+    "suffix_length": 0,
+    "splice_tokens": 10492,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        10492,
+        0
+      ]
+    ],
+    "prefill_tokens": 3903,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c004",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 4,
+    "req_sha16": "237763d4d3e03d3f",
+    "status": "ok",
+    "total_ttft_ms": 312.3,
+    "first_text_ttft_ms": 312.3,
+    "e2e_ms": 681.03,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\ncat <<",
+    "finish_reason": "length",
+    "prompt_tokens": 14591,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 10539,
+    "suffix_length": 3848,
+    "splice_tokens": 14076,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        10492,
+        0
+      ],
+      [
+        10744,
+        3584,
+        -4
+      ]
+    ],
+    "prefill_tokens": 515,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c005",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 5,
+    "req_sha16": "00d06db89da951b7",
+    "status": "ok",
+    "total_ttft_ms": 1516.47,
+    "first_text_ttft_ms": 1516.47,
+    "e2e_ms": 1874.1,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\necho READY",
+    "finish_reason": "length",
+    "prompt_tokens": 18371,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 14591,
+    "suffix_length": 0,
+    "splice_tokens": 14584,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        14584,
+        0
+      ]
+    ],
+    "prefill_tokens": 3787,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c006",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 6,
+    "req_sha16": "a9c7e6453fe4b681",
+    "status": "ok",
+    "total_ttft_ms": 705.59,
+    "first_text_ttft_ms": 705.59,
+    "e2e_ms": 1072.09,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\ncat <<",
+    "finish_reason": "length",
+    "prompt_tokens": 18521,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 14587,
+    "suffix_length": 3776,
+    "splice_tokens": 17912,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        14584,
+        0
+      ],
+      [
+        14836,
+        3328,
+        -4
+      ]
+    ],
+    "prefill_tokens": 609,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c007",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 7,
+    "req_sha16": "a1277e0225f00a05",
+    "status": "ok",
+    "total_ttft_ms": 1151.45,
+    "first_text_ttft_ms": 1151.45,
+    "e2e_ms": 1516.66,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\necho READY",
+    "finish_reason": "length",
+    "prompt_tokens": 22303,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 18521,
+    "suffix_length": 0,
+    "splice_tokens": 18420,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        18420,
+        0
+      ]
+    ],
+    "prefill_tokens": 3883,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c008",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 8,
+    "req_sha16": "50417780f2b93f24",
+    "status": "ok",
+    "total_ttft_ms": 398.32,
+    "first_text_ttft_ms": 398.32,
+    "e2e_ms": 766.55,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\ncat <<",
+    "finish_reason": "length",
+    "prompt_tokens": 22451,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 18517,
+    "suffix_length": 3778,
+    "splice_tokens": 22004,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        18420,
+        0
+      ],
+      [
+        18672,
+        3584,
+        -4
+      ]
+    ],
+    "prefill_tokens": 447,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c009",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 9,
+    "req_sha16": "fee99b06bded9aa0",
+    "status": "ok",
+    "total_ttft_ms": 713.32,
+    "first_text_ttft_ms": 713.32,
+    "e2e_ms": 1073.62,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\necho READY",
+    "finish_reason": "length",
+    "prompt_tokens": 26233,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 22451,
+    "suffix_length": 0,
+    "splice_tokens": 22256,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        22256,
+        0
+      ]
+    ],
+    "prefill_tokens": 3977,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c010",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 10,
+    "req_sha16": "dbbd7cd8652ab2d8",
+    "status": "ok",
+    "total_ttft_ms": 412.51,
+    "first_text_ttft_ms": 412.51,
+    "e2e_ms": 776.08,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\ncat <<",
+    "finish_reason": "length",
+    "prompt_tokens": 26383,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 22447,
+    "suffix_length": 3778,
+    "splice_tokens": 25840,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        22256,
+        0
+      ],
+      [
+        22508,
+        3584,
+        -4
+      ]
+    ],
+    "prefill_tokens": 543,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c011",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 11,
+    "req_sha16": "759e0629b540ee4d",
+    "status": "ok",
+    "total_ttft_ms": 762.04,
+    "first_text_ttft_ms": 762.04,
+    "e2e_ms": 1126.98,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\necho READY",
+    "finish_reason": "length",
+    "prompt_tokens": 30165,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 26383,
+    "suffix_length": 0,
+    "splice_tokens": 26348,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        26348,
+        0
+      ]
+    ],
+    "prefill_tokens": 3817,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c012",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 12,
+    "req_sha16": "a12624ec92c5500e",
+    "status": "ok",
+    "total_ttft_ms": 454.85,
+    "first_text_ttft_ms": 454.85,
+    "e2e_ms": 820.43,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\ncat <<",
+    "finish_reason": "length",
+    "prompt_tokens": 30315,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "middle_edit",
+    "lcp": 26379,
+    "suffix_length": 3778,
+    "splice_tokens": 29676,
+    "splice_count": 2,
+    "splice_spans": [
+      [
+        0,
+        26348,
+        0
+      ],
+      [
+        26600,
+        3328,
+        -4
+      ]
+    ],
+    "prefill_tokens": 639,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 2
+  },
+  {
+    "rid": "replay_scr_auto_0_sudoku-sketchpad-t8-seed44_c013",
+    "task": "sudoku-sketchpad-t8-seed44",
+    "call_idx": 13,
+    "req_sha16": "12ef0847c8b6a07c",
+    "status": "ok",
+    "total_ttft_ms": 1579.92,
+    "first_text_ttft_ms": 1579.92,
+    "e2e_ms": 1942.92,
+    "text": "<tool_call>\n<function=bash>\n<parameter=command>\necho READY",
+    "finish_reason": "length",
+    "prompt_tokens": 34196,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "auto_kind": "prefix_only",
+    "lcp": 30311,
+    "suffix_length": 0,
+    "splice_tokens": 30184,
+    "splice_count": 1,
+    "splice_spans": [
+      [
+        0,
+        30184,
+        0
+      ]
+    ],
+    "prefill_tokens": 4012,
+    "router_ms": 0.0,
+    "n_blocks": 0,
+    "n_hot": 0,
+    "hot_blocks": [],
+    "transport_count": 1
+  }
+]

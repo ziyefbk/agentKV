@@ -526,8 +526,101 @@ class CodexAuditVerificationTests(unittest.TestCase):
             for tok in s3_tokens:
                 self.assertIn(tok, txt, f"Stage-3 verified token {tok!r} missing from {doc_name}")
             intro_part = txt.split("\\section{", 2)[1]
-            for prior in ("cacheslide2026", "agentkvshift2026", "yao2025cacheblend"):
+            for prior in ("cacheslide2026", "agentkvshift2026", "yao2025cacheblend", "shao2026context"):
                 self.assertIn(prior, intro_part, f"Prior work {prior} not credited in Introduction of {doc_name}")
+
+    def test_stage4_live_clm_and_auto_session_provenance(self):
+        import hashlib
+        import statistics
+
+        s4_dir = RES / "stage4_clm_live_a800"
+        self.assertTrue(s4_dir.exists())
+        mf = json.loads((s4_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(mf), 64)
+        for rel_p, meta in mf.items():
+            fp = s4_dir / rel_p
+            self.assertTrue(fp.exists(), f"Missing Stage-4 provenance file: {fp}")
+            if "sha256_16" in meta:
+                self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest()[:16], meta["sha256_16"])
+
+        s4 = self.master["stage4_clm_live_a800"]
+        self.assertEqual(s4["verified_zero_gpu_side_cache_saves"], 1453)
+        self.assertEqual(s4["verified_paired_mirror_rows"], 640)
+        self.assertEqual(s4["agentkv_persistent_gpu_side_cache_gib"], 0.0)
+        self.assertEqual(s4["official_scr_27b_side_buffer_reference_gib"], 21.97)
+
+        # 1. Closed-loop unmodified ClmStream (ContextBench) on 48-layer Qwen3.6-27B & Qwen3.5-9B
+        cb27 = s4["live_clm_contextbench"]["Qwen3.6-27B"]
+        for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
+            self.assertEqual(cb27["closed_loop_clm"][mode_k]["mean_reward"], 0.9583)
+            self.assertEqual(cb27["closed_loop_clm"][mode_k]["by_family"]["needle-retention"], 0.9167)
+            self.assertEqual(cb27["closed_loop_clm"][mode_k]["by_family"]["sudoku-sketchpad"], 1.0)
+        rep27 = cb27["paired_trajectory_replay"]
+        self.assertEqual(rep27["stock_radix"]["sum_prompt_tokens"], 463476)
+        self.assertEqual(rep27["agentkv_auto_15"]["sum_prefill_tokens"], 171964)
+        self.assertEqual(rep27["agentkv_auto_15"]["sum_splice_tokens"], 291512)
+
+        cb9 = s4["live_clm_contextbench"]["Qwen3.5-9B"]
+        for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
+            self.assertEqual(cb9["closed_loop_clm"][mode_k]["by_family"]["needle-retention"], 1.0)
+        self.assertLess(
+            cb9["closed_loop_clm"]["agentkv_auto_15"]["mean_episode_s"],
+            cb9["closed_loop_clm"]["stock_radix"]["mean_episode_s"],
+        )
+
+        # 2. Paired LIVE_CTX_MAIN.txt Type-A cleanup vs. Type-B overwrite (exact sorted medians)
+        pm9 = s4["paired_clm_mirror_80_per_model"]["Qwen3.5-9B"]["modes"]
+        self.assertEqual(pm9["scr_auto_0"]["clm_type_a_cleanup"]["em"], 97.5)
+        self.assertEqual(pm9["agentkv_auto_15"]["clm_type_a_cleanup"]["em"], 97.5)
+        self.assertEqual(pm9["scr_auto_0"]["clm_type_b_overwrite"]["em"], 47.5)
+        self.assertEqual(pm9["agentkv_auto_15"]["clm_type_b_overwrite"]["em"], 87.5)
+        self.assertEqual(pm9["agentkv_auto_15"]["clm_type_b_overwrite"]["p50_t1_ttft_ms"], 755.21)
+        self.assertEqual(pm9["agentkv_auto_15"]["clm_type_b_overwrite"]["speedup_vs_stock"], 1.65)
+
+        pm27 = s4["paired_clm_mirror_80_per_model"]["Qwen3.6-27B"]["modes"]
+        self.assertEqual(pm27["scr_auto_0"]["clm_type_a_cleanup"]["em"], 100.0)
+        self.assertEqual(pm27["agentkv_auto_15"]["clm_type_a_cleanup"]["em"], 100.0)
+        self.assertEqual(pm27["agentkv_auto_15"]["clm_type_a_cleanup"]["speedup_vs_stock"], 2.05)
+        self.assertEqual(pm27["scr_auto_0"]["clm_type_b_overwrite"]["em"], 47.5)
+        self.assertEqual(pm27["agentkv_auto_15"]["clm_type_b_overwrite"]["em"], 92.5)
+        self.assertEqual(pm27["agentkv_auto_15"]["clm_type_b_overwrite"]["p50_t1_ttft_ms"], 1377.89)
+        self.assertEqual(pm27["agentkv_auto_15"]["clm_type_b_overwrite"]["speedup_vs_stock"], 2.6)
+        self.assertEqual(pm27["agentkv_auto_25"]["clm_type_b_overwrite"]["em"], 95.0)
+        self.assertEqual(pm27["agentkv_auto_25"]["clm_type_b_overwrite"]["p50_t1_ttft_ms"], 1894.63)
+        self.assertEqual(pm27["agentkv_auto_25"]["clm_type_b_overwrite"]["speedup_vs_stock"], 1.89)
+
+        # Re-verify sorted median directly against raw rows_mirror_qwen36_27b_agentkv_auto_15_clm_type_b_overwrite.json
+        rows27 = json.loads(
+            (s4_dir / "g4_mirror_qwen36_27b" / "rows_mirror_qwen36_27b_agentkv_auto_15_clm_type_b_overwrite.json").read_text(encoding="utf-8")
+        )
+        tb_t1 = [r["t1_ttft_ms"] for r in rows27]
+        self.assertEqual(len(tb_t1), 40)
+        self.assertAlmostEqual(round(statistics.median(tb_t1), 2), 1377.89, places=2)
+
+        # 3. Binary-GiB HBM & manuscript/README/scheme synchronization
+        hbm = s4["hbm_binary_gib_by_phase"]
+        self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_stock_radix"]["peak_gib"], 68.89)
+        self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_agentkv_auto_15"]["peak_gib"], 70.92)
+        self.assertEqual(hbm["g4_mirror_qwen36_27b"]["s4_mirror_qwen36_27b_agentkv_auto_15"]["peak_gib"], 73.42)
+
+        s4_tokens = [
+            "0.9583",
+            "21.97",
+            "70.92",
+            "62.9\\%",
+            "87.50\\%",
+            "92.50\\%",
+            "1.65$\\times$",
+            "2.60$\\times$",
+            "1.89$\\times$",
+            "AGENTKV\\_AUTO\\_SESSION=1",
+        ]
+        for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh)]:
+            for tok in s4_tokens:
+                self.assertIn(tok, txt, f"Stage-4 verified token {tok!r} missing from {doc_name}")
+        for doc_name, txt in [("README.md", self.readme), ("agentkv_final_scheme.md", self.scheme)]:
+            for tok in ("0.9583", "21.97", "70.92", "1.65", "2.60", "1.89", "AGENTKV_AUTO_SESSION=1"):
+                self.assertIn(tok, txt, f"Stage-4 verified token {tok!r} missing from {doc_name}")
 
 
 if __name__ == "__main__":
