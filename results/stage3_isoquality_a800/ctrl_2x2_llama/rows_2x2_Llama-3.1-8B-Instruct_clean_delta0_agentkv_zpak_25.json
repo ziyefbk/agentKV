@@ -1,0 +1,2187 @@
+[
+  {
+    "id": "B000",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B000_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE3Niwic3VmZml4X2xlbmd0aCI6OTg2MiwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9862,
+    "delta_tokens": 0,
+    "total_tokens": 10109,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 903.8,
+    "ttft_ms": 459.3,
+    "e2e_ms": 525.1,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "add3971154e6005d",
+    "splice_spans": [
+      [
+        2736,
+        1536,
+        0
+      ],
+      [
+        4784,
+        5238,
+        0
+      ]
+    ],
+    "splice_tokens": 6774,
+    "realized_suffix_recomp_pct": 31.31,
+    "realized_total_recomp_pct": 32.99,
+    "router_ms": 135.35,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      16,
+      17
+    ],
+    "n_hot": 10
+  },
+  {
+    "id": "B001",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B001_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE4MCwic3VmZml4X2xlbmd0aCI6OTM0MSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9341,
+    "delta_tokens": 0,
+    "total_tokens": 9574,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 857.6,
+    "ttft_ms": 412.0,
+    "e2e_ms": 439.6,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "344a1d5173f2df02",
+    "splice_spans": [
+      [
+        692,
+        1536,
+        0
+      ],
+      [
+        2740,
+        768,
+        0
+      ],
+      [
+        3764,
+        1536,
+        0
+      ],
+      [
+        6836,
+        2048,
+        0
+      ]
+    ],
+    "splice_tokens": 5888,
+    "realized_suffix_recomp_pct": 36.97,
+    "realized_total_recomp_pct": 38.5,
+    "router_ms": 27.41,
+    "hot_blocks": [
+      1,
+      8,
+      9,
+      13,
+      20,
+      23,
+      24,
+      25,
+      34
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B002",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B002_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE5NCwic3VmZml4X2xlbmd0aCI6OTIxOCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9218,
+    "delta_tokens": 0,
+    "total_tokens": 9467,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 855.0,
+    "ttft_ms": 345.4,
+    "e2e_ms": 371.7,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "722e45edb8c4ab3e",
+    "splice_spans": [
+      [
+        1474,
+        512,
+        0
+      ],
+      [
+        3010,
+        768,
+        0
+      ],
+      [
+        4034,
+        2304,
+        0
+      ],
+      [
+        6594,
+        2802,
+        0
+      ]
+    ],
+    "splice_tokens": 6386,
+    "realized_suffix_recomp_pct": 30.72,
+    "realized_total_recomp_pct": 32.54,
+    "router_ms": 27.75,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      10,
+      14,
+      24
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B003",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B003_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjI3MSwic3VmZml4X2xlbmd0aCI6OTUyMywicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9523,
+    "delta_tokens": 0,
+    "total_tokens": 9871,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 885.8,
+    "ttft_ms": 342.0,
+    "e2e_ms": 670.9,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "25bd0bbd177d673c",
+    "splice_spans": [
+      [
+        1039,
+        512,
+        0
+      ],
+      [
+        2319,
+        768,
+        0
+      ],
+      [
+        3855,
+        512,
+        0
+      ],
+      [
+        4879,
+        4899,
+        0
+      ]
+    ],
+    "splice_tokens": 6691,
+    "realized_suffix_recomp_pct": 29.74,
+    "realized_total_recomp_pct": 32.22,
+    "router_ms": 35.07,
+    "hot_blocks": [
+      0,
+      2,
+      5,
+      6,
+      7,
+      11,
+      13,
+      16,
+      17
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B006",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B006_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjI0NCwic3VmZml4X2xlbmd0aCI6OTA0OCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9048,
+    "delta_tokens": 0,
+    "total_tokens": 9349,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 845.7,
+    "ttft_ms": 337.4,
+    "e2e_ms": 364.4,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "6929ad33ddd321b9",
+    "splice_spans": [
+      [
+        2036,
+        1280,
+        0
+      ],
+      [
+        4084,
+        1024,
+        0
+      ],
+      [
+        5364,
+        3912,
+        0
+      ]
+    ],
+    "splice_tokens": 6216,
+    "realized_suffix_recomp_pct": 31.3,
+    "realized_total_recomp_pct": 33.51,
+    "router_ms": 27.96,
+    "hot_blocks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      12,
+      13,
+      14,
+      19
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B007",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B007_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE4MCwic3VmZml4X2xlbmd0aCI6OTQ0OCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9448,
+    "delta_tokens": 0,
+    "total_tokens": 9683,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 874.9,
+    "ttft_ms": 365.5,
+    "e2e_ms": 404.1,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "f9ffb27acfa4d1d3",
+    "splice_spans": [
+      [
+        1204,
+        3072,
+        0
+      ],
+      [
+        4532,
+        2048,
+        0
+      ],
+      [
+        7092,
+        512,
+        0
+      ],
+      [
+        7860,
+        1024,
+        0
+      ]
+    ],
+    "splice_tokens": 6656,
+    "realized_suffix_recomp_pct": 29.55,
+    "realized_total_recomp_pct": 31.26,
+    "router_ms": 27.25,
+    "hot_blocks": [
+      0,
+      2,
+      3,
+      16,
+      25,
+      26,
+      29,
+      34,
+      35
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B008",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B008_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE3NSwic3VmZml4X2xlbmd0aCI6OTExNCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9114,
+    "delta_tokens": 0,
+    "total_tokens": 9346,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 839.7,
+    "ttft_ms": 371.5,
+    "e2e_ms": 397.7,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "d75a2b324dc8fefe",
+    "splice_spans": [
+      [
+        2479,
+        768,
+        0
+      ],
+      [
+        3503,
+        1280,
+        0
+      ],
+      [
+        5039,
+        768,
+        0
+      ],
+      [
+        6063,
+        3210,
+        0
+      ]
+    ],
+    "splice_tokens": 6026,
+    "realized_suffix_recomp_pct": 33.88,
+    "realized_total_recomp_pct": 35.52,
+    "router_ms": 26.73,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      8,
+      12,
+      18,
+      22
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B010",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B010_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjY5LCJzdWZmaXhfbGVuZ3RoIjo5OTM2LCJyZXBhaXJfdG9rZW5fc3BhbnMiOltdLCJ0b3BfZnJhYyI6MC4yNSwibGVmdF9jdHgiOjMyfQ",
+    "s_len": 9936,
+    "delta_tokens": 0,
+    "total_tokens": 10051,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 910.5,
+    "ttft_ms": 468.0,
+    "e2e_ms": 494.4,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "2464ecc5a1800659",
+    "splice_spans": [
+      [
+        581,
+        1024,
+        0
+      ],
+      [
+        4933,
+        768,
+        0
+      ],
+      [
+        5957,
+        2304,
+        0
+      ],
+      [
+        8517,
+        1472,
+        0
+      ]
+    ],
+    "splice_tokens": 5568,
+    "realized_suffix_recomp_pct": 43.96,
+    "realized_total_recomp_pct": 44.6,
+    "router_ms": 19.82,
+    "hot_blocks": [
+      0,
+      1,
+      6,
+      8,
+      11,
+      13,
+      15,
+      18,
+      22,
+      32
+    ],
+    "n_hot": 10
+  },
+  {
+    "id": "B011",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B011_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIyMSwic3VmZml4X2xlbmd0aCI6OTA2OSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9069,
+    "delta_tokens": 0,
+    "total_tokens": 9350,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 837.5,
+    "ttft_ms": 313.0,
+    "e2e_ms": 366.7,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "a736ed6c21eb7b1e",
+    "splice_spans": [
+      [
+        1757,
+        768,
+        0
+      ],
+      [
+        2781,
+        1280,
+        0
+      ],
+      [
+        4317,
+        768,
+        0
+      ],
+      [
+        5341,
+        3933,
+        0
+      ]
+    ],
+    "splice_tokens": 6749,
+    "realized_suffix_recomp_pct": 25.58,
+    "realized_total_recomp_pct": 27.82,
+    "router_ms": 27.82,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      15,
+      19
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B012",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B012_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIzMiwic3VmZml4X2xlbmd0aCI6OTA1OSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9059,
+    "delta_tokens": 0,
+    "total_tokens": 9364,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 957.6,
+    "ttft_ms": 317.6,
+    "e2e_ms": 370.0,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "e2475ae667497282",
+    "splice_spans": [
+      [
+        2280,
+        1024,
+        0
+      ],
+      [
+        4072,
+        5203,
+        0
+      ]
+    ],
+    "splice_tokens": 6227,
+    "realized_suffix_recomp_pct": 31.26,
+    "realized_total_recomp_pct": 33.5,
+    "router_ms": 27.58,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      7,
+      12,
+      13,
+      14
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B013",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B013_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE2OCwic3VmZml4X2xlbmd0aCI6OTcyNiwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9726,
+    "delta_tokens": 0,
+    "total_tokens": 9944,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1295.8,
+    "ttft_ms": 447.5,
+    "e2e_ms": 460.8,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "251d43331cf43b5e",
+    "splice_spans": [
+      [
+        2216,
+        768,
+        0
+      ],
+      [
+        3240,
+        2560,
+        0
+      ],
+      [
+        6056,
+        3822,
+        0
+      ]
+    ],
+    "splice_tokens": 7150,
+    "realized_suffix_recomp_pct": 26.49,
+    "realized_total_recomp_pct": 28.1,
+    "router_ms": 156.01,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      11,
+      22
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B016",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B016_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE3MSwic3VmZml4X2xlbmd0aCI6MTE4NzksInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 11879,
+    "delta_tokens": 0,
+    "total_tokens": 12121,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1535.3,
+    "ttft_ms": 428.3,
+    "e2e_ms": 508.9,
+    "em": 0.0,
+    "secondary": 0.0,
+    "target_sha16": "d2d4de9eef4fabb1",
+    "splice_spans": [
+      [
+        427,
+        1280,
+        0
+      ],
+      [
+        4779,
+        2048,
+        0
+      ],
+      [
+        7083,
+        4951,
+        0
+      ]
+    ],
+    "splice_tokens": 8279,
+    "realized_suffix_recomp_pct": 30.31,
+    "realized_total_recomp_pct": 31.7,
+    "router_ms": 32.09,
+    "hot_blocks": [
+      0,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      26
+    ],
+    "n_hot": 12
+  },
+  {
+    "id": "B017",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B017_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE3MCwic3VmZml4X2xlbmd0aCI6OTAwNSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9005,
+    "delta_tokens": 0,
+    "total_tokens": 9244,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 816.8,
+    "ttft_ms": 327.7,
+    "e2e_ms": 406.5,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "355d350d8a7032ec",
+    "splice_spans": [
+      [
+        1962,
+        1536,
+        0
+      ],
+      [
+        3754,
+        1280,
+        0
+      ],
+      [
+        5290,
+        768,
+        0
+      ],
+      [
+        6314,
+        2845,
+        0
+      ]
+    ],
+    "splice_tokens": 6429,
+    "realized_suffix_recomp_pct": 28.61,
+    "realized_total_recomp_pct": 30.45,
+    "router_ms": 26.57,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      13,
+      19,
+      23
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B018",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B018_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE2Nywic3VmZml4X2xlbmd0aCI6MTE1MDYsInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 11506,
+    "delta_tokens": 0,
+    "total_tokens": 11732,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1088.1,
+    "ttft_ms": 428.0,
+    "e2e_ms": 467.8,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "227f3d6a26e318e9",
+    "splice_spans": [
+      [
+        1191,
+        1792,
+        0
+      ],
+      [
+        4775,
+        1792,
+        0
+      ],
+      [
+        7079,
+        1536,
+        0
+      ],
+      [
+        8871,
+        2786,
+        0
+      ]
+    ],
+    "splice_tokens": 7906,
+    "realized_suffix_recomp_pct": 31.29,
+    "realized_total_recomp_pct": 32.61,
+    "router_ms": 31.08,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      11,
+      14,
+      15,
+      16,
+      17,
+      25,
+      26,
+      33
+    ],
+    "n_hot": 11
+  },
+  {
+    "id": "B019",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B019_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIxMiwic3VmZml4X2xlbmd0aCI6OTg5MCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9890,
+    "delta_tokens": 0,
+    "total_tokens": 10171,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 917.9,
+    "ttft_ms": 477.0,
+    "e2e_ms": 557.3,
+    "em": 0.0,
+    "secondary": 0.0,
+    "target_sha16": "9cab76122e8ae9eb",
+    "splice_spans": [
+      [
+        724,
+        1024,
+        0
+      ],
+      [
+        2260,
+        768,
+        0
+      ],
+      [
+        6100,
+        2304,
+        0
+      ],
+      [
+        8660,
+        1426,
+        0
+      ]
+    ],
+    "splice_tokens": 5522,
+    "realized_suffix_recomp_pct": 44.17,
+    "realized_total_recomp_pct": 45.71,
+    "router_ms": 29.38,
+    "hot_blocks": [
+      0,
+      1,
+      6,
+      7,
+      11,
+      12,
+      15,
+      18,
+      22,
+      32
+    ],
+    "n_hot": 10
+  },
+  {
+    "id": "B020",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B020_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjEwNiwic3VmZml4X2xlbmd0aCI6MTEzMTYsInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 11316,
+    "delta_tokens": 0,
+    "total_tokens": 11479,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1068.4,
+    "ttft_ms": 398.6,
+    "e2e_ms": 425.0,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "331ccf55f8dced89",
+    "splice_spans": [
+      [
+        2154,
+        1024,
+        0
+      ],
+      [
+        3434,
+        1280,
+        0
+      ],
+      [
+        5226,
+        4096,
+        0
+      ],
+      [
+        9834,
+        1572,
+        0
+      ]
+    ],
+    "splice_tokens": 7972,
+    "realized_suffix_recomp_pct": 29.55,
+    "realized_total_recomp_pct": 30.55,
+    "router_ms": 22.94,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7,
+      12,
+      18,
+      19,
+      36,
+      37
+    ],
+    "n_hot": 11
+  },
+  {
+    "id": "B022",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B022_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjcwLCJzdWZmaXhfbGVuZ3RoIjo5MTI5LCJyZXBhaXJfdG9rZW5fc3BhbnMiOltdLCJ0b3BfZnJhYyI6MC4yNSwibGVmdF9jdHgiOjMyfQ",
+    "s_len": 9129,
+    "delta_tokens": 0,
+    "total_tokens": 9259,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 818.2,
+    "ttft_ms": 332.3,
+    "e2e_ms": 371.9,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "ff14475e12e0867f",
+    "splice_spans": [
+      [
+        2118,
+        512,
+        0
+      ],
+      [
+        2886,
+        768,
+        0
+      ],
+      [
+        3910,
+        1792,
+        0
+      ],
+      [
+        5958,
+        3225,
+        0
+      ]
+    ],
+    "splice_tokens": 6297,
+    "realized_suffix_recomp_pct": 31.02,
+    "realized_total_recomp_pct": 31.99,
+    "router_ms": 18.83,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      7,
+      10,
+      14,
+      22
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B025",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B025_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIyMSwic3VmZml4X2xlbmd0aCI6OTA2OSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9069,
+    "delta_tokens": 0,
+    "total_tokens": 9350,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 840.0,
+    "ttft_ms": 315.9,
+    "e2e_ms": 355.5,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "90b8fa88a7cbe34d",
+    "splice_spans": [
+      [
+        1757,
+        768,
+        0
+      ],
+      [
+        2781,
+        1280,
+        0
+      ],
+      [
+        4317,
+        768,
+        0
+      ],
+      [
+        5341,
+        3933,
+        0
+      ]
+    ],
+    "splice_tokens": 6749,
+    "realized_suffix_recomp_pct": 25.58,
+    "realized_total_recomp_pct": 27.82,
+    "router_ms": 27.74,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      15,
+      19
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B026",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B026_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjYwLCJzdWZmaXhfbGVuZ3RoIjoxMDA0OCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 10048,
+    "delta_tokens": 0,
+    "total_tokens": 10167,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 924.1,
+    "ttft_ms": 433.2,
+    "e2e_ms": 485.8,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "d9d3f92b6d34ee1f",
+    "splice_spans": [
+      [
+        1084,
+        1280,
+        0
+      ],
+      [
+        3388,
+        1280,
+        0
+      ],
+      [
+        4924,
+        2304,
+        0
+      ],
+      [
+        8764,
+        1328,
+        0
+      ]
+    ],
+    "splice_tokens": 6192,
+    "realized_suffix_recomp_pct": 38.38,
+    "realized_total_recomp_pct": 39.1,
+    "router_ms": 19.67,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      12,
+      18,
+      28,
+      33
+    ],
+    "n_hot": 10
+  },
+  {
+    "id": "B028",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B028_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIwMCwic3VmZml4X2xlbmd0aCI6OTQxMiwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9412,
+    "delta_tokens": 0,
+    "total_tokens": 9668,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 879.5,
+    "ttft_ms": 785.2,
+    "e2e_ms": 811.5,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "d7ec1a432c3d5d90",
+    "splice_spans": [
+      [
+        2504,
+        1024,
+        0
+      ],
+      [
+        4552,
+        1536,
+        0
+      ],
+      [
+        6344,
+        2048,
+        0
+      ],
+      [
+        8648,
+        948,
+        0
+      ]
+    ],
+    "splice_tokens": 5556,
+    "realized_suffix_recomp_pct": 40.97,
+    "realized_total_recomp_pct": 42.53,
+    "router_ms": 386.48,
+    "hot_blocks": [
+      1,
+      2,
+      6,
+      8,
+      13,
+      14,
+      16,
+      23,
+      32
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B030",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B030_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjcxLCJzdWZmaXhfbGVuZ3RoIjo4OTkzLCJyZXBhaXJfdG9rZW5fc3BhbnMiOltdLCJ0b3BfZnJhYyI6MC4yNSwibGVmdF9jdHgiOjMyfQ",
+    "s_len": 8993,
+    "delta_tokens": 0,
+    "total_tokens": 9138,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1176.6,
+    "ttft_ms": 711.1,
+    "e2e_ms": 789.9,
+    "em": 0.0,
+    "secondary": 0.0,
+    "target_sha16": "8ecf78469dbaddfb",
+    "splice_spans": [
+      [
+        1095,
+        512,
+        0
+      ],
+      [
+        1863,
+        768,
+        0
+      ],
+      [
+        2887,
+        1280,
+        0
+      ],
+      [
+        5447,
+        3601,
+        0
+      ]
+    ],
+    "splice_tokens": 6161,
+    "realized_suffix_recomp_pct": 31.49,
+    "realized_total_recomp_pct": 32.58,
+    "router_ms": 55.19,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      10,
+      16,
+      18,
+      20
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B031",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B031_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjc3LCJzdWZmaXhfbGVuZ3RoIjo5MjM0LCJyZXBhaXJfdG9rZW5fc3BhbnMiOltdLCJ0b3BfZnJhYyI6MC4yNSwibGVmdF9jdHgiOjMyfQ",
+    "s_len": 9234,
+    "delta_tokens": 0,
+    "total_tokens": 9383,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 843.6,
+    "ttft_ms": 284.6,
+    "e2e_ms": 337.2,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "ef2137e11c870847",
+    "splice_spans": [
+      [
+        1101,
+        1280,
+        0
+      ],
+      [
+        3405,
+        512,
+        0
+      ],
+      [
+        4173,
+        5122,
+        0
+      ]
+    ],
+    "splice_tokens": 6914,
+    "realized_suffix_recomp_pct": 25.12,
+    "realized_total_recomp_pct": 26.31,
+    "router_ms": 19.22,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      11,
+      12,
+      15
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B032",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B032_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjI3MSwic3VmZml4X2xlbmd0aCI6OTYzOSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9639,
+    "delta_tokens": 0,
+    "total_tokens": 9963,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 895.3,
+    "ttft_ms": 379.0,
+    "e2e_ms": 392.3,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "bf3735d1e72f25a1",
+    "splice_spans": [
+      [
+        1295,
+        1280,
+        0
+      ],
+      [
+        4111,
+        1280,
+        0
+      ],
+      [
+        5647,
+        3072,
+        0
+      ],
+      [
+        8975,
+        919,
+        0
+      ]
+    ],
+    "splice_tokens": 6551,
+    "realized_suffix_recomp_pct": 32.04,
+    "realized_total_recomp_pct": 34.25,
+    "router_ms": 34.65,
+    "hot_blocks": [
+      0,
+      3,
+      9,
+      11,
+      12,
+      13,
+      14,
+      20,
+      33
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B033",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B033_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIxNSwic3VmZml4X2xlbmd0aCI6OTQ1MiwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9452,
+    "delta_tokens": 0,
+    "total_tokens": 9717,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 875.6,
+    "ttft_ms": 316.0,
+    "e2e_ms": 356.6,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "338c2c5f30c31156",
+    "splice_spans": [
+      [
+        2519,
+        1792,
+        0
+      ],
+      [
+        4567,
+        5084,
+        0
+      ]
+    ],
+    "splice_tokens": 6876,
+    "realized_suffix_recomp_pct": 27.25,
+    "realized_total_recomp_pct": 29.24,
+    "router_ms": 27.94,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      16
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B034",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B034_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE3MCwic3VmZml4X2xlbmd0aCI6OTAwNSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9005,
+    "delta_tokens": 0,
+    "total_tokens": 9238,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 814.0,
+    "ttft_ms": 422.7,
+    "e2e_ms": 462.1,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "89fa012620c80432",
+    "splice_spans": [
+      [
+        1962,
+        1536,
+        0
+      ],
+      [
+        3754,
+        1280,
+        0
+      ],
+      [
+        5290,
+        768,
+        0
+      ],
+      [
+        6314,
+        2845,
+        0
+      ]
+    ],
+    "splice_tokens": 6429,
+    "realized_suffix_recomp_pct": 28.61,
+    "realized_total_recomp_pct": 30.41,
+    "router_ms": 128.99,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      13,
+      19,
+      23
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B035",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B035_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIwOCwic3VmZml4X2xlbmd0aCI6OTEyMiwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9122,
+    "delta_tokens": 0,
+    "total_tokens": 9387,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 844.8,
+    "ttft_ms": 387.3,
+    "e2e_ms": 413.4,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "2a21b512e1d46832",
+    "splice_spans": [
+      [
+        2768,
+        1280,
+        0
+      ],
+      [
+        4304,
+        1792,
+        0
+      ],
+      [
+        6352,
+        1792,
+        0
+      ],
+      [
+        8400,
+        914,
+        0
+      ]
+    ],
+    "splice_tokens": 5778,
+    "realized_suffix_recomp_pct": 36.66,
+    "realized_total_recomp_pct": 38.45,
+    "router_ms": 27.9,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      9,
+      15,
+      23,
+      31
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B036",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B036_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjI4MSwic3VmZml4X2xlbmd0aCI6OTQyNywicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9427,
+    "delta_tokens": 0,
+    "total_tokens": 9783,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 883.1,
+    "ttft_ms": 330.8,
+    "e2e_ms": 409.3,
+    "em": 0.0,
+    "secondary": 0.0,
+    "target_sha16": "8d3eb0e4db210619",
+    "splice_spans": [
+      [
+        537,
+        1024,
+        0
+      ],
+      [
+        3097,
+        2304,
+        0
+      ],
+      [
+        5657,
+        2304,
+        0
+      ],
+      [
+        8217,
+        1475,
+        0
+      ]
+    ],
+    "splice_tokens": 7107,
+    "realized_suffix_recomp_pct": 24.61,
+    "realized_total_recomp_pct": 27.35,
+    "router_ms": 34.25,
+    "hot_blocks": [
+      0,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      20,
+      30
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B037",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B037_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjEyMiwic3VmZml4X2xlbmd0aCI6MTA5NjIsInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 10962,
+    "delta_tokens": 0,
+    "total_tokens": 11155,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1015.2,
+    "ttft_ms": 428.3,
+    "e2e_ms": 507.4,
+    "em": 0.0,
+    "secondary": 0.0,
+    "target_sha16": "1cc2f3f8d104df06",
+    "splice_spans": [
+      [
+        2938,
+        1536,
+        0
+      ],
+      [
+        4986,
+        1024,
+        0
+      ],
+      [
+        6266,
+        3584,
+        0
+      ],
+      [
+        10106,
+        962,
+        0
+      ]
+    ],
+    "splice_tokens": 7106,
+    "realized_suffix_recomp_pct": 35.18,
+    "realized_total_recomp_pct": 36.3,
+    "router_ms": 22.29,
+    "hot_blocks": [
+      0,
+      3,
+      5,
+      6,
+      9,
+      10,
+      17,
+      18,
+      23,
+      38
+    ],
+    "n_hot": 10
+  },
+  {
+    "id": "B038",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B038_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIzNiwic3VmZml4X2xlbmd0aCI6MTE0MjUsInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 11425,
+    "delta_tokens": 0,
+    "total_tokens": 11721,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1092.1,
+    "ttft_ms": 421.7,
+    "e2e_ms": 463.9,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "faeb1ecba7532228",
+    "splice_spans": [
+      [
+        1516,
+        3328,
+        0
+      ],
+      [
+        5100,
+        1536,
+        0
+      ],
+      [
+        7404,
+        2304,
+        0
+      ],
+      [
+        10220,
+        1024,
+        0
+      ]
+    ],
+    "splice_tokens": 8192,
+    "realized_suffix_recomp_pct": 28.3,
+    "realized_total_recomp_pct": 30.11,
+    "router_ms": 32.68,
+    "hot_blocks": [
+      0,
+      2,
+      3,
+      4,
+      18,
+      25,
+      26,
+      27,
+      37,
+      38,
+      43
+    ],
+    "n_hot": 11
+  },
+  {
+    "id": "B039",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B039_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE5OCwic3VmZml4X2xlbmd0aCI6OTM5NiwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9396,
+    "delta_tokens": 0,
+    "total_tokens": 9652,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 868.2,
+    "ttft_ms": 748.5,
+    "e2e_ms": 788.4,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "ee806d872d1593a4",
+    "splice_spans": [
+      [
+        3014,
+        2304,
+        0
+      ],
+      [
+        5574,
+        4004,
+        0
+      ]
+    ],
+    "splice_tokens": 6308,
+    "realized_suffix_recomp_pct": 32.87,
+    "realized_total_recomp_pct": 34.65,
+    "router_ms": 426.32,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      20
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B042",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B042_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjcwLCJzdWZmaXhfbGVuZ3RoIjoxMDA1NCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 10054,
+    "delta_tokens": 0,
+    "total_tokens": 10184,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 978.0,
+    "ttft_ms": 467.1,
+    "e2e_ms": 493.5,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "c4a1053462f6f991",
+    "splice_spans": [
+      [
+        326,
+        1024,
+        0
+      ],
+      [
+        3654,
+        768,
+        0
+      ],
+      [
+        4678,
+        1280,
+        0
+      ],
+      [
+        7238,
+        2870,
+        0
+      ]
+    ],
+    "splice_tokens": 5942,
+    "realized_suffix_recomp_pct": 40.9,
+    "realized_total_recomp_pct": 41.65,
+    "router_ms": 28.65,
+    "hot_blocks": [
+      0,
+      5,
+      6,
+      7,
+      8,
+      10,
+      13,
+      17,
+      23,
+      27
+    ],
+    "n_hot": 10
+  },
+  {
+    "id": "B043",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B043_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjY3LCJzdWZmaXhfbGVuZ3RoIjo5NjIyLCJyZXBhaXJfdG9rZW5fc3BhbnMiOltdLCJ0b3BfZnJhYyI6MC4yNSwibGVmdF9jdHgiOjMyfQ",
+    "s_len": 9622,
+    "delta_tokens": 0,
+    "total_tokens": 9746,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1186.7,
+    "ttft_ms": 343.5,
+    "e2e_ms": 369.8,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "24de6585d2fbd318",
+    "splice_spans": [
+      [
+        1859,
+        1792,
+        0
+      ],
+      [
+        3907,
+        512,
+        0
+      ],
+      [
+        4675,
+        3328,
+        0
+      ],
+      [
+        8259,
+        1414,
+        0
+      ]
+    ],
+    "splice_tokens": 7046,
+    "realized_suffix_recomp_pct": 26.77,
+    "realized_total_recomp_pct": 27.7,
+    "router_ms": 36.33,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      14,
+      17,
+      31
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B044",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B044_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE3Niwic3VmZml4X2xlbmd0aCI6OTg2MiwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9862,
+    "delta_tokens": 0,
+    "total_tokens": 10091,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 910.5,
+    "ttft_ms": 351.8,
+    "e2e_ms": 367.0,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "73d882fa7b4d740c",
+    "splice_spans": [
+      [
+        2736,
+        1536,
+        0
+      ],
+      [
+        4784,
+        5238,
+        0
+      ]
+    ],
+    "splice_tokens": 6774,
+    "realized_suffix_recomp_pct": 31.31,
+    "realized_total_recomp_pct": 32.87,
+    "router_ms": 28.3,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      16,
+      17
+    ],
+    "n_hot": 10
+  },
+  {
+    "id": "B045",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B045_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIxNCwic3VmZml4X2xlbmd0aCI6MTEyODMsInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 11283,
+    "delta_tokens": 0,
+    "total_tokens": 11554,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1071.7,
+    "ttft_ms": 380.1,
+    "e2e_ms": 419.8,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "88c677386835560d",
+    "splice_spans": [
+      [
+        2774,
+        2304,
+        0
+      ],
+      [
+        5334,
+        1792,
+        0
+      ],
+      [
+        7382,
+        4099,
+        0
+      ]
+    ],
+    "splice_tokens": 8195,
+    "realized_suffix_recomp_pct": 27.37,
+    "realized_total_recomp_pct": 29.07,
+    "router_ms": 32.14,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      19,
+      27
+    ],
+    "n_hot": 11
+  },
+  {
+    "id": "B047",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B047_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjEyOCwic3VmZml4X2xlbmd0aCI6MTE0NDQsInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 11444,
+    "delta_tokens": 0,
+    "total_tokens": 11627,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1084.2,
+    "ttft_ms": 389.1,
+    "e2e_ms": 415.7,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "28808791bc92a581",
+    "splice_spans": [
+      [
+        2688,
+        1280,
+        0
+      ],
+      [
+        4992,
+        6564,
+        0
+      ]
+    ],
+    "splice_tokens": 7844,
+    "realized_suffix_recomp_pct": 31.46,
+    "realized_total_recomp_pct": 32.54,
+    "router_ms": 23.2,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      15,
+      17,
+      18
+    ],
+    "n_hot": 11
+  },
+  {
+    "id": "B048",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B048_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIxMCwic3VmZml4X2xlbmd0aCI6OTYzOSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9639,
+    "delta_tokens": 0,
+    "total_tokens": 9919,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 897.7,
+    "ttft_ms": 376.9,
+    "e2e_ms": 416.8,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "84302f2ff49ce15a",
+    "splice_spans": [
+      [
+        2514,
+        768,
+        0
+      ],
+      [
+        3538,
+        768,
+        0
+      ],
+      [
+        4562,
+        1280,
+        0
+      ],
+      [
+        6098,
+        3735,
+        0
+      ]
+    ],
+    "splice_tokens": 6551,
+    "realized_suffix_recomp_pct": 32.04,
+    "realized_total_recomp_pct": 33.96,
+    "router_ms": 28.44,
+    "hot_blocks": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      16,
+      22
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B049",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B049_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE1OCwic3VmZml4X2xlbmd0aCI6OTcwOCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9708,
+    "delta_tokens": 0,
+    "total_tokens": 9922,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 901.0,
+    "ttft_ms": 364.0,
+    "e2e_ms": 443.6,
+    "em": 0.0,
+    "secondary": 0.0,
+    "target_sha16": "69c7367932899201",
+    "splice_spans": [
+      [
+        1950,
+        512,
+        0
+      ],
+      [
+        3230,
+        2304,
+        0
+      ],
+      [
+        5790,
+        2304,
+        0
+      ],
+      [
+        8350,
+        1500,
+        0
+      ]
+    ],
+    "splice_tokens": 6620,
+    "realized_suffix_recomp_pct": 31.81,
+    "realized_total_recomp_pct": 33.28,
+    "router_ms": 27.11,
+    "hot_blocks": [
+      0,
+      1,
+      3,
+      5,
+      6,
+      9,
+      11,
+      21,
+      31
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B062",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B062_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjU0LCJzdWZmaXhfbGVuZ3RoIjoxMTcyOSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 11729,
+    "delta_tokens": 0,
+    "total_tokens": 11813,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1130.9,
+    "ttft_ms": 407.3,
+    "e2e_ms": 461.1,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "fb65edfcfdb86054",
+    "splice_spans": [
+      [
+        3126,
+        3584,
+        0
+      ],
+      [
+        6966,
+        2304,
+        0
+      ],
+      [
+        9526,
+        2241,
+        0
+      ]
+    ],
+    "splice_tokens": 8129,
+    "realized_suffix_recomp_pct": 30.69,
+    "realized_total_recomp_pct": 31.19,
+    "router_ms": 21.93,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      26,
+      36
+    ],
+    "n_hot": 11
+  },
+  {
+    "id": "B067",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B067_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjE4OSwic3VmZml4X2xlbmd0aCI6OTIyMCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbXSwidG9wX2ZyYWMiOjAuMjUsImxlZnRfY3R4IjozMn0",
+    "s_len": 9220,
+    "delta_tokens": 0,
+    "total_tokens": 9445,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 859.6,
+    "ttft_ms": 344.1,
+    "e2e_ms": 384.2,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "1e47277be5dce1ac",
+    "splice_spans": [
+      [
+        957,
+        512,
+        0
+      ],
+      [
+        3005,
+        1792,
+        0
+      ],
+      [
+        5053,
+        2304,
+        0
+      ],
+      [
+        7613,
+        1780,
+        0
+      ]
+    ],
+    "splice_tokens": 6388,
+    "realized_suffix_recomp_pct": 30.72,
+    "realized_total_recomp_pct": 32.37,
+    "router_ms": 27.6,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      5,
+      7,
+      8,
+      10,
+      18,
+      28
+    ],
+    "n_hot": 9
+  },
+  {
+    "id": "B069",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B069_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjIyNSwic3VmZml4X2xlbmd0aCI6MTEyNzcsInJlcGFpcl90b2tlbl9zcGFucyI6W10sInRvcF9mcmFjIjowLjI1LCJsZWZ0X2N0eCI6MzJ9",
+    "s_len": 11277,
+    "delta_tokens": 0,
+    "total_tokens": 11532,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1367.4,
+    "ttft_ms": 536.2,
+    "e2e_ms": 588.5,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "12e86ea135a30bed",
+    "splice_spans": [
+      [
+        737,
+        1024,
+        0
+      ],
+      [
+        5089,
+        2048,
+        0
+      ],
+      [
+        7393,
+        1024,
+        0
+      ],
+      [
+        9185,
+        2301,
+        0
+      ]
+    ],
+    "splice_tokens": 6397,
+    "realized_suffix_recomp_pct": 43.27,
+    "realized_total_recomp_pct": 44.53,
+    "router_ms": 31.81,
+    "hot_blocks": [
+      0,
+      1,
+      6,
+      8,
+      12,
+      16,
+      17,
+      18,
+      27,
+      32,
+      34
+    ],
+    "n_hot": 11
+  },
+  {
+    "id": "B070",
+    "panel": "cb_clean",
+    "erid": "s3_2x2_Llama-3.1-8B-Instruct_plugin_agentkv_zpak_25_clean_delta0_B070_r25_lc32_e~agentkv~eyJzdWZmaXhfc3RhcnQiOjY0LCJzdWZmaXhfbGVuZ3RoIjo5OTU5LCJyZXBhaXJfdG9rZW5fc3BhbnMiOltdLCJ0b3BfZnJhYyI6MC4yNSwibGVmdF9jdHgiOjMyfQ",
+    "s_len": 9959,
+    "delta_tokens": 0,
+    "total_tokens": 10055,
+    "gt_all": [],
+    "gt_caller": [],
+    "forced_blocks": [],
+    "t0_ttft_ms": 1283.6,
+    "ttft_ms": 440.3,
+    "e2e_ms": 453.5,
+    "em": 100.0,
+    "secondary": 100.0,
+    "target_sha16": "115e641aabead89b",
+    "splice_spans": [
+      [
+        2368,
+        1024,
+        0
+      ],
+      [
+        3648,
+        5120,
+        0
+      ],
+      [
+        9024,
+        983,
+        0
+      ]
+    ],
+    "splice_tokens": 7127,
+    "realized_suffix_recomp_pct": 28.44,
+    "realized_total_recomp_pct": 29.12,
+    "router_ms": 28.93,
+    "hot_blocks": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      13,
+      34
+    ],
+    "n_hot": 10
+  }
+]

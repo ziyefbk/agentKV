@@ -692,6 +692,106 @@ def build_public_3729_significance() -> dict:
     }
 
 
+def build_stage3_isoquality_and_attribution() -> dict:
+    s3_root = RES / "stage3_isoquality_a800"
+    iso_qwen = load_json("stage3_isoquality_a800/iso_qwen/summary_stage3_iso_Qwen3.5-9B.json")
+    iso_llama = load_json("stage3_isoquality_a800/iso_llama/summary_stage3_iso_Llama-3.1-8B-Instruct.json")
+    c2x2 = load_json("stage3_isoquality_a800/ctrl_2x2/summary_stage3_2x2_combined.json")
+    fgdn = load_json("stage3_isoquality_a800/fixed_gdn/summary_stage3_fixed_gdn.json")
+
+    # 1. Independently verify exact shift==0 on all *_delta0 and shift==64 on all *_plus64 rows
+    shift_checked_rows = 0
+    for mname, sub in [("Qwen3.5-9B", "ctrl_2x2"), ("Llama-3.1-8B-Instruct", "ctrl_2x2_llama")]:
+        for cname, exp_sh in [
+            ("clean_delta0", 0), ("clean_plus64", 64),
+            ("cb_stale_delta0", 0), ("cb_stale_plus64", 64),
+            ("m1m2_delta0", 0), ("m1m2_plus64", 64),
+        ]:
+            for mlbl in ("scr_00", "boundary_recency_15", "shallow_l0_15", "agentkv_zpak_15", "agentkv_zpak_25"):
+                rows = load_json(f"stage3_isoquality_a800/{sub}/rows_2x2_{mname}_{cname}_{mlbl}.json")
+                for r in rows:
+                    assert all(sp[2] == exp_sh for sp in r["splice_spans"]), f"Shift mismatch in {mname}/{cname}/{mlbl}: {r['splice_spans']}"
+                    shift_checked_rows += 1
+
+    # 2. Independently verify 181/181 bit-identical splice_spans across locked_none, locked_frozen, locked_scalar, locked_meanfield
+    locked_verified = 0
+    for sname, exp_n in [("m1m2", 40), ("cb_stale", 41), ("cce_py100", 100)]:
+        ref_rows = {r["id"]: r["splice_spans"] for r in load_json(f"stage3_isoquality_a800/fixed_gdn/rows_fgdn_{sname}_locked_none.json")}
+        assert len(ref_rows) == exp_n
+        for gmode in ("frozen", "scalar", "meanfield"):
+            cur_rows = {r["id"]: r["splice_spans"] for r in load_json(f"stage3_isoquality_a800/fixed_gdn/rows_fgdn_{sname}_locked_{gmode}.json")}
+            assert cur_rows == ref_rows, f"Locked splice_spans mismatch on {sname} under {gmode}"
+        locked_verified += exp_n
+    assert locked_verified == 181
+
+    # 3. Extract lowest-TTFT iso-quality operating points under Delta_EM >= 0.0 pp (parity) and >= -2.5 pp (tolerance)
+    def fastest_within_tol(model_d: dict, task: str, tol_pp: float) -> dict:
+        td = model_d["single_edit"][task]
+        stk_em = td["stock_radix"]["em"]
+        stk_ttft = td["stock_radix"]["med_ttft_ms"]
+        out = {"stock_radix": {"em": stk_em, "med_ttft_ms": stk_ttft, "speedup": 1.0}}
+        if td["scr_00"]["em"] - stk_em >= tol_pp - 1e-6:
+            r = td["scr_00"]
+            out["scr_00"] = {"rho": 0.0, "em": r["em"], "med_ttft_ms": r["med_ttft_ms"], "speedup": r["ttft_speedup_vs_stock_radix"], "realized_recomp_pct": r["mean_realized_suffix_recomp_pct"]}
+        else:
+            out["scr_00"] = None
+        for fam in ("boundary_recency", "shallow_l0", "agentkv_lc0", "agentkv_lc32"):
+            if fam not in td:
+                continue
+            cands = []
+            for rk, r in td[fam].items():
+                if r["em"] - stk_em >= tol_pp - 1e-6:
+                    cands.append((r["med_ttft_ms"], float(rk), r))
+            if cands:
+                cands.sort(key=lambda x: x[0])
+                _, best_rho, br = cands[0]
+                out[fam] = {
+                    "rho": best_rho,
+                    "em": br["em"],
+                    "em_diff_pp": br["em_diff_vs_stock_pp"],
+                    "em_diff_ci95_pp": br["em_diff_vs_stock_ci95_pp"],
+                    "med_ttft_ms": br["med_ttft_ms"],
+                    "speedup": br["ttft_speedup_vs_stock_radix"],
+                    "speedup_ci95": br["ttft_speedup_ci95"],
+                    "realized_recomp_pct": br["mean_realized_suffix_recomp_pct"],
+                }
+            else:
+                out[fam] = None
+        return out
+
+    iso_frontiers = {}
+    for mlabel, md in [("Qwen3.5-9B", iso_qwen), ("Llama-3.1-8B-Instruct", iso_llama)]:
+        iso_frontiers[mlabel] = {
+            "cb_stale_parity_0pp": fastest_within_tol(md, "cb_stale", 0.0),
+            "cb_stale_tol_minus2p5pp": fastest_within_tol(md, "cb_stale", -2.5),
+            "m1m2_parity_0pp": fastest_within_tol(md, "m1m2", 0.0),
+            "m1m2_tol_minus2p5pp": fastest_within_tol(md, "m1m2", -2.5),
+        }
+
+    # Verify Stage-3 nvidia-smi CSVs exist across all 5 runs
+    smi_files = []
+    for sub in ("iso_llama", "iso_qwen", "ctrl_2x2", "ctrl_2x2_llama", "fixed_gdn"):
+        cp = s3_root / sub / "nvidia_smi_timeseries.csv"
+        assert cp.exists() and cp.stat().st_size > 100
+        smi_files.append(f"stage3_isoquality_a800/{sub}/nvidia_smi_timeseries.csv")
+
+    return {
+        "protocol": "Same-machine A800-80GB live SGLang 0.5.17, stride=256, side_device=pinned_cpu, separate task reporting (0 macro-average masking)",
+        "iso_quality_qwen35_9b": iso_qwen,
+        "iso_quality_llama31_8b": iso_llama,
+        "iso_quality_fastest_operating_points": iso_frontiers,
+        "controlled_2x2_shift_vs_dependency": {
+            "verified_request_rows_exact_shift": shift_checked_rows,
+            "models": c2x2["models"],
+        },
+        "fixed_plan_181_gdn_attribution": {
+            "verified_locked_splice_span_items": locked_verified,
+            "suites": fgdn["suites"],
+        },
+        "nvidia_smi_csv_traces": smi_files,
+    }
+
+
 def main():
     master = {
         "table1_three_systems": load_json("merged_three_systems_summary.json"),
@@ -857,6 +957,9 @@ def main():
             s2_all["a800_stage2c_closure"] = dc8
     if s2_all:
         master["stage2_audit_supplement"] = s2_all
+
+    if (RES / "stage3_isoquality_a800").exists():
+        master["stage3_isoquality_and_attribution"] = build_stage3_isoquality_and_attribution()
 
     out_p = RES / "provenance_master.json"
     out_p.write_text(json.dumps(master, indent=2, ensure_ascii=False))

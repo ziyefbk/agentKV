@@ -187,54 +187,129 @@ def fig0_overview(lang="en"):
 def fig6_rho_pareto(lang="en"):
     set_style(lang)
     zh = (lang == "zh")
-    g4 = json.loads((RES / "a100_complete/g4_dense8b_scr_rho/summary_g4_dense8b.json").read_text())
-    g5 = json.loads((RES / "a100_complete/g5_hybrid9b_rho_qps/summary_g5_hybrid9b.json").read_text())
-    rhos = ["0.00", "0.05", "0.10", "0.15", "0.20", "0.25", "0.30"]
-    rx = [int(float(r) * 100) for r in rhos]
+    q_iso = json.loads((RES / "stage3_isoquality_a800/iso_qwen/summary_stage3_iso_Qwen3.5-9B.json").read_text())
+    l_iso = json.loads((RES / "stage3_isoquality_a800/iso_llama/summary_stage3_iso_Llama-3.1-8B-Instruct.json").read_text())
 
-    d_m1m2 = [g4["rho_curve"]["m1m2"][r]["em"] for r in rhos]
-    h_m1m2 = [g5["rho_curve"]["m1m2"][r]["em"] for r in rhos]
-    h_cb = [g5["rho_curve"]["cb_stale"][r]["em"] for r in rhos]
-    d_stk = g4["live_stock"]["m1m2"]["em"]
-    h_stk = g5["live_stock"]["m1m2"]["em"]
+    panels = [
+        (q_iso, "cb_stale",
+         "(a) Hybrid Qwen3.5-9B: CompAct-Bench" if not zh else "(a) Hybrid Qwen3.5-9B: CompAct-Bench",
+         (84.0, 96.0), False),
+        (q_iso, "m1m2",
+         "(b) Hybrid Qwen3.5-9B: M1+M2" if not zh else "(b) Hybrid Qwen3.5-9B: M1+M2 (多跳)",
+         (38.0, 86.0), False),
+        (l_iso, "cb_stale",
+         "(c) Dense Llama-3.1-8B: CompAct-Bench" if not zh else "(c) Dense Llama-3.1-8B: CompAct-Bench",
+         (65.0, 84.5), False),
+        (l_iso, "m1m2",
+         "(d) Dense Llama-3.1-8B: M1+M2" if not zh else "(d) Dense Llama-3.1-8B: M1+M2 (敏感边界)",
+         (10.0, 87.5), True),
+    ]
 
-    d_spd = [g4["rho_curve"]["m1m2"][r]["ttft_speedup"] for r in rhos]
-    h_spd = [g5["rho_curve"]["m1m2"][r]["ttft_speedup"] for r in rhos]
+    fig, axes = plt.subplots(1, 4, figsize=(11.4, 3.05))
+    rhos_base = ["0.10", "0.15", "0.25", "0.35", "0.50"]
+    rhos_akv = ["0.05", "0.10", "0.15", "0.25", "0.35", "0.50"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.0, 3.25))
-    ax1.plot(rx, d_m1m2, marker="o", lw=2.2, color="#2563EB", label="Dense Qwen3-8B (M1+M2)")
-    ax1.plot(rx, h_m1m2, marker="s", lw=2.2, color="#16A34A", label="Hybrid Qwen3.5-9B (M1+M2)")
-    ax1.plot(rx, h_cb, marker="^", lw=1.8, linestyle="--", color="#0D9488", label="Hybrid Qwen3.5-9B (CompAct-Bench)")
-    ax1.axhline(d_stk, color="#2563EB", linestyle=":", alpha=0.45, lw=1.1)
-    ax1.axhline(h_stk, color="#16A34A", linestyle=":", alpha=0.45, lw=1.1)
-    ax1.axvline(15, color="#DC2626", linestyle="--", alpha=0.55, lw=1.3,
-                label="默认预算 ρ=15%" if zh else "Default Budget (ρ=15%)")
-    ax1.set_xticks(rx)
-    ax1.set_xticklabels([f"{v}%" for v in rx], fontsize=8)
-    ax1.set_xlabel("名义重算预算比例 ρ" if zh else "Nominal Recompute Budget ρ", fontsize=8.5)
-    ax1.set_ylabel("准确率 Exact Match (%)" if zh else "Exact Match Accuracy (%)", fontsize=8.5)
-    ax1.set_title("(a) A100 7 点预算-准确率曲线" if zh else "(a) 7-Point Budget vs. Accuracy (Same-Machine A100)", fontsize=9.0, fontweight="bold")
-    ax1.set_ylim(15, 100)
-    ax1.grid(True, linestyle="--", alpha=0.32)
-    ax1.legend(frameon=False, fontsize=7.2, loc="lower right")
+    for idx, (md, task, title, ylim, show_lc32) in enumerate(panels):
+        ax = axes[idx]
+        td = md["single_edit"][task]
+        stk_em = td["stock_radix"]["em"]
+        stk_t = td["stock_radix"]["med_ttft_ms"]
+        scr_em = td["scr_00"]["em"]
+        scr_t = td["scr_00"]["med_ttft_ms"]
 
-    ax2.plot(rx, d_spd, marker="o", lw=2.2, color="#2563EB", label="Dense Qwen3-8B (A100, side=gpu)")
-    ax2.plot(rx, h_spd, marker="s", lw=2.2, color="#16A34A", label="Hybrid Qwen3.5-9B (A100, pinned_cpu)")
-    ax2.axvline(15, color="#DC2626", linestyle="--", alpha=0.55, lw=1.3)
-    ax2.axhline(1.0, color="#64748B", linestyle=":", lw=1.0, label="Stock (1.0×)")
-    for xv, y1, y2 in [(5, d_spd[1], h_spd[1]), (10, d_spd[2], h_spd[2]), (15, d_spd[3], h_spd[3]), (25, d_spd[5], h_spd[5])]:
-        ax2.text(xv, y1 + 0.35, f"{y1:.2f}×", ha="center", fontsize=6.9, color="#1D4ED8", fontweight="bold")
-        ax2.text(xv, y2 - 0.80, f"{y2:.2f}×", ha="center", fontsize=6.9, color="#15803D", fontweight="bold")
-    ax2.set_xticks(rx)
-    ax2.set_xticklabels([f"{v}%" for v in rx], fontsize=8)
-    ax2.set_xlabel("名义重算预算比例 ρ" if zh else "Nominal Recompute Budget ρ", fontsize=8.5)
-    ax2.set_ylabel("在线 Turn-1 TTFT 加速比 (×)" if zh else "Live Turn-1 TTFT Speedup (×)", fontsize=8.5)
-    ax2.set_title("(b) A100 预算-首字延迟加速曲线" if zh else "(b) Nominal Budget vs. Turn-1 TTFT Speedup (A100)", fontsize=9.0, fontweight="bold")
-    ax2.set_ylim(0.5, 15.5)
-    ax2.grid(True, linestyle="--", alpha=0.32)
-    ax2.legend(frameon=False, fontsize=7.2, loc="upper right")
+        # Shaded pre-specified iso-quality band: Delta_EM >= -2.5 pp vs Stock+Radix
+        ax.axhspan(stk_em - 2.5, ylim[1], color="#DCFCE7", alpha=0.50, zorder=0,
+                   label=("同质量带 (ΔEM ≥ -2.5 pp)" if zh else "Iso-Quality Band (ΔEM ≥ -2.5 pp)") if idx == 0 else None)
+        ax.axhline(stk_em, color="#334155", linestyle="--", lw=1.15, alpha=0.80, zorder=1)
+        ax.axhline(stk_em - 2.5, color="#16A34A", linestyle=":", lw=0.95, alpha=0.75, zorder=1)
 
-    fig.tight_layout()
+        # Stock+Radix & SCR points
+        ax.scatter([stk_t], [stk_em], marker="D", s=46, color="#0F172A", zorder=6,
+                   label="Stock+Radix (100%)" if idx == 0 else None)
+        ax.scatter([scr_t], [scr_em], marker="s", s=42, color="#64748B", zorder=5,
+                   label=("SCR (0% 修复)" if zh else "SCR (0% Repair)") if idx == 0 else None)
+
+        # Boundary+Recency curve
+        bx = [td["boundary_recency"][r]["med_ttft_ms"] for r in rhos_base]
+        by = [td["boundary_recency"][r]["em"] for r in rhos_base]
+        ax.plot(bx, by, marker="^", markersize=4.8, lw=1.65, linestyle="-.", color="#EA580C", zorder=3,
+                label="Boundary+Recency (10–50%)" if idx == 0 else None)
+
+        # Shallow-L0 (CacheBlend-L1 style) curve
+        sx = [td["shallow_l0"][r]["med_ttft_ms"] for r in rhos_base]
+        sy = [td["shallow_l0"][r]["em"] for r in rhos_base]
+        ax.plot(sx, sy, marker="o", markersize=4.6, lw=1.65, linestyle="--", color="#7C3AED", zorder=4,
+                label="Shallow-L0 (CacheBlend-L1, 10–50%)" if idx == 0 else None)
+
+        # AgentKV ZPA-K (lc=0)
+        ax_t = [td["agentkv_lc0"][r]["med_ttft_ms"] for r in rhos_akv]
+        ay_e = [td["agentkv_lc0"][r]["em"] for r in rhos_akv]
+        ax.plot(ax_t, ay_e, marker="o" if show_lc32 else "*",
+                markersize=4.5 if show_lc32 else 7.2,
+                lw=1.6 if show_lc32 else 2.25,
+                linestyle=":" if show_lc32 else "-",
+                color="#0284C7" if show_lc32 else "#16A34A", zorder=5 if show_lc32 else 7,
+                label=("AgentKV-ZPA-K (5–50%)" if not show_lc32 else None) if idx == 0 else None)
+
+        # On Llama M1+M2, plot AgentKV (lc=32) prominently alongside lc=0
+        if show_lc32 and "agentkv_lc32" in td:
+            lx = [td["agentkv_lc32"][r]["med_ttft_ms"] for r in rhos_base]
+            ly = [td["agentkv_lc32"][r]["em"] for r in rhos_base]
+            ax.plot(lx, ly, marker="*", markersize=7.5, lw=2.25, color="#16A34A", zorder=7)
+            # Dummy handle on fig legend via axes[0] matching blue dotted circle lc=0
+            axes[0].plot([], [], marker="o", markersize=4.5, lw=1.6, linestyle=":", color="#0284C7",
+                         label="AgentKV (lc=0; ★=lc=32 on Llama M1+M2)" if not zh else "AgentKV (Llama M1+M2: 蓝虚线 lc=0 / 绿星 lc=32)")
+
+        # Clean panel-specific operating-point callouts
+        if idx == 0:
+            ax.annotate("365ms (3.17×)\n92.7% (r=10%)", xy=(364.6, 92.68), xytext=(390, 94.1),
+                        fontsize=6.4, fontweight="bold", color="#15803D",
+                        arrowprops=dict(arrowstyle="->", lw=0.8, color="#15803D"))
+            ax.annotate("Stock 1155ms", xy=(stk_t, stk_em), xytext=(835, 88.0),
+                        fontsize=6.2, color="#334155")
+        elif idx == 1:
+            ax.annotate("AgentKV@15%: 546ms\n(2.01×, r=26%, 80%)", xy=(545.5, 80.0), xytext=(220, 81.3),
+                        fontsize=6.35, fontweight="bold", color="#15803D",
+                        arrowprops=dict(arrowstyle="->", lw=0.8, color="#15803D"))
+            ax.annotate("Shallow-L0@35%\n846ms (r=58%)", xy=(845.8, 80.0), xytext=(690, 65.5),
+                        fontsize=6.2, color="#6D28D9",
+                        arrowprops=dict(arrowstyle="->", lw=0.8, color="#7C3AED"))
+            ax.text(540, 43.2, "Boundary ≤52.5%" if not zh else "Boundary 最高仅 52.5%",
+                    fontsize=6.2, color="#C2410C", fontweight="bold")
+        elif idx == 2:
+            ax.annotate("252ms (3.93×, r=12%)\nOnly method in band!" if not zh else "252ms (3.93×, r=12%)\n唯一进入同质量带!",
+                        xy=(252.2, 78.05), xytext=(290, 81.3),
+                        fontsize=6.35, fontweight="bold", color="#15803D",
+                        arrowprops=dict(arrowstyle="->", lw=0.8, color="#15803D"))
+            ax.annotate("Parity 80.5%\n(704ms, 1.41×)" if not zh else "追平 80.5%\n(704ms)",
+                        xy=(704.4, 80.49), xytext=(695, 77.0),
+                        fontsize=6.1, color="#15803D",
+                        arrowprops=dict(arrowstyle="->", lw=0.75, color="#15803D"))
+            ax.text(430, 67.2, "Baselines ≤75.6% @50%" if not zh else "两基线 50% 仍 ≤75.6%",
+                    fontsize=6.15, color="#6D28D9", fontweight="bold")
+        elif idx == 3:
+            ax.annotate("lc=32@50%: 685ms\n75.0% (-2.5pp, 1.48×)", xy=(685.0, 75.0), xytext=(330, 79.8),
+                        fontsize=6.2, fontweight="bold", color="#15803D",
+                        arrowprops=dict(arrowstyle="->", lw=0.8, color="#15803D"))
+            ax.annotate("318ms (3.18×)\n70% (M2=100%)", xy=(318.4, 70.0), xytext=(150, 44.0),
+                        fontsize=6.15, color="#15803D",
+                        arrowprops=dict(arrowstyle="->", lw=0.75, color="#15803D"))
+            ax.text(440, 22.0, "Shallow-L0 ≤62.5%\nBoundary ≤67.5%" if not zh else "Shallow-L0 ≤62.5%\nBoundary ≤67.5%",
+                    fontsize=6.15, color="#6D28D9", fontweight="bold")
+
+        ax.set_xlim(95, 1235)
+        ax.set_ylim(*ylim)
+        ax.set_title(title, fontsize=8.2, fontweight="bold", pad=5)
+        ax.set_xlabel("端到端 Turn-1 TTFT (ms) ← 越低越快" if zh else "End-to-End Turn-1 TTFT (ms) ← Faster", fontsize=7.8)
+        if idx == 0:
+            ax.set_ylabel("准确率 Exact Match (%)" if zh else "Exact Match Accuracy (%)", fontsize=8.2)
+        ax.tick_params(axis="both", labelsize=7.3)
+        ax.grid(True, linestyle="--", alpha=0.30)
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.02),
+               ncol=4, frameon=False, fontsize=7.2, columnspacing=1.2, handletextpad=0.5)
+    fig.tight_layout(rect=[0, 0, 1, 0.88], w_pad=0.9)
     save_both(fig, "fig6_rho_pareto", lang)
 
 

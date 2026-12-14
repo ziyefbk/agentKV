@@ -450,6 +450,85 @@ class CodexAuditVerificationTests(unittest.TestCase):
                 fonts = subprocess.check_output(["pdffonts", str(PAPER / pdf_name)], text=True)
                 self.assertNotIn("Type 3", fonts, f"Type-3 bitmap font detected in {pdf_name}")
 
+    def test_stage3_isoquality_2x2_and_locked_gdn_attribution(self):
+        import hashlib
+
+        s3_dir = RES / "stage3_isoquality_a800"
+        self.assertTrue(s3_dir.exists())
+        mf = json.loads((s3_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(mf), 180)
+        for rel_p, meta in mf.items():
+            fp = s3_dir / rel_p
+            self.assertTrue(fp.exists(), f"Missing Stage-3 provenance file: {fp}")
+            if meta["type"] in ("json_verbatim", "csv_verbatim"):
+                self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest()[:16], meta["sha256_16"])
+
+        s3 = self.master["stage3_isoquality_and_attribution"]
+        op = s3["iso_quality_fastest_operating_points"]
+
+        # 1. Per-task iso-quality frontiers (no macro-average masking)
+        self.assertEqual(op["Qwen3.5-9B"]["cb_stale_parity_0pp"]["agentkv_lc0"]["med_ttft_ms"], 364.6)
+        self.assertEqual(op["Qwen3.5-9B"]["m1m2_parity_0pp"]["agentkv_lc0"]["med_ttft_ms"], 545.5)
+        self.assertEqual(op["Qwen3.5-9B"]["m1m2_parity_0pp"]["shallow_l0"]["med_ttft_ms"], 845.8)
+        self.assertIsNone(op["Qwen3.5-9B"]["m1m2_tol_minus2p5pp"]["boundary_recency"])
+
+        self.assertIsNone(op["Llama-3.1-8B-Instruct"]["cb_stale_tol_minus2p5pp"]["boundary_recency"])
+        self.assertIsNone(op["Llama-3.1-8B-Instruct"]["cb_stale_tol_minus2p5pp"]["shallow_l0"])
+        self.assertEqual(op["Llama-3.1-8B-Instruct"]["cb_stale_tol_minus2p5pp"]["agentkv_lc0"]["med_ttft_ms"], 252.2)
+        self.assertEqual(op["Llama-3.1-8B-Instruct"]["cb_stale_parity_0pp"]["agentkv_lc32"]["em"], 80.49)
+
+        self.assertIsNone(op["Llama-3.1-8B-Instruct"]["m1m2_tol_minus2p5pp"]["boundary_recency"])
+        self.assertIsNone(op["Llama-3.1-8B-Instruct"]["m1m2_tol_minus2p5pp"]["shallow_l0"])
+        self.assertEqual(op["Llama-3.1-8B-Instruct"]["m1m2_tol_minus2p5pp"]["agentkv_lc32"]["em"], 75.0)
+        self.assertEqual(op["Llama-3.1-8B-Instruct"]["m1m2_tol_minus2p5pp"]["agentkv_lc32"]["med_ttft_ms"], 685.0)
+
+        # Chained 8-turn Letta with T0 + save_as
+        q_c8 = s3["iso_quality_qwen35_9b"]["letta_8turn_with_t0_saveas"]
+        l_c8 = s3["iso_quality_llama31_8b"]["letta_8turn_with_t0_saveas"]
+        self.assertEqual(q_c8["agentkv_zpak_15"]["overall_em"], 90.0)
+        self.assertEqual(q_c8["agentkv_zpak_15"]["chain_total_speedup_with_t0"], 1.45)
+        self.assertEqual(q_c8["boundary_recency_15"]["overall_em"], 75.0)
+        self.assertEqual(l_c8["agentkv_zpak_15"]["overall_em"], 75.62)
+        self.assertEqual(l_c8["agentkv_zpak_15"]["chain_total_speedup_with_t0"], 2.1)
+        self.assertEqual(l_c8["shallow_l0_15"]["overall_em"], 63.75)
+
+        # 2. Orthogonal 2x2 zero-shift vs shifted (2,440 shift-verified rows)
+        c2 = s3["controlled_2x2_shift_vs_dependency"]
+        self.assertEqual(c2["verified_request_rows_exact_shift"], 2440)
+        self.assertEqual(c2["models"]["Qwen3.5-9B"]["m1m2_delta0"]["scr_00"]["em"], 42.5)
+        self.assertEqual(c2["models"]["Qwen3.5-9B"]["m1m2_delta0"]["agentkv_zpak_15"]["em"], 80.0)
+        self.assertEqual(c2["models"]["Llama-3.1-8B-Instruct"]["m1m2_delta0"]["scr_00"]["em"], 12.5)
+        self.assertEqual(c2["models"]["Llama-3.1-8B-Instruct"]["m1m2_delta0"]["agentkv_zpak_15"]["em"], 70.0)
+
+        # 3. 181-item bit-identical locked-plan GDN attribution
+        fg = s3["fixed_plan_181_gdn_attribution"]
+        self.assertEqual(fg["verified_locked_splice_span_items"], 181)
+        self.assertEqual(fg["suites"]["m1m2"]["locked_none"]["em"], 80.0)
+        self.assertEqual(fg["suites"]["m1m2"]["locked_frozen"]["em"], 72.5)
+        self.assertEqual(fg["suites"]["cce_py100"]["locked_none"]["secondary"], 58.96)
+        self.assertEqual(fg["suites"]["cce_py100"]["locked_frozen"]["secondary"], 56.37)
+
+        # 4. Manuscript synchronization & Introduction prior-art attribution
+        s3_tokens = [
+            "364.6\\text{ ms}",
+            "545.5\\text{ ms}",
+            "845.8\\text{ ms}",
+            "252.2\\text{ ms}",
+            "685.0\\text{ ms}",
+            "35.5\\%",
+            "+7.50\\text{ pp}",
+            "+2.59",
+            "58.96",
+            "56.37",
+            "181/181",
+        ]
+        for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh)]:
+            for tok in s3_tokens:
+                self.assertIn(tok, txt, f"Stage-3 verified token {tok!r} missing from {doc_name}")
+            intro_part = txt.split("\\section{", 2)[1]
+            for prior in ("cacheslide2026", "agentkvshift2026", "yao2025cacheblend"):
+                self.assertIn(prior, intro_part, f"Prior work {prior} not credited in Introduction of {doc_name}")
+
 
 if __name__ == "__main__":
     unittest.main()
