@@ -350,6 +350,14 @@ class CodexAuditVerificationTests(unittest.TestCase):
         for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh)]:
             for tok in stage2_tokens:
                 self.assertIn(tok, txt, f"Stage-2/2B/2C verified token {tok!r} missing from {doc_name}")
+            # Both EN & ZH Abstracts must explicitly name Stage-2B & Stage-2C with + 2/2 warmup
+            abs_txt = txt.split("\\section{", 1)[0]
+            self.assertIn("Stage-2B", abs_txt)
+            self.assertIn("Stage-2C", abs_txt)
+            self.assertIn("2/2", abs_txt)
+        # README must disclose cross-rate RNG formula overlap & same-event sequential perf_counter() rounding
+        self.assertIn("seed_base + 100", self.readme)
+        self.assertIn("perf_counter()", self.readme)
 
 
 if __name__ == "__main__":
