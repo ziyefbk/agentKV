@@ -783,8 +783,35 @@ def main():
                     "mean_stock_max_rps": round(statistics.mean(stk_peaks), 2),
                     "mean_agentkv_max_rps": round(statistics.mean(akv_peaks), 2),
                     "mean_speedup": round(statistics.mean(a / b for a, b in zip(akv_peaks, stk_peaks)), 2),
+                    "digest_format": "64-bit_sha256_hex16",
+                    "seed_202600_provenance": "offline_deterministic_recipe_length_verified_300_reqs_5rates_x_60",
+                    "seeds_202700_202800_provenance": "live_http_dispatch_120_reqs_per_seed_4rates_x_30",
+                    "intra_seed_unique_prompts": {"202600": 300, "202700": 120, "202800": 120},
+                    "cross_seed_shared_target_digests": {"202600_vs_202700": 0, "202600_vs_202800": 64, "202700_vs_202800": 0},
                 }
             dc8["three_seed_openloop_summary"] = three_seed
+            dc8["dual_sse_960_audit"] = {
+                "scope": "Stage-2C 960 live multi-seed requests (Stage-2B 1,200 requests logged single-metric TTFT only)",
+                "n_requests": 960,
+                "first_gen_event_has_visible_text_count": 960,
+                "unrounded_vis_minus_gen_2dec_zero_count": 960,
+                "rounded_1dec_exact_equal_count": 947,
+                "rounded_1dec_diff_0p1ms_count": 13,
+            }
+            dc8["tp2_raw_event_provenance_split"] = {
+                "stage2b_single_edit_and_4turn": {
+                    "evaluated_requests": 170,
+                    "warmup_requests": 2,
+                    "total_requests": 172,
+                    "raw_event_streams_committed": True,
+                },
+                "stage2c_incremental_exact_chain_5x4": {
+                    "evaluated_requests": 40,
+                    "warmup_requests": 2,
+                    "total_requests": 42,
+                    "raw_event_streams_committed": True,
+                },
+            }
 
             # TP=1 vs TP=2 chain equivalence (5 items x 4 turns = 20 turns/model, shifts=[+48,-32,0,+16])
             tp_eq = {}

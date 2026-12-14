@@ -76,11 +76,12 @@ def timed_request_dual_sse(port: int, data: dict, sched_t: float | None = None) 
             meta = chunk.get("meta_info") or {}
             txt = chunk.get("text", "")
             ctok = int(meta.get("completion_tokens", 0))
+            now_t = time.perf_counter()
             if first_gen_tok_t is None and (bool(txt) or ctok >= 1):
-                first_gen_tok_t = time.perf_counter()
+                first_gen_tok_t = now_t
                 first_gen_had_vis_txt = bool(txt)
             if first_vis_txt_t is None and len(txt) > 0:
-                first_vis_txt_t = time.perf_counter()
+                first_vis_txt_t = now_t
             last = chunk
     end_t = time.perf_counter()
     assert last is not None, "Empty SSE response"

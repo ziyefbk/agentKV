@@ -34,8 +34,6 @@ class CodexAuditVerificationTests(unittest.TestCase):
             "Qwen3-32B",
             "0.00264",
             "0.5119",
-            "8/20",
-            "7/20",
             "750 items",
             "750 题",
             "0.0042",
@@ -55,6 +53,9 @@ class CodexAuditVerificationTests(unittest.TestCase):
             "1.4\\%--1.8\\%",
             "1,243 independent",
             "1{,}243 independent",
+            "45.5/54",
+            "= Stock`, `2.27×",
+            "> Stock`, `1.69×",
         ]
         for doc_name, txt in [
             ("main.tex", self.en),
@@ -64,6 +65,8 @@ class CodexAuditVerificationTests(unittest.TestCase):
         ]:
             for bad in forbidden:
                 self.assertNotIn(bad, txt, f"Unbacked legacy string {bad!r} still present in {doc_name}")
+            for bad_re in (r"(?<!\d)8/20(?!\d)", r"(?<!\d)7/20(?!\d)"):
+                self.assertIsNone(re.search(bad_re, txt), f"Unbacked legacy ratio {bad_re!r} still present in {doc_name}")
         # Verify zero missing U+2605 star glyphs in Chinese XeLaTeX manuscript
         self.assertNotIn("\u2605", self.zh, "Literal U+2605 star glyph must use $\\star$ in main_zh.tex")
 
@@ -123,8 +126,12 @@ class CodexAuditVerificationTests(unittest.TestCase):
     def test_figure_and_plugin_scripts_zero_private_paths_and_all_20_pdfs_exist(self):
         import subprocess
         bad_path_prefixes = tuple("/" + seg for seg in ("root", "home", "data", "mnt", "usr/share/fonts", "usr/local/share/fonts")) + ("Deng" + ".ttf",)
-        tracked_py = subprocess.check_output(["git", "ls-files", "*.py"], cwd=ROOT, text=True).splitlines()
-        all_py = sorted({ROOT / f for f in tracked_py} | set(PAPER.glob("*.py")) | set((ROOT / "src").rglob("*.py")))
+        try:
+            tracked_py = subprocess.check_output(["git", "ls-files", "*.py"], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).splitlines()
+            git_set = {ROOT / f for f in tracked_py}
+        except Exception:
+            git_set = {p for p in ROOT.rglob("*.py") if "__pycache__" not in p.parts}
+        all_py = sorted(git_set | set(PAPER.glob("*.py")) | set((ROOT / "src").rglob("*.py")) | set((ROOT / "tests").glob("*.py")) | set((ROOT / "scripts").glob("*.py")))
         self.assertGreaterEqual(len(all_py), 50)
         for py_file in all_py:
             if not py_file.exists():
@@ -256,14 +263,37 @@ class CodexAuditVerificationTests(unittest.TestCase):
         self.assertEqual(hbm["a100_qwen9b_agentkv_peak_gib"], 33.75)
         self.assertEqual(hbm["a100_qwen8b_cpu_kv_gib"], 1.77)
 
-        # Verify ordered per-span splice_spans equality directly from committed Rank-0 & Rank-1 JSONLs
-        total_eval_matched, total_all_matched = 0, 0
-        for dir_rel, prefix in [
-            ("stage2b_closure_a800/tp2_verify", "tp2_"),
-            ("stage2c_closure_a800/tp2_exact_chain", "s2c_tp2_chain_"),
+        # Verify raw per-rank SGLang event streams (*.raw_events.jsonl) match manifest raw_sha256_16,
+        # reproduce *.requests.jsonl byte-for-byte via condense_event_jsonl(), and achieve 100%
+        # cross-rank per-event ordered splice consensus in both Stage-2B (170+2) and Stage-2C (40+2)
+        import hashlib, sys, tempfile
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        import collect_server_provenance as csp
+
+        stage_counts = {}
+        for stage_key, dir_rel, mf_rel, prefix in [
+            ("s2b", "stage2b_closure_a800/tp2_verify", "stage2b_closure_a800/manifest.json", "tp2_"),
+            ("s2c", "stage2c_closure_a800/tp2_exact_chain", "stage2c_closure_a800/manifest.json", "s2c_tp2_chain_"),
         ]:
+            mf = json.loads((RES / mf_rel).read_text(encoding="utf-8"))
+            sub_name = Path(dir_rel).name
+            ev_cnt, all_cnt = 0, 0
             for mname in ("Llama-3.1-8B-Instruct", "Qwen3.5-9B"):
                 stem = f"{prefix}{mname}_zpak" if prefix == "tp2_" else f"{prefix}{mname}"
+                for rk in ("", ".rank1"):
+                    raw_p = RES / dir_rel / f"{stem}{rk}.raw_events.jsonl"
+                    req_p = RES / dir_rel / f"{stem}{rk}.requests.jsonl"
+                    self.assertTrue(raw_p.exists(), f"Missing raw rank event stream: {raw_p}")
+                    sha16 = hashlib.sha256(raw_p.read_bytes()).hexdigest()[:16]
+                    self.assertEqual(sha16, mf[f"{sub_name}/{stem}{rk}.requests.jsonl"]["raw_sha256_16"])
+                    with tempfile.NamedTemporaryFile("w+", suffix=".jsonl", delete=False) as tf:
+                        tmp_p = Path(tf.name)
+                    try:
+                        csp.condense_event_jsonl(raw_p, tmp_p)
+                        self.assertEqual(tmp_p.read_bytes(), req_p.read_bytes())
+                    finally:
+                        tmp_p.unlink(missing_ok=True)
                 r0_p = RES / dir_rel / f"{stem}.requests.jsonl"
                 r1_p = RES / dir_rel / f"{stem}.rank1.requests.jsonl"
                 r0 = {d["rid"]: d for l in r0_p.read_text(encoding="utf-8").splitlines() if "hot_blocks" in (d := json.loads(l))}
@@ -275,11 +305,12 @@ class CodexAuditVerificationTests(unittest.TestCase):
                     self.assertGreater(len(d0["splice_spans"]), 0)
                     self.assertEqual(d0["hot_blocks"], d1["hot_blocks"])
                     self.assertEqual(d0["splice_spans"], d1["splice_spans"])
-                    total_all_matched += 1
+                    all_cnt += 1
                     if not rid.startswith(("wu2_", "wu_c_")):
-                        total_eval_matched += 1
-        self.assertEqual(total_eval_matched, 210)
-        self.assertEqual(total_all_matched, 214)
+                        ev_cnt += 1
+            stage_counts[stage_key] = (ev_cnt, all_cnt)
+        self.assertEqual(stage_counts["s2b"], (170, 172))
+        self.assertEqual(stage_counts["s2c"], (40, 42))
 
         # Verify exact (+48, -32, 0, +16) shifts across all 20 turns/model
         for mname in ("Llama-3.1-8B-Instruct", "Qwen3.5-9B"):
@@ -310,8 +341,11 @@ class CodexAuditVerificationTests(unittest.TestCase):
             "0.0002",
             "0.0237",
             "0.125",
-            "210/210",
-            "45.5/54",
+            "170/170",
+            "40/40",
+            "45.45/54",
+            "947/960",
+            "13/960",
         ]
         for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh)]:
             for tok in stage2_tokens:
