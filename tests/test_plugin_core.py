@@ -27,8 +27,33 @@ from agentkv.store import AsyncCopier, SessionStore, snapshot
 
 class PluginCoreTests(unittest.TestCase):
     def test_clean_room_provenance_and_license(self):
-        self.assertTrue((ROOT / "LICENSE").exists(), "Missing root Apache-2.0 LICENSE file")
-        self.assertIn("Apache License", (ROOT / "LICENSE").read_text())
+        lic_path = ROOT / "LICENSE"
+        self.assertTrue(lic_path.exists(), "Missing root Apache-2.0 LICENSE file")
+        lic_txt = lic_path.read_text(encoding="utf-8")
+        self.assertIn("Apache License", lic_txt)
+        self.assertIn("Version 2.0, January 2004", lic_txt)
+        norm_lic = " ".join(lic_txt.split())
+        required_clauses = [
+            "1. Definitions.",
+            "2. Grant of Copyright License.",
+            "3. Grant of Patent License.",
+            "If You institute patent litigation against any entity",
+            "4. Redistribution.",
+            "attribution notices cannot be construed as modifying the License.",
+            "5. Submission of Contributions.",
+            "6. Trademarks.",
+            "7. Disclaimer of Warranty.",
+            "MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE.",
+            "8. Limitation of Liability.",
+            "even if such Contributor has been advised of the possibility of such damages.",
+            "9. Accepting Warranty or Additional Liability.",
+            "END OF TERMS AND CONDITIONS",
+        ]
+        for clause in required_clauses:
+            self.assertIn(clause, norm_lic, f"Apache-2.0 clause missing or truncated in LICENSE: {clause!r}")
+        sys_apache = pathlib.Path("/usr/share/common-licenses/Apache-2.0")
+        if sys_apache.exists():
+            self.assertEqual(lic_path.read_bytes(), sys_apache.read_bytes(), "LICENSE must match official Apache-2.0 text verbatim")
         forbidden = [
             "third" + "_party",
             "suffix_cache" + "_reuse",
@@ -111,18 +136,34 @@ class PluginCoreTests(unittest.TestCase):
         torch.testing.assert_close(saved, torch.arange(12).reshape(3, 4))
 
     def test_tp_metrics_only_rank_zero_writes(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = pathlib.Path(directory) / "events.jsonl"
-            with patch.dict("os.environ", AGENTKV_METRICS_PATH=str(path)):
+        import io
+        written_files = {}
+
+        class _MemWriter(io.StringIO):
+            def __init__(self, fname):
+                super().__init__()
+                self._fname = str(fname)
+
+            def __exit__(self, exc_type, exc, tb):
+                written_files[self._fname] = written_files.get(self._fname, "") + self.getvalue()
+                return False
+
+        def _fake_open(fname, mode="r", *args, **kwargs):
+            self.assertEqual(mode, "a")
+            return _MemWriter(fname)
+
+        fake_path = "/virtual/events.jsonl"
+        with patch.dict("os.environ", AGENTKV_METRICS_PATH=fake_path, AGENTKV_LOG_ALL_RANKS="0"):
+            with patch("builtins.open", side_effect=_fake_open):
                 emit({}, "installed")
                 emit({"tp_rank": 1}, "installed")
                 emit({"tp_rank": 1}, "splice", rid="edit")
-                self.assertFalse(path.exists())
+                self.assertNotIn(fake_path, written_files)
                 emit({"tp_rank": 0}, "installed")
                 emit({"tp_rank": 0}, "splice", rid="edit")
-            events = [json.loads(line) for line in path.read_text().splitlines()]
-            self.assertEqual([e["event"] for e in events], ["installed", "splice"])
-            self.assertTrue(all(e["tp_rank"] == 0 for e in events))
+        events = [json.loads(line) for line in written_files[fake_path].splitlines()]
+        self.assertEqual([e["event"] for e in events], ["installed", "splice"])
+        self.assertTrue(all(e["tp_rank"] == 0 for e in events))
 
     def test_selectors_dependency_and_entity(self):
         import importlib.util

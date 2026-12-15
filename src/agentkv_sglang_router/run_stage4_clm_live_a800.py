@@ -7,13 +7,14 @@ Evaluates AgentKV's zero-intrusion OpenAI `/v1/chat/completions` auto-session mo
 SGLang 0.5.17 across Hybrid `Qwen3.5-9B` and 48-layer Hybrid `Qwen3.6-27B`:
 
 1. `--mode live_cb`:
-   - Closed-loop execution of unmodified external `ClmStream` (`ClmAgent` + `LocalBashEnvironment`)
-     over standard `/v1/chat/completions` (`--tool-call-parser qwen3_coder`) on official
-     `ContextBench` self-editing tasks (`needle_retention` & `sudoku_sketchpad`), graded by
-     official `contextbench.harbor.reward:write_rewards`, across `stock_radix`, `scr_auto_0`,
-     and `agentkv_auto_15`.
-   - Followed by strictly paired streaming-TTFT (`stream=True`) replay of the exact recorded
-     multi-turn `ClmAgent` `/v1/chat/completions` message trajectories across all 3 modes.
+   - Closed-loop execution of external `ClmStream` (`ClmAgent` + `LocalBashEnvironment`, loaded out-of-repo
+     with per-GPU isolated workspace path redirection on `H._CTX_DIR`/`H._SYSTEM_TEMPLATE` and isolated skill
+     path substitution, zero vendored non-commercial code) over standard `/v1/chat/completions`
+     (`--tool-call-parser qwen3_coder`) on official `ContextBench` self-editing tasks (`needle_retention` &
+     `sudoku_sketchpad`), graded by official `contextbench.harbor.reward:write_rewards`, across `stock_radix`,
+     `scr_auto_0`, and `agentkv_auto_15` under strict per-run Bearer-token proxy isolation.
+   - Followed by strictly paired arrival-ordered streaming-TTFT (`stream=True`) replay of the exact recorded
+     multi-turn `ClmAgent` `/v1/chat/completions` trajectories across all 3 modes.
 
 2. `--mode paired_clm_mirror`:
    - Strictly paired `/v1/chat/completions` (`AGENTKV_AUTO_SESSION=1`, zero explicit metadata)
@@ -31,33 +32,50 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import random
 import subprocess
 import sys
 import threading
 import time
 import urllib.error
 import urllib.request
+import uuid
 
 R_ROOT = Path(__file__).resolve().parent
 ORIG_ROOT = R_ROOT.parent / "agentkv_sglang"
 sys.path[:0] = [str(R_ROOT), str(ORIG_ROOT)]
 
-import gap_eval_utils as gu
-from run_a800_g4_layer_ablation import build_gt_annotated_tasks
-import run_memoryagentbench as mab
-from run_stage2b_closure_a800 import NvidiaSmiSampler
-from run_stage3_isoquality_a800 import (
-    load_cb_clean_universal,
-    paired_bootstrap_ci,
-    stop_server_safe,
-)
 import statistics
-from transformers import AutoTokenizer
+
+
+def paired_bootstrap_ci(vals_a: list[float], vals_b: list[float], stat: str = "mean_diff", seed: int = 2026, n_boot: int = 2000) -> list[float]:
+    assert len(vals_a) == len(vals_b) and len(vals_a) > 0
+    n = len(vals_a)
+    rng = random.Random(seed)
+    out = []
+    for _ in range(n_boot):
+        idxs = [rng.randrange(n) for _ in range(n)]
+        sa = [vals_a[i] for i in idxs]
+        sb = [vals_b[i] for i in idxs]
+        if stat == "mean_diff":
+            out.append(sum(sa) / n - sum(sb) / n)
+        elif stat == "med_ratio":
+            out.append(statistics.median(sb) / max(0.1, statistics.median(sa)))
+        else:
+            raise ValueError(stat)
+    out.sort()
+    return [round(out[int(0.025 * n_boot)], 2), round(out[int(0.975 * n_boot)], 2)]
+
+
+def stop_server_safe(proc, logf, gpu: str):
+    from run_stage3_isoquality_a800 import stop_server_safe as _stop
+    return _stop(proc, logf, gpu)
 
 ALLOWED_IDLE_GPUS = ("0", "2", "3", "4", "5", "6")
 
 
 def assert_gpu_authorized_and_idle(gpu: str):
+    import run_memoryagentbench as mab
     assert str(gpu) in ALLOWED_IDLE_GPUS, f"GPU {gpu} not in authorized list {ALLOWED_IDLE_GPUS}"
     mems = mab.gpu_mem(str(gpu))
     assert all(m <= 16 for m in mems), f"GPU {gpu} not idle: {mems} MiB"
@@ -79,6 +97,7 @@ def start_sglang_openai_server(
     context_len: int = 65536,
     enable_tool_parser: bool = True,
 ):
+    import run_memoryagentbench as mab
     assert_gpu_authorized_and_idle(gpu)
     model_kind = mab._detect_model_kind(model_path)
     storage_dir = out_dir / f"storage_{tag}"
@@ -171,7 +190,7 @@ def timed_chat_completions_strict(port: int, payload: dict) -> dict:
     )
     t0 = time.perf_counter()
     first_any_t = None
-    first_txt_t = None
+    first_vis_t = None
     chunks_txt = []
     finish_reason = None
     prompt_tokens = 0
@@ -192,15 +211,19 @@ def timed_chat_completions_strict(port: int, payload: dict) -> dict:
                 if c0.get("finish_reason"):
                     finish_reason = c0["finish_reason"]
                 delta = c0.get("delta") or {}
-                piece = (delta.get("content") or "") + (delta.get("reasoning_content") or "")
+                content_str = delta.get("content") or ""
+                reason_str = delta.get("reasoning_content") or ""
+                piece = content_str + reason_str
                 tcalls = delta.get("tool_calls") or []
                 has_tcall = bool(tcalls)
+                has_tcall_args = any(bool((tc.get("function") or {}).get("arguments")) for tc in tcalls)
+                now_t = time.perf_counter()
                 if first_any_t is None and (bool(piece) or has_tcall):
-                    first_any_t = time.perf_counter()
-                if first_txt_t is None and (bool(piece) or has_tcall):
-                    first_txt_t = first_any_t
-                if delta.get("content"):
-                    chunks_txt.append(delta["content"])
+                    first_any_t = now_t
+                if first_vis_t is None and (bool(content_str) or has_tcall_args):
+                    first_vis_t = now_t
+                if content_str:
+                    chunks_txt.append(content_str)
                 elif has_tcall:
                     for tc in tcalls:
                         fn = tc.get("function") or {}
@@ -213,14 +236,20 @@ def timed_chat_completions_strict(port: int, payload: dict) -> dict:
                 pdet = usage.get("prompt_tokens_details") or {}
                 cached_tokens = int(pdet.get("cached_tokens") or cached_tokens)
     t_end = time.perf_counter()
+    has_visible = first_vis_t is not None
     if first_any_t is None:
         first_any_t = t_end
-    if first_txt_t is None:
-        first_txt_t = first_any_t
+    if first_vis_t is None:
+        first_vis_t = first_any_t
+    any_ms = round((first_any_t - t0) * 1000.0, 2)
+    vis_ms = round((first_vis_t - t0) * 1000.0, 2)
     return {
         "status": "ok",
-        "total_ttft_ms": round((first_any_t - t0) * 1000.0, 2),
-        "first_text_ttft_ms": round((first_txt_t - t0) * 1000.0, 2),
+        "total_ttft_ms": any_ms,
+        "first_any_token_ttft_ms": any_ms,
+        "first_text_ttft_ms": vis_ms,
+        "first_visible_text_ttft_ms": vis_ms,
+        "has_visible_text": has_visible,
         "e2e_ms": round((t_end - t0) * 1000.0, 2),
         "text": "".join(chunks_txt),
         "finish_reason": finish_reason,
@@ -228,6 +257,113 @@ def timed_chat_completions_strict(port: int, payload: dict) -> dict:
         "completion_tokens": completion_tokens,
         "cached_tokens": cached_tokens,
     }
+
+
+def episode_clustered_replay_ci(mode_rows: list[dict], stock_rows: list[dict], seed: int = 2027, n_boot: int = 2000) -> list[float]:
+    """Episode-clustered paired bootstrap 95% CI on post-T0 median TTFT speedup ratio (Stock / Mode)."""
+    by_ep_m, by_ep_s = {}, {}
+    for r in mode_rows:
+        if int(r.get("call_idx", 0)) >= 1:
+            by_ep_m.setdefault(r["task"], []).append(float(r["total_ttft_ms"]))
+    for r in stock_rows:
+        if int(r.get("call_idx", 0)) >= 1:
+            by_ep_s.setdefault(r["task"], []).append(float(r["total_ttft_ms"]))
+    eps = sorted(set(by_ep_m) & set(by_ep_s))
+    if not eps:
+        return [1.0, 1.0]
+    rng = random.Random(seed)
+    ratios = []
+    for _ in range(n_boot):
+        m_pool, s_pool = [], []
+        for _ in range(len(eps)):
+            ep = eps[rng.randrange(len(eps))]
+            m_pool.extend(by_ep_m[ep])
+            s_pool.extend(by_ep_s[ep])
+        if m_pool and s_pool:
+            ratios.append(statistics.median(s_pool) / max(0.1, statistics.median(m_pool)))
+    ratios.sort()
+    if not ratios:
+        return [1.0, 1.0]
+    return [round(ratios[int(0.025 * len(ratios))], 2), round(ratios[int(0.975 * len(ratios))], 2)]
+
+
+def summarize_replay_mode(rep_rows: list[dict], saves: list[dict]) -> dict:
+    post_t0 = [r for r in rep_rows if int(r["call_idx"]) >= 1]
+    by_fam = {}
+    for fam in ("needle-retention", "sudoku-sketchpad"):
+        f_post = [r for r in post_t0 if fam in str(r.get("task", ""))]
+        if f_post:
+            by_fam[fam] = {
+                "n_post_t0_turns": len(f_post),
+                "post_t0_p50_ttft_ms": round(statistics.median(r["total_ttft_ms"] for r in f_post), 2),
+                "sum_post_t0_ttft_ms": round(sum(r["total_ttft_ms"] for r in f_post), 2),
+                "sum_prompt_tokens": sum(int(r["prompt_tokens"]) for r in f_post),
+                "sum_cached_tokens": sum(int(r.get("cached_tokens", 0)) for r in f_post),
+                "sum_uncached_prompt_tokens": sum(
+                    max(0, int(r["prompt_tokens"]) - int(r.get("cached_tokens", 0))) for r in f_post
+                ),
+                "sum_splice_tokens": sum(int(r.get("splice_tokens", 0)) for r in f_post),
+                "sum_prefill_tokens": sum(int(r.get("prefill_tokens", 0)) for r in f_post),
+                "n_middle_edits": sum(1 for r in f_post if r.get("auto_kind") == "middle_edit"),
+                "n_prefix_only": sum(1 for r in f_post if r.get("auto_kind") == "prefix_only"),
+            }
+    if by_fam:
+        assert sum(v["n_post_t0_turns"] for v in by_fam.values()) == len(post_t0), (
+            f"Family post-T0 turn partition mismatch: {by_fam} vs total {len(post_t0)}"
+        )
+    return {
+        "n_total_turns": len(rep_rows),
+        "n_post_t0_turns": len(post_t0),
+        "all_p50_ttft_ms": round(statistics.median(r["total_ttft_ms"] for r in rep_rows), 2) if rep_rows else 0.0,
+        "post_t0_p50_ttft_ms": round(statistics.median(r["total_ttft_ms"] for r in post_t0), 2) if post_t0 else 0.0,
+        "post_t0_mean_ttft_ms": round(sum(r["total_ttft_ms"] for r in post_t0) / max(1, len(post_t0)), 2),
+        "sum_ttft_ms": round(sum(r["total_ttft_ms"] for r in rep_rows), 2),
+        "sum_prompt_tokens": sum(int(r["prompt_tokens"]) for r in post_t0),
+        "sum_cached_tokens": sum(int(r.get("cached_tokens", 0)) for r in post_t0),
+        "sum_uncached_prompt_tokens": sum(
+            max(0, int(r["prompt_tokens"]) - int(r.get("cached_tokens", 0))) for r in post_t0
+        ),
+        "sum_splice_tokens": sum(int(r.get("splice_tokens", 0)) for r in post_t0),
+        "sum_prefill_tokens": sum(int(r.get("prefill_tokens", 0)) for r in post_t0),
+        "n_middle_edits": sum(1 for r in post_t0 if r.get("auto_kind") == "middle_edit"),
+        "n_prefix_only": sum(1 for r in post_t0 if r.get("auto_kind") == "prefix_only"),
+        "max_gpu_kv_bytes": max((int(s.get("gpu_kv_bytes", 0)) for s in saves), default=0),
+        "max_gpu_gdn_bytes": max((int(s.get("gpu_gdn_bytes", 0)) for s in saves), default=0),
+        "by_family": by_fam,
+    }
+
+
+def finalize_replay_comparisons(replay_summary: dict, rows_by_mode: dict[str, list[dict]]) -> None:
+    if "stock_radix" not in replay_summary or "stock_radix" not in rows_by_mode:
+        return
+    st_rows = rows_by_mode["stock_radix"]
+    st_post = [r["total_ttft_ms"] for r in st_rows if int(r["call_idx"]) >= 1]
+    st_ms = replay_summary["stock_radix"]
+    st_p50 = st_ms["post_t0_p50_ttft_ms"]
+    st_sum = st_ms["sum_ttft_ms"]
+    st_tot_ptok = max(1, int(st_ms["sum_prompt_tokens"]))
+    st_unc_ptok = max(1, int(st_ms["sum_uncached_prompt_tokens"]))
+    for mn, ms in replay_summary.items():
+        ms["post_t0_speedup_vs_stock"] = round(st_p50 / max(0.1, ms["post_t0_p50_ttft_ms"]), 2)
+        ms["total_ttft_speedup_vs_stock"] = round(st_sum / max(0.1, ms["sum_ttft_ms"]), 2)
+        for fam, fdict in (ms.get("by_family") or {}).items():
+            st_fam = (st_ms.get("by_family") or {}).get(fam)
+            if st_fam:
+                fdict["post_t0_p50_speedup_vs_stock"] = round(
+                    st_fam["post_t0_p50_ttft_ms"] / max(0.1, fdict["post_t0_p50_ttft_ms"]), 2
+                )
+        if mn != "stock_radix":
+            m_rows = rows_by_mode[mn]
+            m_post = [r["total_ttft_ms"] for r in m_rows if int(r["call_idx"]) >= 1]
+            ms["prefill_reduction_vs_total_prompt_pct"] = round(
+                (1.0 - int(ms["sum_prefill_tokens"]) / st_tot_ptok) * 100.0, 2
+            )
+            ms["prefill_reduction_vs_stock_uncached_pct"] = round(
+                (1.0 - int(ms["sum_prefill_tokens"]) / st_unc_ptok) * 100.0, 2
+            )
+            if len(m_post) == len(st_post) and st_post:
+                ms["post_t0_speedup_ci95"] = paired_bootstrap_ci(m_post, st_post, stat="med_ratio")
+                ms["post_t0_speedup_episode_ci95"] = episode_clustered_replay_ci(m_rows, st_rows)
 
 
 def parse_auto_plugin_metrics(jsonl_path: Path) -> dict:
@@ -283,12 +419,14 @@ def parse_auto_plugin_metrics(jsonl_path: Path) -> dict:
 
 
 class OpenAIRecorderProxy:
-    """Transparent localhost HTTP pass-through recorder for unmodified OpenAI-API agents."""
+    """Bearer-authenticated localhost HTTP pass-through recorder for external OpenAI-API agents."""
 
-    def __init__(self, listen_port: int, target_port: int, log_path: Path):
+    def __init__(self, listen_port: int, target_port: int, log_path: Path, bearer_secret: str = ""):
         self.listen_port = listen_port
         self.target_port = target_port
         self.log_path = log_path
+        self.bearer_secret = bearer_secret
+        self.rejected_stray_requests = 0
         self.episode_id = "warmup"
         self.mode_tag = "default"
         self.call_idx = 0
@@ -316,8 +454,21 @@ class OpenAIRecorderProxy:
             def _forward(self, method: str):
                 clen = int(self.headers.get("Content-Length", "0") or "0")
                 body = self.rfile.read(clen) if clen > 0 else b""
+                if outer.bearer_secret:
+                    auth = (self.headers.get("Authorization") or "").strip()
+                    if auth != f"Bearer {outer.bearer_secret}":
+                        with outer._lock:
+                            outer.rejected_stray_requests += 1
+                        err_b = b'{"error":"unauthorized_stray_client"}'
+                        self.send_response(403)
+                        self.send_header("Content-Type", "application/json")
+                        self.send_header("Content-Length", str(len(err_b)))
+                        self.end_headers()
+                        self.wfile.write(err_b)
+                        return
                 rid = None
                 req_sha16 = None
+                full_req_sha16 = None
                 saved_body = None
                 if method == "POST" and self.path.startswith("/v1/chat/completions") and body:
                     try:
@@ -329,15 +480,27 @@ class OpenAIRecorderProxy:
                             mtag = outer.mode_tag
                         msg_bytes = json.dumps(payload.get("messages", []), sort_keys=True).encode("utf-8")
                         req_sha16 = hashlib.sha256(msg_bytes).hexdigest()[:16]
+                        full_fp_bytes = json.dumps(
+                            {
+                                "messages": payload.get("messages", []),
+                                "tools": payload.get("tools"),
+                                "chat_template_kwargs": payload.get("chat_template_kwargs"),
+                                "temperature": payload.get("temperature", 0.0),
+                            },
+                            sort_keys=True,
+                        ).encode("utf-8")
+                        full_req_sha16 = hashlib.sha256(full_fp_bytes).hexdigest()[:16]
                         rid = f"livecb_{mtag}_{ep}_c{cidx:03d}"
                         payload["rid"] = rid
                         saved_body = {
                             "episode_id": ep,
                             "call_idx": cidx,
                             "req_sha16": req_sha16,
+                            "full_req_sha16": full_req_sha16,
                             "messages": payload.get("messages", []),
                             "tools": payload.get("tools"),
                             "chat_template_kwargs": payload.get("chat_template_kwargs"),
+                            "temperature": payload.get("temperature", 0.0),
                         }
                         body = json.dumps(payload).encode("utf-8")
                     except Exception:
@@ -379,6 +542,7 @@ class OpenAIRecorderProxy:
                         "episode_id": saved_body["episode_id"],
                         "call_idx": saved_body["call_idx"],
                         "req_sha16": req_sha16,
+                        "full_req_sha16": full_req_sha16,
                         "status": status,
                         "call_e2e_ms": wall_ms,
                         "prompt_tokens": ptok,
@@ -473,7 +637,9 @@ shutil.copyfile(task_dir / "environment" / "stream" / "chunks.jsonl", work_dir /
 tmeta = tomllib.loads((task_dir / "task.toml").read_text(encoding="utf-8"))
 env_vars = dict((tmeta.get("environment") or {}).get("env") or {})
 env_vars["CONTEXTBENCH_STREAM_PATH"] = str(work_dir / "stream" / "chunks.jsonl")
-env_vars["OPENAI_API_KEY"] = "EMPTY"
+proxy_secret = cfg.get("proxy_secret") or "EMPTY"
+env_vars["OPENAI_API_KEY"] = proxy_secret
+os.environ["OPENAI_API_KEY"] = proxy_secret
 
 env = LocalBashEnvironment(work_dir, env=env_vars, default_timeout=90)
 env.task_env_config = SimpleNamespace(env=env_vars, workdir=str(work_dir))
@@ -526,6 +692,7 @@ asyncio.run(_run())
 
 
 def run_live_cb_mode(args):
+    from run_stage2b_closure_a800 import NvidiaSmiSampler
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     cb_tasks_dir = Path(args.cb_tasks_dir)
@@ -563,7 +730,9 @@ def run_live_cb_mode(args):
             )
             proxy_log = out_dir / f"{tag}.proxy_calls.jsonl"
             proxy_log.write_text("", encoding="utf-8")
-            proxy = OpenAIRecorderProxy(args.port + 200, args.port, proxy_log)
+            proxy_secret = f"agentkv_s4_{uuid.uuid4().hex}"
+            proxy_port = args.port + 237
+            proxy = OpenAIRecorderProxy(proxy_port, args.port, proxy_log, bearer_secret=proxy_secret)
             proxy.start()
             ep_rows = []
             try:
@@ -578,15 +747,17 @@ def run_live_cb_mode(args):
                         "task_dir": str(cb_tasks_dir / tn),
                         "trial_dir": str(out_dir / "trials" / args.model_label / mode_name / tn),
                         "served_name": served_name,
-                        "proxy_port": args.port + 200,
+                        "proxy_port": proxy_port,
+                        "proxy_secret": proxy_secret,
                         "max_tokens": args.max_tokens,
                         "max_steps": args.max_steps,
                         "lm_call_cap": args.lm_call_cap,
                         "enable_thinking": bool(args.enable_thinking),
                     }
+                    sub_env = dict(os.environ, OPENAI_API_KEY=proxy_secret)
                     cp = subprocess.run(
                         [args.clm_python, "-c", _EXTERNAL_CLM_SUBPROCESS_CODE, json.dumps(sub_cfg)],
-                        capture_output=True, text=True, timeout=1800,
+                        capture_output=True, text=True, timeout=1800, env=sub_env,
                     )
                     ep_json = None
                     for ln in reversed(cp.stdout.splitlines()):
@@ -597,15 +768,31 @@ def run_live_cb_mode(args):
                         raise RuntimeError(
                             f"Episode {tn} ({mode_name}) failed rc={cp.returncode}:\nSTDOUT:\n{cp.stdout[-1500:]}\nSTDERR:\n{cp.stderr[-1500:]}"
                         )
-                    calls = [r for r in proxy.records if r["mode"] == mode_name and r["episode_id"] == tn]
+                    calls = sorted(
+                        [r for r in proxy.records if r["mode"] == mode_name and r["episode_id"] == tn],
+                        key=lambda x: int(x["call_idx"]),
+                    )
+                    assert len(calls) == int(ep_json["n_lm_calls"]), (
+                        f"Proxy/harness LM call count mismatch in {tn} ({mode_name}): "
+                        f"proxy={len(calls)} vs harness={ep_json['n_lm_calls']}"
+                    )
+                    assert [int(c["call_idx"]) for c in calls] == list(range(len(calls))), (
+                        f"Non-contiguous arrival call_idx sequence in {tn} ({mode_name})"
+                    )
                     ep_json["proxy_calls"] = len(calls)
+                    ep_json["rejected_stray_requests"] = int(proxy.rejected_stray_requests)
                     ep_json["sum_call_e2e_ms"] = round(sum(c["call_e2e_ms"] for c in calls), 2)
                     ep_json["sum_prompt_tokens"] = sum(c["prompt_tokens"] for c in calls)
                     ep_json["sum_completion_tokens"] = sum(c["completion_tokens"] for c in calls)
                     ep_json["sum_cached_tokens"] = sum(c["cached_tokens"] for c in calls)
                     ep_rows.append(ep_json)
                     if mode_name == modes[0][0]:
-                        reference_trajs[tn] = list(proxy.captured_requests.get((mode_name, tn), []))
+                        cap_list = sorted(
+                            proxy.captured_requests.get((mode_name, tn), []),
+                            key=lambda x: int(x["call_idx"]),
+                        )
+                        assert len(cap_list) == int(ep_json["n_lm_calls"])
+                        reference_trajs[tn] = cap_list
                     print(
                         f"[live_cb:{args.model_label}:{mode_name}] {tn} reward={ep_json['reward']:.3f} "
                         f"calls={ep_json['n_lm_calls']} elapsed={ep_json['elapsed_s']}s",
@@ -617,7 +804,13 @@ def run_live_cb_mode(args):
 
             pmetrics = parse_auto_plugin_metrics(out_dir / f"{tag}.jsonl")
             by_rid = pmetrics["by_rid"]
-            all_calls = [r for r in proxy.records if r["mode"] == mode_name]
+            all_calls = sorted(
+                [r for r in proxy.records if r["mode"] == mode_name],
+                key=lambda x: (task_names.index(x["episode_id"]) if x["episode_id"] in task_names else 999, int(x["call_idx"])),
+            )
+            assert len(all_calls) == sum(int(e["n_lm_calls"]) for e in ep_rows), (
+                f"Mode {mode_name} total proxy calls {len(all_calls)} != sum harness calls {sum(int(e['n_lm_calls']) for e in ep_rows)}"
+            )
             for c in all_calls:
                 ev = by_rid.get(c["rid"], {})
                 c.update(ev)
@@ -656,14 +849,20 @@ def run_live_cb_mode(args):
                 "max_gpu_gdn_bytes": max_gpu_gdn,
             }
 
-        # Part 2 of live_cb: strictly paired streaming-TTFT replay on the exact recorded ClmStream trajectories
+        # Part 2 of live_cb: strictly paired arrival-ordered streaming-TTFT replay on the exact recorded ClmStream trajectories
         replay_summary = {}
+        rows_by_mode = {}
         if reference_trajs:
             (out_dir / f"captured_clm_trajs_{args.model_label}.json").write_text(
                 json.dumps(
                     {
                         tn: [
-                            {"call_idx": r["call_idx"], "req_sha16": r["req_sha16"], "n_msgs": len(r["messages"])}
+                            {
+                                "call_idx": r["call_idx"],
+                                "req_sha16": r["req_sha16"],
+                                "full_req_sha16": r.get("full_req_sha16", r["req_sha16"]),
+                                "n_msgs": len(r["messages"]),
+                            }
                             for r in reqs
                         ]
                         for tn, reqs in reference_trajs.items()
@@ -695,19 +894,22 @@ def run_live_cb_mode(args):
                             "chat_template_kwargs": {"enable_thinking": False},
                         })
                     for tn in task_names:
-                        reqs = reference_trajs.get(tn, [])
+                        reqs = sorted(reference_trajs.get(tn, []), key=lambda x: int(x["call_idx"]))
                         if not reqs:
                             continue
                         flush_server(args.port)
                         for r in reqs:
                             rid = f"replay_{mode_name}_{tn}_c{r['call_idx']:03d}"
+                            ct_kw = r.get("chat_template_kwargs")
+                            if ct_kw is None:
+                                ct_kw = {"enable_thinking": False}
                             payload = {
                                 "rid": rid,
                                 "model": served_name,
                                 "messages": r["messages"],
-                                "temperature": 0.0,
+                                "temperature": float(r.get("temperature", 0.0)),
                                 "max_tokens": 16,
-                                "chat_template_kwargs": {"enable_thinking": False},
+                                "chat_template_kwargs": ct_kw,
                             }
                             if r.get("tools"):
                                 payload["tools"] = r["tools"]
@@ -717,6 +919,7 @@ def run_live_cb_mode(args):
                                 "task": tn,
                                 "call_idx": r["call_idx"],
                                 "req_sha16": r["req_sha16"],
+                                "full_req_sha16": r.get("full_req_sha16", r["req_sha16"]),
                                 **res,
                             })
                 finally:
@@ -729,25 +932,9 @@ def run_live_cb_mode(args):
                 (out_dir / f"rows_livecb_replay_{args.model_label}_{mode_name}.json").write_text(
                     json.dumps(rep_rows, indent=2), encoding="utf-8",
                 )
-                post_t0 = [r for r in rep_rows if r["call_idx"] >= 1]
-                mid_edits = [r for r in post_t0 if r.get("auto_kind") == "middle_edit" or mode_name == "stock_radix"]
+                rows_by_mode[mode_name] = rep_rows
                 saves = pmetrics["session_saves"]
-                replay_summary[mode_name] = {
-                    "n_total_turns": len(rep_rows),
-                    "n_post_t0_turns": len(post_t0),
-                    "all_p50_ttft_ms": round(statistics.median(r["total_ttft_ms"] for r in rep_rows), 2) if rep_rows else 0.0,
-                    "post_t0_p50_ttft_ms": round(statistics.median(r["total_ttft_ms"] for r in post_t0), 2) if post_t0 else 0.0,
-                    "post_t0_mean_ttft_ms": round(sum(r["total_ttft_ms"] for r in post_t0) / max(1, len(post_t0)), 2),
-                    "sum_ttft_ms": round(sum(r["total_ttft_ms"] for r in rep_rows), 2),
-                    "sum_prompt_tokens": sum(r["prompt_tokens"] for r in post_t0),
-                    "sum_splice_tokens": sum(int(r.get("splice_tokens", 0)) for r in post_t0),
-                    "sum_prefill_tokens": sum(int(r.get("prefill_tokens", 0)) for r in post_t0),
-                    "sum_cached_tokens": sum(int(r.get("cached_tokens", 0)) for r in post_t0),
-                    "n_middle_edits": sum(1 for r in post_t0 if r.get("auto_kind") == "middle_edit"),
-                    "n_prefix_only": sum(1 for r in post_t0 if r.get("auto_kind") == "prefix_only"),
-                    "max_gpu_kv_bytes": max((int(s.get("gpu_kv_bytes", 0)) for s in saves), default=0),
-                    "max_gpu_gdn_bytes": max((int(s.get("gpu_gdn_bytes", 0)) for s in saves), default=0),
-                }
+                replay_summary[mode_name] = summarize_replay_mode(rep_rows, saves)
                 print(
                     f"[replay:{args.model_label}:{mode_name}] post_t0_p50={replay_summary[mode_name]['post_t0_p50_ttft_ms']}ms "
                     f"sum_ttft={replay_summary[mode_name]['sum_ttft_ms']}ms "
@@ -755,19 +942,7 @@ def run_live_cb_mode(args):
                     flush=True,
                 )
 
-        if "stock_radix" in replay_summary:
-            st_rows = json.loads((out_dir / f"rows_livecb_replay_{args.model_label}_stock_radix.json").read_text())
-            st_post = [r["total_ttft_ms"] for r in st_rows if r["call_idx"] >= 1]
-            st_p50 = replay_summary["stock_radix"]["post_t0_p50_ttft_ms"]
-            st_sum = replay_summary["stock_radix"]["sum_ttft_ms"]
-            for mn, ms in replay_summary.items():
-                ms["post_t0_speedup_vs_stock"] = round(st_p50 / max(0.1, ms["post_t0_p50_ttft_ms"]), 2)
-                ms["total_ttft_speedup_vs_stock"] = round(st_sum / max(0.1, ms["sum_ttft_ms"]), 2)
-                if mn != "stock_radix":
-                    m_rows = json.loads((out_dir / f"rows_livecb_replay_{args.model_label}_{mn}.json").read_text())
-                    m_post = [r["total_ttft_ms"] for r in m_rows if r["call_idx"] >= 1]
-                    if len(m_post) == len(st_post) and st_post:
-                        ms["post_t0_speedup_ci95"] = paired_bootstrap_ci(m_post, st_post, stat="med_ratio")
+        finalize_replay_comparisons(replay_summary, rows_by_mode)
 
         summary = {
             "model_label": args.model_label,
@@ -795,6 +970,8 @@ def build_clm_mirror_episodes(tok) -> tuple[list[dict], list[dict]]:
     )
 
     # Type-A: 40 filler-deletion cleanup episodes derived from cb_clean
+    from run_a800_g4_layer_ablation import build_gt_annotated_tasks
+    from run_stage3_isoquality_a800 import load_cb_clean_universal
     cb_clean = load_cb_clean_universal(tok, limit=40)
     filler_lines = "\n".join(
         f"[trace-filler-{i:04d}] scanning scratch shard_{i % 17:02d}/cache_segment_{i:04d}.log: status=idle checksum={100000 + i * 97}"
@@ -892,11 +1069,14 @@ def build_clm_mirror_episodes(tok) -> tuple[list[dict], list[dict]]:
 
 
 def score_item(it: dict, pred_text: str) -> float:
+    import gap_eval_utils as gu
     em, _ = gu.score_universal(pred_text, it)
     return float(em)
 
 
 def run_paired_clm_mirror_mode(args):
+    from run_stage2b_closure_a800 import NvidiaSmiSampler
+    from transformers import AutoTokenizer
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(args.model_path, trust_remote_code=True)

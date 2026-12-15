@@ -64,8 +64,59 @@ def install():
         return
     store = SessionStore(config)
     runtime = {}
+    tracked_reqs = {}
 
     emit = functools.partial(globals()['emit'], runtime)
+
+    def _acquire_source(req, source):
+        _release_source(req)
+        source.acquire_reader()
+        req._agentkv_source = source
+        req._agentkv_source_held = True
+        req._agentkv_source_gen = source.generation
+        tracked_reqs[id(req)] = req
+
+    def _release_source(req):
+        if getattr(req, '_agentkv_source_held', False) and getattr(req, '_agentkv_source', None) is not None:
+            src = req._agentkv_source
+            req._agentkv_source_held = False
+            src.release_reader()
+
+    def _rollback_staged_splice(scheduler, req):
+        staged = getattr(req, '_agentkv_staged', None)
+        if staged is not None:
+            span, loc, prev_prefix = staged
+            req._agentkv_staged = None
+            if getattr(req, '_agentkv_pending', None) is span:
+                req._agentkv_pending = None
+            req._agentkv_done.discard(span.new_start)
+            req.prefix_indices = prev_prefix
+            alloc = getattr(scheduler, 'token_to_kv_pool_allocator', None) if scheduler is not None else None
+            if alloc is not None and hasattr(alloc, 'free'):
+                alloc.free(loc)
+
+    def _sweep_tracked(scheduler, admitted_reqs=None):
+        for req_id, req in list(tracked_reqs.items()):
+            if admitted_reqs is not None and getattr(req, '_agentkv_staged', None) is not None and req not in admitted_reqs:
+                _rollback_staged_splice(scheduler, req)
+            fin_fn = getattr(req, 'finished', None)
+            is_fin = bool(fin_fn()) if callable(fin_fn) else bool(fin_fn)
+            if is_fin:
+                _rollback_staged_splice(scheduler, req)
+                _release_source(req)
+                req._agentkv_source = None
+                tracked_reqs.pop(req_id, None)
+            elif not getattr(req, '_agentkv_source_held', False) and getattr(req, '_agentkv_staged', None) is None:
+                tracked_reqs.pop(req_id, None)
+
+    def _next_auto_key():
+        while True:
+            idx = runtime.get('auto_seq', 0)
+            runtime['auto_seq'] = idx + 1
+            cand = f'auto_{idx}'
+            existing = store.sessions.get(cand)
+            if existing is None or existing.is_auto:
+                return cand
 
     def bind_scheduler(scheduler):
         runtime['scheduler'] = scheduler
@@ -76,7 +127,9 @@ def install():
     def initialize(native, scheduler, *args, **kwargs):
         result = native(scheduler, *args, **kwargs)
         bind_scheduler(scheduler)
-        emit('installed', version=__version__)
+        emit('installed', version=__version__, stride=config.stride,
+             transport_mode=config.transport_mode, side_device=config.side_device,
+             auto_session=config.auto_session)
         return result
 
     def wrap(cls, name, hook):
@@ -103,16 +156,22 @@ def install():
         req._agentkv_meta = metadata
         req._agentkv_capture = None
         req._agentkv_source = None
+        req._agentkv_source_held = False
+        req._agentkv_source_gen = -1
         req._agentkv_pending = None
+        req._agentkv_staged = None
         req._agentkv_done = set()
         req._agentkv_wiener = {}
         if req.extra_key is not None:
             if metadata:
                 source = store.get(req.extra_key)
                 assert source is not None and source.complete, req.rid
-                req._agentkv_source = source
-                avail_ckpts = (set.intersection(*(set(h.checkpoints) for h in source.scalar.values()))
-                               if source.scalar else None)
+                _acquire_source(req, source)
+                avail_ckpts = (
+                    set.intersection(*(set(h.checkpoints) for h in source.scalar.values()))
+                    if source.scalar
+                    else (set() if runtime['hybrid'] else None)
+                )
                 req._agentkv_avail_ckpts = avail_ckpts
                 req._agentkv_plan = plan_edit(source.tokens, list(req.origin_input_ids), metadata, runtime['hybrid'], config, source.message_boundaries, avail_ckpts)
                 _tfrac = float(metadata.get('top_frac', config.router_top_frac))
@@ -123,13 +182,13 @@ def install():
                     req._agentkv_need_route = False
                 if metadata.get('save_as'):
                     save_len = int(metadata.get('save_len', len(req.origin_input_ids)))
-                    cap_sess = Session(list(req.origin_input_ids[:save_len]))
+                    cap_sess = Session(list(req.origin_input_ids[:save_len]), is_auto=False)
                     if config.message_token_id >= 0:
                         cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
                     req._agentkv_capture = cap_sess
                     req._agentkv_save_as = str(metadata['save_as'])
             else:
-                session = Session(list(req.origin_input_ids))
+                session = Session(list(req.origin_input_ids), is_auto=False)
                 if config.message_token_id >= 0:
                     session.message_boundaries = [i for i,t in enumerate(session.tokens) if t == config.message_token_id]
                 store.put(req.extra_key, session)
@@ -140,31 +199,41 @@ def install():
             if (salt != 'agentkv:off'
                     and not str(req.rid).startswith('HEALTH_CHECK')
                     and config.auto_min_prefix <= len(new_ids) <= config.side_tokens):
-                best_key, best_sess, best_lcp, best_gap = None, None, 0, None
+                best_score = None
+                top_cands = []
                 for skey, sess in reversed(list(store.sessions.items())):
-                    if not sess.complete or getattr(sess, 'auto_salt', '') != salt:
+                    if not sess.is_auto or not sess.complete or sess.retired or sess.auto_salt != salt:
                         continue
                     lim = min(len(sess.tokens), len(new_ids))
                     p = 0
                     while p < lim and sess.tokens[p] == new_ids[p]:
                         p += 1
-                    if p >= config.auto_min_prefix:
-                        gap = abs(len(sess.tokens) - len(new_ids))
-                        if p > best_lcp or (p == best_lcp and (best_gap is None or gap < best_gap)):
-                            best_key, best_sess, best_lcp, best_gap = skey, sess, p, gap
-                def _next_auto_key():
-                    idx = runtime.get('auto_seq', 0)
-                    runtime['auto_seq'] = idx + 1
-                    return f'auto_{idx}'
-                if best_sess is not None:
-                    store.get(best_key)
-                    auto_meta = infer_auto_session_edit(
-                        best_sess.tokens, new_ids,
+                    if p < config.auto_min_prefix:
+                        continue
+                    cmeta = infer_auto_session_edit(
+                        sess.tokens, new_ids,
                         min_prefix=config.auto_min_prefix,
                         min_suffix=max(256, config.gap_merge),
                     )
+                    if cmeta is None:
+                        continue
+                    score = (int(cmeta['lcp']) + int(cmeta['relocated_candidates']), int(cmeta['lcp']))
+                    gap = abs(len(sess.tokens) - len(new_ids))
+                    if best_score is None or score > best_score:
+                        best_score = score
+                        top_cands = [(skey, sess, cmeta, gap)]
+                    elif score == best_score:
+                        top_cands.append((skey, sess, cmeta, gap))
+                is_ambiguous = (
+                    len(top_cands) > 1
+                    and any(c_sess.tokens != top_cands[0][1].tokens for _, c_sess, _, _ in top_cands[1:])
+                )
+                if top_cands and not is_ambiguous:
+                    top_cands.sort(key=lambda item: item[3])
+                    best_key, best_sess, auto_meta, _ = top_cands[0]
+                    store.get(best_key)
                 else:
-                    auto_meta = None
+                    best_key, best_sess, auto_meta = None, None, None
                 if auto_meta is not None:
                     same_conv = (auto_meta['kind'] == 'middle_edit'
                                  or auto_meta['lcp'] >= int(0.6 * len(best_sess.tokens)))
@@ -172,9 +241,12 @@ def install():
                     auto_meta['save_as'] = target_key
                     auto_meta['save_len'] = len(new_ids)
                     req._agentkv_meta = auto_meta
-                    req._agentkv_source = best_sess
-                    avail_ckpts = (set.intersection(*(set(h.checkpoints) for h in best_sess.scalar.values()))
-                                   if best_sess.scalar else None)
+                    _acquire_source(req, best_sess)
+                    avail_ckpts = (
+                        set.intersection(*(set(h.checkpoints) for h in best_sess.scalar.values()))
+                        if best_sess.scalar
+                        else (set() if runtime['hybrid'] else None)
+                    )
                     req._agentkv_avail_ckpts = avail_ckpts
                     req._agentkv_plan = plan_edit(best_sess.tokens, new_ids, auto_meta, runtime['hybrid'], config, best_sess.message_boundaries, avail_ckpts)
                     _tfrac = float(auto_meta.get('top_frac', config.router_top_frac))
@@ -183,27 +255,33 @@ def install():
                         req._agentkv_s_new_start = int(auto_meta['suffix_start'])
                     else:
                         req._agentkv_need_route = False
-                    cap_sess = Session(new_ids)
-                    cap_sess.auto_salt = salt
-                    if config.message_token_id >= 0:
-                        cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
-                    req._agentkv_capture = cap_sess
-                    req._agentkv_save_as = target_key
+                    if target_key in store.sessions or store.has_capacity():
+                        cap_sess = Session(new_ids, is_auto=True, auto_salt=salt)
+                        if config.message_token_id >= 0:
+                            cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
+                        req._agentkv_capture = cap_sess
+                        req._agentkv_save_as = target_key
                     emit('auto_session', rid=req.rid, kind=auto_meta['kind'], source_session=best_key,
-                         save_session=target_key, lcp=int(auto_meta['lcp']),
+                         save_session=req._agentkv_save_as, lcp=int(auto_meta['lcp']),
                          suffix_length=int(auto_meta['suffix_length']),
                          relocated_candidates=int(auto_meta['relocated_candidates']),
                          prompt_tokens=len(new_ids))
-                else:
-                    target_key = _next_auto_key()
-                    cap_sess = Session(new_ids)
-                    cap_sess.auto_salt = salt
-                    if config.message_token_id >= 0:
-                        cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
-                    req._agentkv_capture = cap_sess
-                    req._agentkv_save_as = target_key
+                elif not is_ambiguous:
+                    if store.has_capacity():
+                        target_key = _next_auto_key()
+                        cap_sess = Session(new_ids, is_auto=True, auto_salt=salt)
+                        if config.message_token_id >= 0:
+                            cap_sess.message_boundaries = [i for i, t in enumerate(cap_sess.tokens) if t == config.message_token_id]
+                        req._agentkv_capture = cap_sess
+                        req._agentkv_save_as = target_key
+                    else:
+                        target_key = None
                     emit('auto_session', rid=req.rid, kind='first', source_session=None,
                          save_session=target_key, lcp=0, suffix_length=0,
+                         relocated_candidates=0, prompt_tokens=len(new_ids))
+                else:
+                    emit('auto_session', rid=req.rid, kind='ambiguous_fallback', source_session=None,
+                         save_session=None, lcp=0, suffix_length=0,
                          relocated_candidates=0, prompt_tokens=len(new_ids))
         return native(scheduler, req, *args, **kwargs)
 
@@ -260,16 +338,31 @@ def install():
         else:
             s_len = max(0, min(int(req._agentkv_meta.get('suffix_length', 0)), len(old_toks), len(new_toks) - s_new_start))
             s_old_start = len(old_toks) - s_len
+        is_single_contiguous = (
+            not eq_spans
+            or (
+                len(eq_spans) == 1
+                and int(eq_spans[0][0]) == s_old_start
+                and int(eq_spans[0][2]) == s_new_start
+                and s_old_start + s_len == old_stop
+                and (int(eq_spans[0][3]) - int(eq_spans[0][2])) >= s_len
+            )
+        )
         def _align_old_kv(t):
-            if not eq_spans or (len(eq_spans) == 1 and s_old_start + s_len == old_stop):
+            if is_single_contiguous:
                 return t[:old_stop]
             head = t[:s_old_start]
             suf = torch.zeros((s_len, *t.shape[1:]), dtype=t.dtype, device=t.device)
             for ar, br, xr, yr in eq_spans:
-                ns = max(0, int(xr) - s_new_start)
-                ln = min(max(0, int(br) - int(ar)), max(0, int(yr) - int(xr)), max(0, s_len - ns))
+                ar_i, br_i, xr_i, yr_i = int(ar), int(br), int(xr), int(yr)
+                ns = xr_i - s_new_start
+                if ns < 0:
+                    ar_i -= ns
+                    xr_i -= ns
+                    ns = 0
+                ln = min(max(0, br_i - ar_i), max(0, yr_i - xr_i), max(0, s_len - ns))
                 if ln > 0:
-                    suf[ns : ns + ln] = t[int(ar) : int(ar) + ln]
+                    suf[ns : ns + ln] = t[ar_i : ar_i + ln]
             return torch.cat((head, suf), dim=0)
         p_lim = min(s_old_start, s_new_start)
         p_len = 0
@@ -280,7 +373,35 @@ def install():
             p_len = max(0, p_len - left_ctx)
         e_old_len = s_old_start - p_len
         e_new_len = s_new_start - p_len
-        no_edit = (e_old_len == 0 and e_new_len == 0)
+        if is_single_contiguous:
+            pos_s_vec, valid_s_mask, old_edit_ranges, pos_eold_vec = None, None, None, None
+            total_e_old_len = e_old_len
+        else:
+            pos_s_vec = torch.zeros((s_len,), dtype=torch.long)
+            valid_s_mask = torch.zeros((s_len,), dtype=torch.bool)
+            for ar, br, xr, yr in eq_spans:
+                ar_i, br_i, xr_i, yr_i = int(ar), int(br), int(xr), int(yr)
+                ns = xr_i - s_new_start
+                if ns < 0:
+                    ar_i -= ns
+                    xr_i -= ns
+                    ns = 0
+                ln = min(max(0, br_i - ar_i), max(0, yr_i - xr_i), max(0, s_len - ns))
+                if ln > 0:
+                    pos_s_vec[ns : ns + ln] = torch.arange(ar_i, ar_i + ln, dtype=torch.long)
+                    valid_s_mask[ns : ns + ln] = True
+            old_edit_ranges = [(p_len, s_old_start)] if s_old_start > p_len else []
+            for prev_sp, next_sp in zip(eq_spans, eq_spans[1:]):
+                b_prev, a_next = int(prev_sp[1]), int(next_sp[0])
+                if a_next > b_prev:
+                    old_edit_ranges.append((b_prev, a_next))
+            pos_eold_vec = (
+                torch.cat([torch.arange(a, b, dtype=torch.long) for a, b in old_edit_ranges], dim=0)
+                if old_edit_ranges
+                else torch.zeros((0,), dtype=torch.long)
+            )
+            total_e_old_len = int(pos_eold_vec.numel())
+        no_edit = (total_e_old_len == 0 and e_new_len == 0)
         rmeta = runtime['router_meta']
         bsize = int(rmeta['block_size'])
         layers = runtime['layers']
@@ -317,13 +438,23 @@ def install():
             torch.distributed.all_reduce(t, op=op)
             return t
 
+        def _grp_src0(grp):
+            if grp is not None and hasattr(torch.distributed, 'get_process_group_ranks'):
+                try:
+                    ranks = torch.distributed.get_process_group_ranks(grp)
+                    if ranks:
+                        return int(ranks[0])
+                except Exception:
+                    pass
+            return 0
+
         def _tp_bcast0(t):
             if tp_dev_grp is not None and t.is_cuda:
-                torch.distributed.broadcast(t, src=0, group=tp_dev_grp)
+                torch.distributed.broadcast(t, src=_grp_src0(tp_dev_grp), group=tp_dev_grp)
                 return t
             if tp_cpu_grp is not None:
                 tc = t.detach().cpu()
-                torch.distributed.broadcast(tc, src=0, group=tp_cpu_grp)
+                torch.distributed.broadcast(tc, src=_grp_src0(tp_cpu_grp), group=tp_cpu_grp)
                 return tc.to(t.device)
             if torch.distributed.get_backend() == 'gloo' and t.is_cuda:
                 tc = t.detach().cpu()
@@ -338,16 +469,28 @@ def install():
                 msim, mdiff = 0.0, 0.0
         elif 'router_k_batch' in runtime:
             k_old_list, k_enew_list = [], []
+            k_eold_list = [] if old_edit_ranges is not None else None
             for lid in sel_layers:
                 key_buf, _ = pool.get_kv_buffer(lid)
                 if freq is None:
                     freq = _build_model_inv_freq(runtime['hf_model'], dim, runtime['theta'], key_buf.device)
                     runtime['freq'] = freq
-                k_old_list.append(_align_old_kv(source.kv[lid][0]))
+                raw_ko = source.kv[lid][0]
+                k_old_list.append(_align_old_kv(raw_ko))
+                if k_eold_list is not None:
+                    k_eold_list.append(
+                        torch.cat([raw_ko[a:b] for a, b in old_edit_ranges], dim=0)
+                        if old_edit_ranges
+                        else raw_ko[:0]
+                    )
                 k_enew_list.append(key_buf[loc_enew])
             with torch.no_grad():
                 if tp_world > 1:
-                    res_b = runtime['router_k_batch'](k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim, return_channel_sum=True)
+                    res_b = runtime['router_k_batch'](
+                        k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim,
+                        return_channel_sum=True, pos_s_vec=pos_s_vec, valid_s_mask=valid_s_mask,
+                        k_eold_list=k_eold_list, pos_eold_vec=pos_eold_vec,
+                    )
                     if res_b is not None:
                         z_sum, c_cnt, msim, mdiff = res_b
                         z_sum = _tp_all_reduce(z_sum, torch.distributed.ReduceOp.SUM)
@@ -364,7 +507,11 @@ def install():
                     else:
                         scores = None
                 else:
-                    res_b = runtime['router_k_batch'](k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim, return_stats=True)
+                    res_b = runtime['router_k_batch'](
+                        k_old_list, k_enew_list, p_len, e_old_len, e_new_len, s_len, bsize, freq, dim,
+                        return_stats=True, pos_s_vec=pos_s_vec, valid_s_mask=valid_s_mask,
+                        k_eold_list=k_eold_list, pos_eold_vec=pos_eold_vec,
+                    )
                     if res_b is not None:
                         sc_t, msim, mdiff = res_b
                         scores = sc_t.tolist()
@@ -404,9 +551,11 @@ def install():
             new_meta['repair_token_spans'] = rep_spans
             req._agentkv_plan = plan_edit(source.tokens, new_toks, new_meta, runtime['hybrid'], config, source.message_boundaries, req._agentkv_avail_ckpts)
             r_ms = 0.0 if (tfrac <= 0.0 or no_edit) else (time.perf_counter() - tr0) * 1000.0
-            emit('router_plan', rid=req.rid, router_ms=round(r_ms, 2), n_blocks=n_blk, n_hot=k, hot_blocks=sorted(top_idx), max_sim=round(msim, 4), max_diff=round(mdiff, 4), e_old_len=e_old_len, e_new_len=e_new_len)
+            emit('router_plan', rid=req.rid, router_ms=round(r_ms, 2), n_blocks=n_blk, n_hot=k, hot_blocks=sorted(top_idx), max_sim=round(msim, 4), max_diff=round(mdiff, 4), e_old_len=total_e_old_len, e_new_len=e_new_len)
 
     def next_round(native, req, *args, **kwargs):
+        if getattr(req, '_agentkv_staged', None) is not None:
+            _rollback_staged_splice(runtime.get('scheduler'), req)
         result = native(req, *args, **kwargs)
         source = getattr(req, '_agentkv_source', None)
         if source is None:
@@ -424,6 +573,7 @@ def install():
             scheduler = runtime['scheduler']
             pool = scheduler.token_to_kv_pool_allocator.get_kvcache()
             assert scheduler.token_to_kv_pool_allocator.page_size == 1
+            prev_prefix = req.prefix_indices
             loc = alloc_token_slots(scheduler.tree_cache, span.new_end-span.new_start)
             dim = runtime['dim']
             freq = runtime.get('freq')
@@ -449,10 +599,10 @@ def install():
                         val_v = (val_v.float() + wv).to(val_v.dtype)
                 key[loc] = rot_k
                 value[loc] = val_v
-            req.prefix_indices = loc if len(req.prefix_indices) == 0 else torch.cat((req.prefix_indices.to(loc.device), loc))
+            req.prefix_indices = loc if len(prev_prefix) == 0 else torch.cat((prev_prefix.to(loc.device), loc))
             req._agentkv_pending = span
-            req._agentkv_done.add(span.new_start)
-            emit('splice', rid=req.rid, tokens=len(loc), shift=span.shift, new_start=span.new_start)
+            req._agentkv_staged = (span, loc, prev_prefix)
+            tracked_reqs[id(req)] = req
             break
         return result
 
@@ -477,6 +627,15 @@ def install():
                     if span.new_start > start:
                         boundary = min(boundary, span.new_start)
         original = adder.rem_chunk_tokens
+        if original is None:
+            limit = boundary - start
+            if limit <= 0 or boundary >= len(req.full_untruncated_fill_ids):
+                return native(adder, req, *args, **kwargs)
+            adder.rem_chunk_tokens = limit
+            try:
+                return native(adder, req, *args, **kwargs)
+            finally:
+                adder.rem_chunk_tokens = None
         limit = min(original, boundary-start)
         if limit <= 0:
             return native(adder, req, *args, **kwargs)
@@ -493,6 +652,12 @@ def install():
         result = native(batch)
         store.bind(batch.reqs)
         for req in batch.reqs:
+            staged = getattr(req, '_agentkv_staged', None)
+            if staged is not None:
+                st_span, st_loc, _ = staged
+                req._agentkv_staged = None
+                req._agentkv_done.add(st_span.new_start)
+                emit('splice', rid=req.rid, tokens=len(st_loc), shift=st_span.shift, new_start=st_span.new_start)
             span = getattr(req, '_agentkv_pending', None)
             if span is not None:
                 if runtime['hybrid']:
@@ -503,6 +668,7 @@ def install():
                         batch.mamba_clear_indices = keep_clr if keep_clr.numel() > 0 else None
                     cap_s = getattr(req, '_agentkv_capture', None)
                     eff_mode = 'none' if (span.old_start == 0 and span.new_start == 0) else config.transport_mode
+                    mig_mode = 'none' if (config.transport_mode == 'frozen' and eff_mode == 'none') else config.transport_mode
                     for layer_id, history in req._agentkv_source.scalar.items():
                         cache = batch.req_to_token_pool.mamba2_layer_cache(layer_id)
                         if cap_s is not None:
@@ -526,7 +692,7 @@ def install():
                             eff_old_end = min(span.old_end, len(cap_s.tokens) - span.shift)
                             if eff_old_end > span.old_start:
                                 dhist.migrate_cold_span(history, span.old_start, eff_old_end, span.shift,
-                                                        mode=config.transport_mode, entry_state=entry_st, entry_conv=entry_cv)
+                                                        mode=mig_mode, entry_state=entry_st, entry_conv=entry_cv)
                     emit('transport', rid=req.rid, new_start=span.new_start, verified=bool(config.scalar_verify), layers=len(req._agentkv_source.scalar))
                 req._agentkv_pending = None
             emit('prefill', rid=req.rid, tokens=req.extend_range.length)
@@ -621,17 +787,44 @@ def install():
                             if w_dict:
                                 req._agentkv_wiener[cand.new_start] = w_dict
                             emit('pdrc_relocate', rid=req.rid, new_start=cand.new_start, tokens=cand_len, drift=round(drift, 4))
+            if source is not None:
+                still_needs = (
+                    getattr(req, '_agentkv_need_route', False)
+                    or getattr(req, '_agentkv_pending', None) is not None
+                    or getattr(req, '_agentkv_staged', None) is not None
+                    or any(
+                        sp.new_start not in req._agentkv_done and sp.new_start >= req.extend_range.end
+                        for sp in req._agentkv_plan.relocations
+                    )
+                )
+                if not still_needs:
+                    req._agentkv_expected_src = source
+                    _release_source(req)
+                    req._agentkv_source = None
+                    tracked_reqs.pop(id(req), None)
             session = getattr(req, '_agentkv_capture', None)
             if session is None or session.complete:
                 continue
             if getattr(req, '_agentkv_save_as', None):
                 if req.extend_range.end >= len(session.tokens):
                     end = len(session.tokens)
-                    prev_s = store.sessions.get(req._agentkv_save_as)
-                    if prev_s is not None and prev_s is getattr(req, '_agentkv_source', None):
-                        store.sessions.pop(req._agentkv_save_as, None)
-                        prev_s.kv.clear()
-                        req._agentkv_source = None
+                    save_key = req._agentkv_save_as
+                    expected_src = getattr(req, '_agentkv_expected_src', None) or getattr(req, '_agentkv_source', None)
+                    expected_gen = getattr(req, '_agentkv_source_gen', -1)
+                    cur_s = store.sessions.get(save_key)
+                    if (
+                        session.is_auto
+                        and expected_src is not None
+                        and cur_s is not None
+                        and (cur_s is not expected_src or cur_s.generation != expected_gen)
+                    ):
+                        save_key = _next_auto_key()
+                        req._agentkv_save_as = save_key
+                        cur_s = store.sessions.get(save_key)
+                    if cur_s is not None and cur_s.active_readers == 0:
+                        store.sessions.pop(save_key, None)
+                        session.generation = max(session.generation, cur_s.generation + 1)
+                        cur_s.retire()
                     all_loc = batch.req_to_token_pool.req_to_token[req.req_pool_idx, 0:end].long()
                     for layer_id in runtime['layers']:
                         key, value = pool.get_kv_buffer(layer_id)
@@ -640,7 +833,7 @@ def install():
                             store.copier.copy(dest[0:end], src[all_loc])
                     store.copier.synchronize()
                     session.complete = True
-                    store.put(req._agentkv_save_as, session)
+                    store.put(save_key, session)
             else:
                 end = min(req.extend_range.end, len(session.tokens))
                 start = len(req.prefix_indices)
@@ -683,9 +876,27 @@ def install():
                      n_ckpts=n_ck)
         return native(processor, batch, result)
 
+    def get_new_batch_prefill_hook(native, scheduler, *args, **kwargs):
+        bind_scheduler(scheduler)
+        batch = native(scheduler, *args, **kwargs)
+        admitted = set(batch.reqs) if (batch is not None and getattr(batch, 'reqs', None)) else set()
+        _sweep_tracked(scheduler, admitted_reqs=admitted)
+        return batch
+
+    def abort_hook(native, scheduler, *args, **kwargs):
+        bind_scheduler(scheduler)
+        res = native(scheduler, *args, **kwargs)
+        _sweep_tracked(scheduler, admitted_reqs=None)
+        return res
+
     def flush(native, scheduler, *args, **kwargs):
         bind_scheduler(scheduler)
         store.copier.synchronize()
+        for _, req in list(tracked_reqs.items()):
+            _rollback_staged_splice(scheduler, req)
+            _release_source(req)
+            req._agentkv_source = None
+        tracked_reqs.clear()
         result = native(scheduler, *args, **kwargs)
         if result:
             store.clear()
@@ -696,8 +907,16 @@ def install():
     wrap(Req, 'init_next_round_input', next_round)
     wrap(PrefillAdder, 'add_one_req', add)
     wrap(PrefillAdder, 'add_chunked_req', add)
+    if hasattr(Scheduler, 'get_new_batch_prefill'):
+        wrap(Scheduler, 'get_new_batch_prefill', get_new_batch_prefill_hook)
+    if hasattr(Scheduler, 'abort_request'):
+        wrap(Scheduler, 'abort_request', abort_hook)
     wrap(ScheduleBatch, 'prepare_for_extend', prepare)
     wrap(SchedulerBatchResultProcessor, 'process_batch_result_prefill', completed)
     wrap(Scheduler, 'flush_cache', flush)
-    if os.getenv('AGENTKV_MODEL') == 'hybrid':
-        install_states(store)
+    if os.getenv('AGENTKV_MODEL') != 'dense':
+        try:
+            install_states(store)
+        except ImportError:
+            if os.getenv('AGENTKV_MODEL') == 'hybrid':
+                raise

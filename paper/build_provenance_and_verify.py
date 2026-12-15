@@ -17,8 +17,12 @@ import math
 from pathlib import Path
 import random
 import statistics
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import collect_server_provenance as csp
 RES = ROOT / "results"
 PR = RES / "per_request"
 
@@ -777,6 +781,7 @@ def build_stage3_isoquality_and_attribution() -> dict:
 
     return {
         "protocol": "Same-machine A800-80GB live SGLang 0.5.17, stride=256, side_device=pinned_cpu, separate task reporting (0 macro-average masking)",
+        "frontier_selection_semantics": "post_hoc_evaluated_pareto_frontier_on_fixed_rho_grid_not_online_unlabeled_budget_selector",
         "iso_quality_qwen35_9b": iso_qwen,
         "iso_quality_llama31_8b": iso_llama,
         "iso_quality_fastest_operating_points": iso_frontiers,
@@ -792,27 +797,104 @@ def build_stage3_isoquality_and_attribution() -> dict:
     }
 
 
+def _indep_block_recomp_pct(blocks: list[int], splice_spans: list[list[int]], pref_len: int, s_len: int, block_size: int = 256) -> float:
+    if not blocks:
+        return 0.0
+    tot_tok, cold_tok = 0, 0
+    for b in blocks:
+        ba = pref_len + int(b) * block_size
+        be = pref_len + min(s_len, (int(b) + 1) * block_size)
+        if be <= ba:
+            continue
+        tot_tok += (be - ba)
+        for ns, ln, _sh in splice_spans:
+            sa, se = int(ns), int(ns) + int(ln)
+            cold_tok += max(0, min(be, se) - max(ba, sa))
+    return round(max(0.0, 1.0 - cold_tok / max(1, tot_tok)) * 100.0, 2)
+
+
 def build_stage4_clm_live_provenance() -> dict:
     s4_root = RES / "stage4_clm_live_a800"
+    mf_s4 = load_json("stage4_clm_live_a800/manifest.json")
     live_9b = load_json("stage4_clm_live_a800/g0_livecb_qwen35_9b/summary_live_cb_qwen35_9b.json")
     live_27b = load_json("stage4_clm_live_a800/g2_livecb_qwen36_27b/summary_live_cb_qwen36_27b.json")
     mir_9b = load_json("stage4_clm_live_a800/g3_mirror_qwen35_9b/summary_paired_clm_qwen35_9b.json")
     mir_27b = load_json("stage4_clm_live_a800/g4_mirror_qwen36_27b/summary_paired_clm_qwen36_27b.json")
 
-    # 1. Independently verify 0.0 B persistent GPU side-cache across all plugin requests.jsonl
+    # 1. Fail-closed verification of 0.0 B persistent GPU side-cache & raw-event condensation
     checked_saved_reqs = 0
+    verified_raw_streams = 0
     for rfile in sorted(s4_root.rglob("*.requests.jsonl")):
+        rel_req = str(rfile.relative_to(s4_root))
+        raw_sibling = rfile.with_name(rfile.name.replace(".requests.jsonl", ".raw_events.jsonl"))
+        if raw_sibling.exists():
+            raw_bytes = raw_sibling.read_bytes()
+            if rel_req in mf_s4 and "raw_sha256_16" in mf_s4[rel_req]:
+                assert hashlib.sha256(raw_bytes).hexdigest()[:16] == mf_s4[rel_req]["raw_sha256_16"]
+            cond_bytes, _ = csp.condense_event_bytes(raw_bytes)
+            assert cond_bytes == rfile.read_bytes(), f"Raw-to-condensed mismatch on {rfile}"
+            verified_raw_streams += 1
         for line in rfile.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             obj = json.loads(line)
-            if "gpu_kv_bytes" in obj or "gpu_gdn_bytes" in obj:
-                assert int(obj.get("gpu_kv_bytes", 0)) == 0, f"Non-zero gpu_kv_bytes in {rfile}: {obj}"
-                assert int(obj.get("gpu_gdn_bytes", 0)) == 0, f"Non-zero gpu_gdn_bytes in {rfile}: {obj}"
+            if "saved_tokens" in obj or "gpu_kv_bytes" in obj or "gpu_gdn_bytes" in obj:
+                assert "gpu_kv_bytes" in obj and "gpu_gdn_bytes" in obj, f"Missing GPU byte fields in {rfile}: {obj}"
+                assert int(obj["gpu_kv_bytes"]) == 0, f"Non-zero gpu_kv_bytes in {rfile}: {obj}"
+                assert int(obj["gpu_gdn_bytes"]) == 0, f"Non-zero gpu_gdn_bytes in {rfile}: {obj}"
                 checked_saved_reqs += 1
     assert checked_saved_reqs > 0
 
-    # 2. Independently recompute paired mirror EM and P50 TTFT from raw rows_mirror_*.json
+    # 2. Three-way per-episode closure (harness n_lm_calls == proxy_calls == captured calls == paired replay)
+    closed_loop_episodes_verified = 0
+    replay_calls_verified = 0
+    for sub, mlabel, lsum in [
+        ("g0_livecb_qwen35_9b", "qwen35_9b", live_9b),
+        ("g2_livecb_qwen36_27b", "qwen36_27b", live_27b),
+    ]:
+        stock_calls = None
+        for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
+            eps = load_json(f"stage4_clm_live_a800/{sub}/rows_livecb_episodes_{mlabel}_{mode_k}.json")
+            calls = load_json(f"stage4_clm_live_a800/{sub}/rows_livecb_calls_{mlabel}_{mode_k}.json")
+            assert len(eps) == 6, f"Expected 6 episodes in {sub}/{mode_k}, got {len(eps)}"
+            by_task = {}
+            for c in calls:
+                by_task.setdefault(c.get("task") or c["episode_id"], []).append(c)
+            for ep in eps:
+                assert int(ep["n_lm_calls"]) == int(ep["proxy_calls"]), (
+                    f"Harness/proxy call count mismatch in {sub}/{mode_k}/{ep['task']}: {ep['n_lm_calls']} != {ep['proxy_calls']}"
+                )
+                tcalls = by_task.get(ep["task"], [])
+                assert len(tcalls) == int(ep["n_lm_calls"]), (
+                    f"Captured call rows mismatch in {sub}/{mode_k}/{ep['task']}: {len(tcalls)} != {ep['n_lm_calls']}"
+                )
+                assert [int(x["call_idx"]) for x in tcalls] == list(range(len(tcalls))), (
+                    f"Non-sequential call_idx order in {sub}/{mode_k}/{ep['task']}"
+                )
+                closed_loop_episodes_verified += 1
+            assert sum(int(ep["n_lm_calls"]) for ep in eps) == len(calls)
+            if mode_k == "stock_radix":
+                stock_calls = calls
+        assert stock_calls is not None
+        exp_sig = [((c.get("task") or c["episode_id"]), int(c["call_idx"]), c["req_sha16"]) for c in stock_calls]
+        exp_post_t0 = len(stock_calls) - 6
+        for rmode in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
+            rep = load_json(f"stage4_clm_live_a800/{sub}/rows_livecb_replay_{mlabel}_{rmode}.json")
+            assert len(rep) == len(stock_calls), f"Replay count mismatch in {sub}/{rmode}: {len(rep)} != {len(stock_calls)}"
+            got_sig = [(r["task"], int(r["call_idx"]), r["req_sha16"]) for r in rep]
+            assert got_sig == exp_sig, f"Replay sequence/digest mismatch in {sub}/{rmode}"
+            post_rows = [r for r in rep if int(r["call_idx"]) >= 1]
+            assert len(post_rows) == exp_post_t0
+            rsum = lsum["paired_trajectory_replay"][rmode]
+            assert int(rsum["n_post_t0_turns"]) == exp_post_t0
+            fam_sum = sum(int(fd["n_post_t0_turns"]) for fd in rsum["by_family"].values())
+            assert fam_sum == exp_post_t0, f"by_family post-T0 count mismatch in {sub}/{rmode}: {fam_sum} != {exp_post_t0}"
+            calc_uncached = sum(max(0, int(r["prompt_tokens"]) - int(r.get("cached_tokens", 0))) for r in post_rows)
+            assert int(rsum["sum_uncached_prompt_tokens"]) == calc_uncached
+            replay_calls_verified += len(rep)
+    assert closed_loop_episodes_verified == 36
+
+    # 3. Independently recompute paired mirror EM and P50 TTFT from raw rows_mirror_*.json
     mirror_verified = 0
     for sub, mlabel, msum in [
         ("g3_mirror_qwen35_9b", "qwen35_9b", mir_9b),
@@ -859,6 +941,9 @@ def build_stage4_clm_live_provenance() -> dict:
             "on live SGLang 0.5.17 A800-80GB across Hybrid Qwen3.5-9B and 48-layer Qwen3.6-27B"
         ),
         "verified_zero_gpu_side_cache_saves": checked_saved_reqs,
+        "verified_raw_event_streams": verified_raw_streams,
+        "verified_three_way_closed_loop_episodes": closed_loop_episodes_verified,
+        "verified_paired_replay_calls": replay_calls_verified,
         "verified_paired_mirror_rows": mirror_verified,
         "official_scr_27b_side_buffer_reference_gib": 21.97,
         "agentkv_persistent_gpu_side_cache_gib": 0.0,
@@ -1050,38 +1135,102 @@ def main():
     if (RES / "oracle_hop12_a800").exists():
         h12_root = RES / "oracle_hop12_a800"
         mf_h12 = load_json("oracle_hop12_a800/manifest.json")
-        assert len(mf_h12) == 78
+        assert len(mf_h12) == 90, f"Expected 90 files in oracle_hop12_a800/manifest.json, got {len(mf_h12)}"
         verified_isolation_rows = 0
+        verified_equal_budget_pairs = 0
+        verified_event_matched_rows = 0
         zero_gpu_saves = 0
         models_out = {}
+        plugin_modes = (
+            "oracle_none_scr",
+            "oracle_hop1_only",
+            "oracle_hop2_only",
+            "oracle_hop1_plus_rand",
+            "oracle_hop1_and_hop2",
+            "live_shallow_l0_15",
+            "live_zpak_lc0_15",
+            "live_zpak_lc32_15",
+        )
         for sub, mname in [
             ("g0_qwen35_9b", "Qwen3.5-9B"),
             ("g2_llama31_8b", "Llama-3.1-8B-Instruct"),
             ("g3_qwen36_27b", "Qwen3.6-27B"),
         ]:
             models_out[mname] = load_json(f"oracle_hop12_a800/{sub}/summary_hop12_{mname}.json")["suites"]
+            raw_p = h12_root / sub / f"hop12_akv_{mname}.metrics.raw_events.jsonl"
             req_p = h12_root / sub / f"hop12_akv_{mname}.metrics.requests.jsonl"
+            assert raw_p.exists() and req_p.exists(), f"Missing Oracle raw/condensed event stream for {mname}"
+            raw_bytes = raw_p.read_bytes()
+            req_rel_key = f"{sub}/hop12_akv_{mname}.metrics.requests.jsonl"
+            assert hashlib.sha256(raw_bytes).hexdigest()[:16] == mf_h12[req_rel_key]["raw_sha256_16"]
+            cond_bytes, _ = csp.condense_event_bytes(raw_bytes)
+            assert cond_bytes == req_p.read_bytes(), f"Oracle raw-to-condensed mismatch for {mname}"
+
+            ev_by_rid = {}
             for line in req_p.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
                 ev = json.loads(line)
-                if "saved_tokens" in ev:
-                    assert ev.get("gpu_kv_bytes", 0) == 0 and ev.get("gpu_gdn_bytes", 0) == 0
+                if "saved_tokens" in ev or "gpu_kv_bytes" in ev or "gpu_gdn_bytes" in ev:
+                    assert "gpu_kv_bytes" in ev and "gpu_gdn_bytes" in ev, f"Missing GPU fields in {req_p}: {ev}"
+                    assert int(ev["gpu_kv_bytes"]) == 0 and int(ev["gpu_gdn_bytes"]) == 0
                     zero_gpu_saves += 1
-            for sname in ("B1_code_2hop", "B2_matrix_2hop"):
-                for r in load_json(f"oracle_hop12_a800/{sub}/rows_{mname}_{sname}_oracle_hop1_only.json"):
-                    assert r["hop1_recomp_pct"] == 100.0 and r["hop2_recomp_pct"] == 0.0
-                    verified_isolation_rows += 1
-                for r in load_json(f"oracle_hop12_a800/{sub}/rows_{mname}_{sname}_oracle_hop2_only.json"):
-                    assert r["hop1_recomp_pct"] == 0.0 and r["hop2_recomp_pct"] == 100.0
-                    verified_isolation_rows += 1
-                for r in load_json(f"oracle_hop12_a800/{sub}/rows_{mname}_{sname}_oracle_hop1_and_hop2.json"):
-                    assert r["hop1_recomp_pct"] == 100.0 and r["hop2_recomp_pct"] == 100.0
-                    verified_isolation_rows += 1
-        assert verified_isolation_rows == 360
+                if "rid" in ev and "splice_spans" in ev:
+                    ev_by_rid[ev["rid"]] = ev
+
+            for sname in ("B1_code_2hop", "B2_matrix_2hop", "A_m1_official"):
+                by_mode_rows = {}
+                for mk in plugin_modes:
+                    mrows = load_json(f"oracle_hop12_a800/{sub}/rows_{mname}_{sname}_{mk}.json")
+                    assert len(mrows) == 20
+                    by_mode_rows[mk] = mrows
+                    for r in mrows:
+                        assert r["erid"] in ev_by_rid, f"Missing server event for {r['erid']}"
+                        sp_spans = ev_by_rid[r["erid"]]["splice_spans"]
+                        assert sp_spans == r["splice_spans"], f"Splice span mismatch on {r['erid']}"
+                        sp_tok = sum(int(sp[1]) for sp in sp_spans)
+                        calc_real = round(max(0.0, 1.0 - sp_tok / max(1, int(r["s_len"]))) * 100.0, 2)
+                        calc_h1 = _indep_block_recomp_pct(r["gt_hop1"], sp_spans, int(r["pref_len"]), int(r["s_len"]))
+                        calc_h2 = _indep_block_recomp_pct(r["gt_hop2"], sp_spans, int(r["pref_len"]), int(r["s_len"]))
+                        calc_pl = _indep_block_recomp_pct(r["gt_placebo"], sp_spans, int(r["pref_len"]), int(r["s_len"]))
+                        assert calc_real == r["realized_recomp_pct"], (r["erid"], calc_real, r["realized_recomp_pct"])
+                        assert calc_h1 == r["hop1_recomp_pct"], (r["erid"], calc_h1, r["hop1_recomp_pct"])
+                        assert calc_h2 == r["hop2_recomp_pct"], (r["erid"], calc_h2, r["hop2_recomp_pct"])
+                        assert calc_pl == r["placebo_recomp_pct"], (r["erid"], calc_pl, r["placebo_recomp_pct"])
+                        verified_event_matched_rows += 1
+                        if sname != "A_m1_official":
+                            if mk == "oracle_none_scr":
+                                assert calc_h1 == 0.0 and calc_h2 == 0.0
+                            elif mk == "oracle_hop1_only":
+                                assert calc_h1 == 100.0 and calc_h2 == 0.0
+                                verified_isolation_rows += 1
+                            elif mk == "oracle_hop2_only":
+                                assert calc_h1 == 0.0 and calc_h2 == 100.0
+                                verified_isolation_rows += 1
+                            elif mk == "oracle_hop1_plus_rand":
+                                assert calc_h1 == 100.0 and calc_h2 == 0.0 and calc_pl == 100.0
+                                verified_isolation_rows += 1
+                            elif mk == "oracle_hop1_and_hop2":
+                                assert calc_h1 == 100.0 and calc_h2 == 100.0
+                                verified_isolation_rows += 1
+                if sname != "A_m1_official":
+                    for r_pl, r_bo in zip(by_mode_rows["oracle_hop1_plus_rand"], by_mode_rows["oracle_hop1_and_hop2"]):
+                        assert abs(r_pl["realized_recomp_pct"] - r_bo["realized_recomp_pct"]) <= 0.05
+                        verified_equal_budget_pairs += 1
+        assert verified_event_matched_rows == 1440
+        assert verified_isolation_rows == 480
+        assert verified_equal_budget_pairs == 120
         assert zero_gpu_saves == 180
         master["oracle_hop12_causal_and_gate"] = {
-            "protocol": "4-level Oracle Hop-1 vs. Hop-2 causal repair ablation + live router comparison on A800 SGLang 0.5.17 (pinned_cpu, stride=256, gdn_none)",
+            "protocol": (
+                "5-level equal-budget Oracle Hop-1 vs. Hop-2 causal repair ablation (incl. oracle_hop1_plus_rand "
+                "equal-budget placebo & path/index-decoupled B1/B2) + live router comparison on A800 SGLang 0.5.17 "
+                "(pinned_cpu, stride=256, gdn_none)"
+            ),
             "manifest_files": len(mf_h12),
+            "verified_event_matched_rows": verified_event_matched_rows,
             "verified_isolation_rows": verified_isolation_rows,
+            "verified_equal_budget_pairs": verified_equal_budget_pairs,
             "verified_zero_gpu_side_cache_saves": zero_gpu_saves,
             "models": models_out,
         }

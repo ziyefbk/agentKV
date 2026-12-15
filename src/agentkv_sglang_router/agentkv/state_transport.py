@@ -59,29 +59,48 @@ class LayerHistory:
     total: torch.Tensor = None
     copier: object = None
     beta_total: torch.Tensor = None
+    beta_cumulative: torch.Tensor = None
     checkpoint_betas: dict = field(default_factory=dict)
     operators: dict = field(default_factory=dict)
 
-    def capture(self, start, keys, beta, stride):
-        # Preserve exact coverage even when native forwards split a stride block.
+    def capture(self, start, keys, beta, stride, extra_splits=()):
+        # Partition [start, stop) across ALL candidate checkpoint boundaries:
+        # absolute stride grid (when start % 64 == 0) or relative 64-aligned stride grid
+        # (when start % 64 != 0), plus any explicit message boundaries inside (start, stop).
         stop = start + len(keys)
-        position = start
-        while position < stop:
-            count = (stop - position) // stride if position % stride == 0 else 0
-            if count:
-                size = count * stride
-                matrices = block_wy_blocks(keys[position-start:position-start+size],
-                                           beta[position-start:position-start+size], stride)
+        if stop <= start:
+            return
+        if start % 64 == 0:
+            pts = set(range((start // stride + 1) * stride, stop, stride))
+        else:
+            pts = set(range(start + stride, stop, stride))
+        if extra_splits:
+            pts.update(int(p) for p in extra_splits if start < int(p) < stop)
+        cuts = sorted(pts) + [stop]
+        intervals = list(zip([start] + cuts[:-1], cuts))
+        idx = 0
+        while idx < len(intervals):
+            a0, b0 = intervals[idx]
+            if b0 - a0 == stride:
+                run = 1
+                while idx + run < len(intervals):
+                    aj, bj = intervals[idx + run]
+                    if aj == a0 + run * stride and bj - aj == stride:
+                        run += 1
+                    else:
+                        break
+                size = run * stride
+                matrices = block_wy_blocks(keys[a0 - start : a0 - start + size],
+                                           beta[a0 - start : a0 - start + size], stride)
                 stored = snapshot(matrices.bfloat16(), self.copier, clone=False)
-                for index in range(count):
-                    end = position + stride
-                    self.operators[position] = (end, stored[index])
-                    position = end
+                for k_i in range(run):
+                    pos_k = a0 + k_i * stride
+                    self.operators[pos_k] = (pos_k + stride, stored[k_i])
+                idx += run
             else:
-                end = min(stop, (position // stride + 1) * stride)
-                matrix = block_wy(keys[position-start:end-start], beta[position-start:end-start])
-                self.operators[position] = (end, snapshot(matrix.bfloat16(), self.copier, clone=False))
-                position = end
+                matrix = block_wy(keys[a0 - start : b0 - start], beta[a0 - start : b0 - start])
+                self.operators[a0] = (b0, snapshot(matrix.bfloat16(), self.copier, clone=False))
+                idx += 1
 
     @classmethod
     def create(cls, tokens, heads, device, mode='scalar'):
@@ -178,8 +197,13 @@ class LayerHistory:
                         self.operators[npos] = (nend, mat)
         use_diff = mode in ('scalar', 'meanfield', 'block_wy') and old_start in src_history.checkpoints
         es, ec = entry_state, entry_conv
-        if use_diff and (es is None or ec is None) and new_start in self.checkpoints:
+        if (use_diff or mode == 'frozen') and (es is None or ec is None) and new_start in self.checkpoints:
             es, ec = self.checkpoints[new_start]
+        frozen_es_snap = (
+            snapshot(es.to(torch.bfloat16), self.copier, clone=False)
+            if (mode == 'frozen' and es is not None)
+            else None
+        )
         for opos in sorted(src_history.checkpoints):
             if old_start < opos <= old_end:
                 npos = opos + shift
@@ -193,6 +217,8 @@ class LayerHistory:
                         snapshot(st_i.to(torch.bfloat16), self.copier, clone=False),
                         snapshot(cv_i, self.copier, clone=False),
                     )
+                elif frozen_es_snap is not None:
+                    self.checkpoints[npos] = (frozen_es_snap, src_history.checkpoints[opos][1])
                 else:
                     self.checkpoints[npos] = src_history.checkpoints[opos]
         self.end = max(self.end, max(0, new_end))
@@ -302,7 +328,8 @@ def install(store):
             if mode == 'block_wy':
                 from sglang.kernels.ops.attention.fla.l2norm import l2norm_fwd
                 row_keys = k.reshape(-1, *k.shape[-2:])[offsets[i]:offsets[i+1]].contiguous()
-                history.capture(start, l2norm_fwd(row_keys), row_beta, store.config.stride)
+                history.capture(start, l2norm_fwd(row_keys), row_beta, store.config.stride,
+                                extra_splits=session_boundaries[slot])
             if start == 0:
                 history.checkpoint(0, torch.zeros_like(cache.temporal[slot]), torch.zeros_like(cache.conv[0][slot]))
             cumulative = history.append(start, g.reshape(-1, g.shape[-1])[offsets[i]:offsets[i+1]], row_beta)

@@ -71,35 +71,44 @@
       "post_t0_mean_ttft_ms": 1314.75,
       "sum_ttft_ms": 71431.57,
       "sum_prompt_tokens": 463476,
+      "sum_cached_tokens": 0,
+      "sum_uncached_prompt_tokens": 463476,
       "sum_splice_tokens": 0,
       "sum_prefill_tokens": 0,
-      "sum_cached_tokens": 0,
       "n_middle_edits": 0,
       "n_prefix_only": 0,
       "max_gpu_kv_bytes": 0,
       "max_gpu_gdn_bytes": 0,
-      "post_t0_speedup_vs_stock": 1.0,
-      "total_ttft_speedup_vs_stock": 1.0,
       "by_family": {
         "needle-retention": {
           "n_post_t0_turns": 21,
-          "p50_ttft_ms": 1782.32,
-          "mean_ttft_ms": 1791.18,
+          "post_t0_p50_ttft_ms": 1782.32,
+          "sum_post_t0_ttft_ms": 37614.86,
           "sum_prompt_tokens": 206729,
+          "sum_cached_tokens": 0,
+          "sum_uncached_prompt_tokens": 206729,
           "sum_splice_tokens": 0,
           "sum_prefill_tokens": 0,
-          "p50_speedup_vs_stock": 1.0
+          "n_middle_edits": 0,
+          "n_prefix_only": 0,
+          "post_t0_p50_speedup_vs_stock": 1.0
         },
         "sudoku-sketchpad": {
           "n_post_t0_turns": 24,
-          "p50_ttft_ms": 810.4,
-          "mean_ttft_ms": 897.86,
+          "post_t0_p50_ttft_ms": 810.4,
+          "sum_post_t0_ttft_ms": 21548.69,
           "sum_prompt_tokens": 256747,
+          "sum_cached_tokens": 0,
+          "sum_uncached_prompt_tokens": 256747,
           "sum_splice_tokens": 0,
           "sum_prefill_tokens": 0,
-          "p50_speedup_vs_stock": 1.0
+          "n_middle_edits": 0,
+          "n_prefix_only": 0,
+          "post_t0_p50_speedup_vs_stock": 1.0
         }
-      }
+      },
+      "post_t0_speedup_vs_stock": 1.0,
+      "total_ttft_speedup_vs_stock": 1.0
     },
     "scr_auto_0": {
       "n_total_turns": 51,
@@ -109,39 +118,54 @@
       "post_t0_mean_ttft_ms": 1523.36,
       "sum_ttft_ms": 83296.32,
       "sum_prompt_tokens": 463476,
+      "sum_cached_tokens": 0,
+      "sum_uncached_prompt_tokens": 463476,
       "sum_splice_tokens": 298440,
       "sum_prefill_tokens": 165036,
-      "sum_cached_tokens": 0,
       "n_middle_edits": 21,
       "n_prefix_only": 24,
       "max_gpu_kv_bytes": 0,
       "max_gpu_gdn_bytes": 0,
+      "by_family": {
+        "needle-retention": {
+          "n_post_t0_turns": 21,
+          "post_t0_p50_ttft_ms": 2021.7,
+          "sum_post_t0_ttft_ms": 46826.92,
+          "sum_prompt_tokens": 206729,
+          "sum_cached_tokens": 0,
+          "sum_uncached_prompt_tokens": 206729,
+          "sum_splice_tokens": 76032,
+          "sum_prefill_tokens": 130697,
+          "n_middle_edits": 0,
+          "n_prefix_only": 21,
+          "post_t0_p50_speedup_vs_stock": 0.88
+        },
+        "sudoku-sketchpad": {
+          "n_post_t0_turns": 24,
+          "post_t0_p50_ttft_ms": 813.51,
+          "sum_post_t0_ttft_ms": 21724.48,
+          "sum_prompt_tokens": 256747,
+          "sum_cached_tokens": 0,
+          "sum_uncached_prompt_tokens": 256747,
+          "sum_splice_tokens": 222408,
+          "sum_prefill_tokens": 34339,
+          "n_middle_edits": 21,
+          "n_prefix_only": 3,
+          "post_t0_p50_speedup_vs_stock": 1.0
+        }
+      },
       "post_t0_speedup_vs_stock": 0.89,
       "total_ttft_speedup_vs_stock": 0.86,
+      "prefill_reduction_vs_total_prompt_pct": 64.39,
+      "prefill_reduction_vs_stock_uncached_pct": 64.39,
       "post_t0_speedup_ci95": [
         0.79,
         1.37
       ],
-      "by_family": {
-        "needle-retention": {
-          "n_post_t0_turns": 21,
-          "p50_ttft_ms": 2021.7,
-          "mean_ttft_ms": 2229.85,
-          "sum_prompt_tokens": 206729,
-          "sum_splice_tokens": 76032,
-          "sum_prefill_tokens": 130697,
-          "p50_speedup_vs_stock": 0.88
-        },
-        "sudoku-sketchpad": {
-          "n_post_t0_turns": 24,
-          "p50_ttft_ms": 813.51,
-          "mean_ttft_ms": 905.19,
-          "sum_prompt_tokens": 256747,
-          "sum_splice_tokens": 222408,
-          "sum_prefill_tokens": 34339,
-          "p50_speedup_vs_stock": 1.0
-        }
-      }
+      "post_t0_speedup_episode_ci95": [
+        0.79,
+        1.0
+      ]
     },
     "agentkv_auto_15": {
       "n_total_turns": 51,
@@ -151,39 +175,54 @@
       "post_t0_mean_ttft_ms": 1649.67,
       "sum_ttft_ms": 87900.95,
       "sum_prompt_tokens": 463476,
+      "sum_cached_tokens": 0,
+      "sum_uncached_prompt_tokens": 463476,
       "sum_splice_tokens": 291512,
       "sum_prefill_tokens": 171964,
-      "sum_cached_tokens": 0,
       "n_middle_edits": 21,
       "n_prefix_only": 24,
       "max_gpu_kv_bytes": 0,
       "max_gpu_gdn_bytes": 0,
+      "by_family": {
+        "needle-retention": {
+          "n_post_t0_turns": 21,
+          "post_t0_p50_ttft_ms": 2043.47,
+          "sum_post_t0_ttft_ms": 49043.94,
+          "sum_prompt_tokens": 206729,
+          "sum_cached_tokens": 0,
+          "sum_uncached_prompt_tokens": 206729,
+          "sum_splice_tokens": 76032,
+          "sum_prefill_tokens": 130697,
+          "n_middle_edits": 0,
+          "n_prefix_only": 21,
+          "post_t0_p50_speedup_vs_stock": 0.87
+        },
+        "sudoku-sketchpad": {
+          "n_post_t0_turns": 24,
+          "post_t0_p50_ttft_ms": 975.0,
+          "sum_post_t0_ttft_ms": 25191.25,
+          "sum_prompt_tokens": 256747,
+          "sum_cached_tokens": 0,
+          "sum_uncached_prompt_tokens": 256747,
+          "sum_splice_tokens": 215480,
+          "sum_prefill_tokens": 41267,
+          "n_middle_edits": 21,
+          "n_prefix_only": 3,
+          "post_t0_p50_speedup_vs_stock": 0.83
+        }
+      },
       "post_t0_speedup_vs_stock": 0.88,
       "total_ttft_speedup_vs_stock": 0.81,
+      "prefill_reduction_vs_total_prompt_pct": 62.9,
+      "prefill_reduction_vs_stock_uncached_pct": 62.9,
       "post_t0_speedup_ci95": [
         0.76,
         1.08
       ],
-      "by_family": {
-        "needle-retention": {
-          "n_post_t0_turns": 21,
-          "p50_ttft_ms": 2043.47,
-          "mean_ttft_ms": 2335.43,
-          "sum_prompt_tokens": 206729,
-          "sum_splice_tokens": 76032,
-          "sum_prefill_tokens": 130697,
-          "p50_speedup_vs_stock": 0.87
-        },
-        "sudoku-sketchpad": {
-          "n_post_t0_turns": 24,
-          "p50_ttft_ms": 975.0,
-          "mean_ttft_ms": 1049.64,
-          "sum_prompt_tokens": 256747,
-          "sum_splice_tokens": 215480,
-          "sum_prefill_tokens": 41267,
-          "p50_speedup_vs_stock": 0.83
-        }
-      }
+      "post_t0_speedup_episode_ci95": [
+        0.64,
+        0.9
+      ]
     }
   }
 }

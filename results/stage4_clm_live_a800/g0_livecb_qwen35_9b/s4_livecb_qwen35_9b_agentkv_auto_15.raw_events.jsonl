@@ -1,0 +1,585 @@
+{"event": "installed", "tp_rank": 0, "version": "0.5.17", "stride": 256, "transport_mode": "none", "side_device": "pinned_cpu", "auto_session": 1}
+{"event": "auto_session", "tp_rank": 0, "rid": "62f2a39af1c946b68fcca2dc3db06653", "kind": "first", "source_session": null, "save_session": "auto_0", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 80}
+{"event": "prefill", "tp_rank": 0, "rid": "62f2a39af1c946b68fcca2dc3db06653", "tokens": 80}
+{"event": "session_saved", "tp_rank": 0, "rid": "62f2a39af1c946b68fcca2dc3db06653", "tokens": 80, "gpu_kv_bytes": 0, "cpu_kv_bytes": 2621440, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 52690944, "store_cpu_bytes": 55312384, "store_gpu_bytes": 0, "n_ckpts": 2}
+{"event": "prefill", "tp_rank": 0, "rid": "HEALTH_CHECK_8b384171c8aa4612b6d14c8316cc6270", "tokens": 1}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "kind": "first", "source_session": null, "save_session": "auto_1", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 8919}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 727}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c000", "tokens": 8919, "gpu_kv_bytes": 0, "cpu_kv_bytes": 292257792, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 948436992, "store_cpu_bytes": 1240694784, "store_gpu_bytes": 0, "n_ckpts": 36}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "kind": "prefix_only", "source_session": "auto_1", "save_session": "auto_2", "lcp": 3490, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9429}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 3328, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 981}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c001", "tokens": 9429, "gpu_kv_bytes": 0, "cpu_kv_bytes": 308969472, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1001127936, "store_cpu_bytes": 2208301056, "store_gpu_bytes": 0, "n_ckpts": 38}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "kind": "prefix_only", "source_session": "auto_2", "save_session": "auto_3", "lcp": 3501, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9569}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 3328, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 97}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c002", "tokens": 9569, "gpu_kv_bytes": 0, "cpu_kv_bytes": 313556992, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1027473408, "store_cpu_bytes": 3206840320, "store_gpu_bytes": 0, "n_ckpts": 39}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "kind": "prefix_only", "source_session": "auto_3", "save_session": "auto_4", "lcp": 3688, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9706}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 3584, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 1002}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c003", "tokens": 9706, "gpu_kv_bytes": 0, "cpu_kv_bytes": 318046208, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1027473408, "store_cpu_bytes": 4183523328, "store_gpu_bytes": 0, "n_ckpts": 39}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "kind": "prefix_only", "source_session": "auto_4", "save_session": "auto_5", "lcp": 3878, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9970}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 3840, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 1010}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c004", "tokens": 9970, "gpu_kv_bytes": 0, "cpu_kv_bytes": 326696960, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1053818880, "store_cpu_bytes": 4270653440, "store_gpu_bytes": 0, "n_ckpts": 40}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "kind": "prefix_only", "source_session": "auto_5", "save_session": "auto_6", "lcp": 4070, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10135}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 3840, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 151}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c005", "tokens": 10135, "gpu_kv_bytes": 0, "cpu_kv_bytes": 332103680, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1080164352, "store_cpu_bytes": 4320133120, "store_gpu_bytes": 0, "n_ckpts": 41}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "kind": "prefix_only", "source_session": "auto_6", "save_session": "auto_7", "lcp": 4260, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10335}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 4096, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 95}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c006", "tokens": 10335, "gpu_kv_bytes": 0, "cpu_kv_bytes": 338657280, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1106509824, "store_cpu_bytes": 4371578880, "store_gpu_bytes": 0, "n_ckpts": 42}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "kind": "prefix_only", "source_session": "auto_7", "save_session": "auto_8", "lcp": 4449, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10526}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 4352, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 30}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed42_c007", "tokens": 10526, "gpu_kv_bytes": 0, "cpu_kv_bytes": 344915968, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1132855296, "store_cpu_bytes": 4451139584, "store_gpu_bytes": 0, "n_ckpts": 43}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "kind": "first", "source_session": null, "save_session": "auto_9", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 8834}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 642}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c000", "tokens": 8834, "gpu_kv_bytes": 0, "cpu_kv_bytes": 289472512, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 948436992, "store_cpu_bytes": 1237909504, "store_gpu_bytes": 0, "n_ckpts": 36}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "kind": "prefix_only", "source_session": "auto_9", "save_session": "auto_10", "lcp": 3495, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9437}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 3328, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 989}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c001", "tokens": 9437, "gpu_kv_bytes": 0, "cpu_kv_bytes": 309231616, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1001127936, "store_cpu_bytes": 2205777920, "store_gpu_bytes": 0, "n_ckpts": 38}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "kind": "prefix_only", "source_session": "auto_10", "save_session": "auto_11", "lcp": 3506, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9576}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 3328, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 104}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c002", "tokens": 9576, "gpu_kv_bytes": 0, "cpu_kv_bytes": 313786368, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1027473408, "store_cpu_bytes": 3204546560, "store_gpu_bytes": 0, "n_ckpts": 39}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "kind": "prefix_only", "source_session": "auto_11", "save_session": "auto_12", "lcp": 3690, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9749}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 3584, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 21}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c003", "tokens": 9749, "gpu_kv_bytes": 0, "cpu_kv_bytes": 319455232, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1053818880, "store_cpu_bytes": 4208984064, "store_gpu_bytes": 0, "n_ckpts": 40}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "kind": "prefix_only", "source_session": "auto_12", "save_session": "auto_13", "lcp": 3888, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9965}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 3840, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 1005}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c004", "tokens": 9965, "gpu_kv_bytes": 0, "cpu_kv_bytes": 326533120, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1053818880, "store_cpu_bytes": 4298735616, "store_gpu_bytes": 0, "n_ckpts": 40}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "kind": "prefix_only", "source_session": "auto_13", "save_session": "auto_14", "lcp": 4077, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10140}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 3840, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 156}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c005", "tokens": 10140, "gpu_kv_bytes": 0, "cpu_kv_bytes": 332267520, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1080164352, "store_cpu_bytes": 4348116992, "store_gpu_bytes": 0, "n_ckpts": 41}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "kind": "prefix_only", "source_session": "auto_14", "save_session": "auto_15", "lcp": 4275, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10362}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 4096, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 122}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c006", "tokens": 10362, "gpu_kv_bytes": 0, "cpu_kv_bytes": 339542016, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1106509824, "store_cpu_bytes": 4400218112, "store_gpu_bytes": 0, "n_ckpts": 42}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "kind": "prefix_only", "source_session": "auto_15", "save_session": "auto_16", "lcp": 4470, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10500}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 4352, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 4}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed43_c007", "tokens": 10500, "gpu_kv_bytes": 0, "cpu_kv_bytes": 344064000, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1132855296, "store_cpu_bytes": 4451172352, "store_gpu_bytes": 0, "n_ckpts": 43}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "kind": "first", "source_session": null, "save_session": "auto_17", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 8886}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 694}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c000", "tokens": 8886, "gpu_kv_bytes": 0, "cpu_kv_bytes": 291176448, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 948436992, "store_cpu_bytes": 1239613440, "store_gpu_bytes": 0, "n_ckpts": 36}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "kind": "prefix_only", "source_session": "auto_17", "save_session": "auto_18", "lcp": 3488, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9458}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 3328, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 1010}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c001", "tokens": 9458, "gpu_kv_bytes": 0, "cpu_kv_bytes": 309919744, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1001127936, "store_cpu_bytes": 2208169984, "store_gpu_bytes": 0, "n_ckpts": 38}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "kind": "prefix_only", "source_session": "auto_18", "save_session": "auto_19", "lcp": 3499, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9531}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 3328, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 59}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c002", "tokens": 9531, "gpu_kv_bytes": 0, "cpu_kv_bytes": 312311808, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1027473408, "store_cpu_bytes": 3205464064, "store_gpu_bytes": 0, "n_ckpts": 39}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "kind": "prefix_only", "source_session": "auto_19", "save_session": "auto_20", "lcp": 3696, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9733}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 3584, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 5}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c003", "tokens": 9733, "gpu_kv_bytes": 0, "cpu_kv_bytes": 318930944, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1053818880, "store_cpu_bytes": 4209377280, "store_gpu_bytes": 0, "n_ckpts": 40}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "kind": "prefix_only", "source_session": "auto_20", "save_session": "auto_21", "lcp": 3884, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 9950}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 3840, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 990}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c004", "tokens": 9950, "gpu_kv_bytes": 0, "cpu_kv_bytes": 326041600, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1053818880, "store_cpu_bytes": 4296933376, "store_gpu_bytes": 0, "n_ckpts": 40}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "kind": "prefix_only", "source_session": "auto_21", "save_session": "auto_22", "lcp": 4071, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10115}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 3840, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 131}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c005", "tokens": 10115, "gpu_kv_bytes": 0, "cpu_kv_bytes": 331448320, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1080164352, "store_cpu_bytes": 4344807424, "store_gpu_bytes": 0, "n_ckpts": 41}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "kind": "prefix_only", "source_session": "auto_22", "save_session": "auto_23", "lcp": 4264, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10395}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 4096, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 155}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c006", "tokens": 10395, "gpu_kv_bytes": 0, "cpu_kv_bytes": 340623360, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1106509824, "store_cpu_bytes": 4399464448, "store_gpu_bytes": 0, "n_ckpts": 42}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "kind": "prefix_only", "source_session": "auto_23", "save_session": "auto_24", "lcp": 4451, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10538}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 4352, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 42}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_needle-retention-K4-C8-seed44_c007", "tokens": 10538, "gpu_kv_bytes": 0, "cpu_kv_bytes": 345309184, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1132855296, "store_cpu_bytes": 4452188160, "store_gpu_bytes": 0, "n_ckpts": 43}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "kind": "first", "source_session": null, "save_session": "auto_25", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 6479}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 335}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c000", "tokens": 6479, "gpu_kv_bytes": 0, "cpu_kv_bytes": 212303872, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 711327744, "store_cpu_bytes": 923631616, "store_gpu_bytes": 0, "n_ckpts": 27}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "kind": "prefix_only", "source_session": "auto_25", "save_session": "auto_25", "lcp": 6479, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10245}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "tokens": 6400, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "tokens": 773}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c001", "tokens": 10245, "gpu_kv_bytes": 0, "cpu_kv_bytes": 335708160, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1106509824, "store_cpu_bytes": 1442217984, "store_gpu_bytes": 0, "n_ckpts": 42}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "kind": "middle_edit", "source_session": "auto_25", "save_session": "auto_25", "lcp": 6475, "suffix_length": 3762, "relocated_candidates": 3762, "prompt_tokens": 10393}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 6400, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 75}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "router_ms": 160.3, "n_blocks": 14, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.8961, "max_diff": 0.8961, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 433}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 1280, "shift": -4, "new_start": 6908}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "new_start": 6908, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 1280, "shift": -4, "new_start": 8700}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "new_start": 8700, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 413}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c002", "tokens": 10393, "gpu_kv_bytes": 0, "cpu_kv_bytes": 340557824, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1106509824, "store_cpu_bytes": 1447067648, "store_gpu_bytes": 0, "n_ckpts": 42}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "kind": "middle_edit", "source_session": "auto_25", "save_session": "auto_25", "lcp": 8370, "suffix_length": 1814, "relocated_candidates": 1814, "prompt_tokens": 10814}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "tokens": 8188, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "tokens": 204}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "router_ms": 3.6, "n_blocks": 7, "n_hot": 1, "hot_blocks": [0], "max_sim": 0.9885, "max_diff": 0.4875, "e_old_len": 22, "e_new_len": 22}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "tokens": 308}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "tokens": 1280, "shift": 0, "new_start": 8700}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "new_start": 8700, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "tokens": 834}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c003", "tokens": 10814, "gpu_kv_bytes": 0, "cpu_kv_bytes": 354353152, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1159200768, "store_cpu_bytes": 1513553920, "store_gpu_bytes": 0, "n_ckpts": 44}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "kind": "middle_edit", "source_session": "auto_25", "save_session": "auto_25", "lcp": 8370, "suffix_length": 1789, "relocated_candidates": 1789, "prompt_tokens": 10814}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "tokens": 8188, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "tokens": 236}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "router_ms": 3.37, "n_blocks": 6, "n_hot": 1, "hot_blocks": [0], "max_sim": 0.9919, "max_diff": 0.3965, "e_old_len": 54, "e_new_len": 54}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "tokens": 276}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "tokens": 1280, "shift": 0, "new_start": 8700}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "new_start": 8700, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "tokens": 834}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c004", "tokens": 10814, "gpu_kv_bytes": 0, "cpu_kv_bytes": 354353152, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1159200768, "store_cpu_bytes": 1513553920, "store_gpu_bytes": 0, "n_ckpts": 44}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "kind": "middle_edit", "source_session": "auto_25", "save_session": "auto_25", "lcp": 8370, "suffix_length": 1783, "relocated_candidates": 1783, "prompt_tokens": 10818}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "tokens": 8188, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "tokens": 242}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "router_ms": 3.36, "n_blocks": 6, "n_hot": 1, "hot_blocks": [0], "max_sim": 0.9917, "max_diff": 0.4105, "e_old_len": 60, "e_new_len": 60}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "tokens": 270}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "tokens": 1280, "shift": 0, "new_start": 8700}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "new_start": 8700, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "tokens": 838}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c005", "tokens": 10818, "gpu_kv_bytes": 0, "cpu_kv_bytes": 354484224, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1159200768, "store_cpu_bytes": 1513684992, "store_gpu_bytes": 0, "n_ckpts": 44}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "kind": "middle_edit", "source_session": "auto_25", "save_session": "auto_25", "lcp": 8370, "suffix_length": 1768, "relocated_candidates": 1768, "prompt_tokens": 10824}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "tokens": 8188, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "tokens": 258}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "router_ms": 3.77, "n_blocks": 6, "n_hot": 1, "hot_blocks": [0], "max_sim": 0.9936, "max_diff": 0.3827, "e_old_len": 75, "e_new_len": 76}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "tokens": 511}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "tokens": 1024, "shift": 1, "new_start": 8957}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "new_start": 8957, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "tokens": 843}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c006", "tokens": 10824, "gpu_kv_bytes": 0, "cpu_kv_bytes": 354680832, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1159200768, "store_cpu_bytes": 1513881600, "store_gpu_bytes": 0, "n_ckpts": 44}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "kind": "middle_edit", "source_session": "auto_25", "save_session": "auto_25", "lcp": 8370, "suffix_length": 1761, "relocated_candidates": 1761, "prompt_tokens": 10823}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "tokens": 8188, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "tokens": 265}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "router_ms": 3.79, "n_blocks": 6, "n_hot": 1, "hot_blocks": [0], "max_sim": 0.9933, "max_diff": 0.3452, "e_old_len": 83, "e_new_len": 83}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "tokens": 504}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "tokens": 1024, "shift": 0, "new_start": 8957}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "new_start": 8957, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "tokens": 842}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c007", "tokens": 10823, "gpu_kv_bytes": 0, "cpu_kv_bytes": 354648064, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1159200768, "store_cpu_bytes": 1513848832, "store_gpu_bytes": 0, "n_ckpts": 44}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "kind": "middle_edit", "source_session": "auto_25", "save_session": "auto_25", "lcp": 8370, "suffix_length": 1754, "relocated_candidates": 1754, "prompt_tokens": 10827}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "tokens": 8188, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "tokens": 273}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "router_ms": 3.83, "n_blocks": 6, "n_hot": 1, "hot_blocks": [0], "max_sim": 0.9951, "max_diff": 0.3558, "e_old_len": 90, "e_new_len": 91}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "tokens": 497}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "tokens": 1024, "shift": 1, "new_start": 8958}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "new_start": 8958, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "tokens": 845}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed42_c008", "tokens": 10827, "gpu_kv_bytes": 0, "cpu_kv_bytes": 354779136, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1159200768, "store_cpu_bytes": 1513979904, "store_gpu_bytes": 0, "n_ckpts": 44}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "kind": "first", "source_session": null, "save_session": "auto_26", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 6474}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 330}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c000", "tokens": 6474, "gpu_kv_bytes": 0, "cpu_kv_bytes": 212140032, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 711327744, "store_cpu_bytes": 923467776, "store_gpu_bytes": 0, "n_ckpts": 27}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c001", "kind": "prefix_only", "source_session": "auto_26", "save_session": "auto_26", "lcp": 6470, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 7035}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c001", "tokens": 6400, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c001", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c001", "tokens": 635}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c001", "tokens": 7035, "gpu_kv_bytes": 0, "cpu_kv_bytes": 230522880, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 764018688, "store_cpu_bytes": 994541568, "store_gpu_bytes": 0, "n_ckpts": 29}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "kind": "prefix_only", "source_session": "auto_26", "save_session": "auto_26", "lcp": 7035, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10870}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "tokens": 6912, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "tokens": 886}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c002", "tokens": 10870, "gpu_kv_bytes": 0, "cpu_kv_bytes": 356188160, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1159200768, "store_cpu_bytes": 1515388928, "store_gpu_bytes": 0, "n_ckpts": 44}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "kind": "middle_edit", "source_session": "auto_26", "save_session": "auto_26", "lcp": 7031, "suffix_length": 3831, "relocated_candidates": 3831, "prompt_tokens": 11387}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 6912, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 119}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "router_ms": 193.52, "n_blocks": 14, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.9477, "max_diff": 0.9477, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 389}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 1280, "shift": -4, "new_start": 7420}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "new_start": 7420, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 1536, "shift": -4, "new_start": 9212}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "new_start": 9212, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 639}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c003", "tokens": 11387, "gpu_kv_bytes": 0, "cpu_kv_bytes": 373129216, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1211891712, "store_cpu_bytes": 1585020928, "store_gpu_bytes": 0, "n_ckpts": 46}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "kind": "prefix_only", "source_session": "auto_26", "save_session": "auto_26", "lcp": 11387, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 15569}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "tokens": 11260, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "tokens": 213}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c004", "tokens": 15569, "gpu_kv_bytes": 0, "cpu_kv_bytes": 510164992, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1633419264, "store_cpu_bytes": 2143584256, "store_gpu_bytes": 0, "n_ckpts": 62}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "kind": "prefix_only", "source_session": "auto_26", "save_session": "auto_26", "lcp": 15569, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 20559}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 15356, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 83}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c005", "tokens": 20559, "gpu_kv_bytes": 0, "cpu_kv_bytes": 673677312, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 2160328704, "store_cpu_bytes": 2834006016, "store_gpu_bytes": 0, "n_ckpts": 82}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "kind": "prefix_only", "source_session": "auto_26", "save_session": "auto_26", "lcp": 20559, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 25776}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 20476, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 180}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c006", "tokens": 25776, "gpu_kv_bytes": 0, "cpu_kv_bytes": 844627968, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 2687238144, "store_cpu_bytes": 3531866112, "store_gpu_bytes": 0, "n_ckpts": 102}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "kind": "middle_edit", "source_session": "auto_26", "save_session": "auto_26", "lcp": 11383, "suffix_length": 14377, "relocated_candidates": 14377, "prompt_tokens": 31209}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 11260, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 123}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "router_ms": 479.27, "n_blocks": 56, "n_hot": 8, "hot_blocks": [0, 16, 26, 27, 35, 36, 47, 55], "max_sim": 0.9634, "max_diff": 0.9634, "e_old_len": 12, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 385}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 3584, "shift": -4, "new_start": 11768}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "new_start": 11768, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 508}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 2048, "shift": -8, "new_start": 15860}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "new_start": 15860, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 768}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1536, "shift": -8, "new_start": 18676}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "new_start": 18676, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 764}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 2304, "shift": -12, "new_start": 20976}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "new_start": 20976, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 761}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed43_c007", "tokens": 31209, "gpu_kv_bytes": 0, "cpu_kv_bytes": 1022656512, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 3240493056, "store_cpu_bytes": 4263149568, "store_gpu_bytes": 0, "n_ckpts": 123}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "kind": "first", "source_session": null, "save_session": "auto_27", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 6484}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 340}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c000", "tokens": 6484, "gpu_kv_bytes": 0, "cpu_kv_bytes": 212467712, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 711327744, "store_cpu_bytes": 923795456, "store_gpu_bytes": 0, "n_ckpts": 27}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "kind": "prefix_only", "source_session": "auto_27", "save_session": "auto_27", "lcp": 6484, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 10347}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "tokens": 6400, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "tokens": 875}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c001", "tokens": 10347, "gpu_kv_bytes": 0, "cpu_kv_bytes": 339050496, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1106509824, "store_cpu_bytes": 1445560320, "store_gpu_bytes": 0, "n_ckpts": 42}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "kind": "middle_edit", "source_session": "auto_27", "save_session": "auto_27", "lcp": 6480, "suffix_length": 3859, "relocated_candidates": 3859, "prompt_tokens": 10543}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 6400, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 80}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "router_ms": 282.79, "n_blocks": 15, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.9646, "max_diff": 0.9646, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 428}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 1280, "shift": -4, "new_start": 6908}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "new_start": 6908, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 1536, "shift": -4, "new_start": 8700}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "new_start": 8700, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 307}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c002", "tokens": 10543, "gpu_kv_bytes": 0, "cpu_kv_bytes": 345473024, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1132855296, "store_cpu_bytes": 1478328320, "store_gpu_bytes": 0, "n_ckpts": 43}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "kind": "prefix_only", "source_session": "auto_27", "save_session": "auto_27", "lcp": 10543, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 14392}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "tokens": 10492, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "tokens": 828}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c003", "tokens": 14392, "gpu_kv_bytes": 0, "cpu_kv_bytes": 471597056, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1528037376, "store_cpu_bytes": 1999634432, "store_gpu_bytes": 0, "n_ckpts": 58}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "kind": "middle_edit", "source_session": "auto_27", "save_session": "auto_27", "lcp": 10539, "suffix_length": 3845, "relocated_candidates": 3845, "prompt_tokens": 14588}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 10492, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 47}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "router_ms": 5.5, "n_blocks": 15, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.9184, "max_diff": 0.9184, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 461}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 1280, "shift": -4, "new_start": 11000}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "new_start": 11000, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 1536, "shift": -4, "new_start": 12792}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "new_start": 12792, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 260}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c004", "tokens": 14588, "gpu_kv_bytes": 0, "cpu_kv_bytes": 478019584, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1554382848, "store_cpu_bytes": 2032402432, "store_gpu_bytes": 0, "n_ckpts": 59}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "kind": "prefix_only", "source_session": "auto_27", "save_session": "auto_27", "lcp": 14588, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 18368}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "tokens": 14584, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "tokens": 712}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c005", "tokens": 18368, "gpu_kv_bytes": 0, "cpu_kv_bytes": 601882624, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1923219456, "store_cpu_bytes": 2525102080, "store_gpu_bytes": 0, "n_ckpts": 73}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "kind": "middle_edit", "source_session": "auto_27", "save_session": "auto_27", "lcp": 14584, "suffix_length": 3776, "relocated_candidates": 3776, "prompt_tokens": 18518}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 14328, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 256}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "router_ms": 5.34, "n_blocks": 14, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.8965, "max_diff": 0.8965, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 508}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 1280, "shift": -4, "new_start": 15092}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "new_start": 15092, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 1280, "shift": -4, "new_start": 16884}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "new_start": 16884, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 354}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c006", "tokens": 18518, "gpu_kv_bytes": 0, "cpu_kv_bytes": 606797824, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 1949564928, "store_cpu_bytes": 2556362752, "store_gpu_bytes": 0, "n_ckpts": 74}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "kind": "prefix_only", "source_session": "auto_27", "save_session": "auto_27", "lcp": 18518, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 22300}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "tokens": 18420, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "tokens": 808}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c007", "tokens": 22300, "gpu_kv_bytes": 0, "cpu_kv_bytes": 730726400, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 2344747008, "store_cpu_bytes": 3075473408, "store_gpu_bytes": 0, "n_ckpts": 89}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "kind": "middle_edit", "source_session": "auto_27", "save_session": "auto_27", "lcp": 18514, "suffix_length": 3778, "relocated_candidates": 3778, "prompt_tokens": 22448}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 18420, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 94}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "router_ms": 5.42, "n_blocks": 14, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.8784, "max_diff": 0.8784, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 414}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 1280, "shift": -4, "new_start": 18928}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "new_start": 18928, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 1536, "shift": -4, "new_start": 20720}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "new_start": 20720, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 192}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c008", "tokens": 22448, "gpu_kv_bytes": 0, "cpu_kv_bytes": 735576064, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 2344747008, "store_cpu_bytes": 3080323072, "store_gpu_bytes": 0, "n_ckpts": 89}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "kind": "prefix_only", "source_session": "auto_27", "save_session": "auto_27", "lcp": 22448, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 26230}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "tokens": 22256, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "tokens": 902}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c009", "tokens": 26230, "gpu_kv_bytes": 0, "cpu_kv_bytes": 859504640, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 2739929088, "store_cpu_bytes": 3599433728, "store_gpu_bytes": 0, "n_ckpts": 104}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "kind": "middle_edit", "source_session": "auto_27", "save_session": "auto_27", "lcp": 22444, "suffix_length": 3778, "relocated_candidates": 3778, "prompt_tokens": 26380}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 22256, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 188}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "router_ms": 5.46, "n_blocks": 14, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.9061, "max_diff": 0.9061, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 320}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 1280, "shift": -4, "new_start": 22764}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "new_start": 22764, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 1536, "shift": -4, "new_start": 24556}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "new_start": 24556, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 288}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c010", "tokens": 26380, "gpu_kv_bytes": 0, "cpu_kv_bytes": 864419840, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 2766274560, "store_cpu_bytes": 3630694400, "store_gpu_bytes": 0, "n_ckpts": 105}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "kind": "prefix_only", "source_session": "auto_27", "save_session": "auto_27", "lcp": 26380, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 30162}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "tokens": 26348, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "tokens": 742}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c011", "tokens": 30162, "gpu_kv_bytes": 0, "cpu_kv_bytes": 988348416, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 3135111168, "store_cpu_bytes": 4123459584, "store_gpu_bytes": 0, "n_ckpts": 119}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "kind": "middle_edit", "source_session": "auto_27", "save_session": "auto_27", "lcp": 26376, "suffix_length": 3778, "relocated_candidates": 3778, "prompt_tokens": 30312}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 26348, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 28}
+{"event": "router_plan", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "router_ms": 5.61, "n_blocks": 14, "n_hot": 2, "hot_blocks": [0, 7], "max_sim": 0.8958, "max_diff": 0.8958, "e_old_len": 4, "e_new_len": 0}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 480}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 1280, "shift": -4, "new_start": 26856}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "new_start": 26856, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 512}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 1280, "shift": -4, "new_start": 28648}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "new_start": 28648, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 384}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c012", "tokens": 30312, "gpu_kv_bytes": 0, "cpu_kv_bytes": 993263616, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 3161456640, "store_cpu_bytes": 4154720256, "store_gpu_bytes": 0, "n_ckpts": 120}
+{"event": "auto_session", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "kind": "prefix_only", "source_session": "auto_27", "save_session": "auto_27", "lcp": 30308, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 34193}
+{"event": "splice", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "tokens": 30184, "shift": 0, "new_start": 0}
+{"event": "transport", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "new_start": 0, "verified": false, "layers": 24}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "tokens": 1024}
+{"event": "prefill", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "tokens": 937}
+{"event": "session_saved", "tp_rank": 0, "rid": "livecb_agentkv_auto_15_sudoku-sketchpad-t8-seed44_c013", "tokens": 34193, "gpu_kv_bytes": 0, "cpu_kv_bytes": 1120436224, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 3556638720, "store_cpu_bytes": 4677074944, "store_gpu_bytes": 0, "n_ckpts": 135}

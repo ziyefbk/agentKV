@@ -48,6 +48,30 @@ class Session:
     scalar: dict = field(default_factory=dict)
     complete: bool = False
     message_boundaries: list = field(default_factory=list)
+    active_readers: int = 0
+    retired: bool = False
+    is_auto: bool = False
+    auto_salt: str = ''
+    generation: int = 0
+
+    def acquire_reader(self):
+        assert self.complete, 'Cannot acquire reader lease on incomplete Session'
+        self.active_readers += 1
+        return self
+
+    def release_reader(self):
+        assert self.active_readers > 0, 'Session reader lease underflow'
+        self.active_readers -= 1
+        if self.active_readers == 0 and self.retired:
+            self.kv.clear()
+            self.scalar.clear()
+
+    def retire(self):
+        self.retired = True
+        if self.complete and self.active_readers == 0:
+            self.kv.clear()
+            self.scalar.clear()
+
 
 class SessionStore:
     def __init__(self, config):
@@ -61,15 +85,29 @@ class SessionStore:
         if entry is not None: self.sessions.move_to_end(key)
         return entry
 
+    def has_capacity(self):
+        return (
+            len(self.sessions) < self.config.side_sessions
+            or any(s.complete and s.active_readers == 0 for s in self.sessions.values())
+        )
+
     def put(self, key, session):
         assert len(session.tokens) <= self.config.side_tokens
+        prev = self.sessions.get(key)
+        if prev is not None and prev is not session:
+            session.generation = max(session.generation, prev.generation + 1)
+            prev.retire()
         self.sessions[key] = session
         self.sessions.move_to_end(key)
         while len(self.sessions) > self.config.side_sessions:
-            evicted = next((k for k, s in self.sessions.items() if k != key and s.complete), None)
+            evicted = next(
+                (k for k, s in self.sessions.items() if k != key and s.complete and s.active_readers == 0),
+                None,
+            )
             if evicted is None:
                 break
-            del self.sessions[evicted]
+            old_s = self.sessions.pop(evicted)
+            old_s.retire()
 
     def bind(self, reqs):
         self.by_rid = {r.rid: r for r in reqs}
@@ -104,4 +142,4 @@ class SessionStore:
 def allocate_kv(source, tokens, device):
     return torch.empty((tokens, *source.shape[1:]), dtype=source.dtype,
                        device=source.device if device == 'gpu' else 'cpu',
-                       pin_memory=device == 'pinned_cpu')
+                       pin_memory=(device == 'pinned_cpu' and source.device.type == 'cuda'))

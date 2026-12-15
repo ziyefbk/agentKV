@@ -19,7 +19,9 @@
     "source_jsonl": "qps_qwen35_9b/s2b_zpak_none.jsonl",
     "events": 4731,
     "requests": 320,
-    "raw_sha256_16": "953bd24071ee6259"
+    "raw_sha256_16": "953bd24071ee6259",
+    "bytes": 158112,
+    "sha256_16": "25b50fc302f539c1"
   },
   "qps_qwen35_9b/summary_stage2b_a800.json": {
     "type": "json_verbatim",
@@ -86,7 +88,9 @@
     "source_jsonl": "llama31_8b/s2b_zpak_none.jsonl",
     "events": 8867,
     "requests": 800,
-    "raw_sha256_16": "497c7fac2f7e6124"
+    "raw_sha256_16": "497c7fac2f7e6124",
+    "bytes": 353620,
+    "sha256_16": "c814be749cca211e"
   },
   "llama31_8b/summary_stage2b_a800.json": {
     "type": "json_verbatim",
@@ -148,28 +152,36 @@
     "source_jsonl": "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.jsonl",
     "events": 1920,
     "requests": 171,
-    "raw_sha256_16": "9bf210892dbb2cb4"
+    "raw_sha256_16": "9bf210892dbb2cb4",
+    "bytes": 73594,
+    "sha256_16": "46984f4aa928398a"
   },
   "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.rank1.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.rank1.jsonl",
     "events": 1920,
     "requests": 171,
-    "raw_sha256_16": "f46a8358a2a0a7d8"
+    "raw_sha256_16": "f46a8358a2a0a7d8",
+    "bytes": 73594,
+    "sha256_16": "805a295d8d3fedeb"
   },
   "tp2_verify/tp2_Qwen3.5-9B_zpak.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "tp2_verify/tp2_Qwen3.5-9B_zpak.jsonl",
     "events": 2414,
     "requests": 171,
-    "raw_sha256_16": "a1da799e43dab97c"
+    "raw_sha256_16": "a1da799e43dab97c",
+    "bytes": 74527,
+    "sha256_16": "1e5c3bd14f417f6c"
   },
   "tp2_verify/tp2_Qwen3.5-9B_zpak.rank1.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "tp2_verify/tp2_Qwen3.5-9B_zpak.rank1.jsonl",
     "events": 2414,
     "requests": 171,
-    "raw_sha256_16": "404eb54950246036"
+    "raw_sha256_16": "404eb54950246036",
+    "bytes": 74528,
+    "sha256_16": "b94ec176d970f3e7"
   },
   "tp2_verify/tp2_Llama-3.1-8B-Instruct_zpak.raw_events.jsonl": {
     "type": "raw_events_jsonl_verbatim",

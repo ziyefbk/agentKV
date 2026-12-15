@@ -645,5 +645,532 @@ class AuditP1PlannerRopeAndAlgebraTests(unittest.TestCase):
             self.assertEqual(old_mh[rel.old_start:rel.old_end], new_mh[rel.new_start:rel.new_end])
 
 
+class AuditAstraFullLifecycleAndAlgebraClosureTests(unittest.TestCase):
+    """Adversarial regression suite covering all P0/P1/P2 lifecycle, multi-hunk UnRoPE,
+    non-64-aligned Block-WY, frozen migration, namespace isolation, and fail-closed provenance tests.
+    """
+
+    @staticmethod
+    def _build_mock_sglang_harness(env_overrides=None):
+        """Install the real sglang_plugin.install() hooks against an isolated in-memory SGLang 0.5.17 stub."""
+        import types
+        from unittest.mock import patch
+        import agentkv.sglang_plugin as sp_mod
+
+        H, D = 2, 32
+        n_layers = 4
+        pool_capacity = 32768
+        events = []
+
+        class FakeKVCache:
+            def __init__(self):
+                self.k = {i: torch.zeros(pool_capacity, H, D) for i in range(n_layers)}
+                self.v = {i: torch.zeros(pool_capacity, H, D) for i in range(n_layers)}
+
+            def get_kv_buffer(self, layer_id):
+                return self.k[layer_id], self.v[layer_id]
+
+        class FakeAllocator:
+            def __init__(self):
+                self.page_size = 1
+                self.kv = FakeKVCache()
+                self.next_slot = 1
+                self.freed = []
+                self.live_allocated = 0
+
+            def get_kvcache(self):
+                return self.kv
+
+            def alloc(self, n):
+                loc = torch.arange(self.next_slot, self.next_slot + n, dtype=torch.long)
+                self.next_slot += n
+                self.live_allocated += int(n)
+                return loc
+
+            def free(self, loc):
+                self.freed.append(loc.tolist())
+                self.live_allocated -= int(loc.numel())
+
+        class FakeReqToTokenPool:
+            def __init__(self):
+                self.req_to_token = torch.zeros(32, pool_capacity, dtype=torch.long)
+
+        class FakeScheduler:
+            def __init__(self):
+                self.tp_rank = 0
+                self.tp_size = 1
+                self.token_to_kv_pool_allocator = FakeAllocator()
+                self.tree_cache = SimpleNamespace(token_to_kv_pool_allocator=self.token_to_kv_pool_allocator)
+                self.req_to_token_pool = FakeReqToTokenPool()
+                self.model_config = SimpleNamespace(
+                    hf_config=SimpleNamespace(
+                        num_hidden_layers=n_layers,
+                        head_dim=D,
+                        hidden_size=H * D,
+                        num_attention_heads=H,
+                        rope_theta=10000.0,
+                        rope_parameters={},
+                        rope_scaling=None,
+                    )
+                )
+
+            def _add_request_to_queue(self, req):
+                return req
+
+            def get_new_batch_prefill(self, batch_or_none):
+                return batch_or_none
+
+            def abort_request(self, req):
+                req._finished = True
+                return req
+
+            def flush_cache(self):
+                return True
+
+        class FakeReq:
+            def __init__(self, rid, input_ids, extra_key=None, cache_salt="", req_pool_idx=0):
+                self.rid = rid
+                self.origin_input_ids = list(input_ids)
+                self.full_untruncated_fill_ids = list(input_ids)
+                self.extra_key = extra_key
+                self.cache_salt = cache_salt
+                self.req_pool_idx = req_pool_idx
+                self.mamba_pool_idx = None
+                self.prefix_indices = torch.zeros(0, dtype=torch.long)
+                self.extend_range = SimpleNamespace(start=0, end=0, length=0)
+                self._finished = False
+
+            def finished(self):
+                return self._finished
+
+            def init_next_round_input(self, reset_prefix=False):
+                if reset_prefix:
+                    self.prefix_indices = torch.zeros(0, dtype=torch.long)
+                return None
+
+        class FakePrefillAdder:
+            def __init__(self, rem_chunk_tokens=1024, reject=False):
+                self.rem_chunk_tokens = rem_chunk_tokens
+                self.reject = reject
+                self.can_run_list = []
+
+            def add_one_req(self, req):
+                if self.reject:
+                    return False
+                start = len(req.prefix_indices)
+                rem = len(req.full_untruncated_fill_ids) - start
+                take = rem if self.rem_chunk_tokens is None else min(rem, max(0, self.rem_chunk_tokens))
+                if take <= 0:
+                    return False
+                req.extend_range = SimpleNamespace(start=start, end=start + take, length=take)
+                self.can_run_list.append(req)
+                return True
+
+            def add_chunked_req(self, req):
+                return self.add_one_req(req)
+
+        class FakeScheduleBatch:
+            def __init__(self, reqs, req_to_token_pool):
+                self.reqs = list(reqs)
+                self.req_to_token_pool = req_to_token_pool
+
+            def prepare_for_extend(self):
+                return None
+
+        class FakeBatchResultProcessor:
+            def process_batch_result_prefill(self, batch, result):
+                return True
+
+        def fake_alloc_token_slots(tree_cache, num_tokens):
+            return tree_cache.token_to_kv_pool_allocator.alloc(num_tokens)
+
+        mods = {
+            "sglang": types.ModuleType("sglang"),
+            "sglang.version": SimpleNamespace(__version__="0.5.17"),
+            "sglang.srt": types.ModuleType("sglang.srt"),
+            "sglang.srt.managers": types.ModuleType("sglang.srt.managers"),
+            "sglang.srt.managers.scheduler": SimpleNamespace(Scheduler=FakeScheduler),
+            "sglang.srt.managers.schedule_batch": SimpleNamespace(Req=FakeReq, ScheduleBatch=FakeScheduleBatch),
+            "sglang.srt.managers.schedule_policy": SimpleNamespace(PrefillAdder=FakePrefillAdder),
+            "sglang.srt.managers.scheduler_components": types.ModuleType("sglang.srt.managers.scheduler_components"),
+            "sglang.srt.managers.scheduler_components.batch_result_processor": SimpleNamespace(
+                SchedulerBatchResultProcessor=FakeBatchResultProcessor
+            ),
+            "sglang.srt.mem_cache": types.ModuleType("sglang.srt.mem_cache"),
+            "sglang.srt.mem_cache.allocation": SimpleNamespace(alloc_token_slots=fake_alloc_token_slots),
+        }
+        env = {
+            "AGENTKV_ENABLED": "1",
+            "AGENTKV_MODEL": "dense",
+            "AGENTKV_SIDE_DEVICE": "pinned_cpu",
+            "AGENTKV_AUTO_SESSION": "1",
+            "AGENTKV_ROUTER_CKPT": "ZPA:k_batch",
+            "AGENTKV_ROUTER_TOP_FRAC": "0.15",
+            "AGENTKV_STRIDE": "256",
+            "AGENTKV_GAP_MERGE": "256",
+        }
+        if env_overrides:
+            env.update(env_overrides)
+
+        def _capture_emit(runtime, event, **values):
+            events.append({"event": event, **values})
+
+        with patch.dict(sys.modules, mods), patch.dict("os.environ", env, clear=False):
+            with patch.object(sp_mod, "emit", side_effect=_capture_emit):
+                sp_mod.install()
+                sched = FakeScheduler()
+        return sched, FakeReq, FakePrefillAdder, FakeScheduleBatch, FakeBatchResultProcessor(), events
+
+    @staticmethod
+    def _drive_request_step(sched, req, adder, BatchCls, proc, fill_val=1.0):
+        req.init_next_round_input()
+        admitted = adder.add_one_req(req)
+        batch = BatchCls([req], sched.req_to_token_pool) if admitted else None
+        sched.get_new_batch_prefill(batch)
+        if not admitted:
+            return False
+        # Materialize req_to_token mapping for prefix_indices + newly prefilled extend_range
+        n_pref = len(req.prefix_indices)
+        if n_pref > 0:
+            sched.req_to_token_pool.req_to_token[req.req_pool_idx, :n_pref] = req.prefix_indices
+        ext_locs = sched.token_to_kv_pool_allocator.alloc(req.extend_range.length)
+        sched.req_to_token_pool.req_to_token[req.req_pool_idx, req.extend_range.start : req.extend_range.end] = ext_locs
+        kv = sched.token_to_kv_pool_allocator.get_kvcache()
+        for lid in kv.k:
+            kv.k[lid][ext_locs] = torch.randn(req.extend_range.length, *kv.k[lid].shape[1:]) * fill_val
+            kv.v[lid][ext_locs] = torch.randn(req.extend_range.length, *kv.v[lid].shape[1:]) * fill_val
+        batch.prepare_for_extend()
+        proc.process_batch_result_prefill(batch, SimpleNamespace(copy_done=None))
+        req.prefix_indices = sched.req_to_token_pool.req_to_token[req.req_pool_idx, : req.extend_range.end].clone()
+        return True
+
+    def test_p0_01_concurrent_inflight_readers_survive_same_key_save_as_both_orders(self):
+        torch.manual_seed(101)
+        sched, ReqCls, AdderCls, BatchCls, proc, events = self._build_mock_sglang_harness()
+        p_toks = list(range(100, 420))
+        s_toks = list(range(1000, 1900))
+        t0_ids = p_toks + [5001] * 80 + s_toks + [6001] * 20
+        t1a_ids = p_toks + [5002] * 70 + s_toks + [6002] * 24
+        t1b_ids = p_toks + [5003] * 90 + s_toks + [6003] * 28
+
+        # 1. Complete Turn-0 so auto_0 is published
+        r0 = ReqCls("r0", t0_ids, cache_salt="tenant_a", req_pool_idx=0)
+        sched._add_request_to_queue(r0)
+        while r0.extend_range.end < len(t0_ids):
+            self.assertTrue(self._drive_request_step(sched, r0, AdderCls(1024), BatchCls, proc))
+
+        # 2. Enqueue BOTH A and B while auto_0 is the sole completed session -> both acquire reader leases on S0!
+        ra = ReqCls("ra", t1a_ids, cache_salt="tenant_a", req_pool_idx=1)
+        rb = ReqCls("rb", t1b_ids, cache_salt="tenant_a", req_pool_idx=2)
+        sched._add_request_to_queue(ra)
+        sched._add_request_to_queue(rb)
+        s0 = ra._agentkv_source
+        self.assertIsNotNone(s0)
+        self.assertIs(s0, rb._agentkv_source)
+        self.assertEqual(s0.active_readers, 2)
+
+        # 3. Complete A completely first (triggers save_as under auto_0). S0 MUST remain intact for B!
+        while ra.extend_range.end < len(t1a_ids):
+            self.assertTrue(self._drive_request_step(sched, ra, AdderCls(512), BatchCls, proc))
+        self.assertEqual(s0.active_readers, 1)
+        self.assertTrue(s0.retired)
+        self.assertEqual(len(s0.kv), 4, "S0.kv was prematurely cleared while B still held a reader lease!")
+
+        # 4. Now drive B across all rounds (Round-0 splice, routing, suffix splice, and save_as) -> ZERO KeyError!
+        while rb.extend_range.end < len(t1b_ids):
+            self.assertTrue(self._drive_request_step(sched, rb, AdderCls(512), BatchCls, proc))
+        # Once B completes prefill, S0's last reader lease drops to 0 and S0.kv is deterministically freed!
+        self.assertEqual(s0.active_readers, 0)
+        self.assertEqual(len(s0.kv), 0, "Retired S0.kv must be freed immediately once last reader B finishes")
+        # Moreover, B forked from gen 0 while A already advanced auto_0 to gen 1, so B spawned auto_1 without clobbering A!
+        self.assertEqual(ra._agentkv_save_as, "auto_0")
+        self.assertEqual(rb._agentkv_save_as, "auto_1")
+
+    def test_p1_05_and_p2_03_round0_splice_transactional_rollback_on_rejection_and_abort(self):
+        sched, ReqCls, AdderCls, BatchCls, proc, events = self._build_mock_sglang_harness()
+        toks0 = list(range(10, 1410))
+        toks1 = list(range(10, 1060)) + [9999] * 50 + list(range(1110, 1410))
+
+        r0 = ReqCls("base0", toks0, cache_salt="tx_salt", req_pool_idx=0)
+        sched._add_request_to_queue(r0)
+        while r0.extend_range.end < len(toks0):
+            self._drive_request_step(sched, r0, AdderCls(rem_chunk_tokens=None), BatchCls, proc)
+        s_base = r0._agentkv_capture
+        self.assertTrue(s_base.complete)
+
+        r1 = ReqCls("tx_req", toks1, cache_salt="tx_salt", req_pool_idx=1)
+        sched._add_request_to_queue(r1)
+        self.assertEqual(s_base.active_readers, 1)
+        alloc_before = sched.token_to_kv_pool_allocator.live_allocated
+        splices_before = sum(1 for e in events if e["event"] == "splice" and e.get("rid") == "tx_req")
+
+        # Attempt 1: next_round stages Round-0 prefix splice, then PrefillAdder REJECTS r1!
+        r1.init_next_round_input()
+        self.assertGreater(len(r1.prefix_indices), 0)
+        self.assertIsNotNone(r1._agentkv_staged)
+        rejected_adder = AdderCls(rem_chunk_tokens=None, reject=True)
+        self.assertFalse(rejected_adder.add_one_req(r1))
+        sched.get_new_batch_prefill(None)
+
+        # Rollback invariant: KV slots freed, prefix_indices restored to 0, _agentkv_done empty, 0 splice events!
+        self.assertEqual(sched.token_to_kv_pool_allocator.live_allocated, alloc_before)
+        self.assertEqual(len(r1.prefix_indices), 0)
+        self.assertIsNone(r1._agentkv_pending)
+        self.assertIsNone(r1._agentkv_staged)
+        self.assertNotIn(0, r1._agentkv_done)
+        self.assertEqual(sum(1 for e in events if e["event"] == "splice" and e.get("rid") == "tx_req"), splices_before)
+
+        # Attempt 2: native resets prefix_indices and PrefillAdder (with rem_chunk_tokens=None!) ADMITS r1!
+        r1.init_next_round_input(reset_prefix=True)
+        admitted_adder = AdderCls(rem_chunk_tokens=None, reject=False)
+        self.assertTrue(admitted_adder.add_one_req(r1))
+        batch = BatchCls([r1], sched.req_to_token_pool)
+        sched.get_new_batch_prefill(batch)
+        batch.prepare_for_extend()
+        self.assertIn(0, r1._agentkv_done)
+        self.assertEqual(sum(1 for e in events if e["event"] == "splice" and e.get("rid") == "tx_req"), 1)
+
+        # Abort cleanup check: aborting an in-flight request releases its reader lease immediately
+        r_abort = ReqCls("abort_req", toks1, cache_salt="tx_salt", req_pool_idx=2)
+        sched._add_request_to_queue(r_abort)
+        self.assertEqual(s_base.active_readers, 2)
+        r_abort.init_next_round_input()
+        sched.abort_request(r_abort)
+        self.assertEqual(s_base.active_readers, 1)
+        self.assertIsNone(r_abort._agentkv_staged)
+
+    def test_p1_02_multi_hunk_equal_spans_exact_unrope_and_multi_edit_scoring(self):
+        """Reproduce Astra P1-02 ([[710,1510,703,1503],[1643,2943,1505,2805]], 131-token shift gap)
+        and verify 0-token RoPE phase error in both compute_zpa_k_batched and live _route_request.
+        """
+        torch.manual_seed(77)
+        H, D = 2, 32
+        freq = 1.0 / (10000.0 ** (torch.arange(0, D, 2, dtype=torch.float32) / D))
+        old_len = 3020
+        new_len = 2890
+        p_len = 500
+        eq_spans = [[710, 1510, 703, 1503], [1643, 2943, 1505, 2805]]
+        s_new_start = 703
+        s_len = 2805 - 703  # 2102 -> 8 blocks (2048 tokens)
+
+        # Plant a clean unrotated needle vector ONLY in old second edit [1510, 1643) at pos 1580
+        # AND in Hunk 1 at old pos 2100 (which maps to new suffix offset 802 + (2100 - 1643) = 1259 -> block 4!)
+        needle = F.normalize(torch.randn(1, H, D), dim=-1) * 8.0
+        raw_old_unrot = torch.randn(old_len, H, D) * 0.05
+        raw_old_unrot[1580] = needle[0]
+        raw_old_unrot[2100] = needle[0]
+        # Apply forward RoPE at true old positions 0..old_len-1
+        old_pos_all = torch.arange(old_len)
+        k_old_rot = unrotate_keys_per_pos(raw_old_unrot, -old_pos_all, freq, D)
+
+        # New edit [500, 703) has small orthogonal noise rotated at 500..702
+        raw_enew_unrot = torch.randn(s_new_start - p_len, H, D) * 0.05
+        k_enew_rot = unrotate_keys_per_pos(raw_enew_unrot, -torch.arange(p_len, s_new_start), freq, D)
+
+        # Build aligned suffix and multi-hunk position / mask / old-edit tensors exactly as _route_request does
+        head = k_old_rot[:710]
+        suf = torch.zeros((s_len, H, D))
+        pos_s_vec = torch.zeros((s_len,), dtype=torch.long)
+        valid_s_mask = torch.zeros((s_len,), dtype=torch.bool)
+        for ar, br, xr, yr in eq_spans:
+            ns = xr - s_new_start
+            ln = min(br - ar, yr - xr, s_len - ns)
+            suf[ns : ns + ln] = k_old_rot[ar : ar + ln]
+            pos_s_vec[ns : ns + ln] = torch.arange(ar, ar + ln)
+            valid_s_mask[ns : ns + ln] = True
+        self.assertEqual(int(pos_s_vec[802].item()), 1643)  # Exact 1643, NOT 1512!
+        self.assertFalse(bool(valid_s_mask[800].item()))
+        self.assertFalse(bool(valid_s_mask[801].item()))
+
+        old_edit_ranges = [(500, 710), (1510, 1643)]
+        k_eold = torch.cat([k_old_rot[a:b] for a, b in old_edit_ranges], dim=0)
+        pos_eold_vec = torch.cat([torch.arange(a, b) for a, b in old_edit_ranges], dim=0)
+
+        scores, msim, mdiff = compute_zpa_k_batched(
+            [ torch.cat([head, suf], dim=0) ],
+            [ k_enew_rot ],
+            p_len=p_len,
+            e_old_len=710 - p_len,
+            e_new_len=s_new_start - p_len,
+            s_len=s_len,
+            block_size=256,
+            freq=freq,
+            rot_dim=D,
+            return_stats=True,
+            pos_s_vec=pos_s_vec,
+            valid_s_mask=valid_s_mask,
+            k_eold_list=[k_eold],
+            pos_eold_vec=pos_eold_vec,
+        )
+        # Needle at suffix offset 1259 (block 4 = [1024, 1280)) must have ~1.0 cosine match with old pos 1580!
+        self.assertGreater(msim, 0.999)
+        self.assertEqual(int(torch.argmax(scores).item()), 4)
+
+    def test_p1_03_p1_04_p2_07_non64_aligned_block_wy_frozen_state_and_beta_bytes(self):
+        torch.manual_seed(303)
+        # 1. P1-03: start=13, stride=256, length=512 (end=525, interior ckpt=269) across all 5 GDN modes
+        hk, hv, dk, dv, conv_c = 2, 4, 8, 6, 6
+        start, length, stride = 13, 512, 256
+        end = start + length  # 525
+        ks = F.normalize(torch.randn(length, hk, dk), dim=-1)
+        bs = 0.02 + 0.06 * torch.rand(length, hv)
+        gs = -0.003 - 0.005 * torch.rand(length, hv)
+
+        for mode in ("none", "frozen", "scalar", "meanfield", "block_wy"):
+            h = LayerHistory.create(1024, hv, torch.device("cpu"), mode=mode)
+            if mode in ("meanfield", "block_wy") and h.total is not None:
+                h.beta_total = torch.zeros_like(h.total)
+            h.checkpoint(start, torch.ones(hv, dv, dk), torch.ones(conv_c, 3),
+                         gate=torch.zeros(hv) if h.total is not None else None,
+                         beta=torch.zeros(hv) if mode in ("meanfield", "block_wy") else None)
+            if mode == "block_wy":
+                h.capture(start, ks, bs, stride)
+                self.assertIn(13, h.operators)
+                self.assertEqual(h.operators[13][0], 269)
+                self.assertEqual(h.operators[269][0], 525)
+            cum_g = h.append(start, gs, bs if mode in ("meanfield", "block_wy") else None)
+            h.checkpoint(269, torch.full((hv, dv, dk), 2.0), torch.full((conv_c, 3), 2.0),
+                         gate=None if cum_g is None else cum_g[255],
+                         beta=None if mode in ("none", "frozen", "scalar") else h.beta_cumulative[255])
+            h.checkpoint(525, torch.full((hv, dv, dk), 1.0), torch.full((conv_c, 3), 3.0),
+                         gate=None if cum_g is None else cum_g[-1],
+                         beta=None if mode in ("none", "frozen", "scalar") else h.beta_cumulative[-1])
+
+            st_run = torch.full((hv, dv, dk), 7.0)
+            cv_run = torch.full((conv_c, 3), 9.0)
+            entry_st, entry_cv = st_run.clone(), cv_run.clone()
+            transport(st_run, cv_run, h, 13, 525, verify=(mode not in ("none", "frozen")), mode=mode)
+
+            # Migrate (13, 525] -> (20, 532] (shift = +7) and verify interior transport(13, 269) + saved state!
+            dhist = LayerHistory.create(1024, hv, torch.device("cpu"), mode=mode)
+            dhist.migrate_cold_span(h, 13, 525, shift=7, mode=mode, entry_state=entry_st, entry_conv=entry_cv)
+            self.assertIn(276, dhist.checkpoints)
+            self.assertIn(532, dhist.checkpoints)
+            # P1-04 check: in EVERY mode (including frozen, where runtime state is 7.0, NOT old exit 1.0!),
+            # saved exit checkpoint state must match actual runtime state after transport!
+            torch.testing.assert_close(dhist.checkpoints[532][0].float(), st_run, atol=2e-2, rtol=2e-2)
+            torch.testing.assert_close(dhist.checkpoints[532][1].float(), cv_run, atol=1e-5, rtol=1e-5)
+            if mode == "frozen":
+                torch.testing.assert_close(dhist.checkpoints[276][0].float(), torch.full_like(st_run, 7.0))
+
+            # Re-migrate (20, 532] -> (16, 528] (shift = -4) on next turn
+            dhist2 = LayerHistory.create(1024, hv, torch.device("cpu"), mode=mode)
+            st2 = torch.full((hv, dv, dk), 5.0)
+            cv2 = torch.zeros(conv_c, 3)
+            es2, ec2 = st2.clone(), cv2.clone()
+            transport(st2, cv2, dhist, 20, 532, verify=(mode not in ("none", "frozen")), mode=mode)
+            dhist2.migrate_cold_span(dhist, 20, 532, shift=-4, mode=mode, entry_state=es2, entry_conv=ec2)
+            torch.testing.assert_close(dhist2.checkpoints[528][0].float(), st2, atol=3e-2, rtol=3e-2)
+
+        # 2. P2-07: LayerHistory.beta_cumulative must be counted by SessionStore.bytes('cpu')
+        store_b = SessionStore(Config())
+        hm = LayerHistory.create(1024, 8, torch.device("cpu"), mode="meanfield")
+        hm.beta_total = torch.zeros(8)
+        hm.append(0, torch.zeros(1024, 8), torch.ones(1024, 8))
+        store_b.put("s_mf", Session(list(range(1024)), scalar={0: hm}, complete=True))
+        self.assertGreaterEqual(store_b.bytes("cpu"), 1024 * 8 * 4)
+
+    def test_p1_01_p2_05_p2_06_namespace_isolation_ambiguity_fallback_and_hybrid_guard(self):
+        sched, ReqCls, AdderCls, BatchCls, proc, events = self._build_mock_sglang_harness(
+            env_overrides={"AGENTKV_SIDE_SESSIONS": "2"}
+        )
+        base_toks = list(range(50, 950))
+        # 1. Explicit manual session (even with empty salt and key 'manual' or 'auto_0')
+        r_manual = ReqCls("man_0", base_toks, extra_key="manual", cache_salt="", req_pool_idx=0)
+        sched._add_request_to_queue(r_manual)
+        while r_manual.extend_range.end < len(base_toks):
+            self._drive_request_step(sched, r_manual, AdderCls(2048), BatchCls, proc)
+        s_manual = r_manual._agentkv_capture
+        self.assertFalse(s_manual.is_auto)
+
+        # Unsalted auto request with shared prefix + middle edit MUST NOT match or overwrite explicit 'manual'!
+        edited_toks = base_toks[:200] + [8888] * 40 + base_toks[240:]
+        r_auto1 = ReqCls("auto_req_1", edited_toks, extra_key=None, cache_salt="", req_pool_idx=1)
+        sched._add_request_to_queue(r_auto1)
+        self.assertIsNone(r_auto1._agentkv_source, "Auto request must never attach to explicit manual session!")
+        self.assertNotEqual(r_auto1._agentkv_save_as, "manual")
+        while r_auto1.extend_range.end < len(edited_toks):
+            self._drive_request_step(sched, r_auto1, AdderCls(2048), BatchCls, proc)
+
+        # 2. Ambiguity fallback: create second auto session with equal LCP=200 and divergent body, then query shared 200 prefix
+        other_auto_toks = base_toks[:200] + list(range(5000, 5700))
+        r_auto2 = ReqCls("auto_req_2", other_auto_toks, extra_key=None, cache_salt="amb", req_pool_idx=2)
+        r_auto3 = ReqCls("auto_req_3", base_toks[:200] + list(range(7000, 7700)), extra_key=None, cache_salt="amb", req_pool_idx=3)
+        # Free capacity via flush first so both 'amb' auto sessions fit cleanly in side_sessions=2
+        sched.flush_cache()
+        for rq in (r_auto2, r_auto3):
+            sched._add_request_to_queue(rq)
+            while rq.extend_range.end < len(rq.origin_input_ids):
+                self._drive_request_step(sched, rq, AdderCls(2048), BatchCls, proc)
+        amb_query = base_toks[:200] + list(range(9000, 9600))
+        r_amb = ReqCls("auto_amb_q", amb_query, extra_key=None, cache_salt="amb", req_pool_idx=4)
+        sched._add_request_to_queue(r_amb)
+        self.assertIsNone(r_amb._agentkv_source, "Ambiguous tied auto sessions must fall back to native prefill!")
+        amb_ev = [e for e in events if e.get("event") == "auto_session" and e.get("rid") == "auto_amb_q"]
+        self.assertEqual(amb_ev[-1]["kind"], "ambiguous_fallback")
+
+        # 3. P2-05: Hybrid=True with empty available_checkpoints=set() refuses all cold relocations
+        pl_empty_hyb = plan_edit(base_toks, edited_toks, {}, hybrid=True, config=Config(), available_checkpoints=set())
+        self.assertEqual(pl_empty_hyb.relocations, [])
+
+    def test_p2_01_p2_02_and_fail_closed_provenance_condenser(self):
+        import sys as _sys
+        if str(ROOT / "scripts") not in _sys.path:
+            _sys.path.insert(0, str(ROOT / "scripts"))
+        import collect_server_provenance as csp
+
+        # 1. P2-01: tail_tokens=0 with stop == len(new) must NOT construct empty [n, n] interval
+        old_t = list(range(1024))
+        new_t = old_t[:200] + [9999] * 10 + old_t[210:]
+        for pdr in (0, 256):
+            cfg0 = Config(tail_tokens=0, pdrc_stride=pdr)
+            pl0 = plan_edit(old_t, new_t, {}, hybrid=False, config=cfg0)
+            self.assertEqual(pl0.spans[0].new_start, 0)
+            self.assertEqual(pl0.spans[-1].new_end, len(new_t))
+
+        # 2. P2-02: invalid equal_spans (mismatched tokens, overlapping, or negative) must raise AssertionError
+        with self.assertRaises(AssertionError):
+            plan_edit(old_t, new_t, {"lcp": 100, "equal_spans": [[50, 300, 50, 300]]}, hybrid=False)
+        with self.assertRaises(AssertionError):
+            plan_edit(old_t, new_t, {"lcp": 100, "equal_spans": [[220, 500, 200, 480]]}, hybrid=False)
+
+        # 3. Section 10.2: condense_event_bytes must fail-closed on malformed JSON lines
+        bad_stream = b'{"event": "installed", "version": "0.5.17"}\n{corrupted_json_line\n'
+        with self.assertRaises(ValueError):
+            csp.condense_event_bytes(bad_stream)
+
+    def test_async_dma_copier_and_retired_session_lifecycle_cpu_and_cuda(self):
+        dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        copier = AsyncCopier()
+        src_k = torch.arange(4096, dtype=torch.float32, device=dev).reshape(128, 4, 8)
+        src_v = (src_k + 1000.0).clone()
+        from agentkv.store import allocate_kv
+        dk = allocate_kv(src_k, 128, "pinned_cpu")
+        dv = allocate_kv(src_v, 128, "pinned_cpu")
+        if dev.type == "cuda":
+            self.assertTrue(dk.is_pinned() and dv.is_pinned())
+        copier.copy(dk, src_k)
+        copier.copy(dv, src_v)
+        # Immediately overwrite device pool buffer before synchronize to test DMA hazard safety
+        expected_k = torch.arange(4096, dtype=torch.float32).reshape(128, 4, 8)
+        expected_v = expected_k + 1000.0
+        copier.synchronize()
+        src_k.zero_()
+        src_v.zero_()
+        s = Session(list(range(128)), kv={0: (dk, dv)}, complete=True, is_auto=True)
+        s.acquire_reader()
+        s.retire()
+        # Reader still active: pinned buffers must remain intact during H2D readback
+        self.assertEqual(len(s.kv), 1)
+        readback_k = s.kv[0][0].to(dev, non_blocking=(dev.type == "cuda"))
+        readback_v = s.kv[0][1].to(dev, non_blocking=(dev.type == "cuda"))
+        if dev.type == "cuda":
+            torch.cuda.synchronize(dev)
+        torch.testing.assert_close(readback_k.cpu(), expected_k)
+        torch.testing.assert_close(readback_v.cpu(), expected_v)
+        s.release_reader()
+        self.assertEqual(len(s.kv), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -56,6 +56,12 @@ class CodexAuditVerificationTests(unittest.TestCase):
             "45.5/54",
             "= Stock`, `2.27×",
             "> Stock`, `1.69×",
+            "852.8K",
+            "852,838",
+            "70 post-",
+            "70 轮 post-",
+            "H2 93.0%",
+            "H2 93.0\\%",
         ]
         for doc_name, txt in [
             ("main.tex", self.en),
@@ -287,13 +293,9 @@ class CodexAuditVerificationTests(unittest.TestCase):
                     self.assertTrue(raw_p.exists(), f"Missing raw rank event stream: {raw_p}")
                     sha16 = hashlib.sha256(raw_p.read_bytes()).hexdigest()[:16]
                     self.assertEqual(sha16, mf[f"{sub_name}/{stem}{rk}.requests.jsonl"]["raw_sha256_16"])
-                    with tempfile.NamedTemporaryFile("w+", suffix=".jsonl", delete=False) as tf:
-                        tmp_p = Path(tf.name)
-                    try:
-                        csp.condense_event_jsonl(raw_p, tmp_p)
-                        self.assertEqual(tmp_p.read_bytes(), req_p.read_bytes())
-                    finally:
-                        tmp_p.unlink(missing_ok=True)
+                    out_bytes, info = csp.condense_event_bytes(raw_p.read_bytes())
+                    self.assertEqual(out_bytes, req_p.read_bytes())
+                    self.assertEqual(info["sha256_16"], hashlib.sha256(req_p.read_bytes()).hexdigest()[:16])
                 r0_p = RES / dir_rel / f"{stem}.requests.jsonl"
                 r1_p = RES / dir_rel / f"{stem}.rank1.requests.jsonl"
                 r0 = {d["rid"]: d for l in r0_p.read_text(encoding="utf-8").splitlines() if "hot_blocks" in (d := json.loads(l))}
@@ -532,43 +534,87 @@ class CodexAuditVerificationTests(unittest.TestCase):
     def test_stage4_live_clm_and_auto_session_provenance(self):
         import hashlib
         import statistics
+        import sys
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        import collect_server_provenance as csp
 
         s4_dir = RES / "stage4_clm_live_a800"
         self.assertTrue(s4_dir.exists())
         mf = json.loads((s4_dir / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(mf), 64)
+        self.assertEqual(len(mf), 78)
+        raw_checked = 0
         for rel_p, meta in mf.items():
             fp = s4_dir / rel_p
             self.assertTrue(fp.exists(), f"Missing Stage-4 provenance file: {fp}")
-            if "sha256_16" in meta:
-                self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest()[:16], meta["sha256_16"])
+            self.assertIn("sha256_16", meta)
+            self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest()[:16], meta["sha256_16"])
+            if meta.get("type") == "requests_jsonl":
+                raw_fp = s4_dir / meta["raw_events_file"]
+                self.assertTrue(raw_fp.exists())
+                out_b, info = csp.condense_event_bytes(raw_fp.read_bytes())
+                self.assertEqual(out_b, fp.read_bytes())
+                self.assertEqual(info["raw_sha256_16"], meta["raw_sha256_16"])
+                raw_checked += 1
+        self.assertEqual(raw_checked, 14)
 
         s4 = self.master["stage4_clm_live_a800"]
-        self.assertEqual(s4["verified_zero_gpu_side_cache_saves"], 1453)
+        self.assertEqual(s4["verified_zero_gpu_side_cache_saves"], 1419)
+        self.assertEqual(s4["verified_raw_event_streams"], 14)
+        self.assertEqual(s4["verified_three_way_closed_loop_episodes"], 36)
+        self.assertEqual(s4["verified_paired_replay_calls"], 330)
         self.assertEqual(s4["verified_paired_mirror_rows"], 640)
         self.assertEqual(s4["agentkv_persistent_gpu_side_cache_gib"], 0.0)
         self.assertEqual(s4["official_scr_27b_side_buffer_reference_gib"], 21.97)
 
-        # 1. Closed-loop unmodified ClmStream (ContextBench) on 48-layer Qwen3.6-27B & Qwen3.5-9B
+        # Three-way harness == proxy == replay call closure across all 6 closed-loop runs (9B & 27B x 3 modes)
+        for sub, mlabel, exp_stock_calls in [
+            ("g0_livecb_qwen35_9b", "qwen35_9b", 59),
+            ("g2_livecb_qwen36_27b", "qwen36_27b", 51),
+        ]:
+            stock_calls = None
+            for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
+                eps = json.loads((s4_dir / sub / f"rows_livecb_episodes_{mlabel}_{mode_k}.json").read_text(encoding="utf-8"))
+                calls = json.loads((s4_dir / sub / f"rows_livecb_calls_{mlabel}_{mode_k}.json").read_text(encoding="utf-8"))
+                self.assertEqual(len(eps), 6)
+                for ep in eps:
+                    self.assertEqual(int(ep["n_lm_calls"]), int(ep["proxy_calls"]))
+                self.assertEqual(sum(int(ep["n_lm_calls"]) for ep in eps), len(calls))
+                if mode_k == "stock_radix":
+                    stock_calls = calls
+                    self.assertEqual(len(stock_calls), exp_stock_calls)
+            exp_sig = [((c.get("task") or c["episode_id"]), int(c["call_idx"]), c["req_sha16"]) for c in stock_calls]
+            for rmode in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
+                rep = json.loads((s4_dir / sub / f"rows_livecb_replay_{mlabel}_{rmode}.json").read_text(encoding="utf-8"))
+                self.assertEqual(len(rep), exp_stock_calls)
+                self.assertEqual([(r["task"], int(r["call_idx"]), r["req_sha16"]) for r in rep], exp_sig)
+
+        # 1. Closed-loop ClmStream (ContextBench) on 48-layer Qwen3.6-27B & Qwen3.5-9B
         cb27 = s4["live_clm_contextbench"]["Qwen3.6-27B"]
         for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
             self.assertEqual(cb27["closed_loop_clm"][mode_k]["mean_reward"], 0.9583)
             self.assertEqual(cb27["closed_loop_clm"][mode_k]["by_family"]["needle-retention"], 0.9167)
             self.assertEqual(cb27["closed_loop_clm"][mode_k]["by_family"]["sudoku-sketchpad"], 1.0)
         rep27 = cb27["paired_trajectory_replay"]
+        self.assertEqual(rep27["stock_radix"]["n_post_t0_turns"], 45)
         self.assertEqual(rep27["stock_radix"]["sum_prompt_tokens"], 463476)
+        self.assertEqual(rep27["stock_radix"]["sum_uncached_prompt_tokens"], 463476)
         self.assertEqual(rep27["agentkv_auto_15"]["sum_prefill_tokens"], 171964)
         self.assertEqual(rep27["agentkv_auto_15"]["sum_splice_tokens"], 291512)
+        self.assertEqual(rep27["agentkv_auto_15"]["post_t0_speedup_vs_stock"], 0.88)
 
         cb9 = s4["live_clm_contextbench"]["Qwen3.5-9B"]
         for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
             self.assertEqual(cb9["closed_loop_clm"][mode_k]["by_family"]["needle-retention"], 1.0)
-        self.assertLess(
-            cb9["closed_loop_clm"]["agentkv_auto_15"]["mean_episode_s"],
-            cb9["closed_loop_clm"]["stock_radix"]["mean_episode_s"],
-        )
+        rep9 = cb9["paired_trajectory_replay"]
+        self.assertEqual(rep9["stock_radix"]["n_post_t0_turns"], 53)
+        self.assertEqual(rep9["stock_radix"]["sum_prompt_tokens"], 695591)
+        self.assertEqual(rep9["stock_radix"]["sum_uncached_prompt_tokens"], 695591)
+        self.assertEqual(rep9["agentkv_auto_15"]["sum_prefill_tokens"], 195055)
+        self.assertEqual(rep9["agentkv_auto_15"]["prefill_reduction_vs_stock_uncached_pct"], 71.96)
+        self.assertEqual(rep9["agentkv_auto_15"]["post_t0_speedup_vs_stock"], 0.93)
 
-        # 2. Paired LIVE_CTX_MAIN.txt Type-A cleanup vs. Type-B overwrite (exact sorted medians)
+        # 2. Constructed LIVE_CTX_MAIN.txt Type-A cleanup vs. Type-B overwrite (exact sorted medians)
         pm9 = s4["paired_clm_mirror_80_per_model"]["Qwen3.5-9B"]["modes"]
         self.assertEqual(pm9["scr_auto_0"]["clm_type_a_cleanup"]["em"], 97.5)
         self.assertEqual(pm9["agentkv_auto_15"]["clm_type_a_cleanup"]["em"], 97.5)
@@ -589,7 +635,6 @@ class CodexAuditVerificationTests(unittest.TestCase):
         self.assertEqual(pm27["agentkv_auto_25"]["clm_type_b_overwrite"]["p50_t1_ttft_ms"], 1894.63)
         self.assertEqual(pm27["agentkv_auto_25"]["clm_type_b_overwrite"]["speedup_vs_stock"], 1.89)
 
-        # Re-verify sorted median directly against raw rows_mirror_qwen36_27b_agentkv_auto_15_clm_type_b_overwrite.json
         rows27 = json.loads(
             (s4_dir / "g4_mirror_qwen36_27b" / "rows_mirror_qwen36_27b_agentkv_auto_15_clm_type_b_overwrite.json").read_text(encoding="utf-8")
         )
@@ -599,6 +644,8 @@ class CodexAuditVerificationTests(unittest.TestCase):
 
         # 3. Binary-GiB HBM & manuscript/README/scheme synchronization
         hbm = s4["hbm_binary_gib_by_phase"]
+        self.assertEqual(hbm["g0_livecb_qwen35_9b"]["s4_livecb_qwen35_9b_stock_radix"]["peak_gib"], 58.46)
+        self.assertEqual(hbm["g0_livecb_qwen35_9b"]["s4_livecb_qwen35_9b_agentkv_auto_15"]["peak_gib"], 61.32)
         self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_stock_radix"]["peak_gib"], 68.89)
         self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_agentkv_auto_15"]["peak_gib"], 70.92)
         self.assertEqual(hbm["g4_mirror_qwen36_27b"]["s4_mirror_qwen36_27b_agentkv_auto_15"]["peak_gib"], 73.42)
@@ -606,8 +653,16 @@ class CodexAuditVerificationTests(unittest.TestCase):
         s4_tokens = [
             "0.9583",
             "21.97",
+            "61.32",
             "70.92",
+            "695.6K",
+            "195.1K",
+            "559.5ms",
+            "603.9ms",
+            "0.93$\\times$",
+            "0.88$\\times$",
             "62.9\\%",
+            "72.0\\%",
             "87.50\\%",
             "92.50\\%",
             "1.65$\\times$",
@@ -619,37 +674,73 @@ class CodexAuditVerificationTests(unittest.TestCase):
             for tok in s4_tokens:
                 self.assertIn(tok, txt, f"Stage-4 verified token {tok!r} missing from {doc_name}")
         for doc_name, txt in [("README.md", self.readme), ("agentkv_final_scheme.md", self.scheme)]:
-            for tok in ("0.9583", "21.97", "70.92", "1.65", "2.60", "1.89", "AGENTKV_AUTO_SESSION=1"):
+            for tok in ("0.9583", "21.97", "61.32", "70.92", "695,591", "195,055", "71.96%", "1.65", "2.60", "1.89", "AGENTKV_AUTO_SESSION=1"):
                 self.assertIn(tok, txt, f"Stage-4 verified token {tok!r} missing from {doc_name}")
 
     def test_oracle_hop12_causal_and_gate_provenance(self):
         import hashlib
+        import sys
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        import collect_server_provenance as csp
 
         h_dir = RES / "oracle_hop12_a800"
         self.assertTrue(h_dir.exists())
         mf = json.loads((h_dir / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(mf), 78)
+        self.assertEqual(len(mf), 90)
+        raw_checked = 0
         for rel_p, meta in mf.items():
             fp = h_dir / rel_p
             self.assertTrue(fp.exists(), f"Missing Hop-1/Hop-2 Oracle file: {fp}")
-            if "sha256_16" in meta:
-                self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest()[:16], meta["sha256_16"])
+            self.assertIn("sha256_16", meta)
+            self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest()[:16], meta["sha256_16"])
+            if meta.get("type") == "requests_jsonl":
+                raw_fp = h_dir / meta["raw_events_file"]
+                self.assertTrue(raw_fp.exists())
+                out_b, info = csp.condense_event_bytes(raw_fp.read_bytes())
+                self.assertEqual(out_b, fp.read_bytes())
+                self.assertEqual(info["raw_sha256_16"], meta["raw_sha256_16"])
+                raw_checked += 1
+        self.assertEqual(raw_checked, 3)
 
         h12 = self.master["oracle_hop12_causal_and_gate"]
-        self.assertEqual(h12["verified_isolation_rows"], 360)
+        self.assertEqual(h12["verified_event_matched_rows"], 1440)
+        self.assertEqual(h12["verified_isolation_rows"], 480)
+        self.assertEqual(h12["verified_equal_budget_pairs"], 120)
         self.assertEqual(h12["verified_zero_gpu_side_cache_saves"], 180)
-        m27 = h12["models"]["Qwen3.6-27B"]
-        self.assertEqual(m27["B1_code_2hop"]["oracle_hop1_only"]["em"], 0.0)
-        self.assertEqual(m27["B1_code_2hop"]["oracle_hop2_only"]["em"], 0.0)
-        self.assertEqual(m27["B1_code_2hop"]["oracle_hop1_and_hop2"]["em"], 100.0)
-        self.assertEqual(m27["B1_code_2hop"]["live_zpak_lc0_15"]["em"], 100.0)
-        self.assertEqual(m27["B2_matrix_2hop"]["oracle_hop1_only"]["em"], 5.0)
-        self.assertEqual(m27["B2_matrix_2hop"]["oracle_hop1_and_hop2"]["em"], 100.0)
-        ml = h12["models"]["Llama-3.1-8B-Instruct"]
-        self.assertEqual(ml["B1_code_2hop"]["oracle_hop1_only"]["em"], 15.0)
-        self.assertEqual(ml["B1_code_2hop"]["oracle_hop1_and_hop2"]["em"], 70.0)
-        self.assertEqual(ml["B1_code_2hop"]["live_shallow_l0_15"]["em"], 50.0)
-        self.assertEqual(ml["B1_code_2hop"]["live_zpak_lc32_15"]["em"], 70.0)
+
+        # Verify all 81 (3 models x 3 suites x 9 modes) cells in Table tab:oracle_hop12 in BOTH main.tex and main_zh.tex
+        # map 1-to-1 to their single unique JSON record in provenance_master.json (0 cross-config cell mixing)
+        checked_cells = 0
+        for mkey in ("Qwen3.6-27B", "Qwen3.5-9B", "Llama-3.1-8B-Instruct"):
+            ms = h12["models"][mkey]
+            for skey in ("B1_code_2hop", "B2_matrix_2hop", "A_m1_official"):
+                sd = ms[skey]
+                for lang, doc_name, txt in [("en", "main.tex", self.en), ("zh", "main_zh.tex", self.zh)]:
+                    for k in ("oracle_none_scr", "oracle_hop1_only", "oracle_hop2_only"):
+                        d = sd[k]
+                        cell = (
+                            f"{d['em']:.1f}\\% ({d['stale_answer_pct']:.0f}\\% stale)"
+                            if lang == "en"
+                            else f"{d['em']:.1f}\\% (旧 {d['stale_answer_pct']:.0f}\\%)"
+                        )
+                        if k != "oracle_none_scr":
+                            cell = f"\\textbf{{{cell}}}"
+                        self.assertIn(cell, txt, f"Missing exact Oracle cell {cell!r} for {mkey}/{skey}/{k} in {doc_name}")
+                    for k in ("oracle_hop1_plus_rand", "oracle_hop1_and_hop2"):
+                        d = sd[k]
+                        cell = f"\\textbf{{{d['em']:.1f}\\% ({d['mean_realized_recomp_pct']:.1f}\\%, {d['speedup_vs_stock']:.2f}$\\times$)}}"
+                        self.assertIn(cell, txt, f"Missing equal-budget cell {cell!r} for {mkey}/{skey}/{k} in {doc_name}")
+                    for k, bold in (("live_shallow_l0_15", False), ("live_zpak_lc0_15", True), ("live_zpak_lc32_15", True)):
+                        d = sd[k]
+                        s = f"{d['em']:.1f}\\% (H2 {d['mean_hop2_recomp_pct']:.1f}\\%, {d['speedup_vs_stock']:.2f}$\\times$)"
+                        cell = f"\\textbf{{{s}}}" if bold else s
+                        self.assertIn(cell, txt, f"Missing live-router cell {cell!r} for {mkey}/{skey}/{k} in {doc_name}")
+                    stk = sd["stock_radix"]
+                    stk_cell = f"{stk['em']:.1f}\\% ({stk['med_ttft_ms']:.1f}ms)"
+                    self.assertIn(stk_cell, txt, f"Missing Stock cell {stk_cell!r} for {mkey}/{skey} in {doc_name}")
+                checked_cells += 9
+        self.assertEqual(checked_cells, 81)
 
         for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh), ("README.md", self.readme), ("agentkv_final_scheme.md", self.scheme)]:
             self.assertIn("oracle_hop12_a800", txt, f"oracle_hop12_a800 missing from {doc_name}")

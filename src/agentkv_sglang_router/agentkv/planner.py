@@ -143,11 +143,21 @@ def plan_edit(old, new, metadata, hybrid=False, config=None, message_boundaries=
     assert 0 <= stop <= len(new)
     body = new[:stop]
     if 'equal_spans' in metadata and 'lcp' in metadata:
-        p = min(int(metadata['lcp']), len(old_eff), len(body))
+        raw_lcp = int(metadata['lcp'])
+        assert 0 <= raw_lcp <= min(len(old_eff), len(body)), f'Invalid lcp {raw_lcp}'
+        p = raw_lcp
+        assert old_eff[:p] == body[:p], 'LCP prefix mismatch in equal_spans metadata'
         ops = [('equal', 0, p, 0, p)] if p else []
-        for ar, br, xr, yr in metadata['equal_spans']:
-            if br <= len(old_eff) and yr <= len(body):
-                ops.append(('equal', int(ar), int(br), int(xr), int(yr)))
+        prev_b, prev_y = p, p
+        for span_item in metadata['equal_spans']:
+            assert len(span_item) == 4, f'Malformed equal_span {span_item}'
+            ar, br, xr, yr = (int(v) for v in span_item)
+            assert prev_b <= ar < br <= len(old_eff), f'Invalid old equal_span [{ar}, {br})'
+            assert prev_y <= xr < yr <= len(body), f'Invalid new equal_span [{xr}, {yr})'
+            assert (br - ar) == (yr - xr), f'Length mismatch in equal_span {span_item}'
+            assert old_eff[ar:br] == body[xr:yr], f'Token mismatch in equal_span [{ar}:{br}] vs [{xr}:{yr}]'
+            ops.append(('equal', ar, br, xr, yr))
+            prev_b, prev_y = br, yr
     else:
         p = 0
         while p < min(len(old_eff), len(body)) and old_eff[p] == body[p]: p += 1
@@ -179,7 +189,9 @@ def plan_edit(old, new, metadata, hybrid=False, config=None, message_boundaries=
         # each led by a probe PrefillSpan followed by a candidate RelocateSpan.
         if hybrid and c.post_repair_horizon > 0:
             repairs.append([offset, min(stop, offset + c.post_repair_horizon)])
-        repairs += [[max(0, stop - c.tail_tokens), len(new)]] if new else []
+        tail_start = max(0, stop - c.tail_tokens)
+        if new and tail_start < len(new):
+            repairs.append([tail_start, len(new)])
         repairs = merge_intervals(repairs, 0)
         keep = []
         seg_stride = c.pdrc_stride
@@ -219,7 +231,9 @@ def plan_edit(old, new, metadata, hybrid=False, config=None, message_boundaries=
         if hybrid and c.post_repair_horizon > 0 and repairs:
             repairs[0][1] = min(stop, repairs[0][1] + c.post_repair_horizon)
         assert all(offset <= a < b <= stop for a, b in repairs)
-        repairs += [[max(0, stop-c.tail_tokens), len(new)]] if new else []
+        tail_start = max(0, stop - c.tail_tokens)
+        if new and tail_start < len(new):
+            repairs.append([tail_start, len(new)])
         repairs = merge_intervals(repairs, c.gap_merge)
         keep = []
         for tag, a, b, x, y in ops:

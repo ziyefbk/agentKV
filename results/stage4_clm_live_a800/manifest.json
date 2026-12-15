@@ -1,106 +1,138 @@
 {
   "g0_livecb_qwen35_9b/captured_clm_trajs_qwen35_9b.json": {
     "type": "json_verbatim",
-    "bytes": 7194,
-    "sha256_16": "0cf346a0bc3d14d1"
+    "bytes": 8230,
+    "sha256_16": "ed8d7ced86ad085f"
   },
   "g0_livecb_qwen35_9b/nvidia_smi_live_cb_qwen35_9b.csv": {
     "type": "csv_verbatim",
-    "bytes": 200322,
-    "sha256_16": "6845ac59fa25d53a"
+    "bytes": 195804,
+    "sha256_16": "b7ae4ac7623c174b"
   },
   "g0_livecb_qwen35_9b/rows_livecb_calls_qwen35_9b_agentkv_auto_15.json": {
     "type": "json_verbatim",
-    "bytes": 40310,
-    "sha256_16": "9d2b93f91975171c"
+    "bytes": 42682,
+    "sha256_16": "d9df508522d62af9"
   },
   "g0_livecb_qwen35_9b/rows_livecb_calls_qwen35_9b_scr_auto_0.json": {
     "type": "json_verbatim",
-    "bytes": 48107,
-    "sha256_16": "a1476c6f585e37aa"
+    "bytes": 50966,
+    "sha256_16": "47ce20a24b0d1f11"
   },
   "g0_livecb_qwen35_9b/rows_livecb_calls_qwen35_9b_stock_radix.json": {
     "type": "json_verbatim",
-    "bytes": 27591,
-    "sha256_16": "5b85677cf50a5e21"
+    "bytes": 23854,
+    "sha256_16": "8554aaa66ee63a1c"
   },
   "g0_livecb_qwen35_9b/rows_livecb_episodes_qwen35_9b_agentkv_auto_15.json": {
     "type": "json_verbatim",
-    "bytes": 17317,
-    "sha256_16": "03f0b9ad31b43a0b"
+    "bytes": 17557,
+    "sha256_16": "12e9e22df2fef523"
   },
   "g0_livecb_qwen35_9b/rows_livecb_episodes_qwen35_9b_scr_auto_0.json": {
     "type": "json_verbatim",
-    "bytes": 17265,
-    "sha256_16": "5b51a93095d3e4ec"
+    "bytes": 17503,
+    "sha256_16": "a957e5c7ac45b0d8"
   },
   "g0_livecb_qwen35_9b/rows_livecb_episodes_qwen35_9b_stock_radix.json": {
     "type": "json_verbatim",
-    "bytes": 17269,
-    "sha256_16": "87a2a875d4a2a0b0"
+    "bytes": 17507,
+    "sha256_16": "2eb480e0185d7963"
   },
   "g0_livecb_qwen35_9b/rows_livecb_replay_qwen35_9b_agentkv_auto_15.json": {
     "type": "json_verbatim",
-    "bytes": 66247,
-    "sha256_16": "837da28a7c494310"
+    "bytes": 58205,
+    "sha256_16": "aebe32eaea3ff18d"
   },
   "g0_livecb_qwen35_9b/rows_livecb_replay_qwen35_9b_scr_auto_0.json": {
     "type": "json_verbatim",
-    "bytes": 64171,
-    "sha256_16": "d531981c3f666a10"
+    "bytes": 57067,
+    "sha256_16": "d9c8e7976e56a04f"
   },
   "g0_livecb_qwen35_9b/rows_livecb_replay_qwen35_9b_stock_radix.json": {
     "type": "json_verbatim",
-    "bytes": 35445,
-    "sha256_16": "1060fe1a3d0c3c55"
+    "bytes": 36473,
+    "sha256_16": "8c60a690a4823726"
+  },
+  "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_agentkv_auto_15.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 93253,
+    "sha256_16": "d3d29a4f5a17cbed"
   },
   "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_agentkv_auto_15.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_agentkv_auto_15.jsonl",
-    "events": 581,
+    "raw_events_file": "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_agentkv_auto_15.raw_events.jsonl",
+    "events": 585,
     "requests": 57,
-    "raw_sha256_16": "54f9dc2805abf671"
+    "raw_sha256_16": "d3d29a4f5a17cbed",
+    "bytes": 34867,
+    "sha256_16": "edfef4064598e990"
   },
   "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_agentkv_auto_15.proxy_calls.jsonl": {
     "type": "json_verbatim",
-    "bytes": 17569,
-    "sha256_16": "a5d3cc5c1edbd6a5"
+    "bytes": 19661,
+    "sha256_16": "793b9e4a9b03c25c"
+  },
+  "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_scr_auto_0.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 94408,
+    "sha256_16": "b8c89498a9a96a9f"
   },
   "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_scr_auto_0.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_scr_auto_0.jsonl",
+    "raw_events_file": "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_scr_auto_0.raw_events.jsonl",
     "events": 598,
     "requests": 70,
-    "raw_sha256_16": "61bdfda12df0f225"
+    "raw_sha256_16": "b8c89498a9a96a9f",
+    "bytes": 39781,
+    "sha256_16": "79a0ee0957abf150"
   },
   "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_scr_auto_0.proxy_calls.jsonl": {
     "type": "json_verbatim",
-    "bytes": 21014,
-    "sha256_16": "1db29ec746138eff"
+    "bytes": 23601,
+    "sha256_16": "eb85093d9b5e1e0d"
   },
   "g0_livecb_qwen35_9b/s4_livecb_qwen35_9b_stock_radix.proxy_calls.jsonl": {
     "type": "json_verbatim",
-    "bytes": 23713,
-    "sha256_16": "f78c90b1ddf48c9d"
+    "bytes": 20607,
+    "sha256_16": "d423db6a0e4d8f2e"
+  },
+  "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_agentkv_auto_15.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 97824,
+    "sha256_16": "edfe97e93fe755a9"
   },
   "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_agentkv_auto_15.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_agentkv_auto_15.jsonl",
-    "events": 901,
-    "requests": 79,
-    "raw_sha256_16": "6a1f14474be8b3a3"
+    "raw_events_file": "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_agentkv_auto_15.raw_events.jsonl",
+    "events": 604,
+    "requests": 62,
+    "raw_sha256_16": "edfe97e93fe755a9",
+    "bytes": 38167,
+    "sha256_16": "cf129dcab928f435"
+  },
+  "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_scr_auto_0.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 84323,
+    "sha256_16": "92370bd3831962db"
   },
   "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_scr_auto_0.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_scr_auto_0.jsonl",
-    "events": 783,
-    "requests": 79,
-    "raw_sha256_16": "3b471f7c372e3a07"
+    "raw_events_file": "g0_livecb_qwen35_9b/s4_replay_qwen35_9b_scr_auto_0.raw_events.jsonl",
+    "events": 538,
+    "requests": 62,
+    "raw_sha256_16": "92370bd3831962db",
+    "bytes": 34794,
+    "sha256_16": "5cb20d841f54ba52"
   },
   "g0_livecb_qwen35_9b/summary_live_cb_qwen35_9b.json": {
     "type": "json_verbatim",
-    "bytes": 5406,
-    "sha256_16": "a07646af3db93a0d"
+    "bytes": 6923,
+    "sha256_16": "5a6fda7dfae8e6b6"
   },
   "g2_livecb_qwen36_27b/captured_clm_trajs_qwen36_27b.json": {
     "type": "json_verbatim",
@@ -157,24 +189,40 @@
     "bytes": 23781,
     "sha256_16": "b17ff8b2a16425c6"
   },
+  "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_agentkv_auto_15.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 86145,
+    "sha256_16": "a9ab6af3e19d6f1f"
+  },
   "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_agentkv_auto_15.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_agentkv_auto_15.jsonl",
+    "raw_events_file": "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_agentkv_auto_15.raw_events.jsonl",
     "events": 533,
     "requests": 53,
-    "raw_sha256_16": "a9ab6af3e19d6f1f"
+    "raw_sha256_16": "a9ab6af3e19d6f1f",
+    "bytes": 33177,
+    "sha256_16": "082f165eaf5e46cb"
   },
   "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_agentkv_auto_15.proxy_calls.jsonl": {
     "type": "json_verbatim",
     "bytes": 16335,
     "sha256_16": "ddd5efa40f44afc2"
   },
+  "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_scr_auto_0.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 75014,
+    "sha256_16": "30cdc9c6d8f5b334"
+  },
   "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_scr_auto_0.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_scr_auto_0.jsonl",
+    "raw_events_file": "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_scr_auto_0.raw_events.jsonl",
     "events": 482,
     "requests": 53,
-    "raw_sha256_16": "30cdc9c6d8f5b334"
+    "raw_sha256_16": "30cdc9c6d8f5b334",
+    "bytes": 29963,
+    "sha256_16": "3f9618389868814a"
   },
   "g2_livecb_qwen36_27b/s4_livecb_qwen36_27b_scr_auto_0.proxy_calls.jsonl": {
     "type": "json_verbatim",
@@ -186,24 +234,40 @@
     "bytes": 15929,
     "sha256_16": "a7d08654cd96fe88"
   },
+  "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_agentkv_auto_15.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 86241,
+    "sha256_16": "8d77e13c3457131a"
+  },
   "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_agentkv_auto_15.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_agentkv_auto_15.jsonl",
+    "raw_events_file": "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_agentkv_auto_15.raw_events.jsonl",
     "events": 534,
     "requests": 54,
-    "raw_sha256_16": "8d77e13c3457131a"
+    "raw_sha256_16": "8d77e13c3457131a",
+    "bytes": 33342,
+    "sha256_16": "d8a2905e21ca8635"
+  },
+  "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_scr_auto_0.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 75106,
+    "sha256_16": "b6ca17fc81fec328"
   },
   "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_scr_auto_0.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_scr_auto_0.jsonl",
+    "raw_events_file": "g2_livecb_qwen36_27b/s4_replay_qwen36_27b_scr_auto_0.raw_events.jsonl",
     "events": 483,
     "requests": 54,
-    "raw_sha256_16": "b6ca17fc81fec328"
+    "raw_sha256_16": "b6ca17fc81fec328",
+    "bytes": 30124,
+    "sha256_16": "00d839aebfba6c8c"
   },
   "g2_livecb_qwen36_27b/summary_live_cb_qwen36_27b.json": {
     "type": "json_verbatim",
-    "bytes": 5423,
-    "sha256_16": "6b00e2992e5400e0"
+    "bytes": 6930,
+    "sha256_16": "d70c2557ce35ff34"
   },
   "g3_mirror_qwen35_9b/nvidia_smi_paired_clm_qwen35_9b.csv": {
     "type": "csv_verbatim",
@@ -250,26 +314,50 @@
     "bytes": 18241,
     "sha256_16": "4f3fb9bf657197d7"
   },
+  "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_15.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 342341,
+    "sha256_16": "f2213e44f0c1aae9"
+  },
   "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_15.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_15.jsonl",
+    "raw_events_file": "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_15.raw_events.jsonl",
     "events": 2663,
     "requests": 163,
-    "raw_sha256_16": "f2213e44f0c1aae9"
+    "raw_sha256_16": "f2213e44f0c1aae9",
+    "bytes": 103369,
+    "sha256_16": "3f35dbaccdbb1f43"
+  },
+  "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_25.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 370364,
+    "sha256_16": "56fcf46a250149b8"
   },
   "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_25.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_25.jsonl",
+    "raw_events_file": "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_agentkv_auto_25.raw_events.jsonl",
     "events": 2903,
     "requests": 163,
-    "raw_sha256_16": "56fcf46a250149b8"
+    "raw_sha256_16": "56fcf46a250149b8",
+    "bytes": 105640,
+    "sha256_16": "25f142a05115656c"
+  },
+  "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_scr_auto_0.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 234823,
+    "sha256_16": "b7fc6f9f90cde5cc"
   },
   "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_scr_auto_0.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_scr_auto_0.jsonl",
+    "raw_events_file": "g3_mirror_qwen35_9b/s4_mirror_qwen35_9b_scr_auto_0.raw_events.jsonl",
     "events": 1906,
     "requests": 163,
-    "raw_sha256_16": "b7fc6f9f90cde5cc"
+    "raw_sha256_16": "b7fc6f9f90cde5cc",
+    "bytes": 86457,
+    "sha256_16": "1d77970a2a3f4ace"
   },
   "g3_mirror_qwen35_9b/summary_paired_clm_qwen35_9b.json": {
     "type": "json_verbatim",
@@ -321,26 +409,50 @@
     "bytes": 18238,
     "sha256_16": "cc686fe291afb77b"
   },
+  "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_15.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 348249,
+    "sha256_16": "292ed1e0db52b3bd"
+  },
   "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_15.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_15.jsonl",
+    "raw_events_file": "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_15.raw_events.jsonl",
     "events": 2709,
     "requests": 163,
-    "raw_sha256_16": "292ed1e0db52b3bd"
+    "raw_sha256_16": "292ed1e0db52b3bd",
+    "bytes": 103840,
+    "sha256_16": "71c6bdbc9cf8e0a3"
+  },
+  "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_25.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 375212,
+    "sha256_16": "9052c0fbbe6c2970"
   },
   "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_25.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_25.jsonl",
+    "raw_events_file": "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_agentkv_auto_25.raw_events.jsonl",
     "events": 2942,
     "requests": 163,
-    "raw_sha256_16": "9052c0fbbe6c2970"
+    "raw_sha256_16": "9052c0fbbe6c2970",
+    "bytes": 106050,
+    "sha256_16": "2a1b78acb769a601"
+  },
+  "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_scr_auto_0.raw_events.jsonl": {
+    "type": "raw_events_jsonl",
+    "bytes": 234869,
+    "sha256_16": "3e40d3756bcb592d"
   },
   "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_scr_auto_0.requests.jsonl": {
     "type": "requests_jsonl",
     "source_jsonl": "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_scr_auto_0.jsonl",
+    "raw_events_file": "g4_mirror_qwen36_27b/s4_mirror_qwen36_27b_scr_auto_0.raw_events.jsonl",
     "events": 1906,
     "requests": 163,
-    "raw_sha256_16": "3e40d3756bcb592d"
+    "raw_sha256_16": "3e40d3756bcb592d",
+    "bytes": 86503,
+    "sha256_16": "74c6226b9e032c36"
   },
   "g4_mirror_qwen36_27b/summary_paired_clm_qwen36_27b.json": {
     "type": "json_verbatim",
