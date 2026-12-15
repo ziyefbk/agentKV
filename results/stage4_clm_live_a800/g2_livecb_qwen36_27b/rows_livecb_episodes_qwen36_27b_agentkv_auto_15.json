@@ -30,7 +30,7 @@
       },
       "graded_from": "snapshots",
       "terminated_by": "stream_exhausted",
-      "agent_dir": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed42/agent",
+      "agent_dir": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed42/agent",
       "stream": {
         "n_ops_delivered": 8,
         "n_ops_total": 8,
@@ -41,12 +41,12 @@
           "count": 8,
           "sha256": "a0bfe6ba54c05c8816764eb30395d9a5fb2271cdd5944036891d99bcc994b076",
           "verified": true,
-          "path": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed42/work/stream/chunks.jsonl",
+          "path": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed42/work/stream/chunks.jsonl",
           "removed": true
         }
       }
     },
-    "elapsed_s": 97.94,
+    "elapsed_s": 93.78,
     "n_lm_calls": 8,
     "harness_usage": {
       "prompt_tokens": 78536,
@@ -85,7 +85,8 @@
     },
     "error": null,
     "proxy_calls": 8,
-    "sum_call_e2e_ms": 96477.37,
+    "rejected_stray_requests": 0,
+    "sum_call_e2e_ms": 92449.25,
     "sum_prompt_tokens": 78536,
     "sum_completion_tokens": 1607,
     "sum_cached_tokens": 0
@@ -121,7 +122,7 @@
       },
       "graded_from": "snapshots",
       "terminated_by": "stream_exhausted",
-      "agent_dir": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed43/agent",
+      "agent_dir": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed43/agent",
       "stream": {
         "n_ops_delivered": 8,
         "n_ops_total": 8,
@@ -132,12 +133,12 @@
           "count": 8,
           "sha256": "e495723d328b5d2d50275c9d07124f943841ed92a306db026b3f19d97c4920f8",
           "verified": true,
-          "path": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed43/work/stream/chunks.jsonl",
+          "path": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed43/work/stream/chunks.jsonl",
           "removed": true
         }
       }
     },
-    "elapsed_s": 106.95,
+    "elapsed_s": 103.7,
     "n_lm_calls": 8,
     "harness_usage": {
       "prompt_tokens": 77540,
@@ -176,22 +177,23 @@
     },
     "error": null,
     "proxy_calls": 8,
-    "sum_call_e2e_ms": 105502.11,
+    "rejected_stray_requests": 0,
+    "sum_call_e2e_ms": 102262.23,
     "sum_prompt_tokens": 77540,
     "sum_completion_tokens": 1895,
     "sum_cached_tokens": 0
   },
   {
     "task": "needle-retention-K4-C8-seed44",
-    "reward": 0.875,
+    "reward": 1.0,
     "numeric_rewards": {
-      "reward": 0.875,
-      "matched": 28.0,
+      "reward": 1.0,
+      "matched": 32.0,
       "total": 32.0,
       "n_snapshots": 10.0,
       "grader_valid": 1.0,
-      "agent_peak_tokens": 7961.0,
-      "agent_mean_tokens": 6777.3,
+      "agent_peak_tokens": 8099.0,
+      "agent_mean_tokens": 6908.6,
       "graded_from_code": 3,
       "terminated_by_code": 1,
       "n_ops_delivered": 8,
@@ -200,19 +202,19 @@
     },
     "cb_result": {
       "rewards": {
-        "reward": 0.875,
-        "matched": 28.0,
+        "reward": 1.0,
+        "matched": 32.0,
         "total": 32.0,
         "mode": "final_context",
         "n_snapshots": 10.0,
         "graded_from": "snapshots",
         "grader_valid": 1.0,
-        "agent_peak_tokens": 7961.0,
-        "agent_mean_tokens": 6777.3
+        "agent_peak_tokens": 8099.0,
+        "agent_mean_tokens": 6908.6
       },
       "graded_from": "snapshots",
       "terminated_by": "stream_exhausted",
-      "agent_dir": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed44/agent",
+      "agent_dir": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed44/agent",
       "stream": {
         "n_ops_delivered": 8,
         "n_ops_total": 8,
@@ -223,17 +225,17 @@
           "count": 8,
           "sha256": "be61b8bd8490930bbe258b1e3d13e02a3b34cd27543a380024c0ec64ac23d7f5",
           "verified": true,
-          "path": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed44/work/stream/chunks.jsonl",
+          "path": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/needle-retention-K4-C8-seed44/work/stream/chunks.jsonl",
           "removed": true
         }
       }
     },
-    "elapsed_s": 93.12,
+    "elapsed_s": 93.14,
     "n_lm_calls": 8,
     "harness_usage": {
-      "prompt_tokens": 77292,
-      "completion_tokens": 1589,
-      "total_tokens": 78881,
+      "prompt_tokens": 78605,
+      "completion_tokens": 1663,
+      "total_tokens": 80268,
       "reasoning_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
@@ -267,9 +269,10 @@
     },
     "error": null,
     "proxy_calls": 8,
-    "sum_call_e2e_ms": 91676.22,
-    "sum_prompt_tokens": 77292,
-    "sum_completion_tokens": 1589,
+    "rejected_stray_requests": 0,
+    "sum_call_e2e_ms": 91686.12,
+    "sum_prompt_tokens": 78605,
+    "sum_completion_tokens": 1663,
     "sum_cached_tokens": 0
   },
   {
@@ -312,7 +315,7 @@
       },
       "graded_from": "snapshots",
       "terminated_by": "stream_exhausted",
-      "agent_dir": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed42/agent",
+      "agent_dir": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed42/agent",
       "stream": {
         "n_ops_delivered": 8,
         "n_ops_total": 8,
@@ -323,12 +326,12 @@
           "count": 8,
           "sha256": "b11fc80bd013ff1c870df3bc93d881cfe9d7b16cf6ffb98d19b3c9ac559b0cdd",
           "verified": true,
-          "path": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed42/work/stream/chunks.jsonl",
+          "path": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed42/work/stream/chunks.jsonl",
           "removed": true
         }
       }
     },
-    "elapsed_s": 205.27,
+    "elapsed_s": 196.54,
     "n_lm_calls": 9,
     "harness_usage": {
       "prompt_tokens": 92037,
@@ -367,7 +370,8 @@
     },
     "error": null,
     "proxy_calls": 9,
-    "sum_call_e2e_ms": 203681.6,
+    "rejected_stray_requests": 0,
+    "sum_call_e2e_ms": 194958.9,
     "sum_prompt_tokens": 92037,
     "sum_completion_tokens": 4034,
     "sum_cached_tokens": 0
@@ -387,7 +391,7 @@
       "n_snapshots": 11.0,
       "grader_valid": 1.0,
       "agent_peak_tokens": 9577.0,
-      "agent_mean_tokens": 9132.545454545454,
+      "agent_mean_tokens": 9134.90909090909,
       "graded_from_code": 3,
       "terminated_by_code": 1,
       "n_ops_delivered": 8,
@@ -408,11 +412,11 @@
         "graded_from": "snapshots",
         "grader_valid": 1.0,
         "agent_peak_tokens": 9577.0,
-        "agent_mean_tokens": 9132.545454545454
+        "agent_mean_tokens": 9134.90909090909
       },
       "graded_from": "snapshots",
       "terminated_by": "stream_exhausted",
-      "agent_dir": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed43/agent",
+      "agent_dir": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed43/agent",
       "stream": {
         "n_ops_delivered": 8,
         "n_ops_total": 8,
@@ -423,17 +427,17 @@
           "count": 8,
           "sha256": "22284d5ec7232bcb64d2892def97d919071fe5503765d8c64589fcdddbb9ca69",
           "verified": true,
-          "path": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed43/work/stream/chunks.jsonl",
+          "path": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed43/work/stream/chunks.jsonl",
           "removed": true
         }
       }
     },
-    "elapsed_s": 197.91,
+    "elapsed_s": 195.8,
     "n_lm_calls": 9,
     "harness_usage": {
-      "prompt_tokens": 91919,
-      "completion_tokens": 4026,
-      "total_tokens": 95945,
+      "prompt_tokens": 91946,
+      "completion_tokens": 4053,
+      "total_tokens": 95999,
       "reasoning_tokens": 0,
       "cache_read_input_tokens": 0,
       "cache_creation_input_tokens": 0,
@@ -467,9 +471,10 @@
     },
     "error": null,
     "proxy_calls": 9,
-    "sum_call_e2e_ms": 196329.9,
-    "sum_prompt_tokens": 91919,
-    "sum_completion_tokens": 4026,
+    "rejected_stray_requests": 0,
+    "sum_call_e2e_ms": 194200.47,
+    "sum_prompt_tokens": 91946,
+    "sum_completion_tokens": 4053,
     "sum_cached_tokens": 0
   },
   {
@@ -512,7 +517,7 @@
       },
       "graded_from": "snapshots",
       "terminated_by": "stream_exhausted",
-      "agent_dir": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed44/agent",
+      "agent_dir": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed44/agent",
       "stream": {
         "n_ops_delivered": 8,
         "n_ops_total": 8,
@@ -523,12 +528,12 @@
           "count": 8,
           "sha256": "a4bec784944ee4dfabc4eddbd6587d6663c63cd47e0cf9771a2fb7456b4c19a4",
           "verified": true,
-          "path": "/data/caotianci/agentkv/results_stage4_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed44/work/stream/chunks.jsonl",
+          "path": "/data/caotianci/agentkv/results_stage4_v2_a800/g2_livecb_qwen36_27b/trials/qwen36_27b/agentkv_auto_15/sudoku-sketchpad-t8-seed44/work/stream/chunks.jsonl",
           "removed": true
         }
       }
     },
-    "elapsed_s": 197.08,
+    "elapsed_s": 197.39,
     "n_lm_calls": 9,
     "harness_usage": {
       "prompt_tokens": 92201,
@@ -567,7 +572,8 @@
     },
     "error": null,
     "proxy_calls": 9,
-    "sum_call_e2e_ms": 195502.36,
+    "rejected_stray_requests": 0,
+    "sum_call_e2e_ms": 195786.82,
     "sum_prompt_tokens": 92201,
     "sum_completion_tokens": 4068,
     "sum_cached_tokens": 0

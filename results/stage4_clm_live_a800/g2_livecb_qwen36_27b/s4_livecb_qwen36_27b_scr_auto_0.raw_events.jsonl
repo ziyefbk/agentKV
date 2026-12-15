@@ -1,8 +1,8 @@
-{"event": "installed", "tp_rank": 0, "version": "0.5.17"}
-{"event": "auto_session", "tp_rank": 0, "rid": "2a5db5c9d2fa4ffa9005c85ecf10077c", "kind": "first", "source_session": null, "save_session": "auto_0", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 80}
-{"event": "prefill", "tp_rank": 0, "rid": "2a5db5c9d2fa4ffa9005c85ecf10077c", "tokens": 80}
-{"event": "session_saved", "tp_rank": 0, "rid": "2a5db5c9d2fa4ffa9005c85ecf10077c", "tokens": 80, "gpu_kv_bytes": 0, "cpu_kv_bytes": 5242880, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 156893184, "store_cpu_bytes": 162136064, "store_gpu_bytes": 0, "n_ckpts": 2}
-{"event": "prefill", "tp_rank": 0, "rid": "HEALTH_CHECK_7b6711bf66c5431aa050c24024735c98", "tokens": 1}
+{"event": "installed", "tp_rank": 0, "version": "0.5.17", "stride": 256, "transport_mode": "none", "side_device": "pinned_cpu", "auto_session": 1}
+{"event": "auto_session", "tp_rank": 0, "rid": "a6aa34037f57423fade084ebde7dd668", "kind": "first", "source_session": null, "save_session": "auto_0", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 80}
+{"event": "prefill", "tp_rank": 0, "rid": "a6aa34037f57423fade084ebde7dd668", "tokens": 80}
+{"event": "session_saved", "tp_rank": 0, "rid": "a6aa34037f57423fade084ebde7dd668", "tokens": 80, "gpu_kv_bytes": 0, "cpu_kv_bytes": 5242880, "gpu_gdn_bytes": 0, "cpu_gdn_bytes": 156893184, "store_cpu_bytes": 162136064, "store_gpu_bytes": 0, "n_ckpts": 2}
+{"event": "prefill", "tp_rank": 0, "rid": "HEALTH_CHECK_032d006e50704e77baf06596943fd881", "tokens": 1}
 {"event": "auto_session", "tp_rank": 0, "rid": "livecb_scr_auto_0_needle-retention-K4-C8-seed42_c000", "kind": "first", "source_session": null, "save_session": "auto_1", "lcp": 0, "suffix_length": 0, "relocated_candidates": 0, "prompt_tokens": 8919}
 {"event": "prefill", "tp_rank": 0, "rid": "livecb_scr_auto_0_needle-retention-K4-C8-seed42_c000", "tokens": 1024}
 {"event": "prefill", "tp_rank": 0, "rid": "livecb_scr_auto_0_needle-retention-K4-C8-seed42_c000", "tokens": 1024}

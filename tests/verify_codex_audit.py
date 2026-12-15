@@ -583,25 +583,40 @@ class CodexAuditVerificationTests(unittest.TestCase):
                 if mode_k == "stock_radix":
                     stock_calls = calls
                     self.assertEqual(len(stock_calls), exp_stock_calls)
-            exp_sig = [((c.get("task") or c["episode_id"]), int(c["call_idx"]), c["req_sha16"]) for c in stock_calls]
+            exp_sig = [
+                ((c.get("task") or c["episode_id"]), int(c["call_idx"]), c["req_sha16"], c["full_req_sha16"])
+                for c in stock_calls
+            ]
+            self.assertTrue(all(len(str(x[3])) == 16 for x in exp_sig))
+            cap_t = json.loads((s4_dir / sub / f"captured_clm_trajs_{mlabel}.json").read_text(encoding="utf-8"))
+            cap_sig = [
+                (tn, int(r["call_idx"]), r["req_sha16"], r["full_req_sha16"])
+                for tn in cap_t
+                for r in cap_t[tn]
+            ]
+            self.assertEqual(cap_sig, exp_sig)
             for rmode in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
                 rep = json.loads((s4_dir / sub / f"rows_livecb_replay_{mlabel}_{rmode}.json").read_text(encoding="utf-8"))
                 self.assertEqual(len(rep), exp_stock_calls)
-                self.assertEqual([(r["task"], int(r["call_idx"]), r["req_sha16"]) for r in rep], exp_sig)
+                self.assertEqual([(r["task"], int(r["call_idx"]), r["req_sha16"], r["full_req_sha16"]) for r in rep], exp_sig)
 
         # 1. Closed-loop ClmStream (ContextBench) on 48-layer Qwen3.6-27B & Qwen3.5-9B
         cb27 = s4["live_clm_contextbench"]["Qwen3.6-27B"]
-        for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
-            self.assertEqual(cb27["closed_loop_clm"][mode_k]["mean_reward"], 0.9583)
-            self.assertEqual(cb27["closed_loop_clm"][mode_k]["by_family"]["needle-retention"], 0.9167)
+        for mode_k in ("stock_radix", "agentkv_auto_15"):
+            self.assertEqual(cb27["closed_loop_clm"][mode_k]["mean_reward"], 0.9792)
+            self.assertEqual(cb27["closed_loop_clm"][mode_k]["by_family"]["needle-retention"], 0.9583)
             self.assertEqual(cb27["closed_loop_clm"][mode_k]["by_family"]["sudoku-sketchpad"], 1.0)
+        self.assertEqual(cb27["closed_loop_clm"]["scr_auto_0"]["mean_reward"], 0.9583)
+        self.assertEqual(cb27["closed_loop_clm"]["scr_auto_0"]["by_family"]["needle-retention"], 0.9167)
+        self.assertEqual(cb27["closed_loop_clm"]["scr_auto_0"]["by_family"]["sudoku-sketchpad"], 1.0)
         rep27 = cb27["paired_trajectory_replay"]
         self.assertEqual(rep27["stock_radix"]["n_post_t0_turns"], 45)
-        self.assertEqual(rep27["stock_radix"]["sum_prompt_tokens"], 463476)
-        self.assertEqual(rep27["stock_radix"]["sum_uncached_prompt_tokens"], 463476)
-        self.assertEqual(rep27["agentkv_auto_15"]["sum_prefill_tokens"], 171964)
-        self.assertEqual(rep27["agentkv_auto_15"]["sum_splice_tokens"], 291512)
-        self.assertEqual(rep27["agentkv_auto_15"]["post_t0_speedup_vs_stock"], 0.88)
+        self.assertEqual(rep27["stock_radix"]["sum_prompt_tokens"], 464780)
+        self.assertEqual(rep27["stock_radix"]["sum_uncached_prompt_tokens"], 464780)
+        self.assertEqual(rep27["agentkv_auto_15"]["sum_prefill_tokens"], 171732)
+        self.assertEqual(rep27["agentkv_auto_15"]["sum_splice_tokens"], 293048)
+        self.assertEqual(rep27["agentkv_auto_15"]["prefill_reduction_vs_stock_uncached_pct"], 63.05)
+        self.assertEqual(rep27["agentkv_auto_15"]["post_t0_speedup_vs_stock"], 0.99)
 
         cb9 = s4["live_clm_contextbench"]["Qwen3.5-9B"]
         for mode_k in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
@@ -647,21 +662,27 @@ class CodexAuditVerificationTests(unittest.TestCase):
         self.assertEqual(hbm["g0_livecb_qwen35_9b"]["s4_livecb_qwen35_9b_stock_radix"]["peak_gib"], 58.46)
         self.assertEqual(hbm["g0_livecb_qwen35_9b"]["s4_livecb_qwen35_9b_agentkv_auto_15"]["peak_gib"], 61.32)
         self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_stock_radix"]["peak_gib"], 68.89)
-        self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_agentkv_auto_15"]["peak_gib"], 70.92)
+        self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_agentkv_auto_15"]["peak_gib"], 70.77)
+        self.assertEqual(hbm["g2_livecb_qwen36_27b"]["s4_livecb_qwen36_27b_scr_auto_0"]["peak_gib"], 71.04)
         self.assertEqual(hbm["g4_mirror_qwen36_27b"]["s4_mirror_qwen36_27b_agentkv_auto_15"]["peak_gib"], 73.42)
 
         s4_tokens = [
+            "0.9792",
             "0.9583",
             "21.97",
             "61.32",
-            "70.92",
+            "70.77",
             "695.6K",
             "195.1K",
+            "464.8K",
+            "171.7K",
             "559.5ms",
             "603.9ms",
+            "1239.0ms",
+            "1249.6ms",
             "0.93$\\times$",
-            "0.88$\\times$",
-            "62.9\\%",
+            "0.99$\\times$",
+            "63.1\\%",
             "72.0\\%",
             "87.50\\%",
             "92.50\\%",
@@ -674,7 +695,7 @@ class CodexAuditVerificationTests(unittest.TestCase):
             for tok in s4_tokens:
                 self.assertIn(tok, txt, f"Stage-4 verified token {tok!r} missing from {doc_name}")
         for doc_name, txt in [("README.md", self.readme), ("agentkv_final_scheme.md", self.scheme)]:
-            for tok in ("0.9583", "21.97", "61.32", "70.92", "695,591", "195,055", "71.96%", "1.65", "2.60", "1.89", "AGENTKV_AUTO_SESSION=1"):
+            for tok in ("0.9792", "0.9583", "21.97", "61.32", "70.77", "464,780", "171,732", "63.05%", "695,591", "195,055", "71.96%", "1.65", "2.60", "1.89", "AGENTKV_AUTO_SESSION=1"):
                 self.assertIn(tok, txt, f"Stage-4 verified token {tok!r} missing from {doc_name}")
 
     def test_oracle_hop12_causal_and_gate_provenance(self):
@@ -704,6 +725,7 @@ class CodexAuditVerificationTests(unittest.TestCase):
         self.assertEqual(raw_checked, 3)
 
         h12 = self.master["oracle_hop12_causal_and_gate"]
+        self.assertEqual(h12["total_raw_plugin_rids"], 1626)
         self.assertEqual(h12["verified_event_matched_rows"], 1440)
         self.assertEqual(h12["verified_isolation_rows"], 480)
         self.assertEqual(h12["verified_equal_budget_pairs"], 120)

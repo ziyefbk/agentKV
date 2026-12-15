@@ -418,6 +418,19 @@ def parse_auto_plugin_metrics(jsonl_path: Path) -> dict:
     return {"by_rid": by_rid, "session_saves": session_saves}
 
 
+def compute_full_req_sha16(payload: dict) -> str:
+    full_fp_bytes = json.dumps(
+        {
+            "messages": payload.get("messages", []),
+            "tools": payload.get("tools"),
+            "chat_template_kwargs": payload.get("chat_template_kwargs"),
+            "temperature": float(payload.get("temperature", 0.0)),
+        },
+        sort_keys=True,
+    ).encode("utf-8")
+    return hashlib.sha256(full_fp_bytes).hexdigest()[:16]
+
+
 class OpenAIRecorderProxy:
     """Bearer-authenticated localhost HTTP pass-through recorder for external OpenAI-API agents."""
 
@@ -480,16 +493,7 @@ class OpenAIRecorderProxy:
                             mtag = outer.mode_tag
                         msg_bytes = json.dumps(payload.get("messages", []), sort_keys=True).encode("utf-8")
                         req_sha16 = hashlib.sha256(msg_bytes).hexdigest()[:16]
-                        full_fp_bytes = json.dumps(
-                            {
-                                "messages": payload.get("messages", []),
-                                "tools": payload.get("tools"),
-                                "chat_template_kwargs": payload.get("chat_template_kwargs"),
-                                "temperature": payload.get("temperature", 0.0),
-                            },
-                            sort_keys=True,
-                        ).encode("utf-8")
-                        full_req_sha16 = hashlib.sha256(full_fp_bytes).hexdigest()[:16]
+                        full_req_sha16 = compute_full_req_sha16(payload)
                         rid = f"livecb_{mtag}_{ep}_c{cidx:03d}"
                         payload["rid"] = rid
                         saved_body = {
@@ -700,15 +704,16 @@ def run_live_cb_mode(args):
     for tn in task_names:
         assert (cb_tasks_dir / tn / "task.toml").exists(), f"Missing ContextBench task: {cb_tasks_dir / tn}"
 
-    hbm_csv = out_dir / f"nvidia_smi_live_cb_{args.model_label}.csv"
+    hbm_csv = out_dir / (args.hbm_csv_name or f"nvidia_smi_live_cb_{args.model_label}.csv")
     sampler = NvidiaSmiSampler(args.gpu, hbm_csv, interval_s=1.0)
     sampler.start()
 
-    modes = [
+    all_modes = [
         ("stock_radix", False, True, {}),
         ("scr_auto_0", True, False, {"AGENTKV_ROUTER_CKPT": "", "AGENTKV_ROUTER_TOP_FRAC": "0.0"}),
         ("agentkv_auto_15", True, False, {"AGENTKV_ROUTER_CKPT": "ZPA:k_batch", "AGENTKV_ROUTER_TOP_FRAC": "0.15"}),
     ]
+    modes = list(all_modes)
     if args.only_modes:
         allow = {m.strip() for m in args.only_modes.split(",") if m.strip()}
         modes = [m for m in modes if m[0] in allow]
@@ -718,7 +723,45 @@ def run_live_cb_mode(args):
     reference_trajs = {}
 
     try:
-        for mode_name, enabled, enable_radix, extra_env in modes:
+        if args.replay_from_trajs:
+            reference_trajs = json.loads(Path(args.replay_from_trajs).read_text(encoding="utf-8"))
+            for mode_name, _, _, _ in all_modes:
+                ep_rows = json.loads((out_dir / f"rows_livecb_episodes_{args.model_label}_{mode_name}.json").read_text(encoding="utf-8"))
+                all_calls = json.loads((out_dir / f"rows_livecb_calls_{args.model_label}_{mode_name}.json").read_text(encoding="utf-8"))
+                pmetrics = parse_auto_plugin_metrics(out_dir / f"s4_livecb_{args.model_label}_{mode_name}.jsonl")
+                saves = pmetrics["session_saves"]
+                max_gpu_kv = max((int(s.get("gpu_kv_bytes", 0)) for s in saves), default=0)
+                max_gpu_gdn = max((int(s.get("gpu_gdn_bytes", 0)) for s in saves), default=0)
+                edit_calls = [c for c in all_calls if c.get("call_idx", 0) >= 1]
+                closed_loop_summary[mode_name] = {
+                    "n_episodes": len(ep_rows),
+                    "mean_reward": round(sum(e["reward"] for e in ep_rows) / max(1, len(ep_rows)), 4),
+                    "by_family": {
+                        fam: round(
+                            sum(e["reward"] for e in ep_rows if fam in e["task"])
+                            / max(1, sum(1 for e in ep_rows if fam in e["task"])),
+                            4,
+                        )
+                        for fam in ("needle-retention", "sudoku-sketchpad")
+                        if any(fam in e["task"] for e in ep_rows)
+                    },
+                    "total_lm_calls": len(all_calls),
+                    "mean_episode_s": round(sum(e["elapsed_s"] for e in ep_rows) / max(1, len(ep_rows)), 2),
+                    "sum_prompt_tokens": sum(c["prompt_tokens"] for c in all_calls),
+                    "sum_splice_tokens": sum(int(c.get("splice_tokens", 0)) for c in all_calls),
+                    "sum_prefill_tokens": sum(int(c.get("prefill_tokens", 0)) for c in all_calls),
+                    "sum_cached_tokens": sum(int(c.get("cached_tokens", 0)) for c in all_calls),
+                    "post_t0_p50_call_ms": round(
+                        statistics.median(c["call_e2e_ms"] for c in edit_calls), 2
+                    ) if edit_calls else 0.0,
+                    "max_gpu_kv_bytes": max_gpu_kv,
+                    "max_gpu_gdn_bytes": max_gpu_gdn,
+                }
+            closed_loop_modes = []
+        else:
+            closed_loop_modes = modes
+
+        for mode_name, enabled, enable_radix, extra_env in closed_loop_modes:
             tag = f"s4_livecb_{args.model_label}_{mode_name}"
             sampler.set_phase(tag)
             proc, logf = start_sglang_openai_server(
@@ -849,6 +892,11 @@ def run_live_cb_mode(args):
                 "max_gpu_gdn_bytes": max_gpu_gdn,
             }
 
+        if args.save_full_trajs and reference_trajs:
+            Path(args.save_full_trajs).write_text(json.dumps(reference_trajs, indent=2), encoding="utf-8")
+        if args.skip_replay:
+            return
+
         # Part 2 of live_cb: strictly paired arrival-ordered streaming-TTFT replay on the exact recorded ClmStream trajectories
         replay_summary = {}
         rows_by_mode = {}
@@ -860,7 +908,7 @@ def run_live_cb_mode(args):
                             {
                                 "call_idx": r["call_idx"],
                                 "req_sha16": r["req_sha16"],
-                                "full_req_sha16": r.get("full_req_sha16", r["req_sha16"]),
+                                "full_req_sha16": r["full_req_sha16"],
                                 "n_msgs": len(r["messages"]),
                             }
                             for r in reqs
@@ -900,26 +948,28 @@ def run_live_cb_mode(args):
                         flush_server(args.port)
                         for r in reqs:
                             rid = f"replay_{mode_name}_{tn}_c{r['call_idx']:03d}"
-                            ct_kw = r.get("chat_template_kwargs")
-                            if ct_kw is None:
-                                ct_kw = {"enable_thinking": False}
                             payload = {
                                 "rid": rid,
                                 "model": served_name,
                                 "messages": r["messages"],
                                 "temperature": float(r.get("temperature", 0.0)),
                                 "max_tokens": 16,
-                                "chat_template_kwargs": ct_kw,
                             }
-                            if r.get("tools"):
+                            if r.get("chat_template_kwargs") is not None:
+                                payload["chat_template_kwargs"] = r["chat_template_kwargs"]
+                            if r.get("tools") is not None:
                                 payload["tools"] = r["tools"]
+                            sent_full_sha16 = compute_full_req_sha16(payload)
+                            assert sent_full_sha16 == r["full_req_sha16"], (
+                                f"Replay outgoing full_req_sha16 mismatch on {rid}: {sent_full_sha16} != {r['full_req_sha16']}"
+                            )
                             res = timed_chat_completions_strict(args.port, payload)
                             rep_rows.append({
                                 "rid": rid,
                                 "task": tn,
                                 "call_idx": r["call_idx"],
                                 "req_sha16": r["req_sha16"],
-                                "full_req_sha16": r.get("full_req_sha16", r["req_sha16"]),
+                                "full_req_sha16": sent_full_sha16,
                                 **res,
                             })
                 finally:
@@ -1254,6 +1304,10 @@ def main():
         ),
     )
     ap.add_argument("--only-modes", default="")
+    ap.add_argument("--hbm-csv-name", default="")
+    ap.add_argument("--skip-replay", action="store_true")
+    ap.add_argument("--save-full-trajs", default="")
+    ap.add_argument("--replay-from-trajs", default="")
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--max-steps", type=int, default=45)
     ap.add_argument("--lm-call-cap", type=int, default=55)

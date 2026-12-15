@@ -876,13 +876,26 @@ def build_stage4_clm_live_provenance() -> dict:
             if mode_k == "stock_radix":
                 stock_calls = calls
         assert stock_calls is not None
-        exp_sig = [((c.get("task") or c["episode_id"]), int(c["call_idx"]), c["req_sha16"]) for c in stock_calls]
+        assert all("full_req_sha16" in c and len(str(c["full_req_sha16"])) == 16 for c in stock_calls), (
+            f"Missing 16-hex full_req_sha16 in {sub} stock_calls"
+        )
+        exp_sig = [
+            ((c.get("task") or c["episode_id"]), int(c["call_idx"]), c["req_sha16"], c["full_req_sha16"])
+            for c in stock_calls
+        ]
+        cap_trajs = load_json(f"stage4_clm_live_a800/{sub}/captured_clm_trajs_{mlabel}.json")
+        cap_sig = [
+            (tn, int(r["call_idx"]), r["req_sha16"], r["full_req_sha16"])
+            for tn in lsum["tasks"]
+            for r in cap_trajs.get(tn, [])
+        ]
+        assert cap_sig == exp_sig, f"captured_clm_trajs full fingerprint mismatch in {sub}"
         exp_post_t0 = len(stock_calls) - 6
         for rmode in ("stock_radix", "scr_auto_0", "agentkv_auto_15"):
             rep = load_json(f"stage4_clm_live_a800/{sub}/rows_livecb_replay_{mlabel}_{rmode}.json")
             assert len(rep) == len(stock_calls), f"Replay count mismatch in {sub}/{rmode}: {len(rep)} != {len(stock_calls)}"
-            got_sig = [(r["task"], int(r["call_idx"]), r["req_sha16"]) for r in rep]
-            assert got_sig == exp_sig, f"Replay sequence/digest mismatch in {sub}/{rmode}"
+            got_sig = [(r["task"], int(r["call_idx"]), r["req_sha16"], r["full_req_sha16"]) for r in rep]
+            assert got_sig == exp_sig, f"Replay sequence/full_req_sha16 mismatch in {sub}/{rmode}"
             post_rows = [r for r in rep if int(r["call_idx"]) >= 1]
             assert len(post_rows) == exp_post_t0
             rsum = lsum["paired_trajectory_replay"][rmode]
@@ -1139,6 +1152,7 @@ def main():
         verified_isolation_rows = 0
         verified_equal_budget_pairs = 0
         verified_event_matched_rows = 0
+        total_raw_plugin_rids = 0
         zero_gpu_saves = 0
         models_out = {}
         plugin_modes = (
@@ -1175,6 +1189,8 @@ def main():
                     assert "gpu_kv_bytes" in ev and "gpu_gdn_bytes" in ev, f"Missing GPU fields in {req_p}: {ev}"
                     assert int(ev["gpu_kv_bytes"]) == 0 and int(ev["gpu_gdn_bytes"]) == 0
                     zero_gpu_saves += 1
+                if "rid" in ev:
+                    total_raw_plugin_rids += 1
                 if "rid" in ev and "splice_spans" in ev:
                     ev_by_rid[ev["rid"]] = ev
 
@@ -1217,6 +1233,7 @@ def main():
                     for r_pl, r_bo in zip(by_mode_rows["oracle_hop1_plus_rand"], by_mode_rows["oracle_hop1_and_hop2"]):
                         assert abs(r_pl["realized_recomp_pct"] - r_bo["realized_recomp_pct"]) <= 0.05
                         verified_equal_budget_pairs += 1
+        assert total_raw_plugin_rids == 1626
         assert verified_event_matched_rows == 1440
         assert verified_isolation_rows == 480
         assert verified_equal_budget_pairs == 120
@@ -1228,6 +1245,7 @@ def main():
                 "(pinned_cpu, stride=256, gdn_none)"
             ),
             "manifest_files": len(mf_h12),
+            "total_raw_plugin_rids": total_raw_plugin_rids,
             "verified_event_matched_rows": verified_event_matched_rows,
             "verified_isolation_rows": verified_isolation_rows,
             "verified_equal_budget_pairs": verified_equal_budget_pairs,
