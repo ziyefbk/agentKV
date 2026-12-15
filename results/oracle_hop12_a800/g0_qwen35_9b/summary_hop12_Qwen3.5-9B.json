@@ -1,0 +1,374 @@
+{
+  "model": "Qwen3.5-9B",
+  "suites": {
+    "B1_code_2hop": {
+      "stock_radix": {
+        "n": 20,
+        "em": 55.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 1051.61,
+        "speedup_vs_stock": 1.0,
+        "mean_realized_recomp_pct": 100.0,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      },
+      "oracle_none_scr": {
+        "n": 20,
+        "em": 5.0,
+        "stale_answer_pct": 60.0,
+        "med_ttft_ms": 154.82,
+        "speedup_vs_stock": 6.79,
+        "mean_realized_recomp_pct": 2.02,
+        "mean_hop1_recomp_pct": 0.0,
+        "mean_hop2_recomp_pct": 0.0,
+        "delta_em_vs_hop1_only_pp": 0.0,
+        "delta_em_vs_hop1_only_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "oracle_hop1_only": {
+        "n": 20,
+        "em": 5.0,
+        "stale_answer_pct": 55.0,
+        "med_ttft_ms": 281.76,
+        "speedup_vs_stock": 3.73,
+        "mean_realized_recomp_pct": 12.42,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 0.0
+      },
+      "oracle_hop2_only": {
+        "n": 20,
+        "em": 5.0,
+        "stale_answer_pct": 60.0,
+        "med_ttft_ms": 287.47,
+        "speedup_vs_stock": 3.66,
+        "mean_realized_recomp_pct": 12.32,
+        "mean_hop1_recomp_pct": 0.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 0.0,
+        "delta_em_vs_hop1_only_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "oracle_hop1_and_hop2": {
+        "n": 20,
+        "em": 55.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 390.53,
+        "speedup_vs_stock": 2.69,
+        "mean_realized_recomp_pct": 22.73,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      },
+      "live_shallow_l0_15": {
+        "n": 20,
+        "em": 55.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 441.26,
+        "speedup_vs_stock": 2.38,
+        "mean_realized_recomp_pct": 27.66,
+        "mean_hop1_recomp_pct": 95.78,
+        "mean_hop2_recomp_pct": 97.7,
+        "router_hit_hop1_pct": 100.0,
+        "router_hit_hop2_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      },
+      "live_zpak_lc0_15": {
+        "n": 20,
+        "em": 55.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 416.66,
+        "speedup_vs_stock": 2.52,
+        "mean_realized_recomp_pct": 24.31,
+        "mean_hop1_recomp_pct": 97.56,
+        "mean_hop2_recomp_pct": 97.53,
+        "router_hit_hop1_pct": 100.0,
+        "router_hit_hop2_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      },
+      "live_zpak_lc32_15": {
+        "n": 20,
+        "em": 55.0,
+        "stale_answer_pct": 5.0,
+        "med_ttft_ms": 424.27,
+        "speedup_vs_stock": 2.48,
+        "mean_realized_recomp_pct": 24.86,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 97.34,
+        "router_hit_hop1_pct": 100.0,
+        "router_hit_hop2_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      }
+    },
+    "B2_matrix_2hop": {
+      "stock_radix": {
+        "n": 20,
+        "em": 70.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 1059.61,
+        "speedup_vs_stock": 1.0,
+        "mean_realized_recomp_pct": 100.0,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 55.0,
+        "delta_em_vs_hop1_only_ci95": [
+          35.0,
+          75.0
+        ]
+      },
+      "oracle_none_scr": {
+        "n": 20,
+        "em": 0.0,
+        "stale_answer_pct": 70.0,
+        "med_ttft_ms": 155.54,
+        "speedup_vs_stock": 6.81,
+        "mean_realized_recomp_pct": 2.24,
+        "mean_hop1_recomp_pct": 0.0,
+        "mean_hop2_recomp_pct": 0.0,
+        "delta_em_vs_hop1_only_pp": -15.0,
+        "delta_em_vs_hop1_only_ci95": [
+          -30.0,
+          0.0
+        ]
+      },
+      "oracle_hop1_only": {
+        "n": 20,
+        "em": 15.0,
+        "stale_answer_pct": 25.0,
+        "med_ttft_ms": 282.79,
+        "speedup_vs_stock": 3.75,
+        "mean_realized_recomp_pct": 12.73,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 0.0
+      },
+      "oracle_hop2_only": {
+        "n": 20,
+        "em": 0.0,
+        "stale_answer_pct": 65.0,
+        "med_ttft_ms": 289.56,
+        "speedup_vs_stock": 3.66,
+        "mean_realized_recomp_pct": 13.71,
+        "mean_hop1_recomp_pct": 0.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": -15.0,
+        "delta_em_vs_hop1_only_ci95": [
+          -30.0,
+          0.0
+        ]
+      },
+      "oracle_hop1_and_hop2": {
+        "n": 20,
+        "em": 65.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 417.38,
+        "speedup_vs_stock": 2.54,
+        "mean_realized_recomp_pct": 24.2,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      },
+      "live_shallow_l0_15": {
+        "n": 20,
+        "em": 65.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 463.61,
+        "speedup_vs_stock": 2.29,
+        "mean_realized_recomp_pct": 28.01,
+        "mean_hop1_recomp_pct": 95.78,
+        "mean_hop2_recomp_pct": 76.76,
+        "router_hit_hop1_pct": 100.0,
+        "router_hit_hop2_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      },
+      "live_zpak_lc0_15": {
+        "n": 20,
+        "em": 65.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 428.93,
+        "speedup_vs_stock": 2.47,
+        "mean_realized_recomp_pct": 24.6,
+        "mean_hop1_recomp_pct": 97.56,
+        "mean_hop2_recomp_pct": 87.91,
+        "router_hit_hop1_pct": 100.0,
+        "router_hit_hop2_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      },
+      "live_zpak_lc32_15": {
+        "n": 20,
+        "em": 65.0,
+        "stale_answer_pct": 0.0,
+        "med_ttft_ms": 428.24,
+        "speedup_vs_stock": 2.47,
+        "mean_realized_recomp_pct": 24.93,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 86.55,
+        "router_hit_hop1_pct": 100.0,
+        "router_hit_hop2_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 50.0,
+        "delta_em_vs_hop1_only_ci95": [
+          30.0,
+          70.0
+        ]
+      }
+    },
+    "A_m1_official": {
+      "stock_radix": {
+        "n": 20,
+        "em": 65.0,
+        "stale_answer_pct": 35.0,
+        "med_ttft_ms": 1108.96,
+        "speedup_vs_stock": 1.0,
+        "mean_realized_recomp_pct": 100.0,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 5.0,
+        "delta_em_vs_hop1_only_ci95": [
+          0.0,
+          15.0
+        ]
+      },
+      "oracle_none_scr": {
+        "n": 20,
+        "em": 0.0,
+        "stale_answer_pct": 100.0,
+        "med_ttft_ms": 126.56,
+        "speedup_vs_stock": 8.76,
+        "mean_realized_recomp_pct": 1.99,
+        "mean_hop1_recomp_pct": 0.46,
+        "mean_hop2_recomp_pct": 0.0,
+        "delta_em_vs_hop1_only_pp": -60.0,
+        "delta_em_vs_hop1_only_ci95": [
+          -80.0,
+          -40.0
+        ]
+      },
+      "oracle_hop1_only": {
+        "n": 20,
+        "em": 60.0,
+        "stale_answer_pct": 40.0,
+        "med_ttft_ms": 210.36,
+        "speedup_vs_stock": 5.27,
+        "mean_realized_recomp_pct": 13.91,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 17.22
+      },
+      "oracle_hop2_only": {
+        "n": 20,
+        "em": 5.0,
+        "stale_answer_pct": 95.0,
+        "med_ttft_ms": 182.45,
+        "speedup_vs_stock": 6.08,
+        "mean_realized_recomp_pct": 6.51,
+        "mean_hop1_recomp_pct": 14.09,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": -55.0,
+        "delta_em_vs_hop1_only_ci95": [
+          -75.0,
+          -35.0
+        ]
+      },
+      "oracle_hop1_and_hop2": {
+        "n": 20,
+        "em": 60.0,
+        "stale_answer_pct": 40.0,
+        "med_ttft_ms": 258.02,
+        "speedup_vs_stock": 4.3,
+        "mean_realized_recomp_pct": 17.36,
+        "mean_hop1_recomp_pct": 100.0,
+        "mean_hop2_recomp_pct": 100.0,
+        "delta_em_vs_hop1_only_pp": 0.0,
+        "delta_em_vs_hop1_only_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "live_shallow_l0_15": {
+        "n": 20,
+        "em": 45.0,
+        "stale_answer_pct": 55.0,
+        "med_ttft_ms": 455.98,
+        "speedup_vs_stock": 2.43,
+        "mean_realized_recomp_pct": 28.16,
+        "mean_hop1_recomp_pct": 59.42,
+        "mean_hop2_recomp_pct": 70.95,
+        "router_hit_hop1_pct": 80.0,
+        "router_hit_hop2_pct": 55.0,
+        "delta_em_vs_hop1_only_pp": -15.0,
+        "delta_em_vs_hop1_only_ci95": [
+          -35.0,
+          5.0
+        ]
+      },
+      "live_zpak_lc0_15": {
+        "n": 20,
+        "em": 60.0,
+        "stale_answer_pct": 40.0,
+        "med_ttft_ms": 442.12,
+        "speedup_vs_stock": 2.51,
+        "mean_realized_recomp_pct": 25.69,
+        "mean_hop1_recomp_pct": 80.01,
+        "mean_hop2_recomp_pct": 69.01,
+        "router_hit_hop1_pct": 100.0,
+        "router_hit_hop2_pct": 65.0,
+        "delta_em_vs_hop1_only_pp": 0.0,
+        "delta_em_vs_hop1_only_ci95": [
+          -15.0,
+          15.0
+        ]
+      },
+      "live_zpak_lc32_15": {
+        "n": 20,
+        "em": 50.0,
+        "stale_answer_pct": 50.0,
+        "med_ttft_ms": 431.51,
+        "speedup_vs_stock": 2.57,
+        "mean_realized_recomp_pct": 25.93,
+        "mean_hop1_recomp_pct": 67.05,
+        "mean_hop2_recomp_pct": 84.01,
+        "router_hit_hop1_pct": 85.0,
+        "router_hit_hop2_pct": 80.0,
+        "delta_em_vs_hop1_only_pp": -10.0,
+        "delta_em_vs_hop1_only_ci95": [
+          -25.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

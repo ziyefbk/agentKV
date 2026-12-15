@@ -456,6 +456,36 @@ Turn-0 异步捕获仅增 $+5.1\%\text{--}11.5\%$（9B A100 $\Delta T_0 \approx 
 \end{tabular}}
 \end{table}
 
+\paragraph{四档真值受控消融：Hop-1 $\wedge$ Hop-2 逻辑与门因果验证。}
+为直接检验“仅修复一跳块而不修复二跳块”是否足以挽回多跳精度，表~\ref{tab:oracle_hop12}（\path{results/oracle_hop12_a800/}，$78$ 份溯源文件，$360$ 条零交叉重算断言记录）在单向二跳函数链（\texttt{B1}: $E [f_0] \to \text{Hop-1} [f_1, \sim 3.3\text{K}] \to \text{Hop-2} [f_2, \sim 8.0\text{K}, \text{与 }E\text{ 零词面重叠}] \to Q [\sim 12\text{K}]$）、双变量条件矩阵二跳链（\texttt{B2}）与官方 \texttt{M1}（每组 $20$ 题）上对比四档真值干预（\texttt{Oracle-None}、\texttt{Oracle-Hop1-Only} [Hop-1 重算 $100\%$、Hop-2 重算 $0\%$]、\texttt{Oracle-Hop2-Only} [$0\%$ / $100\%$] 与 \texttt{Oracle-Hop1+Hop2} [$100\%$ / $100\%$]）及在线路由。在串联二跳链（\texttt{B1}/\texttt{B2}）上，\textbf{单修 Hop-1 完全失效（EM 仅 $0.0\%\text{--}15.0\%$；27B \texttt{B1} $100\%$ 输出 Turn-0 旧答案）}，因未重算的 Hop-2 仍缓存基于旧 Hop-1 固化的旧 Value；单修 Hop-2 同样失效（$0.0\%\text{--}10.0\%$）；\textbf{唯有 \texttt{Oracle-Hop1+Hop2} 接力同修才能恢复全量重算精度（27B $100.0\%/100.0\%$，9B $55.0\%/65.0\%$，Llama-3.1 $70.0\%/40.0\%$）}。尽管 Hop-2 与 $E$ 零共同词汇，在线 \textbf{\texttt{AgentKV-ZPA-K@15\%}} 仍凭中深层自注意力子空间编码自动召回 Hop-2，在 27B（$100.0\%/100.0\%$；官方 \texttt{M1} $80.0\%$ vs.\ \texttt{Shallow-L0} $50.0\%$，$+30.0\text{ pp}$）、9B（$55.0\%/65.0\%$）与 Llama-3.1 \texttt{B1}（$70.0\%$ vs.\ \texttt{Shallow-L0} $50.0\%$）上全面追平同修真值上限。
+
+\begin{table}[!htbp]
+\caption{四档真值 Hop-1 vs.\ Hop-2 受控因果消融（\texttt{results/oracle\_hop12\_a800/}，A800 \texttt{SGLang~0.5.17, pinned\_cpu, stride=256, gdn\_none}，\texttt{B1}/\texttt{B2} 共 $360$ 条记录经逐题 \texttt{splice\_spans} 断言核验 $100\%/0\%$ 零交叉污染）。单元格报告 EM\%（旧答案率或加速比）。}
+\label{tab:oracle_hop12}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+模型 & 二跳评测集 ($n{=}20$) & \texttt{Oracle-None} (\texttt{SCR}) & \textbf{\texttt{Oracle-Hop1-Only}} & \textbf{\texttt{Oracle-Hop2-Only}} & \textbf{\texttt{Oracle-Hop1+Hop2}} & \texttt{Shallow-L0}@15\% & \textbf{$\star$ \texttt{AgentKV-ZPA-K}@15\%} & \texttt{Stock+Radix} \\
+\midrule
+\multirow{3}{*}{Qwen3.6-27B}
+ & \texttt{B1} 单向二跳函数链 & 0.0\% (旧 100\%) & \textbf{0.0\% (旧 100\%)} & \textbf{0.0\% (旧 100\%)} & \textbf{100.0\% (旧 0\%, 2.70$\times$)} & 100.0\% (2.22$\times$) & \textbf{100.0\% (=Stock, 2.43$\times$)} & 100.0\% (3142ms) \\
+ & \texttt{B2} 双变量矩阵二跳 & 0.0\% (旧 100\%) & \textbf{5.0\% (旧 90\%)} & \textbf{0.0\% (旧 100\%)} & \textbf{100.0\% (+95 pp, 2.61$\times$)} & 100.0\% (H2 79.4\%) & \textbf{100.0\% (H2 93.0\%, 2.49$\times$)} & 100.0\% (3189ms) \\
+ & \texttt{A} 官方 $M1$ 套件 & 0.0\% (旧 100\%) & 80.0\% (尾体) & 10.0\% (函数头) & \textbf{85.0\% (4.31$\times$)} & 50.0\% (2.38$\times$) & \textbf{80.0\% (+30 pp, 2.59$\times$)} & 90.0\% (3319ms) \\
+\midrule
+\multirow{2}{*}{Qwen3.5-9B}
+ & \texttt{B1} 单向二跳函数链 & 5.0\% (旧 60\%) & \textbf{5.0\% (旧 55\%)} & \textbf{5.0\% (旧 60\%)} & \textbf{55.0\% (+50 pp, 2.69$\times$)} & 55.0\% (2.38$\times$) & \textbf{55.0\% (=Stock, 2.52$\times$)} & 55.0\% (1052ms) \\
+ & \texttt{B2} 双变量矩阵二跳 & 0.0\% (旧 70\%) & \textbf{15.0\% (旧 25\%)} & \textbf{0.0\% (旧 65\%)} & \textbf{65.0\% (+50 pp, 2.54$\times$)} & 65.0\% (H2 76.8\%) & \textbf{65.0\% (H2 87.9\%, 2.47$\times$)} & 70.0\% (1060ms) \\
+\midrule
+\multirow{2}{*}{Llama-3.1-8B}
+ & \texttt{B1} 单向二跳函数链 & 10.0\% (旧 50\%) & \textbf{15.0\% (旧 25\%)} & \textbf{10.0\% (旧 50\%)} & \textbf{70.0\% (+55 pp, 2.16$\times$)} & 50.0\% (H2 55.0\%) & \textbf{70.0\% (\texttt{lc32}, +20 pp, 2.01$\times$)} & 75.0\% (929ms) \\
+ & \texttt{B2} 双变量矩阵二跳 & 15.0\% (旧 25\%) & \textbf{10.0\% (旧 30\%)} & \textbf{10.0\% (旧 30\%)} & \textbf{40.0\% (+30 pp, 2.18$\times$)} & 15.0\% (H2 56.7\%) & \textbf{30.0\% (\texttt{lc32}, 2$\times$ L0, 2.01$\times$)} & 40.0\% (950ms) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section{实际重算成本核算、双卡在线 \texttt{TP=2} 原始事件流审计与开环溯源}
 \label{app:systems_audit}
 

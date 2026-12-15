@@ -622,6 +622,38 @@ class CodexAuditVerificationTests(unittest.TestCase):
             for tok in ("0.9583", "21.97", "70.92", "1.65", "2.60", "1.89", "AGENTKV_AUTO_SESSION=1"):
                 self.assertIn(tok, txt, f"Stage-4 verified token {tok!r} missing from {doc_name}")
 
+    def test_oracle_hop12_causal_and_gate_provenance(self):
+        import hashlib
+
+        h_dir = RES / "oracle_hop12_a800"
+        self.assertTrue(h_dir.exists())
+        mf = json.loads((h_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(mf), 78)
+        for rel_p, meta in mf.items():
+            fp = h_dir / rel_p
+            self.assertTrue(fp.exists(), f"Missing Hop-1/Hop-2 Oracle file: {fp}")
+            if "sha256_16" in meta:
+                self.assertEqual(hashlib.sha256(fp.read_bytes()).hexdigest()[:16], meta["sha256_16"])
+
+        h12 = self.master["oracle_hop12_causal_and_gate"]
+        self.assertEqual(h12["verified_isolation_rows"], 360)
+        self.assertEqual(h12["verified_zero_gpu_side_cache_saves"], 180)
+        m27 = h12["models"]["Qwen3.6-27B"]
+        self.assertEqual(m27["B1_code_2hop"]["oracle_hop1_only"]["em"], 0.0)
+        self.assertEqual(m27["B1_code_2hop"]["oracle_hop2_only"]["em"], 0.0)
+        self.assertEqual(m27["B1_code_2hop"]["oracle_hop1_and_hop2"]["em"], 100.0)
+        self.assertEqual(m27["B1_code_2hop"]["live_zpak_lc0_15"]["em"], 100.0)
+        self.assertEqual(m27["B2_matrix_2hop"]["oracle_hop1_only"]["em"], 5.0)
+        self.assertEqual(m27["B2_matrix_2hop"]["oracle_hop1_and_hop2"]["em"], 100.0)
+        ml = h12["models"]["Llama-3.1-8B-Instruct"]
+        self.assertEqual(ml["B1_code_2hop"]["oracle_hop1_only"]["em"], 15.0)
+        self.assertEqual(ml["B1_code_2hop"]["oracle_hop1_and_hop2"]["em"], 70.0)
+        self.assertEqual(ml["B1_code_2hop"]["live_shallow_l0_15"]["em"], 50.0)
+        self.assertEqual(ml["B1_code_2hop"]["live_zpak_lc32_15"]["em"], 70.0)
+
+        for doc_name, txt in [("main.tex", self.en), ("main_zh.tex", self.zh), ("README.md", self.readme), ("agentkv_final_scheme.md", self.scheme)]:
+            self.assertIn("oracle_hop12_a800", txt, f"oracle_hop12_a800 missing from {doc_name}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1047,6 +1047,45 @@ def main():
     if (RES / "stage4_clm_live_a800").exists():
         master["stage4_clm_live_a800"] = build_stage4_clm_live_provenance()
 
+    if (RES / "oracle_hop12_a800").exists():
+        h12_root = RES / "oracle_hop12_a800"
+        mf_h12 = load_json("oracle_hop12_a800/manifest.json")
+        assert len(mf_h12) == 78
+        verified_isolation_rows = 0
+        zero_gpu_saves = 0
+        models_out = {}
+        for sub, mname in [
+            ("g0_qwen35_9b", "Qwen3.5-9B"),
+            ("g2_llama31_8b", "Llama-3.1-8B-Instruct"),
+            ("g3_qwen36_27b", "Qwen3.6-27B"),
+        ]:
+            models_out[mname] = load_json(f"oracle_hop12_a800/{sub}/summary_hop12_{mname}.json")["suites"]
+            req_p = h12_root / sub / f"hop12_akv_{mname}.metrics.requests.jsonl"
+            for line in req_p.read_text(encoding="utf-8").splitlines():
+                ev = json.loads(line)
+                if "saved_tokens" in ev:
+                    assert ev.get("gpu_kv_bytes", 0) == 0 and ev.get("gpu_gdn_bytes", 0) == 0
+                    zero_gpu_saves += 1
+            for sname in ("B1_code_2hop", "B2_matrix_2hop"):
+                for r in load_json(f"oracle_hop12_a800/{sub}/rows_{mname}_{sname}_oracle_hop1_only.json"):
+                    assert r["hop1_recomp_pct"] == 100.0 and r["hop2_recomp_pct"] == 0.0
+                    verified_isolation_rows += 1
+                for r in load_json(f"oracle_hop12_a800/{sub}/rows_{mname}_{sname}_oracle_hop2_only.json"):
+                    assert r["hop1_recomp_pct"] == 0.0 and r["hop2_recomp_pct"] == 100.0
+                    verified_isolation_rows += 1
+                for r in load_json(f"oracle_hop12_a800/{sub}/rows_{mname}_{sname}_oracle_hop1_and_hop2.json"):
+                    assert r["hop1_recomp_pct"] == 100.0 and r["hop2_recomp_pct"] == 100.0
+                    verified_isolation_rows += 1
+        assert verified_isolation_rows == 360
+        assert zero_gpu_saves == 180
+        master["oracle_hop12_causal_and_gate"] = {
+            "protocol": "4-level Oracle Hop-1 vs. Hop-2 causal repair ablation + live router comparison on A800 SGLang 0.5.17 (pinned_cpu, stride=256, gdn_none)",
+            "manifest_files": len(mf_h12),
+            "verified_isolation_rows": verified_isolation_rows,
+            "verified_zero_gpu_side_cache_saves": zero_gpu_saves,
+            "models": models_out,
+        }
+
     out_p = RES / "provenance_master.json"
     out_p.write_text(json.dumps(master, indent=2, ensure_ascii=False))
     print(f"PROVENANCE_MASTER_BUILT_OK: {out_p} ({out_p.stat().st_size} bytes)")

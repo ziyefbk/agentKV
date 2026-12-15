@@ -1,0 +1,739 @@
+[
+  {
+    "id": "M1_00",
+    "erid": "h12_A_m1_official_M1_00_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjk0LCJzdWZmaXhfbGVuZ3RoIjoxNjM2NCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbWzI1NjAsMjgxNl1dLCJ0b3BfZnJhYyI6MC4wfQ",
+    "pref_len": 94,
+    "s_len": 16364,
+    "gt_hop1": [
+      12
+    ],
+    "gt_hop2": [
+      10
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 573.54,
+    "generated": "policy-strict",
+    "splice_spans": [
+      [
+        256,
+        2304,
+        0
+      ],
+      [
+        3072,
+        13312,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 4.57,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_01",
+    "erid": "h12_A_m1_official_M1_01_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjEwMSwic3VmZml4X2xlbmd0aCI6MTgxOTcsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMzI4LDM1ODRdLFszNTg0LDM4NDBdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 101,
+    "s_len": 18197,
+    "gt_hop1": [
+      15
+    ],
+    "gt_hop2": [
+      13,
+      14
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 652.73,
+    "generated": "policy-strict",
+    "splice_spans": [
+      [
+        256,
+        3072,
+        0
+      ],
+      [
+        4096,
+        14080,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 5.74,
+    "hop1_recomp_pct": 60.55,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_02",
+    "erid": "h12_A_m1_official_M1_02_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjExOSwic3VmZml4X2xlbmd0aCI6MTMzNDQsInJlcGFpcl90b2tlbl9zcGFucyI6W1szNTg0LDM4NDBdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 119,
+    "s_len": 13344,
+    "gt_hop1": [
+      12,
+      16
+    ],
+    "gt_hop2": [
+      14
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 560.67,
+    "generated": "policy-strict",
+    "splice_spans": [
+      [
+        256,
+        3328,
+        0
+      ],
+      [
+        4096,
+        9216,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 6.0,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_03",
+    "erid": "h12_A_m1_official_M1_03_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjEyOCwic3VmZml4X2xlbmd0aCI6MTA2NDgsInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDMwNzJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 128,
+    "s_len": 10648,
+    "gt_hop1": [
+      13,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "gt_hop2": [
+      11
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 511.8,
+    "generated": "policy-relaxed",
+    "splice_spans": [
+      [
+        256,
+        2560,
+        0
+      ],
+      [
+        3328,
+        7424,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 6.24,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_04",
+    "erid": "h12_A_m1_official_M1_04_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjk5LCJzdWZmaXhfbGVuZ3RoIjoxMTA3OSwicmVwYWlyX3Rva2VuX3NwYW5zIjpbWzQzNTIsNDYwOF1dLCJ0b3BfZnJhYyI6MC4wfQ",
+    "pref_len": 99,
+    "s_len": 11079,
+    "gt_hop1": [
+      19,
+      21
+    ],
+    "gt_hop2": [
+      17
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 542.77,
+    "generated": "policy-relaxed",
+    "splice_spans": [
+      [
+        256,
+        4096,
+        0
+      ],
+      [
+        4864,
+        6144,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 7.57,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_05",
+    "erid": "h12_A_m1_official_M1_05_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjkzLCJzdWZmaXhfbGVuZ3RoIjoxMzA1NCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbWzY0MDAsNjY1Nl1dLCJ0b3BfZnJhYyI6MC4wfQ",
+    "pref_len": 93,
+    "s_len": 13054,
+    "gt_hop1": [
+      26,
+      27,
+      29,
+      32,
+      33
+    ],
+    "gt_hop2": [
+      25
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 544.34,
+    "generated": "policy-relaxed",
+    "splice_spans": [
+      [
+        256,
+        6144,
+        0
+      ],
+      [
+        6912,
+        6144,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 5.87,
+    "hop1_recomp_pct": 12.73,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_06",
+    "erid": "h12_A_m1_official_M1_06_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjk5LCJzdWZmaXhfbGVuZ3RoIjoxMzc3NywicmVwYWlyX3Rva2VuX3NwYW5zIjpbWzQ2MDgsNDg2NF0sWzQ4NjQsNTEyMF1dLCJ0b3BfZnJhYyI6MC4wfQ",
+    "pref_len": 99,
+    "s_len": 13777,
+    "gt_hop1": [
+      20,
+      45
+    ],
+    "gt_hop2": [
+      18,
+      19
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 603.84,
+    "generated": "policy-relaxed",
+    "splice_spans": [
+      [
+        256,
+        4352,
+        0
+      ],
+      [
+        5376,
+        8448,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 7.09,
+    "hop1_recomp_pct": 30.66,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_07",
+    "erid": "h12_A_m1_official_M1_07_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjEwMywic3VmZml4X2xlbmd0aCI6MTA2NjUsInJlcGFpcl90b2tlbl9zcGFucyI6W1s0ODY0LDUxMjBdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 103,
+    "s_len": 10665,
+    "gt_hop1": [
+      21
+    ],
+    "gt_hop2": [
+      19
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 518.66,
+    "generated": "policy-strict",
+    "splice_spans": [
+      [
+        256,
+        4608,
+        0
+      ],
+      [
+        5376,
+        5376,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 6.39,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_08",
+    "erid": "h12_A_m1_official_M1_08_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjExNiwic3VmZml4X2xlbmd0aCI6MTIzNTQsInJlcGFpcl90b2tlbl9zcGFucyI6W1s1ODg4LDYxNDRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 116,
+    "s_len": 12354,
+    "gt_hop1": [
+      24,
+      25,
+      32,
+      40
+    ],
+    "gt_hop2": [
+      23
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 555.69,
+    "generated": "policy-bypass",
+    "splice_spans": [
+      [
+        256,
+        5632,
+        0
+      ],
+      [
+        6400,
+        5888,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 6.75,
+    "hop1_recomp_pct": 13.67,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_09",
+    "erid": "h12_A_m1_official_M1_09_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjkwLCJzdWZmaXhfbGVuZ3RoIjoxMjgzMywicmVwYWlyX3Rva2VuX3NwYW5zIjpbWzYxNDQsNjQwMF0sWzY0MDAsNjY1Nl1dLCJ0b3BfZnJhYyI6MC4wfQ",
+    "pref_len": 90,
+    "s_len": 12833,
+    "gt_hop1": [
+      26
+    ],
+    "gt_hop2": [
+      24,
+      25
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 597.77,
+    "generated": "policy-bypass",
+    "splice_spans": [
+      [
+        256,
+        5888,
+        0
+      ],
+      [
+        6912,
+        5888,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 8.24,
+    "hop1_recomp_pct": 64.84,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_10",
+    "erid": "h12_A_m1_official_M1_10_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjExNSwic3VmZml4X2xlbmd0aCI6MTcxMzksInJlcGFpcl90b2tlbl9zcGFucyI6W1s1Mzc2LDU2MzJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 115,
+    "s_len": 17139,
+    "gt_hop1": [
+      23
+    ],
+    "gt_hop2": [
+      21
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 587.75,
+    "generated": "policy-relaxed",
+    "splice_spans": [
+      [
+        256,
+        5120,
+        0
+      ],
+      [
+        5888,
+        11264,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 4.41,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_11",
+    "erid": "h12_A_m1_official_M1_11_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjExNCwic3VmZml4X2xlbmd0aCI6MTMwNzMsInJlcGFpcl90b2tlbl9zcGFucyI6W1syNTYwLDI4MTZdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 114,
+    "s_len": 13073,
+    "gt_hop1": [
+      12
+    ],
+    "gt_hop2": [
+      10
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 537.23,
+    "generated": "policy-strict",
+    "splice_spans": [
+      [
+        256,
+        2304,
+        0
+      ],
+      [
+        3072,
+        9984,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 6.0,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_12",
+    "erid": "h12_A_m1_official_M1_12_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjk5LCJzdWZmaXhfbGVuZ3RoIjoxMTQ3NCwicmVwYWlyX3Rva2VuX3NwYW5zIjpbWzM1ODQsMzg0MF0sWzM4NDAsNDA5Nl1dLCJ0b3BfZnJhYyI6MC4wfQ",
+    "pref_len": 99,
+    "s_len": 11474,
+    "gt_hop1": [
+      16,
+      17
+    ],
+    "gt_hop2": [
+      14,
+      15
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 575.68,
+    "generated": "policy-strict",
+    "splice_spans": [
+      [
+        256,
+        3328,
+        0
+      ],
+      [
+        4352,
+        7168,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 8.52,
+    "hop1_recomp_pct": 30.66,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_13",
+    "erid": "h12_A_m1_official_M1_13_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjEwMCwic3VmZml4X2xlbmd0aCI6MTEwNTcsInJlcGFpcl90b2tlbl9zcGFucyI6W1s0MzUyLDQ2MDhdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 100,
+    "s_len": 11057,
+    "gt_hop1": [
+      18,
+      19,
+      33,
+      34,
+      35,
+      37
+    ],
+    "gt_hop2": [
+      17
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 534.12,
+    "generated": "policy-bypass",
+    "splice_spans": [
+      [
+        256,
+        4096,
+        0
+      ],
+      [
+        4864,
+        6144,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 7.39,
+    "hop1_recomp_pct": 10.16,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_14",
+    "erid": "h12_A_m1_official_M1_14_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjExMiwic3VmZml4X2xlbmd0aCI6MTA5NDksInJlcGFpcl90b2tlbl9zcGFucyI6W1s2NDAwLDY2NTZdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 112,
+    "s_len": 10949,
+    "gt_hop1": [
+      0,
+      3,
+      9,
+      10,
+      26,
+      27,
+      28,
+      29,
+      33,
+      39,
+      41
+    ],
+    "gt_hop2": [
+      25
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 519.8,
+    "generated": "policy-bypass",
+    "splice_spans": [
+      [
+        256,
+        6144,
+        0
+      ],
+      [
+        6912,
+        4096,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 6.48,
+    "hop1_recomp_pct": 10.23,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_15",
+    "erid": "h12_A_m1_official_M1_15_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjE1OCwic3VmZml4X2xlbmd0aCI6MTYwMDQsInJlcGFpcl90b2tlbl9zcGFucyI6W1s0NjA4LDQ4NjRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 158,
+    "s_len": 16004,
+    "gt_hop1": [
+      19,
+      20,
+      50
+    ],
+    "gt_hop2": [
+      18
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 574.67,
+    "generated": "policy-relaxed",
+    "splice_spans": [
+      [
+        256,
+        4352,
+        0
+      ],
+      [
+        5120,
+        11008,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 4.02,
+    "hop1_recomp_pct": 12.76,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_16",
+    "erid": "h12_A_m1_official_M1_16_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjExNSwic3VmZml4X2xlbmd0aCI6MTQwNDgsInJlcGFpcl90b2tlbl9zcGFucyI6W1s0MzUyLDQ2MDhdLFs0NjA4LDQ4NjRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 115,
+    "s_len": 14048,
+    "gt_hop1": [
+      19,
+      20
+    ],
+    "gt_hop2": [
+      17,
+      18
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 614.58,
+    "generated": "policy-relaxed",
+    "splice_spans": [
+      [
+        256,
+        4096,
+        0
+      ],
+      [
+        5120,
+        8960,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 7.06,
+    "hop1_recomp_pct": 27.54,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_17",
+    "erid": "h12_A_m1_official_M1_17_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjEwMSwic3VmZml4X2xlbmd0aCI6MTQ2NDgsInJlcGFpcl90b2tlbl9zcGFucyI6W1szNTg0LDM4NDBdLFszODQwLDQwOTZdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 101,
+    "s_len": 14648,
+    "gt_hop1": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      7,
+      8,
+      12,
+      16,
+      38,
+      41,
+      42,
+      43,
+      44,
+      48
+    ],
+    "gt_hop2": [
+      14,
+      15
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 636.45,
+    "generated": "policy-audit",
+    "splice_spans": [
+      [
+        256,
+        3328,
+        0
+      ],
+      [
+        4352,
+        10240,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 7.37,
+    "hop1_recomp_pct": 8.07,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_18",
+    "erid": "h12_A_m1_official_M1_18_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjEwNCwic3VmZml4X2xlbmd0aCI6MTEzNzYsInJlcGFpcl90b2tlbl9zcGFucyI6W1sxNzkyLDIwNDhdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 104,
+    "s_len": 11376,
+    "gt_hop1": [
+      1,
+      9
+    ],
+    "gt_hop2": [
+      7
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 545.48,
+    "generated": "policy-audit",
+    "splice_spans": [
+      [
+        256,
+        1536,
+        0
+      ],
+      [
+        2304,
+        8960,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 7.74,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "M1_19",
+    "erid": "h12_A_m1_official_M1_19_oracle_hop2_only~agentkv~eyJzdWZmaXhfc3RhcnQiOjE1MSwic3VmZml4X2xlbmd0aCI6MTI2MTgsInJlcGFpcl90b2tlbl9zcGFucyI6W1s1ODg4LDYxNDRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 151,
+    "s_len": 12618,
+    "gt_hop1": [
+      25
+    ],
+    "gt_hop2": [
+      23
+    ],
+    "em": 0.0,
+    "stale_pct": 100.0,
+    "ttft_ms": 563.59,
+    "generated": "policy-bypass",
+    "splice_spans": [
+      [
+        256,
+        5632,
+        0
+      ],
+      [
+        6400,
+        6144,
+        0
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 6.67,
+    "hop1_recomp_pct": 0.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  }
+]

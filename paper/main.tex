@@ -425,6 +425,35 @@ Model & Router Variant / Sampled Layers $L_s$ & $M1{+}M2$ ($M1/M2$) & $CB$ EM & 
 \end{tabular}}
 \end{table}
 
+\paragraph{Controlled 4-Level Oracle Hop-1 $\wedge$ Hop-2 Causal AND-Gate Ablation.}
+To test whether repairing 1-hop blocks alone suffices without repairing downstream 2-hop blocks, Table~\ref{tab:oracle_hop12} (\path{results/oracle_hop12_a800/}, $78$ provenance files, $360$ isolation-asserted rows) evaluates four exact-span Oracle interventions---\texttt{Oracle-None (SCR)}, \texttt{Oracle-Hop1-Only} ($100.0\%$ Hop-1 recomputed, $0.0\%$ Hop-2 recomputed), \texttt{Oracle-Hop2-Only} ($0.0\%$ Hop-1, $100.0\%$ Hop-2), and \texttt{Oracle-Hop1+Hop2} ($100.0\%$ both)---alongside live \texttt{Shallow-L0@15\%} and \textbf{\texttt{AgentKV-ZPA-K@15\%}} across sequential causal 2-hop Python call chains (\texttt{B1}: $E [f_0] \to \text{Hop-1} [f_1, \sim 3.3\text{K}] \to \text{Hop-2} [f_2, \sim 8.0\text{K}, 0\text{ lexical overlap with }E] \to Q [\sim 12\text{K}]$), 2-variable branch-matrix chains (\texttt{B2}), and official \texttt{M1} ($n{=}20$/suite). On sequential 2-hop chains (\texttt{B1}/\texttt{B2}), \textbf{repairing Hop-1 alone fails ($0.0\%\text{--}15.0\%$ EM; $100\%$ stale Turn-0 outputs on 27B \texttt{B1})} because un-repaired Hop-2 retains Turn-0 cached values computed from stale Hop-1 outputs, while repairing Hop-2 alone also fails ($0.0\%\text{--}10.0\%$); \textbf{only joint \texttt{Oracle-Hop1+Hop2} restores Stock accuracy ($100.0\%/100.0\%$ on 27B, $55.0\%/65.0\%$ on 9B, $70.0\%/40.0\%$ on Llama-3.1)}, and live \textbf{\texttt{AgentKV-ZPA-K@15\%}} recalls Hop-2 despite zero lexical overlap with $E$, matching \texttt{Oracle-Hop1+Hop2} on 27B ($100.0\%/100.0\%$, $+30.0\text{ pp}$ over \texttt{Shallow-L0} on official \texttt{M1}: $80.0\%$ vs.\ $50.0\%$), 9B ($55.0\%/65.0\%$), and Llama-3.1 \texttt{B1} ($70.0\%$ vs.\ \texttt{Shallow-L0} $50.0\%$).
+
+\begin{table}[!htbp]
+\caption{Controlled 4-level Oracle Hop-1 vs.\ Hop-2 causal repair ablation (\texttt{results/oracle\_hop12\_a800/}, A800 \texttt{SGLang~0.5.17, pinned\_cpu, stride=256, gdn\_none}, $360$ rows verified for exact $100\%/0\%$ cross-hop isolation on \texttt{B1}/\texttt{B2}). Cells report EM\% (Stale-Answer\% or speedup).}
+\label{tab:oracle_hop12}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+Model & 2-Hop Suite ($n{=}20$) & \texttt{Oracle-None} (\texttt{SCR}) & \textbf{\texttt{Oracle-Hop1-Only}} & \textbf{\texttt{Oracle-Hop2-Only}} & \textbf{\texttt{Oracle-Hop1+Hop2}} & \texttt{Shallow-L0}@15\% & \textbf{$\star$ \texttt{AgentKV-ZPA-K}@15\%} & \texttt{Stock+Radix} \\
+\midrule
+\multirow{3}{*}{Qwen3.6-27B}
+ & \texttt{B1} Direct 2-Hop & 0.0\% (100\% stale) & \textbf{0.0\% (100\% stale)} & \textbf{0.0\% (100\% stale)} & \textbf{100.0\% (0\% stale, 2.70$\times$)} & 100.0\% (2.22$\times$) & \textbf{100.0\% (=Stock, 2.43$\times$)} & 100.0\% (3142ms) \\
+ & \texttt{B2} Matrix 2-Hop & 0.0\% (100\% stale) & \textbf{5.0\% (90\% stale)} & \textbf{0.0\% (100\% stale)} & \textbf{100.0\% (+95 pp, 2.61$\times$)} & 100.0\% (H2 79.4\%) & \textbf{100.0\% (H2 93.0\%, 2.49$\times$)} & 100.0\% (3189ms) \\
+ & \texttt{A} Official $M1$ & 0.0\% (100\% stale) & 80.0\% (body) & 10.0\% (hdr) & \textbf{85.0\% (4.31$\times$)} & 50.0\% (2.38$\times$) & \textbf{80.0\% (+30 pp, 2.59$\times$)} & 90.0\% (3319ms) \\
+\midrule
+\multirow{2}{*}{Qwen3.5-9B}
+ & \texttt{B1} Direct 2-Hop & 5.0\% (60\% stale) & \textbf{5.0\% (55\% stale)} & \textbf{5.0\% (60\% stale)} & \textbf{55.0\% (+50 pp, 2.69$\times$)} & 55.0\% (2.38$\times$) & \textbf{55.0\% (=Stock, 2.52$\times$)} & 55.0\% (1052ms) \\
+ & \texttt{B2} Matrix 2-Hop & 0.0\% (70\% stale) & \textbf{15.0\% (25\% stale)} & \textbf{0.0\% (65\% stale)} & \textbf{65.0\% (+50 pp, 2.54$\times$)} & 65.0\% (H2 76.8\%) & \textbf{65.0\% (H2 87.9\%, 2.47$\times$)} & 70.0\% (1060ms) \\
+\midrule
+\multirow{2}{*}{Llama-3.1-8B}
+ & \texttt{B1} Direct 2-Hop & 10.0\% (50\% stale) & \textbf{15.0\% (25\% stale)} & \textbf{10.0\% (50\% stale)} & \textbf{70.0\% (+55 pp, 2.16$\times$)} & 50.0\% (H2 55.0\%) & \textbf{70.0\% (\texttt{lc32}, +20 pp, 2.01$\times$)} & 75.0\% (929ms) \\
+ & \texttt{B2} Matrix 2-Hop & 15.0\% (25\% stale) & \textbf{10.0\% (30\% stale)} & \textbf{10.0\% (30\% stale)} & \textbf{40.0\% (+30 pp, 2.18$\times$)} & 15.0\% (H2 56.7\%) & \textbf{30.0\% (\texttt{lc32}, 2$\times$ L0, 2.01$\times$)} & 40.0\% (950ms) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section{Realized Cost Accounting, Live 2-GPU \texttt{TP=2} Raw-Event Audit, and Open-Loop Provenance}
 \label{app:systems_audit}
 

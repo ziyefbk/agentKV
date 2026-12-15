@@ -1,0 +1,811 @@
+[
+  {
+    "id": "C2H_B1_00",
+    "erid": "h12_B1_code_2hop_C2H_B1_00_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY2Niwic3VmZml4X2xlbmd0aCI6MTE4OTAsInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM4NDBdLFs3NjgwLDg0NDhdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 666,
+    "s_len": 11890,
+    "gt_hop1": [
+      12,
+      13
+    ],
+    "gt_hop2": [
+      31
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 378.39,
+    "generated": "ep-auth-v65",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4614,
+        3584,
+        6
+      ],
+      [
+        9222,
+        3072,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 22.49,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_01",
+    "erid": "h12_B1_code_2hop_C2H_B1_01_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjYxNywic3VmZml4X2xlbmd0aCI6MTIxNzAsInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM4NDBdLFs4NDQ4LDk0NzJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 617,
+    "s_len": 12170,
+    "gt_hop1": [
+      12,
+      13
+    ],
+    "gt_hop2": [
+      34,
+      35
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 417.5,
+    "generated": "ep-billing-v10",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4614,
+        4352,
+        6
+      ],
+      [
+        10246,
+        2304,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 24.27,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_02",
+    "erid": "h12_B1_code_2hop_C2H_B1_02_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjYzMSwic3VmZml4X2xlbmd0aCI6MTE4ODUsInJlcGFpcl90b2tlbl9zcGFucyI6W1szNTg0LDQzNTJdLFs4MTkyLDkyMTZdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 631,
+    "s_len": 11885,
+    "gt_hop1": [
+      15
+    ],
+    "gt_hop2": [
+      33,
+      34
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 383.22,
+    "generated": "ep-storage-v43",
+    "splice_spans": [
+      [
+        774,
+        3328,
+        6
+      ],
+      [
+        5126,
+        3584,
+        6
+      ],
+      [
+        9990,
+        2304,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 22.46,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_03",
+    "erid": "h12_B1_code_2hop_C2H_B1_03_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjc1MCwic3VmZml4X2xlbmd0aCI6MTI0NjgsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMzI4LDQzNTJdLFs4NDQ4LDk0NzJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 750,
+    "s_len": 12468,
+    "gt_hop1": [
+      14,
+      15
+    ],
+    "gt_hop2": [
+      34,
+      35
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 421.06,
+    "generated": "ep-scheduler-v87",
+    "splice_spans": [
+      [
+        774,
+        3072,
+        6
+      ],
+      [
+        5126,
+        3840,
+        6
+      ],
+      [
+        10246,
+        2816,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 21.98,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_04",
+    "erid": "h12_B1_code_2hop_C2H_B1_04_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY5OCwic3VmZml4X2xlbmd0aCI6MTEzNTcsInJlcGFpcl90b2tlbl9zcGFucyI6W1syNTYwLDM1ODRdLFs3MTY4LDc5MzZdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 698,
+    "s_len": 11357,
+    "gt_hop1": [
+      11,
+      12
+    ],
+    "gt_hop2": [
+      29
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 375.9,
+    "generated": "ep-telemetry-v87",
+    "splice_spans": [
+      [
+        774,
+        2304,
+        6
+      ],
+      [
+        4358,
+        3328,
+        6
+      ],
+      [
+        8710,
+        3328,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 21.11,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_05",
+    "erid": "h12_B1_code_2hop_C2H_B1_05_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjQ4MSwic3VmZml4X2xlbmd0aCI6MTE1MDQsInJlcGFpcl90b2tlbl9zcGFucyI6W1syNTYwLDM1ODRdLFs3MTY4LDgxOTJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 481,
+    "s_len": 11504,
+    "gt_hop1": [
+      11,
+      12
+    ],
+    "gt_hop2": [
+      29,
+      30
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 394.88,
+    "generated": "tier_tls_m4",
+    "splice_spans": [
+      [
+        518,
+        2304,
+        6
+      ],
+      [
+        4102,
+        3328,
+        6
+      ],
+      [
+        8710,
+        3072,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 24.34,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_06",
+    "erid": "h12_B1_code_2hop_C2H_B1_06_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjYxNCwic3VmZml4X2xlbmd0aCI6MTE3MjcsInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM4NDBdLFs3OTM2LDg5NjBdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 614,
+    "s_len": 11727,
+    "gt_hop1": [
+      12,
+      13
+    ],
+    "gt_hop2": [
+      32,
+      33
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 418.88,
+    "generated": "ep-cache-v87",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4614,
+        3840,
+        6
+      ],
+      [
+        9734,
+        2560,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 23.6,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_07",
+    "erid": "h12_B1_code_2hop_C2H_B1_07_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY0Niwic3VmZml4X2xlbmd0aCI6MTE3MTIsInJlcGFpcl90b2tlbl9zcGFucyI6W1szNTg0LDQ2MDhdLFs3NjgwLDg3MDRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 646,
+    "s_len": 11712,
+    "gt_hop1": [
+      15,
+      16
+    ],
+    "gt_hop2": [
+      31,
+      32
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 421.07,
+    "generated": "ep-webhook-v32",
+    "splice_spans": [
+      [
+        774,
+        3328,
+        6
+      ],
+      [
+        5382,
+        2816,
+        6
+      ],
+      [
+        9478,
+        2816,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 23.5,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_08",
+    "erid": "h12_B1_code_2hop_C2H_B1_08_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjcxNywic3VmZml4X2xlbmd0aCI6MTA4NDMsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMDcyLDM4NDBdLFs3NDI0LDgxOTJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 717,
+    "s_len": 10843,
+    "gt_hop1": [
+      13
+    ],
+    "gt_hop2": [
+      30
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 338.85,
+    "generated": "ep-quota-v65",
+    "splice_spans": [
+      [
+        774,
+        2816,
+        6
+      ],
+      [
+        4614,
+        3328,
+        6
+      ],
+      [
+        8966,
+        2560,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 19.73,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_09",
+    "erid": "h12_B1_code_2hop_C2H_B1_09_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjU5Miwic3VmZml4X2xlbmd0aCI6MTE0NjMsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMDcyLDQwOTZdLFs3NjgwLDg3MDRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 592,
+    "s_len": 11463,
+    "gt_hop1": [
+      13,
+      14
+    ],
+    "gt_hop2": [
+      31,
+      32
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 421.92,
+    "generated": "ep-search-v87",
+    "splice_spans": [
+      [
+        774,
+        2816,
+        6
+      ],
+      [
+        4870,
+        3328,
+        6
+      ],
+      [
+        9478,
+        2560,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 24.07,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_10",
+    "erid": "h12_B1_code_2hop_C2H_B1_10_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY5Niwic3VmZml4X2xlbmd0aCI6MTIzNjksInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM4NDBdLFs3OTM2LDg3MDRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 696,
+    "s_len": 12369,
+    "gt_hop1": [
+      12,
+      13
+    ],
+    "gt_hop2": [
+      32
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 386.19,
+    "generated": "ep-media-v43",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4614,
+        3840,
+        6
+      ],
+      [
+        9478,
+        3328,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 21.35,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_11",
+    "erid": "h12_B1_code_2hop_C2H_B1_11_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjYzMiwic3VmZml4X2xlbmd0aCI6MTE3ODIsInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM4NDBdLFs4MTkyLDg5NjBdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 632,
+    "s_len": 11782,
+    "gt_hop1": [
+      12,
+      13
+    ],
+    "gt_hop2": [
+      33
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 381.59,
+    "generated": "ep-audit-v87",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4614,
+        4096,
+        6
+      ],
+      [
+        9734,
+        2560,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 21.78,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_12",
+    "erid": "h12_B1_code_2hop_C2H_B1_12_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY4MCwic3VmZml4X2xlbmd0aCI6MTIxMDUsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMzI4LDQzNTJdLFs3OTM2LDg5NjBdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 680,
+    "s_len": 12105,
+    "gt_hop1": [
+      14,
+      15
+    ],
+    "gt_hop2": [
+      32,
+      33
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 423.33,
+    "generated": "ep-mesh-v21",
+    "splice_spans": [
+      [
+        774,
+        3072,
+        6
+      ],
+      [
+        5126,
+        3328,
+        6
+      ],
+      [
+        9734,
+        2816,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 23.87,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_13",
+    "erid": "h12_B1_code_2hop_C2H_B1_13_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjcyMCwic3VmZml4X2xlbmd0aCI6MTExMzcsInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM1ODRdLFs3NDI0LDg0NDhdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 720,
+    "s_len": 11137,
+    "gt_hop1": [
+      12
+    ],
+    "gt_hop2": [
+      30,
+      31
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 378.69,
+    "generated": "tier_mlops_m4",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4358,
+        3584,
+        6
+      ],
+      [
+        9222,
+        2560,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 21.85,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_14",
+    "erid": "h12_B1_code_2hop_C2H_B1_14_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjU5MSwic3VmZml4X2xlbmd0aCI6MTEyMjAsInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM4NDBdLFs3MTY4LDgxOTJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 591,
+    "s_len": 11220,
+    "gt_hop1": [
+      12,
+      13
+    ],
+    "gt_hop2": [
+      29,
+      30
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 417.23,
+    "generated": "ep-dns-v87",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4614,
+        3072,
+        6
+      ],
+      [
+        8966,
+        2816,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 24.71,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_15",
+    "erid": "h12_B1_code_2hop_C2H_B1_15_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjcwNiwic3VmZml4X2xlbmd0aCI6MTE3MzEsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMDcyLDM4NDBdLFs3MTY4LDgxOTJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 706,
+    "s_len": 11731,
+    "gt_hop1": [
+      13
+    ],
+    "gt_hop2": [
+      29,
+      30
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 381.53,
+    "generated": "ep-backup-v87",
+    "splice_spans": [
+      [
+        774,
+        2816,
+        6
+      ],
+      [
+        4614,
+        3072,
+        6
+      ],
+      [
+        8966,
+        3328,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 21.44,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_16",
+    "erid": "h12_B1_code_2hop_C2H_B1_16_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY3MSwic3VmZml4X2xlbmd0aCI6MTI0OTYsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMzI4LDQzNTJdLFs4NzA0LDk0NzJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 671,
+    "s_len": 12496,
+    "gt_hop1": [
+      14,
+      15
+    ],
+    "gt_hop2": [
+      35
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 381.99,
+    "generated": "ep-notify-v65",
+    "splice_spans": [
+      [
+        774,
+        3072,
+        6
+      ],
+      [
+        5126,
+        4096,
+        6
+      ],
+      [
+        10246,
+        2816,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 20.1,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_17",
+    "erid": "h12_B1_code_2hop_C2H_B1_17_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY0OCwic3VmZml4X2xlbmd0aCI6MTI0MzQsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMzI4LDQwOTZdLFs3NjgwLDg3MDRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 648,
+    "s_len": 12434,
+    "gt_hop1": [
+      14
+    ],
+    "gt_hop2": [
+      31,
+      32
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 380.69,
+    "generated": "ep-secrets-v87",
+    "splice_spans": [
+      [
+        774,
+        3072,
+        6
+      ],
+      [
+        4870,
+        3328,
+        6
+      ],
+      [
+        9478,
+        3584,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 19.7,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_18",
+    "erid": "h12_B1_code_2hop_C2H_B1_18_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjY1Miwic3VmZml4X2xlbmd0aCI6MTEwNDksInJlcGFpcl90b2tlbl9zcGFucyI6W1syODE2LDM4NDBdLFs3NjgwLDg3MDRdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 652,
+    "s_len": 11049,
+    "gt_hop1": [
+      12,
+      13
+    ],
+    "gt_hop2": [
+      31,
+      32
+    ],
+    "em": 100.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 416.42,
+    "generated": "ep-stream-v43",
+    "splice_spans": [
+      [
+        774,
+        2560,
+        6
+      ],
+      [
+        4614,
+        3584,
+        6
+      ],
+      [
+        9478,
+        2048,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 25.86,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  },
+  {
+    "id": "C2H_B1_19",
+    "erid": "h12_B1_code_2hop_C2H_B1_19_oracle_hop1_and_hop2~agentkv~eyJzdWZmaXhfc3RhcnQiOjU3NCwic3VmZml4X2xlbmd0aCI6MTA3NzgsInJlcGFpcl90b2tlbl9zcGFucyI6W1szMDcyLDQwOTZdLFs3MTY4LDgxOTJdXSwidG9wX2ZyYWMiOjAuMH0",
+    "pref_len": 574,
+    "s_len": 10778,
+    "gt_hop1": [
+      13,
+      14
+    ],
+    "gt_hop2": [
+      29,
+      30
+    ],
+    "em": 0.0,
+    "stale_pct": 0.0,
+    "ttft_ms": 410.65,
+    "generated": "ep-deploy-v87",
+    "splice_spans": [
+      [
+        774,
+        2816,
+        6
+      ],
+      [
+        4870,
+        2816,
+        6
+      ],
+      [
+        8966,
+        2304,
+        6
+      ]
+    ],
+    "hot_blocks": [],
+    "realized_recomp_pct": 26.37,
+    "hop1_recomp_pct": 100.0,
+    "hop2_recomp_pct": 100.0,
+    "router_hit_hop1": 0.0,
+    "router_hit_hop2": 0.0
+  }
+]
